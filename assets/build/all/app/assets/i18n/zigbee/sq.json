@@ -1,4 +1,5 @@
 {
+  "remote_control": "Telekomandë",
   "remove_binding": "Hiq lidhjen",
   "remove_binding_hint": "Mesazhet nuk do të dërgohen më në destinacion përmes kësaj lidhjeje.",
   "bindings": "Tabela e lidhjeve",
@@ -17,5 +18,7 @@
   "device_reporting": "Raportimi i pajisjes",
   "unsupported": "Nuk mbështetet",
   "acknowledged": "Marrja u konfirmua",
-  "unverified": "Pa verifikuar"
+  "unverified": "Pa verifikuar",
+  "read_battery": "Lexo nivelin e baterisë",
+  "wake_and_retry": "Zgjoje pajisjen dhe provo përsëri."
 }

@@ -1,4 +1,5 @@
 {
+  "remote_control": "Rheolaeth o Bell",
   "remove_binding": "Dileu rhwymiad",
   "remove_binding_hint": "Ni fydd negeseuon yn cael eu hanfon i’r gyrchfan drwy’r rhwymiad hwn mwyach.",
   "bindings": "Tabl rhwymiadau",
@@ -17,5 +18,7 @@
   "device_reporting": "Adroddiadau’r ddyfais",
   "unsupported": "Heb ei gefnogi",
   "acknowledged": "Derbyniad wedi’i gydnabod",
-  "unverified": "Heb ei wirio"
+  "unverified": "Heb ei wirio",
+  "read_battery": "Darllen lefel y batri",
+  "wake_and_retry": "Deffrowch y ddyfais a rhoi cynnig arall arni."
 }

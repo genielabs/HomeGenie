@@ -147,7 +147,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.4</PackageVersion>
+      <PackageVersion>1.0.5</PackageVersion>
       <Id>philips-hue-bridge</Id>
       <Version>1.0.4</Version>
       <Required>false</Required>
@@ -403,7 +403,7 @@ while (Program.IsRunning)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.4</PackageVersion>
+      <PackageVersion>1.0.5</PackageVersion>
       <Id>energy-monitor</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -471,7 +471,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.4</PackageVersion>
+      <PackageVersion>1.0.5</PackageVersion>
       <Id>energy-saving-mode</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -521,7 +521,7 @@ Modules
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.4</PackageVersion>
+      <PackageVersion>1.0.5</PackageVersion>
       <Id>group-lights-off</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -554,7 +554,7 @@ Modules
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.4</PackageVersion>
+      <PackageVersion>1.0.5</PackageVersion>
       <Id>group-lights-on</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -709,7 +709,7 @@ const string ADDRESS_PROPERTY = "KNX.Address";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.4</PackageVersion>
+      <PackageVersion>1.0.5</PackageVersion>
       <Id>knx-client</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -731,7 +731,7 @@ const string ADDRESS_PROPERTY = "KNX.Address";
 var alarmTypes = "Siren,Light,Dimmer,Color,Switch";
 Program.Setup(() =&gt; {
   Program
-    .AddModule(SECURITY_SYSTEM_DOMAIN, SECURITY_SYSTEM_ADDRESS, "Sensor", "homegenie/generic/securitysystem", new string[]{"EventsLogger.EnableLogging"})
+    .AddModule(SECURITY_SYSTEM_DOMAIN, SECURITY_SYSTEM_ADDRESS, "Sensor", "homegenie/generic/securitysystem", new string[]{"EventsLogger.EnableLogging", "HomeGeniePanel.NotifyOnSecurityAlarm"})
     //.UseWidget("homegenie/generic/securitysystem")
 
     .AddFeature("", sensorTypes, "HomeGenie.SecuritySensor", "Use as Security Sensor", "checkbox")
@@ -1048,11 +1048,11 @@ public List&lt;MigEvent&gt; GetLast48HoursEvents(string dataFilePath)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.4</PackageVersion>
+      <PackageVersion>1.0.5</PackageVersion>
       <Id>security-alarm-system</Id>
-      <Version>1.0.7</Version>
+      <Version>1.0.8</Version>
       <Required>true</Required>
-      <Checksum>20C2ED406A7D626D7FE722AC2985E519</Checksum>
+      <Checksum>B29BD7F3BE80ACA931D77237BCC760DA</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>90</Address>
@@ -1188,7 +1188,7 @@ const string SMART_DEVICE_LAST_EVENT = "HomeGenie.SmartLights.LastEvent";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.4</PackageVersion>
+      <PackageVersion>1.0.5</PackageVersion>
       <Id>smart-device</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -1473,7 +1473,7 @@ const string OPTION_ENSURE_COMMAND_DELIVERY = "EnsureCommandDelivery";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.4</PackageVersion>
+      <PackageVersion>1.0.5</PackageVersion>
       <Id>smart-thermostat</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -1548,7 +1548,7 @@ Pause(10);</ScriptSource>
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.4</PackageVersion>
+      <PackageVersion>1.0.5</PackageVersion>
       <Id>sunrise-colors-scenario</Id>
       <Version>1.0.1</Version>
       <Required>false</Required>
@@ -1710,7 +1710,7 @@ const string WEMO_DOMAIN = "HomeAutomation.WeMo";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.4</PackageVersion>
+      <PackageVersion>1.0.5</PackageVersion>
       <Id>wemo</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>

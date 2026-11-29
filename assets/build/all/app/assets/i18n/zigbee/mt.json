@@ -1,4 +1,5 @@
 {
+  "remote_control": "Kontroll mill-bogħod",
   "remove_binding": "Neħħi r-rabta",
   "remove_binding_hint": "Il-messaġġi ma jibqgħux jintbagħtu lejn id-destinazzjoni permezz ta’ din ir-rabta.",
   "bindings": "Tabella tar-rabtiet",
@@ -17,5 +18,7 @@
   "device_reporting": "Rapporti tal-apparat",
   "unsupported": "Mhux appoġġjat",
   "acknowledged": "Wasla kkonfermata",
-  "unverified": "Mhux ivverifikat"
+  "unverified": "Mhux ivverifikat",
+  "read_battery": "Aqra l-livell tal-batterija",
+  "wake_and_retry": "Qajjem l-apparat u erġa’ pprova."
 }

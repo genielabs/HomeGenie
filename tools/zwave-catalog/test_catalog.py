@@ -35,6 +35,18 @@ class CatalogTest(unittest.TestCase):
         self.profile["firmwareVersion"]["min"] = "0.0"
         self.assertIsNone(self.build().find("assocGroups"))
 
+    def test_reporting_threshold_and_interval(self):
+        base = {"label": "Reporting", "options": [{"value": 0, "label": "Disable"}]}
+        self.profile["paramInformation"] = [
+            dict(base, **{"#": "40"}, valueSize=1, minValue=0, maxValue=100, unit="%"),
+            dict(base, **{"#": "42"}, valueSize=2, allowed=[{"value": 0}, {"range": [60, 32535]}], unit="seconds")]
+        threshold, interval = self.build().findall(".//configParam")
+        for p, size, unit, start, end in [(threshold, "1", "%", "1", "64"), (interval, "2", "seconds", "3c", "7f17")]:
+            self.assertEqual((p.get("size"), p.get("type")), (size, "allowedranges"))
+            self.assertEqual([(v.get("from"), v.get("to"), v.get("unit")) for v in p.findall("value")],
+                             [("0", "0", unit), (start, end, unit)])
+            self.assertEqual(p.findtext("value/description/lang"), "Disable")
+
     def test_skip_nonrepresentable_parameters(self):
         params = self.profile["paramInformation"]
         for changes in ({"#": "9[0x01]"}, {"$if": "firmwareVersion > 2"}, {"readOnly": True},

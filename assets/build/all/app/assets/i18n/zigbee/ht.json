@@ -1,4 +1,5 @@
 {
+  "remote_control": "Kontwòl remote",
   "remove_binding": "Retire lyen an",
   "remove_binding_hint": "Yo p ap voye mesaj bay destinasyon an atravè lyen sa a ankò.",
   "bindings": "Tablo lyen yo",
@@ -17,5 +18,7 @@
   "device_reporting": "Rapò aparèy la",
   "unsupported": "Pa sipòte",
   "acknowledged": "Aparèy la konfime li resevwa l",
-  "unverified": "Pa verifye"
+  "unverified": "Pa verifye",
+  "read_battery": "Li nivo batri a",
+  "wake_and_retry": "Reveye aparèy la epi eseye ankò."
 }

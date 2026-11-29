@@ -1,4 +1,5 @@
 {
+  "remote_control": "원격 제어",
   "remove_binding": "바인딩 삭제",
   "remove_binding_hint": "이 바인딩을 통한 대상 메시지 전송이 중단됩니다.",
   "bindings": "바인딩 테이블",
@@ -17,5 +18,7 @@
   "device_reporting": "장치 보고",
   "unsupported": "지원되지 않음",
   "acknowledged": "기기에서 수신 확인",
-  "unverified": "미검증"
+  "unverified": "미검증",
+  "read_battery": "배터리 잔량 읽기",
+  "wake_and_retry": "기기를 깨운 후 다시 시도하세요."
 }

@@ -1,4 +1,5 @@
 {
+  "remote_control": "Fjernbetjening",
   "remove_binding": "Fjern binding",
   "remove_binding_hint": "Beskeder sendes ikke længere til destinationen via denne binding.",
   "bindings": "Bindingstabel",
@@ -17,5 +18,7 @@
   "device_reporting": "Rapportering fra enheden",
   "unsupported": "Understøttes ikke",
   "acknowledged": "Modtagelse bekræftet",
-  "unverified": "Ikke verificeret"
+  "unverified": "Ikke verificeret",
+  "read_battery": "Aflæs batteriniveau",
+  "wake_and_retry": "Væk enheden, og prøv igen."
 }

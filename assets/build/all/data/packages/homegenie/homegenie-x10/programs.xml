@@ -53,7 +53,7 @@ Program.GoBackground();</ScriptSource>
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-x10</PackageId>
-      <PackageVersion>1.0.0</PackageVersion>
+      <PackageVersion>1.1.0</PackageVersion>
       <Id>level-memory</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -84,5 +84,148 @@ Program.GoBackground();</ScriptSource>
     <Cloneable>false</Cloneable>
     <Type>CSharp</Type>
     <IsEnabled>true</IsEnabled>
+  </ProgramBlock>
+  <ProgramBlock>
+    <ScriptSetup>Program.Setup(() =&gt; {
+    for (int i = 1; i &lt;= RfSlot.Count; i++)
+    {
+        string key = "Sensor" + i + ".";
+        // HG sorts program options by description.
+        string label = "Sensor " + i + " · ";
+        Program.AddOption(key + "Type", "DoorWindow", label + "1. Type", "select:Door/Window=DoorWindow,Motion Sensor=Sensor")
+               .AddOption(key + "Normal", "", label + "2. Normal", "capture:Receiver.RawData")
+               .AddOption(key + "Alarmed", "", label + "3. Alarmed", "capture:Receiver.RawData")
+               .AddOption(key + "Tampered", "", label + "4. Tampered (optional)", "capture:Receiver.RawData");
+    }
+});
+Program.Run();</ScriptSetup>
+    <ScriptSource>const string domain = "HomeAutomation.X10";
+var slots = Enumerable.Range(1, RfSlot.Count).Select(i =&gt; new RfSlot(i)).ToArray();
+string Option(string key) =&gt; Program.Option(key)?.Value;
+
+void SetModuleType(string address, string type)
+{
+    if (type == null)
+    {
+        Program.RemoveModule(domain, address);
+        return;
+    }
+
+    Program.AddModule(domain, address, type);
+    var module = Modules.InDomain(domain).WithAddress(address).Get().Instance;
+    if (module != null &amp;&amp; module.DeviceType.ToString() != type)
+    {
+        // AddModule reactivates a saved module with its previous type and properties.
+        // Recreate it when changing sensor type so its former alarm field is removed.
+        var name = module.Name;
+        var description = module.Description;
+        Program.RemoveModule(domain, address);
+        Program.AddModule(domain, address, type);
+        module = Modules.InDomain(domain).WithAddress(address).Get().Instance;
+        if (module != null) { module.Name = name; module.Description = description; }
+    }
+}
+
+When.ModuleParameterChanged((module, parameter) =&gt; {
+    if (module.Instance.Domain == Program.Module.Domain &amp;&amp; module.Instance.Address == Program.Module.Address &amp;&amp;
+        parameter.Name.StartsWith("ConfigureOptions.Sensor", StringComparison.Ordinal))
+    {
+        lock (slots)
+            foreach (var slot in slots)
+                if (parameter.Name.StartsWith("ConfigureOptions." + slot.Prefix, StringComparison.Ordinal))
+                    slot.Configure(Option, SetModuleType);
+    }
+    else if (parameter.Is("Receiver.RawData") &amp;&amp; RfSlot.IsReceiver(module.Instance.Domain, module.Instance.Address))
+    {
+        var raw = parameter.Value?.Trim();
+        lock (slots)
+            foreach (var slot in slots)
+                slot.Receive(raw, (path, value) =&gt; {
+                    var sensor = Modules.InDomain(domain).WithAddress(slot.Address).Get();
+                    if (sensor.Instance == null) return;
+                    if (path == "Sensor.Tamper" &amp;&amp; !slot.HasTamper &amp;&amp; !sensor.HasParameter(path)) return;
+                    if (sensor.Parameter(path).Value != value) sensor.Emit(path, value);
+                });
+    }
+    return true;
+});
+lock (slots)
+    foreach (var slot in slots) slot.Configure(Option, SetModuleType);
+Program.GoBackground();</ScriptSource>
+    <ScriptContext>class RfSlot
+{
+    public const int Count = 5;
+    public readonly string Prefix;
+    public readonly string Address;
+    public bool HasTamper =&gt; tampered.Length != 0;
+
+    string type, normal = "", alarmed = "", tampered = "";
+    bool initialized;
+    public RfSlot(int index)
+    {
+        Prefix = "Sensor" + index + ".";
+        Address = "RF-Sensor" + index;
+    }
+
+    public static bool IsReceiver(string domain, string address)
+    {
+        return address == "RF" &amp;&amp; (domain == "HomeAutomation.X10" ||
+            (domain != null &amp;&amp; domain.StartsWith("MQTT:", StringComparison.Ordinal) &amp;&amp;
+             domain.EndsWith(".HomeAutomation.X10", StringComparison.Ordinal)));
+    }
+
+    public void Configure(Func&lt;string, string&gt; option, Action&lt;string, string&gt; setModuleType)
+    {
+        string Read(string key) =&gt; (option(Prefix + key) ?? "").Trim();
+        string nextType = Read("Type");
+        normal = Read("Normal");
+        alarmed = Read("Alarmed");
+        tampered = Read("Tampered");
+        if ((nextType != "DoorWindow" &amp;&amp; nextType != "Sensor") ||
+            normal.Length == 0 || alarmed.Length == 0 || Same(normal, alarmed) ||
+            Same(normal, tampered) || Same(alarmed, tampered))
+            nextType = null;
+        if (!initialized || nextType != type) setModuleType(Address, nextType);
+        initialized = true;
+        type = nextType;
+    }
+
+    static bool Same(string a, string b) =&gt; string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+    public void Receive(string raw, Action&lt;string, string&gt; emit)
+    {
+        if (type == null || string.IsNullOrEmpty(raw)) return;
+        if (Same(raw, tampered))
+        {
+            emit("Sensor.Tamper", "1");
+            return;
+        }
+        bool active = Same(raw, alarmed);
+        if (!active &amp;&amp; !Same(raw, normal)) return;
+        emit("Sensor.Tamper", "0");
+        emit(type == "DoorWindow" ? "Sensor.DoorWindow" : "Sensor.MotionDetect", active ? "1" : "0");
+    }
+}</ScriptContext>
+    <ScriptErrors>[]</ScriptErrors>
+    <Data />
+    <PackageInfo>
+      <Repository>homegenie</Repository>
+      <PackageId>homegenie-x10</PackageId>
+      <PackageVersion>1.1.0</PackageVersion>
+      <Id>rf-security-sensors</Id>
+      <Version>1.0.0</Version>
+      <Required>false</Required>
+      <Checksum>91EB5D1203B7F4D3C37CCB81FD2DE996</Checksum>
+    </PackageInfo>
+    <Domain>HomeAutomation.HomeGenie.Automation</Domain>
+    <Address>17</Address>
+    <Name>X10 RF Security Sensors</Name>
+    <Description>Configure up to five X10 RF sensors. Choose Door/Window or Motion Sensor, then capture distinct Normal and Alarmed signals. Capture Tampered only if the sensor sends it. A slot appears as a module once its captures are valid. Clear Normal or Alarmed to remove it.</Description>
+    <Group>Devices and Things</Group>
+    <Features />
+    <AutoRestartEnabled>false</AutoRestartEnabled>
+    <Cloneable>false</Cloneable>
+    <Type>CSharp</Type>
+    <IsEnabled>false</IsEnabled>
   </ProgramBlock>
 </ArrayOfProgramBlock>

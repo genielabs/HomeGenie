@@ -1,4 +1,5 @@
 {
+  "remote_control": "کنترل از راه دور",
   "remove_binding": "حذف پیوند",
   "remove_binding_hint": "دیگر از طریق این پیوند پیامی به مقصد فرستاده نمی‌شود.",
   "bindings": "جدول پیوندها",
@@ -17,5 +18,7 @@
   "device_reporting": "گزارش‌دهی دستگاه",
   "unsupported": "پشتیبانی نمی‌شود",
   "acknowledged": "دریافت تأیید شد",
-  "unverified": "بررسی نشده"
+  "unverified": "بررسی نشده",
+  "read_battery": "خواندن سطح باتری",
+  "wake_and_retry": "دستگاه را بیدار کنید و دوباره تلاش کنید."
 }

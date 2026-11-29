@@ -1,4 +1,5 @@
 {
+  "remote_control": "Távirányító",
   "remove_binding": "Kötés eltávolítása",
   "remove_binding_hint": "Ezen a kötésen keresztül többé nem jutnak el üzenetek a célhoz.",
   "bindings": "Kötési táblázat",
@@ -17,5 +18,7 @@
   "device_reporting": "Eszközjelentések",
   "unsupported": "Nem támogatott",
   "acknowledged": "A fogadás visszaigazolva",
-  "unverified": "Nincs ellenőrizve"
+  "unverified": "Nincs ellenőrizve",
+  "read_battery": "Töltöttségi szint lekérése",
+  "wake_and_retry": "Ébressze fel az eszközt, majd próbálja újra."
 }

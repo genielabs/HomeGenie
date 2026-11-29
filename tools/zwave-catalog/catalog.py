@@ -132,10 +132,52 @@ def groups(profile):
             and isinstance(g.get("label"), str)}
 
 
+def allowed_ranges(p, maximum):
+    """Preserve the exact domain and named presets of manually editable parameters."""
+    options = p.get("options", [])
+    labels = {}
+    for option in options:
+        if (not isinstance(option, dict) or "$if" in option or type(option.get("value")) is not int
+                or not isinstance(option.get("label"), str) or option["value"] in labels):
+            return []
+        labels[option["value"]] = option["label"]
+    bounds = p.get("allowed")
+    if bounds is None:
+        bounds = [{"range": [p.get("minValue"), p.get("maxValue")]}]
+    if not isinstance(bounds, list):
+        return []
+    ranges = []
+    for item in bounds:
+        if not isinstance(item, dict):
+            return []
+        if set(item) == {"value"}:
+            low = high = item["value"]
+        elif set(item) == {"range"} and isinstance(item["range"], list) and len(item["range"]) == 2:
+            low, high = item["range"]
+        else:
+            return []
+        if type(low) is not int or type(high) is not int or not 0 <= low <= high <= maximum:
+            return []
+        ranges.append((low, high))
+    if any(not any(lo <= value <= hi for lo, hi in ranges) for value in labels):
+        return []
+    result = []
+    for low, high in sorted(ranges):
+        if result and low <= result[-1][1]:
+            return []
+        for value in sorted(v for v in labels if low <= v <= high):
+            if low < value:
+                result.append((low, value - 1, ""))
+            result.append((value, value, labels[value]))
+            low = value + 1
+        if low <= high:
+            result.append((low, high, ""))
+    return result
+
+
 def parameters(profile):
-    # MIG defaults to a one-byte write until it has read the parameter from the device.
-    # Import only ordinary whole, writable bytes. Reserve the whole number if split
-    # or conditional definitions also exist for it.
+    # Reserve the whole number if split or conditional definitions also exist for it.
+    # The allowedranges editor reads multi-byte parameters before writing.
     by_number = defaultdict(list)
     for p in profile.get("paramInformation", []):
         by_number[str(p["#"]).split("[")[0]].append(p)
@@ -143,13 +185,21 @@ def parameters(profile):
     for number, variants in by_number.items():
         p = variants[0]
         if (len(variants) != 1 or not number.isdecimal() or not 0 < int(number) < 256
-                or p["#"] != number or p.get("valueSize") != 1 or "$if" in p or p.get("readOnly")
+                or p["#"] != number or p.get("valueSize") not in (1, 2) or "$if" in p or p.get("readOnly")
                 or p.get("writeOnly") or not isinstance(p.get("label"), str)):
             continue
-        hi = 255 if p.get("unsigned") else 127
+        size = p["valueSize"]
+        hi = (1 << (8 * size - (0 if p.get("unsigned") else 1))) - 1
         lo, top = p.get("minValue"), p.get("maxValue")
         options = p.get("options", [])
-        if options:
+        if p.get("allowManualEntry") is not False and (options or "allowed" in p):
+            values = allowed_ranges(p, hi)
+            if not values:
+                continue
+            kind = "allowedranges"
+        elif size != 1 or "allowed" in p:
+            continue
+        elif options:
             if p.get("allowManualEntry") is not False or any(
                 not isinstance(o, dict) or "$if" in o or type(o.get("value")) is not int
                 or not 0 <= o["value"] <= hi or not isinstance(o.get("label"), str) for o in options
@@ -162,7 +212,7 @@ def parameters(profile):
             kind, values = "range", [(lo, top, "")]
         else:
             continue
-        result[number] = (p["label"], p.get("description", ""), kind, values, p.get("unit", ""))
+        result[number] = (p["label"], p.get("description", ""), size, kind, values, p.get("unit", ""))
     return result
 
 
@@ -200,8 +250,8 @@ def record(identity, variants):
                     g = ET.SubElement(parent, "assocGroup", number=number, maxNodes=str(maximum))
                     localized(g, "description", title)
                 else:
-                    title, description, kind, values, unit = common[number]
-                    p = ET.SubElement(parent, "configParam", number=number, size="1", type=kind)
+                    title, description, size, kind, values, unit = common[number]
+                    p = ET.SubElement(parent, "configParam", number=number, size=str(size), type=kind)
                     localized(p, "name", title)
                     localized(p, "description", description)
                     for low, high, name in values:

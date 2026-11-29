@@ -22,11 +22,9 @@ jobs:
           dotnet-version: 10.x
 
       - uses: actions/setup-python@v5
-        if: vars.HG_EXTENDED_ZWAVE_CATALOG == 'true'
         with:
           python-version: '3.12'
       - name: Assemble extended Z-Wave catalog
-        if: vars.HG_EXTENDED_ZWAVE_CATALOG == 'true'
         run: |
           python -m pip install pyjson5==2.0.0
           python tools/zwave-catalog/test_catalog.py
@@ -42,10 +40,16 @@ jobs:
       - name: Zip release bundles
         run: |
           ./assets/deploy/linux/pack-all.sh
-          for bundle in ./src/HomeGenie/bin/Release/artifacts/homegenie_*.zip; do
-            unzip -tq "$bundle" homegenie/data/mig/zwave/p1db.xml
-          done
           ls -la ./src/HomeGenie/bin/Release/artifacts/
+
+      - name: Verify Z-Wave catalogs in release bundles
+        shell: bash
+        run: |
+          for bundle in ./src/HomeGenie/bin/Release/artifacts/homegenie_*.zip; do
+            echo "Checking Z-Wave catalogs in $bundle"
+            unzip -tq "$bundle" homegenie/data/mig/zwave/p1db.xml
+            unzip -p "$bundle" homegenie/data/mig/zwave/p1db_custom.xml | cmp "$RUNNER_TEMP/catalog.xml" -
+          done
 
       - name: Build debian package and docs
         run: |

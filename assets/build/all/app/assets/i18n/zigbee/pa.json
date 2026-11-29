@@ -1,4 +1,5 @@
 {
+  "remote_control": "ਰਿਮੋਟ ਕੰਟਰੋਲ",
   "remove_binding": "ਬਾਈਂਡਿੰਗ ਹਟਾਓ",
   "remove_binding_hint": "ਇਸ ਬਾਈਂਡਿੰਗ ਰਾਹੀਂ ਹੁਣ ਮੰਜ਼ਿਲ ਵੱਲ ਸੁਨੇਹੇ ਨਹੀਂ ਭੇਜੇ ਜਾਣਗੇ।",
   "bindings": "ਬਾਈਂਡਿੰਗ ਸਾਰਣੀ",
@@ -17,5 +18,7 @@
   "device_reporting": "ਡਿਵਾਈਸ ਦੀ ਰਿਪੋਰਟਿੰਗ",
   "unsupported": "ਸਮਰਥਿਤ ਨਹੀਂ",
   "acknowledged": "ਪ੍ਰਾਪਤੀ ਦੀ ਪੁਸ਼ਟੀ ਹੋਈ",
-  "unverified": "ਤਸਦੀਕ ਨਹੀਂ ਹੋਈ"
+  "unverified": "ਤਸਦੀਕ ਨਹੀਂ ਹੋਈ",
+  "read_battery": "ਬੈਟਰੀ ਦਾ ਪੱਧਰ ਪੜ੍ਹੋ",
+  "wake_and_retry": "ਡਿਵਾਈਸ ਨੂੰ ਜਗਾ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
 }

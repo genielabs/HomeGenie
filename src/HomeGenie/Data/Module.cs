@@ -54,7 +54,30 @@ namespace HomeGenie.Data
         /// </summary>
         /// <value>The type of the device.</value>
         [JsonConverter(typeof(StringEnumConverter))]
-        public ModuleTypes DeviceType { get; set; }
+        public ModuleTypes DeviceType
+        {
+            get => deviceType;
+            set
+            {
+                if (value != deviceType) FollowsZigBeeDeviceType = false;
+                deviceType = value;
+            }
+        }
+        private ModuleTypes deviceType;
+
+        // Older saved types have no provenance. Only follow changes after HG assigned the type itself.
+        [System.ComponentModel.DefaultValue(false)]
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+        public bool FollowsZigBeeDeviceType { get; set; }
+
+        internal void ApplyInterfaceDeviceType(ModuleTypes reported)
+        {
+            bool zigbee = Domain == "HomeAutomation.ZigBee";
+            if (DeviceType != ModuleTypes.Generic && !(zigbee && FollowsZigBeeDeviceType)) return;
+            if (reported == ModuleTypes.Generic) return;
+            DeviceType = reported;
+            FollowsZigBeeDeviceType = zigbee;
+        }
 
         /// <summary>
         /// Gets or sets the domain.
@@ -95,6 +118,7 @@ namespace HomeGenie.Data
                 Domain = Domain,
                 Address = Address,
                 DeviceType = DeviceType,
+                FollowsZigBeeDeviceType = FollowsZigBeeDeviceType,
                 Name = Name,
                 Description = Description,
                 Properties = new TsList<ModuleParameter>(Properties),

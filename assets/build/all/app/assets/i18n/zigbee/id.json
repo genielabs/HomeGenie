@@ -1,4 +1,5 @@
 {
+  "remote_control": "Kontrol Jarak Jauh",
   "remove_binding": "Hapus pengikatan",
   "remove_binding_hint": "Pesan tidak akan lagi dikirim ke tujuan melalui pengikatan ini.",
   "bindings": "Tabel pengikatan",
@@ -17,5 +18,7 @@
   "device_reporting": "Pelaporan perangkat",
   "unsupported": "Tidak didukung",
   "acknowledged": "Penerimaan dikonfirmasi",
-  "unverified": "Belum diverifikasi"
+  "unverified": "Belum diverifikasi",
+  "read_battery": "Baca tingkat baterai",
+  "wake_and_retry": "Bangunkan perangkat dan coba lagi."
 }

@@ -1,4 +1,5 @@
 {
+  "remote_control": "Njikwa anya",
   "remove_binding": "Wepụ njikọ",
   "remove_binding_hint": "A gaghị eziga ozi ọzọ n’ebe a na-eziga ya site na njikọ a.",
   "bindings": "Tebụl njikọ",
@@ -17,5 +18,7 @@
   "device_reporting": "Akụkọ ngwaọrụ",
   "unsupported": "Enweghị nkwado",
   "acknowledged": "Ngwaọrụ kwadoro nnata",
-  "unverified": "Enyochabeghị"
+  "unverified": "Enyochabeghị",
+  "read_battery": "Gụọ ọkwa batrị",
+  "wake_and_retry": "Kpọtee ngwaọrụ ahụ ma nwaa ọzọ."
 }

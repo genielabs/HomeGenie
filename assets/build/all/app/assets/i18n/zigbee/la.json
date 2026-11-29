@@ -1,4 +1,5 @@
 {
+  "remote_control": "Imperium Remotum",
   "remove_binding": "Nexum remove",
   "remove_binding_hint": "Nuntii per hunc nexum ad destinatum iam non mittentur.",
   "bindings": "Tabula nexuum",
@@ -17,5 +18,7 @@
   "device_reporting": "Relationes instrumenti",
   "unsupported": "Non sustinetur",
   "acknowledged": "Receptio confirmata",
-  "unverified": "Non comprobatum"
+  "unverified": "Non comprobatum",
+  "read_battery": "Gradum pilae lege",
+  "wake_and_retry": "Apparatum excita et iterum conare."
 }

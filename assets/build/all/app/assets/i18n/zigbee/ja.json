@@ -1,4 +1,5 @@
 {
+  "remote_control": "リモコン",
   "remove_binding": "バインディングを削除",
   "remove_binding_hint": "このバインディングを介した宛先へのメッセージ送信が停止します。",
   "bindings": "バインディングテーブル",
@@ -17,5 +18,7 @@
   "device_reporting": "デバイスからのレポート",
   "unsupported": "非対応",
   "acknowledged": "デバイスが受信を確認",
-  "unverified": "未検証"
+  "unverified": "未検証",
+  "read_battery": "電池残量を読み取る",
+  "wake_and_retry": "デバイスをスリープから復帰させて、もう一度お試しください。"
 }

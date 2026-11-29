@@ -792,6 +792,8 @@
         "HomeGenie Panel Notifications",
       "Description":
         "Routes device state changes and alarms to the HomeGenie Panel app via real-time push notifications.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm":
+        "Send a notification to Panel when the alarm is triggered",
       "HomeGeniePanel.Notifications":
         "Send notifications",
       "ConfigureOptions.RegisteredDevices":

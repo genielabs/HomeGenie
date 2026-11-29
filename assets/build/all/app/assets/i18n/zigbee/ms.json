@@ -1,4 +1,5 @@
 {
+  "remote_control": "Alat Kawalan Jauh",
   "remove_binding": "Alih keluar pengikatan",
   "remove_binding_hint": "Mesej tidak lagi akan dihantar ke destinasi melalui pengikatan ini.",
   "bindings": "Jadual pengikatan",
@@ -17,5 +18,7 @@
   "device_reporting": "Pelaporan peranti",
   "unsupported": "Tidak disokong",
   "acknowledged": "Penerimaan disahkan",
-  "unverified": "Belum ditentusahkan"
+  "unverified": "Belum ditentusahkan",
+  "read_battery": "Baca aras bateri",
+  "wake_and_retry": "Bangunkan peranti dan cuba lagi."
 }

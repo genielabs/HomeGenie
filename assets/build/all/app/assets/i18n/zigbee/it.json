@@ -1,4 +1,5 @@
 {
+  "remote_control": "Telecomando",
   "remove_binding": "Rimuovi binding",
   "remove_binding_hint": "I messaggi non verranno più inviati alla destinazione tramite questo binding.",
   "bindings": "Tabella dei binding",
@@ -23,5 +24,7 @@
   "device_reporting": "Reporting del dispositivo",
   "unsupported": "Non supportato",
   "acknowledged": "Ricezione confermata dal dispositivo",
-  "unverified": "Da verificare"
+  "unverified": "Da verificare",
+  "read_battery": "Leggi livello batteria",
+  "wake_and_retry": "Risveglia il dispositivo e riprova."
 }

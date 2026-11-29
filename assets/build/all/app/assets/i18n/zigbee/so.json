@@ -1,4 +1,5 @@
 {
+  "remote_control": "Xakamaynta fog",
   "remove_binding": "Ka saar xiriirka",
   "remove_binding_hint": "Farriimaha mar dambe looma diri doono halka loogu talagalay iyada oo la adeegsanayo xiriirkan.",
   "bindings": "Jadwalka xiriirrada",
@@ -17,5 +18,7 @@
   "device_reporting": "Warbixinnada qalabka",
   "unsupported": "Lama taageero",
   "acknowledged": "Helitaanka waa la xaqiijiyey",
-  "unverified": "Lama hubin"
+  "unverified": "Lama hubin",
+  "read_battery": "Akhri heerka baytariga",
+  "wake_and_retry": "Kici qalabka oo mar kale isku day."
 }

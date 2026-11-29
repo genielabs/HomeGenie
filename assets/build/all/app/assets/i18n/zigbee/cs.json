@@ -1,4 +1,5 @@
 {
+  "remote_control": "Dálkové ovládání",
   "remove_binding": "Odebrat vazbu",
   "remove_binding_hint": "Zprávy již nebudou přes tuto vazbu odesílány do cíle.",
   "bindings": "Tabulka vazeb",
@@ -17,5 +18,7 @@
   "device_reporting": "Hlášení zařízení",
   "unsupported": "Nepodporováno",
   "acknowledged": "Příjem potvrzen",
-  "unverified": "Neověřeno"
+  "unverified": "Neověřeno",
+  "read_battery": "Načíst stav baterie",
+  "wake_and_retry": "Probuďte zařízení a zkuste to znovu."
 }

@@ -1,4 +1,5 @@
 {
+  "remote_control": "Isakoṣo latọna jijin",
   "remove_binding": "Yọ ìsopọ̀ kúrò",
   "remove_binding_hint": "A kò ní fi ìfiránṣẹ́ ránṣẹ́ sí ibi tí a yàn nípasẹ̀ ìsopọ̀ yìí mọ́.",
   "bindings": "Tábìlì àwọn ìsopọ̀",
@@ -17,5 +18,7 @@
   "device_reporting": "Ìjábọ̀ ẹ̀rọ",
   "unsupported": "Kò ní àtìlẹ́yìn",
   "acknowledged": "Ẹ̀rọ ti jẹ́rìí pé ó gbà á",
-  "unverified": "A kò tíì ṣàyẹ̀wò"
+  "unverified": "A kò tíì ṣàyẹ̀wò",
+  "read_battery": "Ka ìpele bátírì",
+  "wake_and_retry": "Jí ẹ̀rọ náà, kí o sì gbìyànjú lẹ́ẹ̀kan sí i."
 }

@@ -1,4 +1,5 @@
 {
+  "remote_control": "Fernbedienung",
   "remove_binding": "Bindung entfernen",
   "remove_binding_hint": "Über diese Bindung werden keine Nachrichten mehr an das Ziel gesendet.",
   "bindings": "Bindungstabelle",
@@ -17,5 +18,7 @@
   "device_reporting": "Gerätemeldungen",
   "unsupported": "Nicht unterstützt",
   "acknowledged": "Empfang bestätigt",
-  "unverified": "Nicht verifiziert"
+  "unverified": "Nicht verifiziert",
+  "read_battery": "Batteriestand abfragen",
+  "wake_and_retry": "Gerät aufwecken und erneut versuchen."
 }

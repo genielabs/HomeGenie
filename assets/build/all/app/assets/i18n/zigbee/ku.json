@@ -1,4 +1,5 @@
 {
+  "remote_control": "Kontrola ji dûr ve",
   "remove_binding": "Girêdanê rake",
   "remove_binding_hint": "Êdî peyam bi vê girêdanê ji bo armancê nayên şandin.",
   "bindings": "Tabloya girêdanan",
@@ -17,5 +18,7 @@
   "device_reporting": "Raporên amûrê",
   "unsupported": "Nayê piştgirîkirin",
   "acknowledged": "Wergirtin hate pejirandin",
-  "unverified": "Nehatiye verastkirin"
+  "unverified": "Nehatiye verastkirin",
+  "read_battery": "Asta pîlê bixwîne",
+  "wake_and_retry": "Amûrê hişyar bike û dîsa biceribîne."
 }

@@ -1,4 +1,5 @@
 {
+  "remote_control": "Cianrialtán",
   "remove_binding": "Bain an ceangal",
   "remove_binding_hint": "Ní sheolfar teachtaireachtaí chuig an gceann scríbe tríd an gceangal seo a thuilleadh.",
   "bindings": "Tábla ceangal",
@@ -17,5 +18,7 @@
   "device_reporting": "Tuairisciú an ghléis",
   "unsupported": "Gan tacaíocht",
   "acknowledged": "Admháladh é",
-  "unverified": "Gan fíorú"
+  "unverified": "Gan fíorú",
+  "read_battery": "Léigh leibhéal na ceallraí",
+  "wake_and_retry": "Dúisigh an gléas agus bain triail eile as."
 }

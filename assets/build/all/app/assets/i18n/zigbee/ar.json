@@ -1,4 +1,5 @@
 {
+  "remote_control": "جهاز التحكم عن بعد",
   "remove_binding": "إزالة الارتباط",
   "remove_binding_hint": "لن تُرسل الرسائل إلى الوجهة عبر هذا الارتباط بعد الآن.",
   "bindings": "جدول الارتباطات",
@@ -17,5 +18,7 @@
   "device_reporting": "إرسال تقارير الجهاز",
   "unsupported": "غير مدعوم",
   "acknowledged": "تم الإقرار بالاستلام",
-  "unverified": "لم يتم التحقق"
+  "unverified": "لم يتم التحقق",
+  "read_battery": "قراءة مستوى البطارية",
+  "wake_and_retry": "أيقظ الجهاز ثم أعد المحاولة."
 }

@@ -1,4 +1,5 @@
 {
+  "remote_control": "Ikon nesa",
   "remove_binding": "Cire haɗin",
   "remove_binding_hint": "Ba za a sake aika saƙonni zuwa wurin da aka nufa ta wannan haɗin ba.",
   "bindings": "Teburin haɗe-haɗe",
@@ -17,5 +18,7 @@
   "device_reporting": "Rahotannin na’ura",
   "unsupported": "Babu tallafi",
   "acknowledged": "An tabbatar da karɓa",
-  "unverified": "Ba a tantance ba"
+  "unverified": "Ba a tantance ba",
+  "read_battery": "Karanta matakin baturi",
+  "wake_and_retry": "Tayar da na’urar sannan a sake gwadawa."
 }

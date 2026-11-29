@@ -1,4 +1,5 @@
 {
+  "remote_control": "Uzaqdan İdarəetmə",
   "remove_binding": "Bağlantını sil",
   "remove_binding_hint": "Mesajlar artıq bu bağlantı vasitəsilə təyinat nöqtəsinə göndərilməyəcək.",
   "bindings": "Bağlantılar cədvəli",
@@ -17,5 +18,7 @@
   "device_reporting": "Cihazın hesabat göndərməsi",
   "unsupported": "Dəstəklənmir",
   "acknowledged": "Qəbul edilib",
-  "unverified": "Yoxlanılmayıb"
+  "unverified": "Yoxlanılmayıb",
+  "read_battery": "Batareya səviyyəsini oxu",
+  "wake_and_retry": "Cihazı oyadın və yenidən cəhd edin."
 }

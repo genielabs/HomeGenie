@@ -1,4 +1,5 @@
 {
+  "remote_control": "Afstandbeheer",
   "remove_binding": "Verwyder binding",
   "remove_binding_hint": "Boodskappe sal nie meer via hierdie binding na die bestemming gestuur word nie.",
   "bindings": "Bindingstabel",
@@ -17,5 +18,7 @@
   "device_reporting": "Toestelverslaggewing",
   "unsupported": "Nie ondersteun nie",
   "acknowledged": "Ontvangs erken",
-  "unverified": "Ongeverifieer"
+  "unverified": "Ongeverifieer",
+  "read_battery": "Lees batteryvlak",
+  "wake_and_retry": "Maak die toestel wakker en probeer weer."
 }

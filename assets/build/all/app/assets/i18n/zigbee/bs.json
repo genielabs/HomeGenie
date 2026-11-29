@@ -1,4 +1,5 @@
 {
+  "remote_control": "Daljinski upravljač",
   "remove_binding": "Ukloni vezu",
   "remove_binding_hint": "Poruke se više neće slati odredištu putem ove veze.",
   "bindings": "Tabela povezivanja",
@@ -17,5 +18,7 @@
   "device_reporting": "Izvještavanje uređaja",
   "unsupported": "Nije podržano",
   "acknowledged": "Potvrđen prijem",
-  "unverified": "Nije provjereno"
+  "unverified": "Nije provjereno",
+  "read_battery": "Očitaj nivo baterije",
+  "wake_and_retry": "Probudite uređaj i pokušajte ponovo."
 }

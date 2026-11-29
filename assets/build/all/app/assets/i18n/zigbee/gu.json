@@ -1,4 +1,5 @@
 {
+  "remote_control": "દૂરસ્થ નિયંત્રણ",
   "remove_binding": "બાઇન્ડિંગ દૂર કરો",
   "remove_binding_hint": "આ બાઇન્ડિંગ દ્વારા ગંતવ્ય પર હવે સંદેશા મોકલવામાં આવશે નહીં.",
   "bindings": "બાઇન્ડિંગ કોષ્ટક",
@@ -17,5 +18,7 @@
   "device_reporting": "ઉપકરણના અહેવાલ",
   "unsupported": "સમર્થિત નથી",
   "acknowledged": "પ્રાપ્તિની પુષ્ટિ થઈ",
-  "unverified": "ચકાસેલ નથી"
+  "unverified": "ચકાસેલ નથી",
+  "read_battery": "બેટરીનું સ્તર વાંચો",
+  "wake_and_retry": "ઉપકરણને જગાડીને ફરી પ્રયાસ કરો."
 }

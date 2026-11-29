@@ -1,4 +1,5 @@
 {
+  "remote_control": "Masofadan boshqarish",
   "remove_binding": "Bog‘lanishni olib tashlash",
   "remove_binding_hint": "Bu bog‘lanish orqali manzilga boshqa xabar yuborilmaydi.",
   "bindings": "Bog‘lanishlar jadvali",
@@ -17,5 +18,7 @@
   "device_reporting": "Qurilma hisobotlari",
   "unsupported": "Qo‘llab-quvvatlanmaydi",
   "acknowledged": "Qabul qilingani tasdiqlandi",
-  "unverified": "Tekshirilmagan"
+  "unverified": "Tekshirilmagan",
+  "read_battery": "Batareya darajasini o‘qish",
+  "wake_and_retry": "Qurilmani uyg‘oting va qayta urinib ko‘ring."
 }

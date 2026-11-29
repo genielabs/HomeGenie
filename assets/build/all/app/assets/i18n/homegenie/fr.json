@@ -495,6 +495,8 @@
     "580": {
       "Title": "Notifications du panneau HomeGenie",
       "Description": "Transmet les changements d'état des appareils et les alarmes à l'application HomeGenie Panel via des notifications push en temps réel.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm":
+        "Envoyer une notification à Panel lorsque l’alarme se déclenche",
       "HomeGeniePanel.Notifications": "Envoyer des notifications",
       "ConfigureOptions.RegisteredDevices": "Dispositifs de panneau enregistrés (JSON)"
     }

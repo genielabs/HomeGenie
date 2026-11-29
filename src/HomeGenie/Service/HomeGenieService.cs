@@ -1339,10 +1339,10 @@ namespace HomeGenie.Service
                                 module.Description = migModule.Description;
                             }
 
-                            if (module.DeviceType == ModuleTypes.Generic && migModule.CustomData != null &&
+                            if ((module.DeviceType == ModuleTypes.Generic || module.FollowsZigBeeDeviceType) && migModule.CustomData != null &&
                                 migModule.CustomData.Type != null)
                             {
-                                module.DeviceType = migModule.CustomData.Type;
+                                module.ApplyInterfaceDeviceType((ModuleTypes)migModule.CustomData.Type);
                             }
                         }
                         if (modulesGroupAdded)

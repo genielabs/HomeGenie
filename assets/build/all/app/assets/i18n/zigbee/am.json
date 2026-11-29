@@ -1,4 +1,5 @@
 {
+  "remote_control": "የርቀት መቆጣጠሪያ",
   "remove_binding": "ትስስሩን አስወግድ",
   "remove_binding_hint": "መልዕክቶች በዚህ ትስስር ወደ መድረሻው አይላኩም።",
   "bindings": "የትስስሮች ሰንጠረዥ",
@@ -17,5 +18,7 @@
   "device_reporting": "የመሣሪያው ሪፖርት",
   "unsupported": "የማይደገፍ",
   "acknowledged": "ተቀብሏል",
-  "unverified": "አልተረጋገጠም"
+  "unverified": "አልተረጋገጠም",
+  "read_battery": "የባትሪውን ደረጃ አንብብ",
+  "wake_and_retry": "መሣሪያውን ቀስቅሰው እንደገና ይሞክሩ።"
 }

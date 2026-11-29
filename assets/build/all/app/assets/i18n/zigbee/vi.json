@@ -1,4 +1,5 @@
 {
+  "remote_control": "Điều khiển từ xa",
   "remove_binding": "Xóa liên kết",
   "remove_binding_hint": "Tin nhắn sẽ không còn được gửi đến đích qua liên kết này.",
   "bindings": "Bảng liên kết",
@@ -17,5 +18,7 @@
   "device_reporting": "Báo cáo của thiết bị",
   "unsupported": "Không hỗ trợ",
   "acknowledged": "Thiết bị đã xác nhận nhận lệnh",
-  "unverified": "Chưa xác minh"
+  "unverified": "Chưa xác minh",
+  "read_battery": "Đọc mức pin",
+  "wake_and_retry": "Đánh thức thiết bị rồi thử lại."
 }

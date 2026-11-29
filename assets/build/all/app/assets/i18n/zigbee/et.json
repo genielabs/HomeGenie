@@ -1,4 +1,5 @@
 {
+  "remote_control": "Kaugjuhtimispult",
   "remove_binding": "Eemalda seos",
   "remove_binding_hint": "Selle seose kaudu ei saadeta enam sihtkohta sõnumeid.",
   "bindings": "Seoste tabel",
@@ -17,5 +18,7 @@
   "device_reporting": "Seadme aruandlus",
   "unsupported": "Pole toetatud",
   "acknowledged": "Vastuvõtt kinnitatud",
-  "unverified": "Kontrollimata"
+  "unverified": "Kontrollimata",
+  "read_battery": "Loe aku taset",
+  "wake_and_retry": "Ärata seade ja proovi uuesti."
 }

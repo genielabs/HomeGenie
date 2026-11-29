@@ -1,4 +1,5 @@
 {
+  "remote_control": "Remote Control",
   "remove_binding": "Remove binding",
   "remove_binding_hint": "Messages will no longer be sent to the destination through this binding.",
   "bindings": "Binding table",
@@ -23,5 +24,7 @@
   "device_reporting": "Device reporting",
   "unsupported": "Unsupported",
   "acknowledged": "Acknowledged by device",
-  "unverified": "Unverified"
+  "unverified": "Unverified",
+  "read_battery": "Read battery level",
+  "wake_and_retry": "Wake the device and try again."
 }

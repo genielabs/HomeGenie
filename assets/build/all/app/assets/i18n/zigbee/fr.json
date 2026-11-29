@@ -1,4 +1,5 @@
 {
+  "remote_control": "Télécommande",
   "remove_binding": "Supprimer la liaison",
   "remove_binding_hint": "Les messages ne seront plus envoyés à la destination via cette liaison.",
   "bindings": "Table des liaisons",
@@ -17,5 +18,7 @@
   "device_reporting": "Rapports de l’appareil",
   "unsupported": "Non pris en charge",
   "acknowledged": "Réception confirmée",
-  "unverified": "Non vérifié"
+  "unverified": "Non vérifié",
+  "read_battery": "Lire le niveau de batterie",
+  "wake_and_retry": "Réveillez l’appareil et réessayez."
 }

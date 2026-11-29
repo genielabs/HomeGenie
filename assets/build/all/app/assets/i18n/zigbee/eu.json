@@ -1,4 +1,5 @@
 {
+  "remote_control": "Urrutiko agintea",
   "remove_binding": "Kendu lotura",
   "remove_binding_hint": "Ez da mezu gehiagorik bidaliko helmugara lotura honen bidez.",
   "bindings": "Loturen taula",
@@ -17,5 +18,7 @@
   "device_reporting": "Gailuaren txostenak",
   "unsupported": "Ez da onartzen",
   "acknowledged": "Jaso dela berretsita",
-  "unverified": "Egiaztatu gabe"
+  "unverified": "Egiaztatu gabe",
+  "read_battery": "Irakurri bateria-maila",
+  "wake_and_retry": "Esnatu gailua eta saiatu berriro."
 }

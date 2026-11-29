@@ -1,4 +1,5 @@
 {
+  "remote_control": "ریموټ کنټرول",
   "remove_binding": "تړاو لرې کړئ",
   "remove_binding_hint": "نور به د دې تړاو له لارې موخې ته پیغامونه نه استول کېږي.",
   "bindings": "د تړاوونو جدول",
@@ -17,5 +18,7 @@
   "device_reporting": "د وسیلې راپورونه",
   "unsupported": "ملاتړ نه لري",
   "acknowledged": "ترلاسه کول تایید شول",
-  "unverified": "نه دی تایید شوی"
+  "unverified": "نه دی تایید شوی",
+  "read_battery": "د بیټرۍ کچه ولولئ",
+  "wake_and_retry": "وسیله راویښه کړئ او بیا هڅه وکړئ."
 }

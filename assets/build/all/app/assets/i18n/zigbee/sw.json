@@ -1,4 +1,5 @@
 {
+  "remote_control": "Udhibiti wa Kijijini",
   "remove_binding": "Ondoa muunganisho",
   "remove_binding_hint": "Ujumbe hautatumwa tena kwenye lengwa kupitia muunganisho huu.",
   "bindings": "Jedwali la miunganisho",
@@ -17,5 +18,7 @@
   "device_reporting": "Ripoti za kifaa",
   "unsupported": "Haitumiki",
   "acknowledged": "Kifaa kimethibitisha kupokea",
-  "unverified": "Haijathibitishwa"
+  "unverified": "Haijathibitishwa",
+  "read_battery": "Soma kiwango cha betri",
+  "wake_and_retry": "Amsha kifaa na ujaribu tena."
 }

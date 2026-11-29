@@ -1,4 +1,5 @@
 {
+  "remote_control": "Fernbedienung",
   "remove_binding": "Bindung ewechhuelen",
   "remove_binding_hint": "Iwwer dës Bindung gi keng Noriichte méi un d’Zil geschéckt.",
   "bindings": "Tabell vun de Bindungen",
@@ -17,5 +18,7 @@
   "device_reporting": "Rapporte vum Apparat",
   "unsupported": "Net ënnerstëtzt",
   "acknowledged": "Empfang bestätegt",
-  "unverified": "Net iwwerpréift"
+  "unverified": "Net iwwerpréift",
+  "read_battery": "Batteriestand ofliesen",
+  "wake_and_retry": "Erwächt den Apparat a probéiert nach eng Kéier."
 }

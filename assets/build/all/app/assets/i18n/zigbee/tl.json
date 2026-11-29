@@ -1,4 +1,5 @@
 {
+  "remote_control": "Remote Control",
   "remove_binding": "Alisin ang ugnayan",
   "remove_binding_hint": "Hindi na ipapadala ang mga mensahe sa patutunguhan sa pamamagitan ng ugnayang ito.",
   "bindings": "Talahanayan ng mga ugnayan",
@@ -17,5 +18,7 @@
   "device_reporting": "Pag-uulat ng device",
   "unsupported": "Hindi suportado",
   "acknowledged": "Kinumpirma ng device ang pagtanggap",
-  "unverified": "Hindi pa nabeberipika"
+  "unverified": "Hindi pa nabeberipika",
+  "read_battery": "Basahin ang antas ng baterya",
+  "wake_and_retry": "Gisingin ang device at subukang muli."
 }

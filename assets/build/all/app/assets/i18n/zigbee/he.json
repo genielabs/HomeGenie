@@ -1,4 +1,5 @@
 {
+  "remote_control": "שְׁלַט רָחוֹק",
   "remove_binding": "הסרת הקישור",
   "remove_binding_hint": "הודעות לא יישלחו עוד ליעד דרך קישור זה.",
   "bindings": "טבלת הקישורים",
@@ -17,5 +18,7 @@
   "device_reporting": "דיווח מהמכשיר",
   "unsupported": "לא נתמך",
   "acknowledged": "התקבל אישור מהמכשיר",
-  "unverified": "לא אומת"
+  "unverified": "לא אומת",
+  "read_battery": "קריאת רמת הסוללה",
+  "wake_and_retry": "יש להעיר את המכשיר ולנסות שוב."
 }

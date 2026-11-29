@@ -1,4 +1,5 @@
 {
+  "remote_control": "Kaukosäädin",
   "remove_binding": "Poista sidos",
   "remove_binding_hint": "Viestejä ei enää lähetetä kohteeseen tämän sidoksen kautta.",
   "bindings": "Sidostaulukko",
@@ -17,5 +18,7 @@
   "device_reporting": "Laitteen raportointi",
   "unsupported": "Ei tuettu",
   "acknowledged": "Vastaanotto kuitattu",
-  "unverified": "Tarkistamatta"
+  "unverified": "Tarkistamatta",
+  "read_battery": "Lue akun varaustaso",
+  "wake_and_retry": "Herätä laite ja yritä uudelleen."
 }

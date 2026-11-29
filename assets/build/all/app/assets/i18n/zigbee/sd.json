@@ -1,4 +1,5 @@
 {
+  "remote_control": "ريموٽ ڪنٽرول",
   "remove_binding": "ڳانڍاپو هٽايو",
   "remove_binding_hint": "هن ڳانڍاپي ذريعي منزل ڏانهن وڌيڪ پيغام نه موڪليا ويندا.",
   "bindings": "ڳانڍاپن جي جدول",
@@ -17,5 +18,7 @@
   "device_reporting": "ڊوائيس جون رپورٽون",
   "unsupported": "سهڪار موجود ناهي",
   "acknowledged": "وصولي جي تصديق ٿي",
-  "unverified": "جاچ نه ٿي آهي"
+  "unverified": "جاچ نه ٿي آهي",
+  "read_battery": "بيٽري جي سطح پڙهو",
+  "wake_and_retry": "ڊوائيس کي جاڳايو ۽ ٻيهر ڪوشش ڪريو."
 }

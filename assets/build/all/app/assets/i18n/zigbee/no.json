@@ -1,4 +1,5 @@
 {
+  "remote_control": "Fjernkontroll",
   "remove_binding": "Fjern binding",
   "remove_binding_hint": "Meldinger vil ikke lenger bli sendt til målet via denne bindingen.",
   "bindings": "Bindingstabell",
@@ -17,5 +18,7 @@
   "device_reporting": "Enhetsrapportering",
   "unsupported": "Støttes ikke",
   "acknowledged": "Mottak bekreftet",
-  "unverified": "Ikke verifisert"
+  "unverified": "Ikke verifisert",
+  "read_battery": "Les batterinivå",
+  "wake_and_retry": "Vekk enheten og prøv igjen."
 }

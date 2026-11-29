@@ -792,6 +792,8 @@
         "Notifiche HomeGenie Panel",
       "Description":
         "Inoltra i cambiamenti di stato dei dispositivi e gli allarmi all'app HomeGenie Panel tramite notifiche push in tempo reale.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm":
+        "Invia una notifica a Panel quando scatta l’allarme",
       "HomeGeniePanel.Notifications":
         "Invia notifiche",
       "ConfigureOptions.RegisteredDevices":

@@ -1,4 +1,5 @@
 {
+  "remote_control": "Fanaraha-maso lavitra",
   "remove_binding": "Esory ny rohy",
   "remove_binding_hint": "Tsy halefa any amin’ny mpandray amin’ny alalan’ity rohy ity intsony ny hafatra.",
   "bindings": "Tabilaon’ny rohy",
@@ -17,5 +18,7 @@
   "device_reporting": "Tatitra avy amin’ny fitaovana",
   "unsupported": "Tsy tohanana",
   "acknowledged": "Voamarina ny fandraisana",
-  "unverified": "Tsy mbola voamarina"
+  "unverified": "Tsy mbola voamarina",
+  "read_battery": "Vakio ny haavon’ny bateria",
+  "wake_and_retry": "Fohazy ilay fitaovana ary andramo indray."
 }

@@ -1,4 +1,5 @@
 {
+  "remote_control": "ریموٹ کنٹرول",
   "remove_binding": "بائنڈنگ ہٹائیں",
   "remove_binding_hint": "اس بائنڈنگ کے ذریعے اب منزل پر پیغامات نہیں بھیجے جائیں گے۔",
   "bindings": "بائنڈنگ کی جدول",
@@ -17,5 +18,7 @@
   "device_reporting": "آلے کی رپورٹنگ",
   "unsupported": "معاونت دستیاب نہیں",
   "acknowledged": "وصولی کی تصدیق ہوئی",
-  "unverified": "جانچ نہیں ہوئی"
+  "unverified": "جانچ نہیں ہوئی",
+  "read_battery": "بیٹری کی سطح پڑھیں",
+  "wake_and_retry": "آلے کو جگائیں اور دوبارہ کوشش کریں۔"
 }

@@ -1,4 +1,5 @@
 {
+  "remote_control": "Fjärrkontroll",
   "remove_binding": "Ta bort bindning",
   "remove_binding_hint": "Meddelanden skickas inte längre till målet via den här bindningen.",
   "bindings": "Bindningstabell",
@@ -17,5 +18,7 @@
   "device_reporting": "Enhetsrapportering",
   "unsupported": "Stöds inte",
   "acknowledged": "Mottagning bekräftad",
-  "unverified": "Ej verifierat"
+  "unverified": "Ej verifierat",
+  "read_battery": "Läs av batterinivån",
+  "wake_and_retry": "Väck enheten och försök igen."
 }

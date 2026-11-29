@@ -1,4 +1,5 @@
 {
+  "remote_control": "Mana Mamao",
   "remove_binding": "Tango hononga",
   "remove_binding_hint": "E kore ngā karere e tukuna atu ki te ūnga mā tēnei hononga.",
   "bindings": "Ripanga hononga",
@@ -17,5 +18,7 @@
   "device_reporting": "Ngā pūrongo o te pūrere",
   "unsupported": "Kāore e tautokona",
   "acknowledged": "Kua whakaae te pūrere kua tae mai",
-  "unverified": "Kāore anō kia manatoko"
+  "unverified": "Kāore anō kia manatoko",
+  "read_battery": "Pānuihia te taumata pūhiko",
+  "wake_and_retry": "Whakaohohia te pūrere, ka ngana anō."
 }

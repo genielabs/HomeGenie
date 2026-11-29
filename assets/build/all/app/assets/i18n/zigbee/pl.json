@@ -1,4 +1,5 @@
 {
+  "remote_control": "Zdalne sterowanie",
   "remove_binding": "Usuń powiązanie",
   "remove_binding_hint": "Wiadomości nie będą już wysyłane do odbiorcy przez to powiązanie.",
   "bindings": "Tabela powiązań",
@@ -17,5 +18,7 @@
   "device_reporting": "Raportowanie urządzenia",
   "unsupported": "Nieobsługiwane",
   "acknowledged": "Odbiór potwierdzony",
-  "unverified": "Niezweryfikowane"
+  "unverified": "Niezweryfikowane",
+  "read_battery": "Odczytaj poziom baterii",
+  "wake_and_retry": "Wybudź urządzenie i spróbuj ponownie."
 }

@@ -1,4 +1,5 @@
 {
+  "remote_control": "දුරස්ථ පාලකය",
   "remove_binding": "බැඳීම ඉවත් කරන්න",
   "remove_binding_hint": "මෙම බැඳීම හරහා ගමනාන්තයට තවදුරටත් පණිවිඩ යවනු නොලැබේ.",
   "bindings": "බැඳීම් වගුව",
@@ -17,5 +18,7 @@
   "device_reporting": "උපාංග වාර්තා",
   "unsupported": "සහාය නොදක්වයි",
   "acknowledged": "ලැබීම තහවුරු කර ඇත",
-  "unverified": "තහවුරු කර නැත"
+  "unverified": "තහවුරු කර නැත",
+  "read_battery": "බැටරි මට්ටම කියවන්න",
+  "wake_and_retry": "උපාංගය අවදි කර නැවත උත්සාහ කරන්න."
 }

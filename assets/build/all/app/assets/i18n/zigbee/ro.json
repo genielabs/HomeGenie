@@ -1,4 +1,5 @@
 {
+  "remote_control": "Telecomandă",
   "remove_binding": "Elimină asocierea",
   "remove_binding_hint": "Mesajele nu vor mai fi trimise la destinație prin această asociere.",
   "bindings": "Tabel de asocieri",
@@ -17,5 +18,7 @@
   "device_reporting": "Raportarea dispozitivului",
   "unsupported": "Incompatibil",
   "acknowledged": "Primire confirmată",
-  "unverified": "Neverificat"
+  "unverified": "Neverificat",
+  "read_battery": "Citește nivelul bateriei",
+  "wake_and_retry": "Scoate dispozitivul din repaus și încearcă din nou."
 }

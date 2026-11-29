@@ -1,4 +1,5 @@
 {
+  "remote_control": "Afstandsbediening",
   "remove_binding": "Binding verwijderen",
   "remove_binding_hint": "Via deze binding worden geen berichten meer naar de bestemming gestuurd.",
   "bindings": "Bindingstabel",
@@ -17,5 +18,7 @@
   "device_reporting": "Apparaatrapportage",
   "unsupported": "Niet ondersteund",
   "acknowledged": "Ontvangst bevestigd",
-  "unverified": "Niet geverifieerd"
+  "unverified": "Niet geverifieerd",
+  "read_battery": "Batterijniveau uitlezen",
+  "wake_and_retry": "Maak het apparaat wakker en probeer het opnieuw."
 }

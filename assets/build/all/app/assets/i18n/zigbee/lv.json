@@ -1,4 +1,5 @@
 {
+  "remote_control": "Tālvadības pults",
   "remove_binding": "Noņemt sasaisti",
   "remove_binding_hint": "Ziņojumi vairs netiks sūtīti adresātam, izmantojot šo sasaisti.",
   "bindings": "Sasaišu tabula",
@@ -17,5 +18,7 @@
   "device_reporting": "Ierīces ziņojumi",
   "unsupported": "Netiek atbalstīts",
   "acknowledged": "Saņemšana apstiprināta",
-  "unverified": "Nav pārbaudīts"
+  "unverified": "Nav pārbaudīts",
+  "read_battery": "Nolasīt baterijas uzlādes līmeni",
+  "wake_and_retry": "Pamodiniet ierīci un mēģiniet vēlreiz."
 }

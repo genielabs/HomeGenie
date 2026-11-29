@@ -736,7 +736,7 @@ public static class ConversationTasks {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>chat-history-service</Id>
       <Version>1.0.19</Version>
       <Required>true</Required>
@@ -1138,7 +1138,7 @@ public class ClientPresetStore
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>client-configs</Id>
       <Version>1.0.11</Version>
       <Required>true</Required>
@@ -1509,7 +1509,7 @@ void SaveConfig(string filePath, YamlConfig config)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>daily-energy-report</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -1787,7 +1787,7 @@ List&lt;StatValue&gt; ApplyFilter(string storageDomain, NWaves.Filters.Base.IFil
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>stats-data-monitor</Id>
       <Version>1.0.5</Version>
       <Required>true</Required>
@@ -2435,7 +2435,7 @@ public class DownloadManager : IDisposable
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>download-manager</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -2478,7 +2478,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>e-mail-account</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -2806,7 +2806,7 @@ string GetDbName()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>energy-use-statistics</Id>
       <Version>1.0.9</Version>
       <Required>false</Required>
@@ -2981,7 +2981,7 @@ void InsertData(LiteDatabase db, LoggerEvent data) {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>events-logging</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -3136,7 +3136,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>file-manager</Id>
       <Version>1.0.0</Version>
       <Required>true</Required>
@@ -3158,6 +3158,8 @@ Program.GoBackground();
 {
     // 1. Adds the feature to forms to enable selective notifications
     Program.AddFeature("", "Light,Dimmer,Color,Switch,Sensor,DoorWindow,DoorLock,Shutter", "HomeGeniePanel.Notifications", "Send notifications", "checkbox");
+
+    Program.AddFeature("HomeAutomation.SecuritySystem", "Sensor:HomeGenie.SecurityTriggered", "HomeGeniePanel.NotifyOnSecurityAlarm", "Send a notification to Panel when the alarm is triggered", "checkbox");
 
     // 2. Option to view/manage the list of registered devices
     string devicesPath = Path.Combine(Data.GetFolder(), "panel_devices.json");
@@ -3282,8 +3284,26 @@ Api.Handle("HomeAutomation.HomeGenie/Config/Notifications.Unregister", (args) =&
 });
 
 // --- 2. EVENT LISTENER ---
+var security = Modules.InDomain("HomeAutomation.SecuritySystem").WithAddress("Main").Get();
+int alarmActive = security?.Instance?.Properties.FirstOrDefault(p =&gt; p.Name == "HomeGenie.SecurityTriggered")?.Value == "1" ? 1 : 0;
+
 When.ModuleParameterChanged((module, parameter) =&gt; 
 {
+    if (module.Instance.Domain == "HomeAutomation.SecuritySystem" &amp;&amp; module.Instance.Address == "Main")
+    {
+        if (parameter.Name == "HomeGenie.SecurityTriggered")
+        {
+            int active = parameter.Value == "1" ? 1 : 0;
+            if (System.Threading.Interlocked.Exchange(ref alarmActive, active) == 0 &amp;&amp; active == 1 &amp;&amp;
+                module.HasFeature("HomeGeniePanel.NotifyOnSecurityAlarm"))
+            {
+                var source = module.Parameter("HomeGenie.SecurityTriggerSource").Value;
+                notifyPanel(String.IsNullOrWhiteSpace(source) ? "Security alarm triggered" : $"Security alarm triggered: {source}");
+            }
+        }
+        return true;
+    }
+
     // Check if the module has the feature enabled
     if (module.HasFeature("HomeGeniePanel.Notifications")) {
         
@@ -3438,11 +3458,11 @@ public static class HttpHelper {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>homegenie-panel-notifications</Id>
-      <Version>1.0.4</Version>
+      <Version>1.0.5</Version>
       <Required>true</Required>
-      <Checksum>0064E395764C445D59307F10D8CD3F77</Checksum>
+      <Checksum>8B51DEE9778E3731B9CB0772EDD2FDD6</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>580</Address>
@@ -3456,6 +3476,13 @@ public static class HttpHelper {
         <ForTypes>Light,Dimmer,Color,Switch,Sensor,DoorWindow,DoorLock,Shutter</ForTypes>
         <Property>HomeGeniePanel.Notifications</Property>
         <Description>Send notifications</Description>
+      </ProgramFeature>
+      <ProgramFeature>
+        <FieldType>checkbox</FieldType>
+        <ForDomains>HomeAutomation.SecuritySystem</ForDomains>
+        <ForTypes>Sensor:HomeGenie.SecurityTriggered</ForTypes>
+        <Property>HomeGeniePanel.NotifyOnSecurityAlarm</Property>
+        <Description>Send a notification to Panel when the alarm is triggered</Description>
       </ProgramFeature>
     </Features>
     <AutoRestartEnabled>false</AutoRestartEnabled>
@@ -3507,7 +3534,7 @@ public string[] GetHourLabels()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>hourly-energy-use-chart</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -3969,7 +3996,7 @@ class MqttCommand: MigInterfaceCommand {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>mqtt-network</Id>
       <Version>1.0.9</Version>
       <Required>true</Required>
@@ -4228,7 +4255,7 @@ while (Program.IsRunning)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>openweathermap</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -4320,7 +4347,7 @@ const string dataApiUrl = "DataProcessing.Statistics/MyStat";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>pie-chart-stats-example</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -4412,7 +4439,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>remote-control</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -4484,7 +4511,7 @@ while (Program.IsRunning)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>sine-wave-signal</Id>
       <Version>1.0.3</Version>
       <Required>false</Required>
@@ -5477,7 +5504,7 @@ public sealed class FfmpegInstallation
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>video-input</Id>
       <Version>1.0.10</Version>
       <Required>true</Required>
@@ -6807,7 +6834,7 @@ public static class RecordingFfmpeg
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>video-recorder</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -6888,7 +6915,7 @@ public string[] GetDayLabels()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>weekly-energy-use-chart</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -7789,7 +7816,7 @@ public static class ModuleSettingAction
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>ai-action-executor</Id>
       <Version>1.2.20</Version>
       <Required>true</Required>
@@ -8166,7 +8193,7 @@ public static class ProgramUpdateNotification {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.136</PackageVersion>
+      <PackageVersion>1.0.137</PackageVersion>
       <Id>notification-archive</Id>
       <Version>1.2.0</Version>
       <Required>true</Required>
@@ -11896,7 +11923,7 @@ A dashboard container uses settings={defaultSize:'dashboard',sizeOptions:[]} as 
   <PackageInfo>
     <Repository>homegenie</Repository>
     <PackageId>homegenie-base</PackageId>
-    <PackageVersion>1.0.136</PackageVersion>
+    <PackageVersion>1.0.137</PackageVersion>
     <Id>ai-genie-service</Id>
     <Version>0.27.54</Version>
     <Required>true</Required>

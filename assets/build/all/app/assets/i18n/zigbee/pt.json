@@ -1,4 +1,5 @@
 {
+  "remote_control": "Controle remoto",
   "remove_binding": "Remover vinculação",
   "remove_binding_hint": "As mensagens deixarão de ser enviadas ao destino através desta vinculação.",
   "bindings": "Tabela de vinculações",
@@ -17,5 +18,7 @@
   "device_reporting": "Relatórios do dispositivo",
   "unsupported": "Não suportado",
   "acknowledged": "Receção confirmada",
-  "unverified": "Não verificado"
+  "unverified": "Não verificado",
+  "read_battery": "Ler nível da bateria",
+  "wake_and_retry": "Desperte o dispositivo e tente novamente."
 }

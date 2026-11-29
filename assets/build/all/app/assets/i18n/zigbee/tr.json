@@ -1,4 +1,5 @@
 {
+  "remote_control": "Uzaktan kumanda",
   "remove_binding": "Bağlamayı kaldır",
   "remove_binding_hint": "Bu bağlama üzerinden hedefe artık ileti gönderilmeyecek.",
   "bindings": "Bağlama tablosu",
@@ -17,5 +18,7 @@
   "device_reporting": "Cihaz raporlaması",
   "unsupported": "Desteklenmiyor",
   "acknowledged": "Alındığı onaylandı",
-  "unverified": "Doğrulanmadı"
+  "unverified": "Doğrulanmadı",
+  "read_battery": "Pil düzeyini oku",
+  "wake_and_retry": "Cihazı uyandırıp yeniden deneyin."
 }
