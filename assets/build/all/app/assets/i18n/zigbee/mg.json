@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Esory ny rohy",
+  "remove_binding_hint": "Tsy halefa any amin’ny mpandray amin’ny alalan’ity rohy ity intsony ny hafatra.",
+  "bindings": "Tabilaon’ny rohy",
+  "coordinator": "Mpandrindra",
+  "device": "Fitaovana",
+  "status_unavailable": "Tsy misy fampahalalana momba ny sata",
   "node_inclusion": "Ampio fitaovana",
   "node_exclusion": "Esory ny fitaovana",
   "operation_timed_out": "Tapitra ny fotoana fiasana.",
@@ -8,5 +14,8 @@
   "status_updates": "Fanavaozana ny sata",
   "brightness": "Hamafin’ny hazavana",
   "linked_coordinator": "Mifandray amin’ny mpandrindra",
-  "device_reporting": "Tatitra avy amin’ny fitaovana"
+  "device_reporting": "Tatitra avy amin’ny fitaovana",
+  "unsupported": "Tsy tohanana",
+  "acknowledged": "Voamarina ny fandraisana",
+  "unverified": "Tsy mbola voamarina"
 }

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Qurilma qo‘llaydi",
+    "cc_controlled": "Qurilma boshqaradi",
   "heal_network_button": "Tarmoqni davolash",
   "hard_reset_button": "Zavod sozlamalarini tiklash",
   "node_inclusion": "Qurilma qo'shing",

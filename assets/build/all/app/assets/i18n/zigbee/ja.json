@@ -1,4 +1,10 @@
 {
+  "remove_binding": "バインディングを削除",
+  "remove_binding_hint": "このバインディングを介した宛先へのメッセージ送信が停止します。",
+  "bindings": "バインディングテーブル",
+  "coordinator": "コーディネーター",
+  "device": "デバイス",
+  "status_unavailable": "状態を取得できません",
   "node_inclusion": "デバイスを追加",
   "node_exclusion": "デバイスを取り外す",
   "operation_timed_out": "操作がタイムアウトしました。",
@@ -8,5 +14,8 @@
   "status_updates": "状態の更新",
   "brightness": "明るさ",
   "linked_coordinator": "コーディネーターに接続済み",
-  "device_reporting": "デバイスからのレポート"
+  "device_reporting": "デバイスからのレポート",
+  "unsupported": "非対応",
+  "acknowledged": "デバイスが受信を確認",
+  "unverified": "未検証"
 }

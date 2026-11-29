@@ -1,4 +1,6 @@
 {
+    "cc_supported": "ئۈسكۈنە قوللايدۇ",
+    "cc_controlled": "ئۈسكۈنە باشقۇرىدۇ",
   "heal_network_button": "ساقايتىش تورى",
   "hard_reset_button": "زاۋۇت ئەسلىگە كەلتۈرۈش",
   "node_inclusion": "ئۈسكۈنىنى قوشۇڭ",

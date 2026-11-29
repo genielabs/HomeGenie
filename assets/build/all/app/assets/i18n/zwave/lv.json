@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Ierīce atbalsta",
+    "cc_controlled": "Ierīce vada",
   "heal_network_button": "Dziedēt tīklu",
   "hard_reset_button": "Rūpnīcas datu atiestatīšana",
   "node_inclusion": "Pievienot ierīci",

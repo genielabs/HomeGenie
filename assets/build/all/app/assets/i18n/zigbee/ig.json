@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Wepụ njikọ",
+  "remove_binding_hint": "A gaghị eziga ozi ọzọ n’ebe a na-eziga ya site na njikọ a.",
+  "bindings": "Tebụl njikọ",
+  "coordinator": "Onye nhazi",
+  "device": "Ngwaọrụ",
+  "status_unavailable": "Ọkwa adịghị",
   "node_inclusion": "Tinye ngwaọrụ",
   "node_exclusion": "Wepu ngwaọrụ",
   "operation_timed_out": "Oge ọrụ agwụla.",
@@ -8,5 +14,8 @@
   "status_updates": "Mmelite ọnọdụ",
   "brightness": "Nchapụta",
   "linked_coordinator": "Ejikọrọ na onye nhazi",
-  "device_reporting": "Akụkọ ngwaọrụ"
+  "device_reporting": "Akụkọ ngwaọrụ",
+  "unsupported": "Enweghị nkwado",
+  "acknowledged": "Ngwaọrụ kwadoro nnata",
+  "unverified": "Enyochabeghị"
 }

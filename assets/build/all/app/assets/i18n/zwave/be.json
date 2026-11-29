@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Падтрымліваецца",
+    "cc_controlled": "Кіруецца прыладай",
   "heal_network_button": "Сетка лячэння",
   "hard_reset_button": "Скід да заводскіх налад",
   "node_inclusion": "Дадаць прыладу",

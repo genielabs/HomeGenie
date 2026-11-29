@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Gailuak onartua",
+    "cc_controlled": "Gailuak kontrolatua",
   "heal_network_button": "Sendatzeko sarea",
   "hard_reset_button": "Fabrika berrezartzea",
   "node_inclusion": "Gehitu gailua",

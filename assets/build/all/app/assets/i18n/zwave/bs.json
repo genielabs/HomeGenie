@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Podržana",
+    "cc_controlled": "Uređaj upravlja",
   "heal_network_button": "Mreža za iscjeljivanje",
   "hard_reset_button": "Vraćanje na tvorničke postavke",
   "node_inclusion": "Dodaj uređaj",

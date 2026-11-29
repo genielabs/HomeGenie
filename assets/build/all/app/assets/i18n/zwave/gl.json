@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Admitida polo nodo",
+    "cc_controlled": "Controlada polo nodo",
   "heal_network_button": "Rede de curación",
   "hard_reset_button": "Restablecemento de fábrica",
   "node_inclusion": "Engadir dispositivo",

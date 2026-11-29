@@ -1,4 +1,10 @@
 {
+  "remove_binding": "باغلىنىشنى ئۆچۈرۈش",
+  "remove_binding_hint": "بۇ باغلىنىش ئارقىلىق نىشانغا ئەمدى ئۇچۇر ئەۋەتىلمەيدۇ.",
+  "bindings": "باغلىنىش جەدۋىلى",
+  "coordinator": "ماسلاشتۇرغۇچ",
+  "device": "ئۈسكۈنە",
+  "status_unavailable": "ھالەت ئۇچۇرى يوق",
   "node_inclusion": "ئۈسكۈنىنى قوشۇڭ",
   "node_exclusion": "ئۈسكۈنىنى ئۆچۈرۈڭ",
   "operation_timed_out": "مەشغۇلات ۋاقتى توشتى.",
@@ -8,5 +14,8 @@
   "status_updates": "ھالەت يېڭىلانمىلىرى",
   "brightness": "يورۇقلۇق",
   "linked_coordinator": "ماسلاشتۇرغۇچقا ئۇلاندى",
-  "device_reporting": "ئۈسكۈنە دوكلاتى"
+  "device_reporting": "ئۈسكۈنە دوكلاتى",
+  "unsupported": "قوللىمايدۇ",
+  "acknowledged": "تاپشۇرۇۋالغانلىقى جەزملەشتۈرۈلدى",
+  "unverified": "تەكشۈرۈلمىگەن"
 }

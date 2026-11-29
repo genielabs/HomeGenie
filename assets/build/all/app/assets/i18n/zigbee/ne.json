@@ -1,4 +1,10 @@
 {
+  "remove_binding": "बाइन्डिङ हटाउनुहोस्",
+  "remove_binding_hint": "यो बाइन्डिङमार्फत अब गन्तव्यमा सन्देश पठाइने छैन।",
+  "bindings": "बाइन्डिङ तालिका",
+  "coordinator": "समन्वयक",
+  "device": "उपकरण",
+  "status_unavailable": "स्थिति उपलब्ध छैन",
   "node_inclusion": "उपकरण थप्नुहोस्",
   "node_exclusion": "यन्त्र हटाउनुहोस्",
   "operation_timed_out": "सञ्चालनको समय सकियो।",
@@ -8,5 +14,8 @@
   "status_updates": "स्थितिका अद्यावधिकहरू",
   "brightness": "चमक",
   "linked_coordinator": "संयोजकसँग जोडिएको छ",
-  "device_reporting": "उपकरणका प्रतिवेदनहरू"
+  "device_reporting": "उपकरणका प्रतिवेदनहरू",
+  "unsupported": "समर्थित छैन",
+  "acknowledged": "प्राप्ति पुष्टि भयो",
+  "unverified": "प्रमाणित गरिएको छैन"
 }

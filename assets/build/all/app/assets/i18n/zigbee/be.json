@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Выдаліць прывязку",
+  "remove_binding_hint": "Паведамленні больш не будуць адпраўляцца атрымальніку праз гэту прывязку.",
+  "bindings": "Табліца прывязак",
+  "coordinator": "Каардынатар",
+  "device": "Прылада",
+  "status_unavailable": "Стан недаступны",
   "node_inclusion": "Дадаць прыладу",
   "node_exclusion": "Выдаліць прыладу",
   "operation_timed_out": "Час дзеяння аперацыі скончыўся.",
@@ -8,5 +14,8 @@
   "status_updates": "Абнаўленні стану",
   "brightness": "Яркасць",
   "linked_coordinator": "Звязана з каардынатарам",
-  "device_reporting": "Справаздачы прылады"
+  "device_reporting": "Справаздачы прылады",
+  "unsupported": "Не падтрымліваецца",
+  "acknowledged": "Атрыманне пацверджана",
+  "unverified": "Не праверана"
 }

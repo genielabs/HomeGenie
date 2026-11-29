@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Vom Gerät unterstützt",
+    "cc_controlled": "Vom Gerät gesteuert",
   "heal_network_button": "Netzwerk heilen",
   "hard_reset_button": "Werksreset",
   "node_inclusion": "Gerät hinzufügen",

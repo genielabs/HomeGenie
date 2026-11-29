@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Холболтыг устгах",
+  "remove_binding_hint": "Энэ холболтоор хүлээн авагч руу мессеж илгээхээ болино.",
+  "bindings": "Холболтын хүснэгт",
+  "coordinator": "Зохицуулагч",
+  "device": "Төхөөрөмж",
+  "status_unavailable": "Төлөвийн мэдээлэл алга",
   "node_inclusion": "Төхөөрөмж нэмэх",
   "node_exclusion": "Төхөөрөмжийг устгана уу",
   "operation_timed_out": "Үйл ажиллагааны хугацаа дууссан.",
@@ -8,5 +14,8 @@
   "status_updates": "Төлөвийн шинэчлэлт",
   "brightness": "Гэрэлтүүлэг",
   "linked_coordinator": "Зохицуулагчтай холбогдсон",
-  "device_reporting": "Төхөөрөмжийн тайлан"
+  "device_reporting": "Төхөөрөмжийн тайлан",
+  "unsupported": "Дэмжихгүй",
+  "acknowledged": "Хүлээн авсныг баталсан",
+  "unverified": "Шалгаагүй"
 }

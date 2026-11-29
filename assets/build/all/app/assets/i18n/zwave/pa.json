@@ -1,4 +1,6 @@
 {
+    "cc_supported": "ਸਮਰਥਿਤ",
+    "cc_controlled": "ਡਿਵਾਈਸ ਵੱਲੋਂ ਕੰਟਰੋਲ ਕੀਤੀ",
   "heal_network_button": "ਹੀਲ ਨੈੱਟਵਰਕ",
   "hard_reset_button": "ਫੈਕਟਰੀ ਰੀਸੈਟ",
   "node_inclusion": "ਡਿਵਾਈਸ ਜੋੜੋ",

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Acceptată de dispozitiv",
+    "cc_controlled": "Controlată de dispozitiv",
   "heal_network_button": "Rețea de vindecare",
   "hard_reset_button": "Resetare la setările din fabrică",
   "node_inclusion": "Adăugați dispozitiv",

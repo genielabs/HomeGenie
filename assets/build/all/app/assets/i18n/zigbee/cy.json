@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Dileu rhwymiad",
+  "remove_binding_hint": "Ni fydd negeseuon yn cael eu hanfon i’r gyrchfan drwy’r rhwymiad hwn mwyach.",
+  "bindings": "Tabl rhwymiadau",
+  "coordinator": "Cydlynydd",
+  "device": "Dyfais",
+  "status_unavailable": "Statws ddim ar gael",
   "node_inclusion": "Ychwanegu dyfais",
   "node_exclusion": "Tynnu'r ddyfais",
   "operation_timed_out": "Daeth amser y llawdriniaeth i ben.",
@@ -8,5 +14,8 @@
   "status_updates": "Diweddariadau statws",
   "brightness": "Disgleirdeb",
   "linked_coordinator": "Wedi cysylltu â’r cydlynydd",
-  "device_reporting": "Adroddiadau’r ddyfais"
+  "device_reporting": "Adroddiadau’r ddyfais",
+  "unsupported": "Heb ei gefnogi",
+  "acknowledged": "Derbyniad wedi’i gydnabod",
+  "unverified": "Heb ei wirio"
 }

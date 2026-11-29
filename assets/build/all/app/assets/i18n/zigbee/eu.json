@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Kendu lotura",
+  "remove_binding_hint": "Ez da mezu gehiagorik bidaliko helmugara lotura honen bidez.",
+  "bindings": "Loturen taula",
+  "coordinator": "Koordinatzailea",
+  "device": "Gailua",
+  "status_unavailable": "Egoera ez dago eskuragarri",
   "node_inclusion": "Gehitu gailua",
   "node_exclusion": "Kendu gailua",
   "operation_timed_out": "Eragiketaren denbora-muga gainditu da.",
@@ -8,5 +14,8 @@
   "status_updates": "Egoera-eguneratzeak",
   "brightness": "Distira",
   "linked_coordinator": "Koordinatzaileari lotuta",
-  "device_reporting": "Gailuaren txostenak"
+  "device_reporting": "Gailuaren txostenak",
+  "unsupported": "Ez da onartzen",
+  "acknowledged": "Jaso dela berretsita",
+  "unverified": "Egiaztatu gabe"
 }

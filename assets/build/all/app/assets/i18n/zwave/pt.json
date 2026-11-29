@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Suportada pelo nó",
+    "cc_controlled": "Controlada pelo nó",
   "heal_network_button": "Rede de cura",
   "hard_reset_button": "Redefinição de fábrica",
   "node_inclusion": "Adicionar dispositivo",

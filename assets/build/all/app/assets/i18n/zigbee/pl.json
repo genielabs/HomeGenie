@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Usuń powiązanie",
+  "remove_binding_hint": "Wiadomości nie będą już wysyłane do odbiorcy przez to powiązanie.",
+  "bindings": "Tabela powiązań",
+  "coordinator": "Koordynator",
+  "device": "Urządzenie",
+  "status_unavailable": "Stan niedostępny",
   "node_inclusion": "Dodaj urządzenie",
   "node_exclusion": "Usuń urządzenie",
   "operation_timed_out": "Operacja przekroczyła limit czasu.",
@@ -8,5 +14,8 @@
   "status_updates": "Aktualizacje stanu",
   "brightness": "Jasność",
   "linked_coordinator": "Powiązano z koordynatorem",
-  "device_reporting": "Raportowanie urządzenia"
+  "device_reporting": "Raportowanie urządzenia",
+  "unsupported": "Nieobsługiwane",
+  "acknowledged": "Odbiór potwierdzony",
+  "unverified": "Niezweryfikowane"
 }

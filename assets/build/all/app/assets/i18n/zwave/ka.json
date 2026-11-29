@@ -1,4 +1,6 @@
 {
+    "cc_supported": "მოწყობილობა მხარს უჭერს",
+    "cc_controlled": "მოწყობილობა მართავს",
   "heal_network_button": "განკურნების ქსელი",
   "hard_reset_button": "ქარხნული პარამეტრების აღდგენა",
   "node_inclusion": "მოწყობილობის დამატება",

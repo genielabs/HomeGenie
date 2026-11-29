@@ -1,4 +1,6 @@
 {
+    "cc_supported": "پشتیبانی‌شده",
+    "cc_controlled": "کنترل‌شده توسط دستگاه",
   "heal_network_button": "شبکه هیل",
   "hard_reset_button": "تنظیم مجدد کارخانه",
   "node_inclusion": "دستگاه را اضافه کنید",

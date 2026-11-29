@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Verwyder binding",
+  "remove_binding_hint": "Boodskappe sal nie meer via hierdie binding na die bestemming gestuur word nie.",
+  "bindings": "Bindingstabel",
+  "coordinator": "Koördineerder",
+  "device": "Toestel",
+  "status_unavailable": "Status nie beskikbaar nie",
   "node_inclusion": "Voeg toestel by",
   "node_exclusion": "Verwyder toestel",
   "operation_timed_out": "Operasie het 'n tydsverloop gehad.",
@@ -8,5 +14,8 @@
   "status_updates": "Statusopdaterings",
   "brightness": "Helderheid",
   "linked_coordinator": "Aan die koördineerder gekoppel",
-  "device_reporting": "Toestelverslaggewing"
+  "device_reporting": "Toestelverslaggewing",
+  "unsupported": "Nie ondersteun nie",
+  "acknowledged": "Ontvangs erken",
+  "unverified": "Ongeverifieer"
 }

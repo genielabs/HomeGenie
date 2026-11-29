@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Dəstəklənir",
+    "cc_controlled": "Cihaz idarə edir",
   "heal_network_button": "Şəbəkənin sağalması",
   "hard_reset_button": "Zavod parametrlərinə sıfırlama",
   "node_inclusion": "Cihaz əlavə edin",

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "آلہ معاونت کرتا ہے",
+    "cc_controlled": "آلہ کنٹرول کرتا ہے",
   "heal_network_button": "نیٹ ورک کو ٹھیک کریں۔",
   "hard_reset_button": "فیکٹری ری سیٹ",
   "node_inclusion": "ڈیوائس شامل کریں۔",

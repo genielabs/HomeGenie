@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Laitteen tukema",
+    "cc_controlled": "Laitteen ohjaama",
   "heal_network_button": "Paranna verkostoa",
   "hard_reset_button": "Tehdasasetusten palautus",
   "node_inclusion": "Lisää laite",

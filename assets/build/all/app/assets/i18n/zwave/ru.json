@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Поддерживается узлом",
+    "cc_controlled": "Управляется узлом",
   "heal_network_button": "Сеть исцеления",
   "hard_reset_button": "Сброс к заводским настройкам",
   "node_inclusion": "Добавить устройство",

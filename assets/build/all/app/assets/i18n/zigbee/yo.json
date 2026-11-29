@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Yọ ìsopọ̀ kúrò",
+  "remove_binding_hint": "A kò ní fi ìfiránṣẹ́ ránṣẹ́ sí ibi tí a yàn nípasẹ̀ ìsopọ̀ yìí mọ́.",
+  "bindings": "Tábìlì àwọn ìsopọ̀",
+  "coordinator": "Olùṣètò",
+  "device": "Ẹ̀rọ",
+  "status_unavailable": "Kò sí àlàyé nípa ipò",
   "node_inclusion": "Fi ẹrọ kun",
   "node_exclusion": "Yọ ẹrọ kuro",
   "operation_timed_out": "Išišẹ ti pari.",
@@ -8,5 +14,8 @@
   "status_updates": "Ìmúdójúìwọ̀n ipò",
   "brightness": "Ìmọ́lẹ̀",
   "linked_coordinator": "A ti so mọ́ olùṣètò",
-  "device_reporting": "Ìjábọ̀ ẹ̀rọ"
+  "device_reporting": "Ìjábọ̀ ẹ̀rọ",
+  "unsupported": "Kò ní àtìlẹ́yìn",
+  "acknowledged": "Ẹ̀rọ ti jẹ́rìí pé ó gbà á",
+  "unverified": "A kò tíì ṣàyẹ̀wò"
 }

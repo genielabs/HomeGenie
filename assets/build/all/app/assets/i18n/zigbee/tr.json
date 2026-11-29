@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Bağlamayı kaldır",
+  "remove_binding_hint": "Bu bağlama üzerinden hedefe artık ileti gönderilmeyecek.",
+  "bindings": "Bağlama tablosu",
+  "coordinator": "Koordinatör",
+  "device": "Cihaz",
+  "status_unavailable": "Durum bilgisi alınamadı",
   "node_inclusion": "Cihaz ekle",
   "node_exclusion": "Cihazı kaldır",
   "operation_timed_out": "İşlem zaman aşımına uğradı.",
@@ -8,5 +14,8 @@
   "status_updates": "Durum güncellemeleri",
   "brightness": "Parlaklık",
   "linked_coordinator": "Koordinatöre bağlı",
-  "device_reporting": "Cihaz raporlaması"
+  "device_reporting": "Cihaz raporlaması",
+  "unsupported": "Desteklenmiyor",
+  "acknowledged": "Alındığı onaylandı",
+  "unverified": "Doğrulanmadı"
 }

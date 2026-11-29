@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Ka saar xiriirka",
+  "remove_binding_hint": "Farriimaha mar dambe looma diri doono halka loogu talagalay iyada oo la adeegsanayo xiriirkan.",
+  "bindings": "Jadwalka xiriirrada",
+  "coordinator": "Isku-duwaha",
+  "device": "Qalab",
+  "status_unavailable": "Xaaladda lama heli karo",
   "node_inclusion": "Ku dar qalab",
   "node_exclusion": "Ka saar qalabka",
   "operation_timed_out": "Hawlgalku wuu dhammaaday.",
@@ -8,5 +14,8 @@
   "status_updates": "Cusboonaysiinta xaaladda",
   "brightness": "Iftiinka",
   "linked_coordinator": "Ku xiran isku-duwaha",
-  "device_reporting": "Warbixinnada qalabka"
+  "device_reporting": "Warbixinnada qalabka",
+  "unsupported": "Lama taageero",
+  "acknowledged": "Helitaanka waa la xaqiijiyey",
+  "unverified": "Lama hubin"
 }

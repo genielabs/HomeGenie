@@ -1,4 +1,10 @@
 {
+  "remove_binding": "বাইন্ডিং সরান",
+  "remove_binding_hint": "এই বাইন্ডিং দিয়ে গন্তব্যে আর বার্তা পাঠানো হবে না।",
+  "bindings": "বাইন্ডিং টেবিল",
+  "coordinator": "সমন্বয়কারী",
+  "device": "ডিভাইস",
+  "status_unavailable": "অবস্থা জানা যায়নি",
   "node_inclusion": "ডিভাইস যোগ করুন",
   "node_exclusion": "ডিভাইসটি সরান",
   "operation_timed_out": "অপারেশনের সময় শেষ।",
@@ -8,5 +14,8 @@
   "status_updates": "অবস্থার আপডেট",
   "brightness": "উজ্জ্বলতা",
   "linked_coordinator": "সমন্বয়কারীর সঙ্গে সংযুক্ত",
-  "device_reporting": "ডিভাইসের প্রতিবেদন"
+  "device_reporting": "ডিভাইসের প্রতিবেদন",
+  "unsupported": "সমর্থিত নয়",
+  "acknowledged": "প্রাপ্তি স্বীকার করা হয়েছে",
+  "unverified": "যাচাই করা হয়নি"
 }

@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Fjern binding",
+  "remove_binding_hint": "Beskeder sendes ikke længere til destinationen via denne binding.",
+  "bindings": "Bindingstabel",
+  "coordinator": "Koordinator",
+  "device": "Enhed",
+  "status_unavailable": "Status er ikke tilgængelig",
   "node_inclusion": "Tilføj enhed",
   "node_exclusion": "Fjern enhed",
   "operation_timed_out": "Handlingen er udløbet.",
@@ -8,5 +14,8 @@
   "status_updates": "Statusopdateringer",
   "brightness": "Lysstyrke",
   "linked_coordinator": "Forbundet med koordinatoren",
-  "device_reporting": "Rapportering fra enheden"
+  "device_reporting": "Rapportering fra enheden",
+  "unsupported": "Understøttes ikke",
+  "acknowledged": "Modtagelse bekræftet",
+  "unverified": "Ikke verificeret"
 }

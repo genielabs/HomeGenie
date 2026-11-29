@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Bain an ceangal",
+  "remove_binding_hint": "Ní sheolfar teachtaireachtaí chuig an gceann scríbe tríd an gceangal seo a thuilleadh.",
+  "bindings": "Tábla ceangal",
+  "coordinator": "Comhordaitheoir",
+  "device": "Gléas",
+  "status_unavailable": "Níl an stádas ar fáil",
   "node_inclusion": "Cuir gléas leis",
   "node_exclusion": "Bain an gléas",
   "operation_timed_out": "Chuaigh an t-am isteach ar an oibríocht.",
@@ -8,5 +14,8 @@
   "status_updates": "Nuashonruithe stádais",
   "brightness": "Gile",
   "linked_coordinator": "Nasctha leis an gcomhordaitheoir",
-  "device_reporting": "Tuairisciú an ghléis"
+  "device_reporting": "Tuairisciú an ghléis",
+  "unsupported": "Gan tacaíocht",
+  "acknowledged": "Admháladh é",
+  "unverified": "Gan fíorú"
 }

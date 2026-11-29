@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Байланышты алып салуу",
+  "remove_binding_hint": "Бул байланыш аркылуу билдирүүлөр мындан ары дарекке жөнөтүлбөйт.",
+  "bindings": "Байланыштардын таблицасы",
+  "coordinator": "Координатор",
+  "device": "Түзмөк",
+  "status_unavailable": "Абал тууралуу маалымат жеткиликсиз",
   "node_inclusion": "Түзмөк кошуу",
   "node_exclusion": "Түзмөктү алып салуу",
   "operation_timed_out": "Операциянын убактысы бүттү.",
@@ -8,5 +14,8 @@
   "status_updates": "Абал жаңыртуулары",
   "brightness": "Жарыктык",
   "linked_coordinator": "Координаторго туташтырылган",
-  "device_reporting": "Түзмөктүн отчёттору"
+  "device_reporting": "Түзмөктүн отчёттору",
+  "unsupported": "Колдоого алынбайт",
+  "acknowledged": "Кабыл алуу ырасталды",
+  "unverified": "Текшерилген жок"
 }

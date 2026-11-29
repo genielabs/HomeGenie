@@ -1,4 +1,6 @@
 {
+    "cc_supported": "节点支持",
+    "cc_controlled": "节点控制",
   "heal_network_button": "治愈网络",
   "hard_reset_button": "恢复出厂设置",
   "node_inclusion": "添加设备",

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "పరికరం మద్దతు ఇస్తుంది",
+    "cc_controlled": "పరికరం నియంత్రిస్తుంది",
   "heal_network_button": "హీల్ నెట్‌వర్క్",
   "hard_reset_button": "ఫ్యాక్టరీ రీసెట్",
   "node_inclusion": "పరికరాన్ని జోడించండి",

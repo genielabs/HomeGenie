@@ -1,4 +1,6 @@
 {
+    "cc_supported": "समर्थित",
+    "cc_controlled": "डिवाइस द्वारा नियंत्रित",
   "heal_network_button": "हील नेटवर्क",
   "hard_reset_button": "नए यंत्र जैसी सेटिंग",
   "node_inclusion": "डिवाइस जोडे",

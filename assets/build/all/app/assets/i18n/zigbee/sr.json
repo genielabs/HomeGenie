@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Уклони везу",
+  "remove_binding_hint": "Поруке се више неће слати одредишту преко ове везе.",
+  "bindings": "Табела повезивања",
+  "coordinator": "Координатор",
+  "device": "Уређај",
+  "status_unavailable": "Стање није доступно",
   "node_inclusion": "Додај уређај",
   "node_exclusion": "Уклони уређај",
   "operation_timed_out": "Временско ограничење операције је истекло.",
@@ -8,5 +14,8 @@
   "status_updates": "Ажурирања стања",
   "brightness": "Осветљеност",
   "linked_coordinator": "Повезано са координатором",
-  "device_reporting": "Извештавање уређаја"
+  "device_reporting": "Извештавање уређаја",
+  "unsupported": "Није подржано",
+  "acknowledged": "Пријем потврђен",
+  "unverified": "Није проверено"
 }

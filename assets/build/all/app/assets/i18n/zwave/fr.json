@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Prise en charge par le nœud",
+    "cc_controlled": "Contrôlée par le nœud",
   "heal_network_button": "Réseau de guérison",
   "hard_reset_button": "Réinitialisation d'usine",
   "node_inclusion": "Ajouter un appareil",

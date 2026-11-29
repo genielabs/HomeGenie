@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Retire lyen an",
+  "remove_binding_hint": "Yo p ap voye mesaj bay destinasyon an atravè lyen sa a ankò.",
+  "bindings": "Tablo lyen yo",
+  "coordinator": "Kowòdonatè",
+  "device": "Aparèy",
+  "status_unavailable": "Estati a pa disponib",
   "node_inclusion": "Ajoute yon aparèy",
   "node_exclusion": "Retire aparèy la",
   "operation_timed_out": "Operasyon an te ekspire.",
@@ -8,5 +14,8 @@
   "status_updates": "Mizajou sou eta aparèy la",
   "brightness": "Klate",
   "linked_coordinator": "Lye ak kowòdonatè a",
-  "device_reporting": "Rapò aparèy la"
+  "device_reporting": "Rapò aparèy la",
+  "unsupported": "Pa sipòte",
+  "acknowledged": "Aparèy la konfime li resevwa l",
+  "unverified": "Pa verifye"
 }

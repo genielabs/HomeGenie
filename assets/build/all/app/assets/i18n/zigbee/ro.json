@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Elimină asocierea",
+  "remove_binding_hint": "Mesajele nu vor mai fi trimise la destinație prin această asociere.",
+  "bindings": "Tabel de asocieri",
+  "coordinator": "Coordonator",
+  "device": "Dispozitiv",
+  "status_unavailable": "Stare indisponibilă",
   "node_inclusion": "Adăugați dispozitiv",
   "node_exclusion": "Eliminați dispozitivul",
   "operation_timed_out": "Operațiunea a expirat.",
@@ -8,5 +14,8 @@
   "status_updates": "Actualizări de stare",
   "brightness": "Luminozitate",
   "linked_coordinator": "Asociat cu coordonatorul",
-  "device_reporting": "Raportarea dispozitivului"
+  "device_reporting": "Raportarea dispozitivului",
+  "unsupported": "Incompatibil",
+  "acknowledged": "Primire confirmată",
+  "unverified": "Neverificat"
 }

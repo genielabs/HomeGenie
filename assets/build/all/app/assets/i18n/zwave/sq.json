@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Mbështetet nga pajisja",
+    "cc_controlled": "Kontrollohet nga pajisja",
   "heal_network_button": "Rrjeti i shërimit",
   "hard_reset_button": "Rivendosja në gjendje fabrike është e rivendosur.",
   "node_inclusion": "Shto pajisje",

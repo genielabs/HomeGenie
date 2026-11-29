@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Kinatumika kwenye kifaa",
+    "cc_controlled": "Kinadhibitiwa na kifaa",
   "heal_network_button": "Mtandao wa uponyaji",
   "hard_reset_button": "Weka upya kiwandani",
   "node_inclusion": "Ongeza kifaa",

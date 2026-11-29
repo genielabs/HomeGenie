@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Understøttet",
+    "cc_controlled": "Styret af enheden",
   "heal_network_button": "Helbredsnetværk",
   "hard_reset_button": "Fabriksnulstilling",
   "node_inclusion": "Tilføj enhed",

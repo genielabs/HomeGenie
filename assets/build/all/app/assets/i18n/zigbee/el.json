@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Κατάργηση σύνδεσης",
+  "remove_binding_hint": "Δεν θα αποστέλλονται πλέον μηνύματα στον προορισμό μέσω αυτής της σύνδεσης.",
+  "bindings": "Πίνακας συνδέσεων",
+  "coordinator": "Συντονιστής",
+  "device": "Συσκευή",
+  "status_unavailable": "Η κατάσταση δεν είναι διαθέσιμη",
   "node_inclusion": "Προσθήκη συσκευής",
   "node_exclusion": "Αφαίρεση συσκευής",
   "operation_timed_out": "Η λειτουργία έληξε.",
@@ -8,5 +14,8 @@
   "status_updates": "Ενημερώσεις κατάστασης",
   "brightness": "Φωτεινότητα",
   "linked_coordinator": "Συνδεδεμένο με τον συντονιστή",
-  "device_reporting": "Αναφορές συσκευής"
+  "device_reporting": "Αναφορές συσκευής",
+  "unsupported": "Δεν υποστηρίζεται",
+  "acknowledged": "Επιβεβαιώθηκε η λήψη",
+  "unverified": "Δεν επαληθεύτηκε"
 }

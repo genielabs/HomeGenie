@@ -1,4 +1,6 @@
 {
+    "cc_supported": "समर्थित",
+    "cc_controlled": "उपकरणद्वारा नियन्त्रित",
   "heal_network_button": "निको पार्ने नेटवर्क",
   "hard_reset_button": "फ्याक्ट्री रिसेट गर्नुहोस्",
   "node_inclusion": "उपकरण थप्नुहोस्",

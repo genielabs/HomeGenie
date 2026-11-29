@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Odstrániť väzbu",
+  "remove_binding_hint": "Správy sa už cez túto väzbu nebudú odosielať do cieľa.",
+  "bindings": "Tabuľka väzieb",
+  "coordinator": "Koordinátor",
+  "device": "Zariadenie",
+  "status_unavailable": "Stav nie je k dispozícii",
   "node_inclusion": "Pridať zariadenie",
   "node_exclusion": "Odstrániť zariadenie",
   "operation_timed_out": "Časový limit operácie vypršal.",
@@ -8,5 +14,8 @@
   "status_updates": "Aktualizácie stavu",
   "brightness": "Jas",
   "linked_coordinator": "Pripojené ku koordinátoru",
-  "device_reporting": "Hlásenia zariadenia"
+  "device_reporting": "Hlásenia zariadenia",
+  "unsupported": "Nepodporované",
+  "acknowledged": "Prijatie potvrdené",
+  "unverified": "Neoverené"
 }

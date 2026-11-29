@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Fjarlægja bindingu",
+  "remove_binding_hint": "Skilaboð verða ekki lengur send á áfangastað um þessa bindingu.",
+  "bindings": "Bindingatafla",
+  "coordinator": "Samhæfingartæki",
+  "device": "Tæki",
+  "status_unavailable": "Staða ekki tiltæk",
   "node_inclusion": "Bæta við tæki",
   "node_exclusion": "Fjarlægja tæki",
   "operation_timed_out": "Aðgerð rann út á tíma.",
@@ -8,5 +14,8 @@
   "status_updates": "Stöðuuppfærslur",
   "brightness": "Birtustig",
   "linked_coordinator": "Tengt samhæfingartækinu",
-  "device_reporting": "Skýrslur tækis"
+  "device_reporting": "Skýrslur tækis",
+  "unsupported": "Ekki stutt",
+  "acknowledged": "Móttaka staðfest",
+  "unverified": "Óstaðfest"
 }

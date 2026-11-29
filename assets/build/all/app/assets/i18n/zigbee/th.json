@@ -1,4 +1,10 @@
 {
+  "remove_binding": "ลบการผูกการเชื่อมต่อ",
+  "remove_binding_hint": "ระบบจะไม่ส่งข้อความไปยังปลายทางผ่านการเชื่อมต่อนี้อีก",
+  "bindings": "ตารางการผูกการเชื่อมต่อ",
+  "coordinator": "ตัวประสานงาน",
+  "device": "อุปกรณ์",
+  "status_unavailable": "ไม่มีข้อมูลสถานะ",
   "node_inclusion": "เพิ่มอุปกรณ์",
   "node_exclusion": "ถอดอุปกรณ์ออก",
   "operation_timed_out": "การดำเนินการหมดเวลาแล้ว",
@@ -8,5 +14,8 @@
   "status_updates": "การอัปเดตสถานะ",
   "brightness": "ความสว่าง",
   "linked_coordinator": "เชื่อมโยงกับตัวประสานงานแล้ว",
-  "device_reporting": "การรายงานของอุปกรณ์"
+  "device_reporting": "การรายงานของอุปกรณ์",
+  "unsupported": "ไม่รองรับ",
+  "acknowledged": "อุปกรณ์ยืนยันการรับแล้ว",
+  "unverified": "ยังไม่ได้ตรวจสอบ"
 }

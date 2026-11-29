@@ -1,4 +1,6 @@
 {
+    "cc_supported": "சாதனம் ஆதரிக்கிறது",
+    "cc_controlled": "சாதனம் கட்டுப்படுத்துகிறது",
   "heal_network_button": "ஹீல் நெட்வொர்க்",
   "hard_reset_button": "தொழிற்சாலை மீட்டமைப்பு",
   "node_inclusion": "சாதனத்தைச் சேர்",

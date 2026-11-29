@@ -1,4 +1,6 @@
 {
+    "cc_supported": "節點支援",
+    "cc_controlled": "節點控制",
   "heal_network_button": "治癒網路",
   "hard_reset_button": "恢復出廠設定",
   "node_inclusion": "新增設備",

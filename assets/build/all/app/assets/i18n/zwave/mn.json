@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Төхөөрөмж дэмждэг",
+    "cc_controlled": "Төхөөрөмж удирддаг",
   "heal_network_button": "Сүлжээг эдгээх",
   "hard_reset_button": "Үйлдвэрийн тохиргоо",
   "node_inclusion": "Төхөөрөмж нэмэх",

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Уређај подржава",
+    "cc_controlled": "Уређај управља",
   "heal_network_button": "Мрежа за лечење",
   "hard_reset_button": "Фабричко ресетовање",
   "node_inclusion": "Додај уређај",

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Toetatud",
+    "cc_controlled": "Seadme juhitav",
   "heal_network_button": "Tervendav võrgustik",
   "hard_reset_button": "Tehase lähtestamine",
   "node_inclusion": "Lisa seade",

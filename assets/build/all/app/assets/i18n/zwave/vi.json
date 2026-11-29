@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Nút hỗ trợ",
+    "cc_controlled": "Nút điều khiển",
   "heal_network_button": "Mạng lưới chữa lành",
   "hard_reset_button": "Khôi phục cài đặt gốc",
   "node_inclusion": "Thêm thiết bị",

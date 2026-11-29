@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Нест кардани пайванд",
+  "remove_binding_hint": "Паёмҳо дигар тавассути ин пайванд ба макони таъинот фиристода намешаванд.",
+  "bindings": "Ҷадвали пайвандҳо",
+  "coordinator": "Ҳамоҳангсоз",
+  "device": "Дастгоҳ",
+  "status_unavailable": "Маълумот дар бораи ҳолат дастрас нест",
   "node_inclusion": "Илова кардани дастгоҳ",
   "node_exclusion": "Дастгоҳро хориҷ кунед",
   "operation_timed_out": "Амалиёт ба охир расид.",
@@ -8,5 +14,8 @@
   "status_updates": "Навсозиҳои ҳолат",
   "brightness": "Равшанӣ",
   "linked_coordinator": "Ба ҳамоҳангсоз пайваст аст",
-  "device_reporting": "Гузоришҳои дастгоҳ"
+  "device_reporting": "Гузоришҳои дастгоҳ",
+  "unsupported": "Дастгирӣ намешавад",
+  "acknowledged": "Қабул тасдиқ шуд",
+  "unverified": "Санҷида нашудааст"
 }

@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Ta bort bindning",
+  "remove_binding_hint": "Meddelanden skickas inte längre till målet via den här bindningen.",
+  "bindings": "Bindningstabell",
+  "coordinator": "Koordinator",
+  "device": "Enhet",
+  "status_unavailable": "Status är inte tillgänglig",
   "node_inclusion": "Lägg till enhet",
   "node_exclusion": "Ta bort enheten",
   "operation_timed_out": "Åtgärden har nått tidsgränsen.",
@@ -8,5 +14,8 @@
   "status_updates": "Statusuppdateringar",
   "brightness": "Ljusstyrka",
   "linked_coordinator": "Kopplad till koordinatorn",
-  "device_reporting": "Enhetsrapportering"
+  "device_reporting": "Enhetsrapportering",
+  "unsupported": "Stöds inte",
+  "acknowledged": "Mottagning bekräftad",
+  "unverified": "Ej verifierat"
 }

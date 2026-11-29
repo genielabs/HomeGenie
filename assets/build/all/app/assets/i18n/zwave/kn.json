@@ -1,4 +1,6 @@
 {
+    "cc_supported": "ಸಾಧನ ಬೆಂಬಲಿಸುತ್ತದೆ",
+    "cc_controlled": "ಸಾಧನ ನಿಯಂತ್ರಿಸುತ್ತದೆ",
   "heal_network_button": "ಹೀಲ್ ನೆಟ್‌ವರ್ಕ್",
   "hard_reset_button": "ಫ್ಯಾಕ್ಟರಿ ಮರುಹೊಂದಿಸುವಿಕೆ",
   "node_inclusion": "ಸಾಧನವನ್ನು ಸೇರಿಸಿ",

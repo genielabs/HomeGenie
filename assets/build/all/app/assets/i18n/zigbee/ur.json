@@ -1,4 +1,10 @@
 {
+  "remove_binding": "بائنڈنگ ہٹائیں",
+  "remove_binding_hint": "اس بائنڈنگ کے ذریعے اب منزل پر پیغامات نہیں بھیجے جائیں گے۔",
+  "bindings": "بائنڈنگ کی جدول",
+  "coordinator": "رابطہ کار",
+  "device": "آلہ",
+  "status_unavailable": "کیفیت دستیاب نہیں ہے",
   "node_inclusion": "ڈیوائس شامل کریں۔",
   "node_exclusion": "ڈیوائس کو ہٹا دیں۔",
   "operation_timed_out": "آپریشن کا وقت ختم ہو گیا۔",
@@ -8,5 +14,8 @@
   "status_updates": "حالت کی تازہ کاریاں",
   "brightness": "چمک",
   "linked_coordinator": "کوآرڈینیٹر سے منسلک",
-  "device_reporting": "آلے کی رپورٹنگ"
+  "device_reporting": "آلے کی رپورٹنگ",
+  "unsupported": "معاونت دستیاب نہیں",
+  "acknowledged": "وصولی کی تصدیق ہوئی",
+  "unverified": "جانچ نہیں ہوئی"
 }

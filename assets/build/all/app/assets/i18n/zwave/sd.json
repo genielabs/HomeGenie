@@ -1,4 +1,6 @@
 {
+    "cc_supported": "ڊوائيس جي حمايت حاصل",
+    "cc_controlled": "ڊوائيس جي ڪنٽرول ۾",
   "heal_network_button": "شفا نيٽ ورڪ",
   "hard_reset_button": "فيڪٽري ري سيٽ",
   "node_inclusion": "ڊوائيس شامل ڪريو",

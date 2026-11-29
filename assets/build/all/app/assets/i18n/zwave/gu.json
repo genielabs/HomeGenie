@@ -1,4 +1,6 @@
 {
+    "cc_supported": "સમર્થિત",
+    "cc_controlled": "ઉપકરણ દ્વારા નિયંત્રિત",
   "heal_network_button": "હીલ નેટવર્ક",
   "hard_reset_button": "ફેક્ટરી રીસેટ",
   "node_inclusion": "ઉપકરણ ઉમેરો",

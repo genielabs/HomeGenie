@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Alisin ang ugnayan",
+  "remove_binding_hint": "Hindi na ipapadala ang mga mensahe sa patutunguhan sa pamamagitan ng ugnayang ito.",
+  "bindings": "Talahanayan ng mga ugnayan",
+  "coordinator": "Tagapag-ugnay",
+  "device": "Device",
+  "status_unavailable": "Hindi makuha ang katayuan",
   "node_inclusion": "Magdagdag ng device",
   "node_exclusion": "Alisin ang device",
   "operation_timed_out": "Nag-time out ang operasyon.",
@@ -8,5 +14,8 @@
   "status_updates": "Mga update sa katayuan",
   "brightness": "Liwanag",
   "linked_coordinator": "Naka-link sa coordinator",
-  "device_reporting": "Pag-uulat ng device"
+  "device_reporting": "Pag-uulat ng device",
+  "unsupported": "Hindi suportado",
+  "acknowledged": "Kinumpirma ng device ang pagtanggap",
+  "unverified": "Hindi pa nabeberipika"
 }

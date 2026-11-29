@@ -1,4 +1,10 @@
 {
+  "remove_binding": "移除綁定",
+  "remove_binding_hint": "將不再透過此綁定傳送訊息至目的地。",
+  "bindings": "綁定表",
+  "coordinator": "協調器",
+  "device": "裝置",
+  "status_unavailable": "無法取得狀態",
   "node_inclusion": "新增設備",
   "node_exclusion": "移除裝置",
   "operation_timed_out": "操作超時。",
@@ -8,5 +14,8 @@
   "status_updates": "狀態更新",
   "brightness": "亮度",
   "linked_coordinator": "已繫結至協調器",
-  "device_reporting": "裝置回報"
+  "device_reporting": "裝置回報",
+  "unsupported": "不支援",
+  "acknowledged": "裝置已確認接收",
+  "unverified": "未驗證"
 }

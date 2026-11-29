@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Pašalinti susiejimą",
+  "remove_binding_hint": "Pranešimai šiuo susiejimu gavėjui nebebus siunčiami.",
+  "bindings": "Susiejimų lentelė",
+  "coordinator": "Koordinatorius",
+  "device": "Įrenginys",
+  "status_unavailable": "Būsenos duomenų nėra",
   "node_inclusion": "Pridėti įrenginį",
   "node_exclusion": "Pašalinti įrenginį",
   "operation_timed_out": "Operacijos skirtasis laikas baigėsi.",
@@ -8,5 +14,8 @@
   "status_updates": "Būsenos naujiniai",
   "brightness": "Šviesumas",
   "linked_coordinator": "Susieta su koordinatoriumi",
-  "device_reporting": "Įrenginio ataskaitos"
+  "device_reporting": "Įrenginio ataskaitos",
+  "unsupported": "Nepalaikoma",
+  "acknowledged": "Gavimas patvirtintas",
+  "unverified": "Nepatikrinta"
 }

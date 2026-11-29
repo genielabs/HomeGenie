@@ -1,4 +1,10 @@
 {
+  "remove_binding": "លុបការភ្ជាប់",
+  "remove_binding_hint": "សារនឹងលែងត្រូវបានផ្ញើទៅគោលដៅតាមរយៈការភ្ជាប់នេះ។",
+  "bindings": "តារាងការភ្ជាប់",
+  "coordinator": "ឧបករណ៍សម្របសម្រួល",
+  "device": "ឧបករណ៍",
+  "status_unavailable": "មិនមានព័ត៌មានអំពីស្ថានភាព",
   "node_inclusion": "បន្ថែមឧបករណ៍",
   "node_exclusion": "ដកឧបករណ៍ចេញ",
   "operation_timed_out": "អស់ពេលប្រតិបត្តិការហើយ។",
@@ -8,5 +14,8 @@
   "status_updates": "បច្ចុប្បន្នភាពស្ថានភាព",
   "brightness": "កម្រិតពន្លឺ",
   "linked_coordinator": "បានភ្ជាប់ទៅឧបករណ៍សម្របសម្រួល",
-  "device_reporting": "របាយការណ៍ឧបករណ៍"
+  "device_reporting": "របាយការណ៍ឧបករណ៍",
+  "unsupported": "មិនគាំទ្រ",
+  "acknowledged": "បានបញ្ជាក់ការទទួល",
+  "unverified": "មិនទាន់បានផ្ទៀងផ្ទាត់"
 }

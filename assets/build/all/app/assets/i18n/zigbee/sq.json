@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Hiq lidhjen",
+  "remove_binding_hint": "Mesazhet nuk do të dërgohen më në destinacion përmes kësaj lidhjeje.",
+  "bindings": "Tabela e lidhjeve",
+  "coordinator": "Koordinatori",
+  "device": "Pajisja",
+  "status_unavailable": "Gjendja nuk është e disponueshme",
   "node_inclusion": "Shto pajisje",
   "node_exclusion": "Hiq pajisjen",
   "operation_timed_out": "Koha e funksionimit skadoi.",
@@ -8,5 +14,8 @@
   "status_updates": "Përditësime të gjendjes",
   "brightness": "Ndriçimi",
   "linked_coordinator": "Lidhur me koordinatorin",
-  "device_reporting": "Raportimi i pajisjes"
+  "device_reporting": "Raportimi i pajisjes",
+  "unsupported": "Nuk mbështetet",
+  "acknowledged": "Marrja u konfirmua",
+  "unverified": "Pa verifikuar"
 }

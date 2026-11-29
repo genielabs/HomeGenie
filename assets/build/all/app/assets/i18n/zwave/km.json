@@ -1,4 +1,6 @@
 {
+    "cc_supported": "ឧបករណ៍គាំទ្រ",
+    "cc_controlled": "ឧបករណ៍គ្រប់គ្រង",
   "heal_network_button": "បណ្តាញព្យាបាល",
   "hard_reset_button": "កំណត់ឡើងវិញពីរោងចក្រ",
   "node_inclusion": "បន្ថែមឧបករណ៍",

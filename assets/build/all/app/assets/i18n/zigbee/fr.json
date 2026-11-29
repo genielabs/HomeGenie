@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Supprimer la liaison",
+  "remove_binding_hint": "Les messages ne seront plus envoyés à la destination via cette liaison.",
+  "bindings": "Table des liaisons",
+  "coordinator": "Coordinateur",
+  "device": "Appareil",
+  "status_unavailable": "État indisponible",
   "node_inclusion": "Ajouter un appareil",
   "node_exclusion": "Retirer l'appareil",
   "operation_timed_out": "L'opération a expiré.",
@@ -8,5 +14,8 @@
   "status_updates": "Mises à jour de l’état",
   "brightness": "Luminosité",
   "linked_coordinator": "Associé au coordinateur",
-  "device_reporting": "Rapports de l’appareil"
+  "device_reporting": "Rapports de l’appareil",
+  "unsupported": "Non pris en charge",
+  "acknowledged": "Réception confirmée",
+  "unverified": "Non vérifié"
 }

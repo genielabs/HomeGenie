@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Alih keluar pengikatan",
+  "remove_binding_hint": "Mesej tidak lagi akan dihantar ke destinasi melalui pengikatan ini.",
+  "bindings": "Jadual pengikatan",
+  "coordinator": "Penyelaras",
+  "device": "Peranti",
+  "status_unavailable": "Status tidak tersedia",
   "node_inclusion": "Tambah peranti",
   "node_exclusion": "Alih keluar peranti",
   "operation_timed_out": "Operasi tamat masa.",
@@ -8,5 +14,8 @@
   "status_updates": "Kemas kini status",
   "brightness": "Kecerahan",
   "linked_coordinator": "Dipautkan kepada penyelaras",
-  "device_reporting": "Pelaporan peranti"
+  "device_reporting": "Pelaporan peranti",
+  "unsupported": "Tidak disokong",
+  "acknowledged": "Penerimaan disahkan",
+  "unverified": "Belum ditentusahkan"
 }

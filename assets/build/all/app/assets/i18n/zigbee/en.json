@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Remove binding",
+  "remove_binding_hint": "Messages will no longer be sent to the destination through this binding.",
+  "bindings": "Binding table",
+  "coordinator": "Coordinator",
+  "device": "Device",
+  "status_unavailable": "Status unavailable",
   "node_inclusion":
     "Add device",
   "node_exclusion":
@@ -14,5 +20,8 @@
   "status_updates": "Status updates",
   "brightness": "Brightness",
   "linked_coordinator": "Linked to coordinator",
-  "device_reporting": "Device reporting"
+  "device_reporting": "Device reporting",
+  "unsupported": "Unsupported",
+  "acknowledged": "Acknowledged by device",
+  "unverified": "Unverified"
 }

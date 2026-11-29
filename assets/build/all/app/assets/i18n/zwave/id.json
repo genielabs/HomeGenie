@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Didukung perangkat",
+    "cc_controlled": "Dikendalikan perangkat",
   "heal_network_button": "Jaringan penyembuhan",
   "hard_reset_button": "Reset pabrik",
   "node_inclusion": "Tambahkan perangkat",

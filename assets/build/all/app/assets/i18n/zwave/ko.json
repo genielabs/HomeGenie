@@ -1,4 +1,6 @@
 {
+    "cc_supported": "노드에서 지원",
+    "cc_controlled": "노드에서 제어",
   "heal_network_button": "힐 네트워크",
   "hard_reset_button": "공장 초기화",
   "node_inclusion": "장치 추가",

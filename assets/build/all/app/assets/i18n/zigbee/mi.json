@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Tango hononga",
+  "remove_binding_hint": "E kore ngā karere e tukuna atu ki te ūnga mā tēnei hononga.",
+  "bindings": "Ripanga hononga",
+  "coordinator": "Kairuruku",
+  "device": "Pūrere",
+  "status_unavailable": "Kāore he mōhiohio tūnga",
   "node_inclusion": "Tāpiri taputapu",
   "node_exclusion": "Tangohia te taputapu",
   "operation_timed_out": "Kua pau te mahi.",
@@ -8,5 +14,8 @@
   "status_updates": "Ngā whakahōunga tūnga",
   "brightness": "Tīahoaho",
   "linked_coordinator": "Kua hono ki te kairuruku",
-  "device_reporting": "Ngā pūrongo o te pūrere"
+  "device_reporting": "Ngā pūrongo o te pūrere",
+  "unsupported": "Kāore e tautokona",
+  "acknowledged": "Kua whakaae te pūrere kua tae mai",
+  "unverified": "Kāore anō kia manatoko"
 }

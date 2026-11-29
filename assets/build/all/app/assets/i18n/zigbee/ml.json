@@ -1,4 +1,10 @@
 {
+  "remove_binding": "ബൈൻഡിങ് നീക്കം ചെയ്യുക",
+  "remove_binding_hint": "ഈ ബൈൻഡിങ് വഴി ലക്ഷ്യസ്ഥാനത്തേക്ക് ഇനി സന്ദേശങ്ങൾ അയയ്ക്കില്ല.",
+  "bindings": "ബൈൻഡിങ് പട്ടിക",
+  "coordinator": "കോർഡിനേറ്റർ",
+  "device": "ഉപകരണം",
+  "status_unavailable": "നില ലഭ്യമല്ല",
   "node_inclusion": "ഉപകരണം ചേർക്കുക",
   "node_exclusion": "ഉപകരണം നീക്കം ചെയ്യുക",
   "operation_timed_out": "പ്രവർത്തനം സമയം കഴിഞ്ഞു.",
@@ -8,5 +14,8 @@
   "status_updates": "നില അറിയിപ്പുകൾ",
   "brightness": "തെളിച്ചം",
   "linked_coordinator": "കോർഡിനേറ്ററുമായി ബന്ധിപ്പിച്ചു",
-  "device_reporting": "ഉപകരണ റിപ്പോർട്ടുകൾ"
+  "device_reporting": "ഉപകരണ റിപ്പോർട്ടുകൾ",
+  "unsupported": "പിന്തുണയില്ല",
+  "acknowledged": "ലഭിച്ചതായി സ്ഥിരീകരിച്ചു",
+  "unverified": "പരിശോധിച്ചിട്ടില്ല"
 }

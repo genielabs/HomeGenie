@@ -1,4 +1,10 @@
 {
+  "remove_binding": "බැඳීම ඉවත් කරන්න",
+  "remove_binding_hint": "මෙම බැඳීම හරහා ගමනාන්තයට තවදුරටත් පණිවිඩ යවනු නොලැබේ.",
+  "bindings": "බැඳීම් වගුව",
+  "coordinator": "සම්බන්ධීකාරක",
+  "device": "උපාංගය",
+  "status_unavailable": "තත්ත්වය ලබා ගත නොහැක",
   "node_inclusion": "උපාංගය එක් කරන්න",
   "node_exclusion": "උපාංගය ඉවත් කරන්න",
   "operation_timed_out": "මෙහෙයුම කල් ඉකුත් විය.",
@@ -8,5 +14,8 @@
   "status_updates": "තත්ත්ව යාවත්කාලීන",
   "brightness": "දීප්තිය",
   "linked_coordinator": "සම්බන්ධීකාරකයට සම්බන්ධ කර ඇත",
-  "device_reporting": "උපාංග වාර්තා"
+  "device_reporting": "උපාංග වාර්තා",
+  "unsupported": "සහාය නොදක්වයි",
+  "acknowledged": "ලැබීම තහවුරු කර ඇත",
+  "unverified": "තහවුරු කර නැත"
 }

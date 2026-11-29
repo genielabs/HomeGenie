@@ -1,4 +1,10 @@
 {
+  "remove_binding": "移除绑定",
+  "remove_binding_hint": "将不再通过此绑定向目标发送消息。",
+  "bindings": "绑定表",
+  "coordinator": "协调器",
+  "device": "设备",
+  "status_unavailable": "状态不可用",
   "node_inclusion": "添加设备",
   "node_exclusion": "移除设备",
   "operation_timed_out": "操作超时。",
@@ -8,5 +14,8 @@
   "status_updates": "状态更新",
   "brightness": "亮度",
   "linked_coordinator": "已绑定到协调器",
-  "device_reporting": "设备上报"
+  "device_reporting": "设备上报",
+  "unsupported": "不支持",
+  "acknowledged": "设备已确认接收",
+  "unverified": "未验证"
 }

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "সমর্থিত",
+    "cc_controlled": "ডিভাইস দ্বারা নিয়ন্ত্রিত",
   "heal_network_button": "হিল নেটওয়ার্ক",
   "hard_reset_button": "ফ্যাক্টরি রিসেট",
   "node_inclusion": "ডিভাইস যোগ করুন",

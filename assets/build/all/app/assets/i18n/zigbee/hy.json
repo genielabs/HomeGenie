@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Հեռացնել կապը",
+  "remove_binding_hint": "Այս կապի միջոցով հաղորդագրություններ այլևս չեն ուղարկվի նպատակակետին։",
+  "bindings": "Կապերի աղյուսակ",
+  "coordinator": "Համակարգող",
+  "device": "Սարք",
+  "status_unavailable": "Կարգավիճակը հասանելի չէ",
   "node_inclusion": "Ավելացնել սարք",
   "node_exclusion": "Հեռացնել սարքը",
   "operation_timed_out": "Գործողության ժամկետը լրացել է։",
@@ -8,5 +14,8 @@
   "status_updates": "Վիճակի թարմացումներ",
   "brightness": "Պայծառություն",
   "linked_coordinator": "Կապված է համակարգողին",
-  "device_reporting": "Սարքի հաշվետվություններ"
+  "device_reporting": "Սարքի հաշվետվություններ",
+  "unsupported": "Չի աջակցվում",
+  "acknowledged": "Ստացումը հաստատված է",
+  "unverified": "Չստուգված"
 }

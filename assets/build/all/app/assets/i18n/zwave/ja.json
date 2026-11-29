@@ -1,4 +1,6 @@
 {
+    "cc_supported": "ノードがサポート",
+    "cc_controlled": "ノードが制御",
   "heal_network_button": "ヒールネットワーク",
   "hard_reset_button": "工場出荷時設定にリセット",
   "node_inclusion": "デバイスを追加",

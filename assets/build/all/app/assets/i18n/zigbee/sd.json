@@ -1,4 +1,10 @@
 {
+  "remove_binding": "ڳانڍاپو هٽايو",
+  "remove_binding_hint": "هن ڳانڍاپي ذريعي منزل ڏانهن وڌيڪ پيغام نه موڪليا ويندا.",
+  "bindings": "ڳانڍاپن جي جدول",
+  "coordinator": "هم آهنگ ڪندڙ",
+  "device": "ڊوائيس",
+  "status_unavailable": "حالت دستياب ناهي",
   "node_inclusion": "ڊوائيس شامل ڪريو",
   "node_exclusion": "ڊوائيس هٽايو",
   "operation_timed_out": "آپريشن جو وقت ختم ٿي ويو.",
@@ -8,5 +14,8 @@
   "status_updates": "حالت جون تازه ڪاريون",
   "brightness": "روشني",
   "linked_coordinator": "ڪوآرڊينيٽر سان ڳنڍيل",
-  "device_reporting": "ڊوائيس جون رپورٽون"
+  "device_reporting": "ڊوائيس جون رپورٽون",
+  "unsupported": "سهڪار موجود ناهي",
+  "acknowledged": "وصولي جي تصديق ٿي",
+  "unverified": "جاچ نه ٿي آهي"
 }

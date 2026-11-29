@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Chipangizo chimathandizira",
+    "cc_controlled": "Chipangizo chimayang'anira",
   "heal_network_button": "Chiritsani network",
   "hard_reset_button": "Yambitsaninso fakitale",
   "node_inclusion": "Onjezani chipangizo",

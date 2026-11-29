@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Supported by node",
+    "cc_controlled": "Controlled by node",
     "heal_network_button":
         "Heal network",
     "hard_reset_button":

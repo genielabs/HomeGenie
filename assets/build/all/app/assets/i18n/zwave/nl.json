@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Ondersteund door het apparaat",
+    "cc_controlled": "Bestuurd door het apparaat",
   "heal_network_button": "Genees netwerk",
   "hard_reset_button": "Fabrieksinstellingen herstellen",
   "node_inclusion": "Apparaat toevoegen",

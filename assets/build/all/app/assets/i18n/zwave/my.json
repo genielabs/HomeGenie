@@ -1,4 +1,6 @@
 {
+    "cc_supported": "စက်က ပံ့ပိုးသည်",
+    "cc_controlled": "စက်က ထိန်းချုပ်သည်",
   "heal_network_button": "ကွန်ရက်ကိုကုသပါ။",
   "hard_reset_button": "စက်ရုံပြန်သတ်မှတ်ခြင်း",
   "node_inclusion": "စက်ထည့်ပါ။",

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Stöds av enheten",
+    "cc_controlled": "Styrs av enheten",
   "heal_network_button": "Läka nätverk",
   "hard_reset_button": "Fabriksåterställning",
   "node_inclusion": "Lägg till enhet",

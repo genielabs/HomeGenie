@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Stutt af tækinu",
+    "cc_controlled": "Stjórnað af tækinu",
   "heal_network_button": "Heilunarnet",
   "hard_reset_button": "Núllstilling verksmiðju",
   "node_inclusion": "Bæta við tæki",

@@ -1,4 +1,10 @@
 {
+  "remove_binding": "تړاو لرې کړئ",
+  "remove_binding_hint": "نور به د دې تړاو له لارې موخې ته پیغامونه نه استول کېږي.",
+  "bindings": "د تړاوونو جدول",
+  "coordinator": "همغږي کوونکی",
+  "device": "وسیله",
+  "status_unavailable": "حالت شتون نه لري",
   "node_inclusion": "وسیله اضافه کړئ",
   "node_exclusion": "وسیله لرې کړئ",
   "operation_timed_out": "د عملیاتو وخت پای ته ورسېد.",
@@ -8,5 +14,8 @@
   "status_updates": "د حالت تازه معلومات",
   "brightness": "روښانتیا",
   "linked_coordinator": "له همغږي کوونکي سره تړلی",
-  "device_reporting": "د وسیلې راپورونه"
+  "device_reporting": "د وسیلې راپورونه",
+  "unsupported": "ملاتړ نه لري",
+  "acknowledged": "ترلاسه کول تایید شول",
+  "unverified": "نه دی تایید شوی"
 }

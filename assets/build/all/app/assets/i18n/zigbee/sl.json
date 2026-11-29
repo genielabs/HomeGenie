@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Odstrani vezavo",
+  "remove_binding_hint": "Sporočila se prek te vezave ne bodo več pošiljala na cilj.",
+  "bindings": "Tabela vezav",
+  "coordinator": "Koordinator",
+  "device": "Naprava",
+  "status_unavailable": "Stanje ni na voljo",
   "node_inclusion": "Dodaj napravo",
   "node_exclusion": "Odstrani napravo",
   "operation_timed_out": "Časovna omejitev operacije je potekla.",
@@ -8,5 +14,8 @@
   "status_updates": "Posodobitve stanja",
   "brightness": "Svetlost",
   "linked_coordinator": "Povezano s koordinatorjem",
-  "device_reporting": "Poročanje naprave"
+  "device_reporting": "Poročanje naprave",
+  "unsupported": "Ni podprto",
+  "acknowledged": "Prejem potrjen",
+  "unverified": "Nepreverjeno"
 }

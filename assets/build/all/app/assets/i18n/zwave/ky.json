@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Түзмөк колдойт",
+    "cc_controlled": "Түзмөк башкарат",
   "heal_network_button": "Айыктыруу тармагын",
   "hard_reset_button": "Заводдук абалга кайтаруу",
   "node_inclusion": "Түзмөк кошуу",

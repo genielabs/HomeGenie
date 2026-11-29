@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Admitida por el nodo",
+    "cc_controlled": "Controlada por el nodo",
   "heal_network_button": "Red de sanación",
   "hard_reset_button": "Restablecimiento de fábrica",
   "node_inclusion": "Agregar dispositivo",

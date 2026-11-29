@@ -1,4 +1,6 @@
 {
+    "cc_supported": "උපාංගය සහාය දක්වයි",
+    "cc_controlled": "උපාංගය පාලනය කරයි",
   "heal_network_button": "සුවපත් ජාලය",
   "hard_reset_button": "කර්මාන්තශාලා යළි පිහිටුවීම",
   "node_inclusion": "උපාංගය එක් කරන්න",

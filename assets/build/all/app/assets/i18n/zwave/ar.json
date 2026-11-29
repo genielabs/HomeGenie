@@ -1,4 +1,6 @@
 {
+    "cc_supported": "مدعومة من الجهاز",
+    "cc_controlled": "يتحكم بها الجهاز",
   "heal_network_button": "شبكة الشفاء",
   "hard_reset_button": "إعادة ضبط المصنع",
   "node_inclusion": "إضافة جهاز",

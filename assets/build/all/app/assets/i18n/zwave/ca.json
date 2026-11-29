@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Admesa pel dispositiu",
+    "cc_controlled": "Controlada pel dispositiu",
   "heal_network_button": "Xarxa de curació",
   "hard_reset_button": "Restabliment de fàbrica",
   "node_inclusion": "Afegeix un dispositiu",

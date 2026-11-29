@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Nexum remove",
+  "remove_binding_hint": "Nuntii per hunc nexum ad destinatum iam non mittentur.",
+  "bindings": "Tabula nexuum",
+  "coordinator": "Coordinator",
+  "device": "Instrumentum",
+  "status_unavailable": "Status non praesto est",
   "node_inclusion": "Adde instrumentum",
   "node_exclusion": "Instrumentum remove",
   "operation_timed_out": "Operatio tempore exacto exspiravit.",
@@ -8,5 +14,8 @@
   "status_updates": "Renuntiationes status",
   "brightness": "Claritas",
   "linked_coordinator": "Cum coordinatore coniunctum",
-  "device_reporting": "Relationes instrumenti"
+  "device_reporting": "Relationes instrumenti",
+  "unsupported": "Non sustinetur",
+  "acknowledged": "Receptio confirmata",
+  "unverified": "Non comprobatum"
 }

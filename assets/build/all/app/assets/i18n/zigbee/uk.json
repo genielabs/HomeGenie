@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Видалити прив’язку",
+  "remove_binding_hint": "Повідомлення більше не надсилатимуться отримувачу через цю прив’язку.",
+  "bindings": "Таблиця прив’язок",
+  "coordinator": "Координатор",
+  "device": "Пристрій",
+  "status_unavailable": "Стан недоступний",
   "node_inclusion": "Додати пристрій",
   "node_exclusion": "Видалити пристрій",
   "operation_timed_out": "Час очікування операції вичерпано.",
@@ -8,5 +14,8 @@
   "status_updates": "Оновлення стану",
   "brightness": "Яскравість",
   "linked_coordinator": "Зв’язано з координатором",
-  "device_reporting": "Звіти пристрою"
+  "device_reporting": "Звіти пристрою",
+  "unsupported": "Не підтримується",
+  "acknowledged": "Отримання підтверджено",
+  "unverified": "Не перевірено"
 }

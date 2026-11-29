@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Poista sidos",
+  "remove_binding_hint": "Viestejä ei enää lähetetä kohteeseen tämän sidoksen kautta.",
+  "bindings": "Sidostaulukko",
+  "coordinator": "Koordinaattori",
+  "device": "Laite",
+  "status_unavailable": "Tilatietoa ei saatavilla",
   "node_inclusion": "Lisää laite",
   "node_exclusion": "Poista laite",
   "operation_timed_out": "Toiminto aikakatkaistiin.",
@@ -8,5 +14,8 @@
   "status_updates": "Tilapäivitykset",
   "brightness": "Kirkkaus",
   "linked_coordinator": "Yhdistetty koordinaattoriin",
-  "device_reporting": "Laitteen raportointi"
+  "device_reporting": "Laitteen raportointi",
+  "unsupported": "Ei tuettu",
+  "acknowledged": "Vastaanotto kuitattu",
+  "unverified": "Tarkistamatta"
 }

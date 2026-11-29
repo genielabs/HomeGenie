@@ -1,4 +1,10 @@
 {
+  "remove_binding": "બાઇન્ડિંગ દૂર કરો",
+  "remove_binding_hint": "આ બાઇન્ડિંગ દ્વારા ગંતવ્ય પર હવે સંદેશા મોકલવામાં આવશે નહીં.",
+  "bindings": "બાઇન્ડિંગ કોષ્ટક",
+  "coordinator": "સંયોજક",
+  "device": "ઉપકરણ",
+  "status_unavailable": "સ્થિતિ ઉપલબ્ધ નથી",
   "node_inclusion": "ઉપકરણ ઉમેરો",
   "node_exclusion": "ઉપકરણ દૂર કરો",
   "operation_timed_out": "કામગીરીનો સમય સમાપ્ત થયો.",
@@ -8,5 +14,8 @@
   "status_updates": "સ્થિતિના અપડેટ",
   "brightness": "તેજ",
   "linked_coordinator": "સંકલનકાર સાથે જોડાયેલ",
-  "device_reporting": "ઉપકરણના અહેવાલ"
+  "device_reporting": "ઉપકરણના અહેવાલ",
+  "unsupported": "સમર્થિત નથી",
+  "acknowledged": "પ્રાપ્તિની પુષ્ટિ થઈ",
+  "unverified": "ચકાસેલ નથી"
 }

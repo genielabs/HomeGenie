@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Поддржана од уредот",
+    "cc_controlled": "Контролирана од уредот",
   "heal_network_button": "Мрежа за лекување",
   "hard_reset_button": "Ресетирање на фабрички поставки",
   "node_inclusion": "Додај уред",

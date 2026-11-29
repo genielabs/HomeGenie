@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Дастгоҳ дастгирӣ мекунад",
+    "cc_controlled": "Дастгоҳ идора мекунад",
   "heal_network_button": "Шабакаи шифобахш",
   "hard_reset_button": "Баркароркунии завод",
   "node_inclusion": "Илова кардани дастгоҳ",

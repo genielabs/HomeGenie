@@ -1,4 +1,10 @@
 {
+  "remove_binding": "إزالة الارتباط",
+  "remove_binding_hint": "لن تُرسل الرسائل إلى الوجهة عبر هذا الارتباط بعد الآن.",
+  "bindings": "جدول الارتباطات",
+  "coordinator": "المنسّق",
+  "device": "الجهاز",
+  "status_unavailable": "الحالة غير متاحة",
   "node_inclusion": "إضافة جهاز",
   "node_exclusion": "إزالة الجهاز",
   "operation_timed_out": "انتهت العملية.",
@@ -8,5 +14,8 @@
   "status_updates": "تحديثات الحالة",
   "brightness": "السطوع",
   "linked_coordinator": "مرتبط بالمنسّق",
-  "device_reporting": "إرسال تقارير الجهاز"
+  "device_reporting": "إرسال تقارير الجهاز",
+  "unsupported": "غير مدعوم",
+  "acknowledged": "تم الإقرار بالاستلام",
+  "unverified": "لم يتم التحقق"
 }

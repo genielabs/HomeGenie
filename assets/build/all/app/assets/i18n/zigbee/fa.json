@@ -1,4 +1,10 @@
 {
+  "remove_binding": "حذف پیوند",
+  "remove_binding_hint": "دیگر از طریق این پیوند پیامی به مقصد فرستاده نمی‌شود.",
+  "bindings": "جدول پیوندها",
+  "coordinator": "هماهنگ‌کننده",
+  "device": "دستگاه",
+  "status_unavailable": "وضعیت در دسترس نیست",
   "node_inclusion": "دستگاه را اضافه کنید",
   "node_exclusion": "دستگاه را حذف کنید",
   "operation_timed_out": "زمان عملیات به پایان رسید.",
@@ -8,5 +14,8 @@
   "status_updates": "به‌روزرسانی‌های وضعیت",
   "brightness": "روشنایی",
   "linked_coordinator": "متصل به هماهنگ‌کننده",
-  "device_reporting": "گزارش‌دهی دستگاه"
+  "device_reporting": "گزارش‌دهی دستگاه",
+  "unsupported": "پشتیبانی نمی‌شود",
+  "acknowledged": "دریافت تأیید شد",
+  "unverified": "بررسی نشده"
 }

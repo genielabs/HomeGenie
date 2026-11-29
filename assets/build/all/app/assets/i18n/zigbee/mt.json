@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Neħħi r-rabta",
+  "remove_binding_hint": "Il-messaġġi ma jibqgħux jintbagħtu lejn id-destinazzjoni permezz ta’ din ir-rabta.",
+  "bindings": "Tabella tar-rabtiet",
+  "coordinator": "Koordinatur",
+  "device": "Apparat",
+  "status_unavailable": "L-istat mhux disponibbli",
   "node_inclusion": "Żid apparat",
   "node_exclusion": "Neħħi l-apparat",
   "operation_timed_out": "L-operazzjoni skadiet.",
@@ -8,5 +14,8 @@
   "status_updates": "Aġġornamenti tal-istat",
   "brightness": "Luminożità",
   "linked_coordinator": "Marbut mal-koordinatur",
-  "device_reporting": "Rapporti tal-apparat"
+  "device_reporting": "Rapporti tal-apparat",
+  "unsupported": "Mhux appoġġjat",
+  "acknowledged": "Wasla kkonfermata",
+  "unverified": "Mhux ivverifikat"
 }

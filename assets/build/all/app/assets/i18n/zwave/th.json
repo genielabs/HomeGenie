@@ -1,4 +1,6 @@
 {
+    "cc_supported": "อุปกรณ์รองรับ",
+    "cc_controlled": "อุปกรณ์ควบคุม",
   "heal_network_button": "เครือข่ายการรักษา",
   "hard_reset_button": "รีเซ็ตเป็นค่าโรงงาน",
   "node_inclusion": "เพิ่มอุปกรณ์",

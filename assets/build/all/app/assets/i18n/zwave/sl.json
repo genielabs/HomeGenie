@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Naprava podpira",
+    "cc_controlled": "Naprava upravlja",
   "heal_network_button": "Zdravilna mreža",
   "hard_reset_button": "Ponastavitev na tovarniške nastavitve",
   "node_inclusion": "Dodaj napravo",

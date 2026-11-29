@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Υποστηρίζεται",
+    "cc_controlled": "Ελέγχεται από τη συσκευή",
   "heal_network_button": "Δίκτυο θεραπείας",
   "hard_reset_button": "Επαναφορά εργοστασιακών ρυθμίσεων",
   "node_inclusion": "Προσθήκη συσκευής",

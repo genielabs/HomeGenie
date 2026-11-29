@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Obsługiwana przez węzeł",
+    "cc_controlled": "Sterowana przez węzeł",
   "heal_network_button": "Sieć uzdrawiająca",
   "hard_reset_button": "Przywracanie ustawień fabrycznych",
   "node_inclusion": "Dodaj urządzenie",

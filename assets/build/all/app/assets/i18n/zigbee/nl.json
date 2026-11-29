@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Binding verwijderen",
+  "remove_binding_hint": "Via deze binding worden geen berichten meer naar de bestemming gestuurd.",
+  "bindings": "Bindingstabel",
+  "coordinator": "Coördinator",
+  "device": "Apparaat",
+  "status_unavailable": "Status niet beschikbaar",
   "node_inclusion": "Apparaat toevoegen",
   "node_exclusion": "Apparaat verwijderen",
   "operation_timed_out": "De bewerking is verlopen.",
@@ -8,5 +14,8 @@
   "status_updates": "Statusupdates",
   "brightness": "Helderheid",
   "linked_coordinator": "Gekoppeld aan de coördinator",
-  "device_reporting": "Apparaatrapportage"
+  "device_reporting": "Apparaatrapportage",
+  "unsupported": "Niet ondersteund",
+  "acknowledged": "Ontvangst bevestigd",
+  "unverified": "Niet geverifieerd"
 }

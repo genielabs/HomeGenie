@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Rimuovi binding",
+  "remove_binding_hint": "I messaggi non verranno più inviati alla destinazione tramite questo binding.",
+  "bindings": "Tabella dei binding",
+  "coordinator": "Coordinatore",
+  "device": "Dispositivo",
+  "status_unavailable": "Stato non disponibile",
   "node_inclusion":
     "Aggiungi dispositivo",
   "node_exclusion":
@@ -14,5 +20,8 @@
   "status_updates": "Aggiornamenti di stato",
   "brightness": "Luminosità",
   "linked_coordinator": "Collegato al coordinatore",
-  "device_reporting": "Reporting del dispositivo"
+  "device_reporting": "Reporting del dispositivo",
+  "unsupported": "Non supportato",
+  "acknowledged": "Ricezione confermata dal dispositivo",
+  "unverified": "Da verificare"
 }

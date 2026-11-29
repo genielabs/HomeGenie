@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Ondoa muunganisho",
+  "remove_binding_hint": "Ujumbe hautatumwa tena kwenye lengwa kupitia muunganisho huu.",
+  "bindings": "Jedwali la miunganisho",
+  "coordinator": "Mratibu",
+  "device": "Kifaa",
+  "status_unavailable": "Hali haipatikani",
   "node_inclusion": "Ongeza kifaa",
   "node_exclusion": "Ondoa kifaa",
   "operation_timed_out": "Muda wa operesheni umekwisha.",
@@ -8,5 +14,8 @@
   "status_updates": "Masasisho ya hali",
   "brightness": "Mwangaza",
   "linked_coordinator": "Imeunganishwa na kiratibu",
-  "device_reporting": "Ripoti za kifaa"
+  "device_reporting": "Ripoti za kifaa",
+  "unsupported": "Haitumiki",
+  "acknowledged": "Kifaa kimethibitisha kupokea",
+  "unverified": "Haijathibitishwa"
 }

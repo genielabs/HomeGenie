@@ -1,4 +1,10 @@
 {
+  "remove_binding": "ਬਾਈਂਡਿੰਗ ਹਟਾਓ",
+  "remove_binding_hint": "ਇਸ ਬਾਈਂਡਿੰਗ ਰਾਹੀਂ ਹੁਣ ਮੰਜ਼ਿਲ ਵੱਲ ਸੁਨੇਹੇ ਨਹੀਂ ਭੇਜੇ ਜਾਣਗੇ।",
+  "bindings": "ਬਾਈਂਡਿੰਗ ਸਾਰਣੀ",
+  "coordinator": "ਕੋਆਰਡੀਨੇਟਰ",
+  "device": "ਡਿਵਾਈਸ",
+  "status_unavailable": "ਸਥਿਤੀ ਉਪਲਬਧ ਨਹੀਂ ਹੈ",
   "node_inclusion": "ਡਿਵਾਈਸ ਜੋੜੋ",
   "node_exclusion": "ਡਿਵਾਈਸ ਹਟਾਓ",
   "operation_timed_out": "ਓਪਰੇਸ਼ਨ ਦਾ ਸਮਾਂ ਸਮਾਪਤ ਹੋ ਗਿਆ।",
@@ -8,5 +14,8 @@
   "status_updates": "ਸਥਿਤੀ ਅੱਪਡੇਟ",
   "brightness": "ਚਮਕ",
   "linked_coordinator": "ਕੋਆਰਡੀਨੇਟਰ ਨਾਲ ਜੁੜਿਆ",
-  "device_reporting": "ਡਿਵਾਈਸ ਦੀ ਰਿਪੋਰਟਿੰਗ"
+  "device_reporting": "ਡਿਵਾਈਸ ਦੀ ਰਿਪੋਰਟਿੰਗ",
+  "unsupported": "ਸਮਰਥਿਤ ਨਹੀਂ",
+  "acknowledged": "ਪ੍ਰਾਪਤੀ ਦੀ ਪੁਸ਼ਟੀ ਹੋਈ",
+  "unverified": "ਤਸਦੀਕ ਨਹੀਂ ਹੋਈ"
 }

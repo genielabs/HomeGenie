@@ -1,4 +1,10 @@
 {
+  "remove_binding": "კავშირის წაშლა",
+  "remove_binding_hint": "ამ კავშირით შეტყობინებები დანიშნულების ადგილზე აღარ გაიგზავნება.",
+  "bindings": "კავშირების ცხრილი",
+  "coordinator": "კოორდინატორი",
+  "device": "მოწყობილობა",
+  "status_unavailable": "მდგომარეობა მიუწვდომელია",
   "node_inclusion": "მოწყობილობის დამატება",
   "node_exclusion": "მოწყობილობის წაშლა",
   "operation_timed_out": "ოპერაციის დრო ამოიწურა.",
@@ -8,5 +14,8 @@
   "status_updates": "მდგომარეობის განახლებები",
   "brightness": "სიკაშკაშე",
   "linked_coordinator": "დაკავშირებულია კოორდინატორთან",
-  "device_reporting": "მოწყობილობის ანგარიშები"
+  "device_reporting": "მოწყობილობის ანგარიშები",
+  "unsupported": "მხარდაჭერილი არ არის",
+  "acknowledged": "მიღება დადასტურებულია",
+  "unverified": "შეუმოწმებელი"
 }

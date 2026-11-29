@@ -1,4 +1,10 @@
 {
+  "remove_binding": "ಬೈಂಡಿಂಗ್ ತೆಗೆದುಹಾಕಿ",
+  "remove_binding_hint": "ಈ ಬೈಂಡಿಂಗ್ ಮೂಲಕ ಇನ್ನು ಮುಂದೆ ಗಮ್ಯಸ್ಥಾನಕ್ಕೆ ಸಂದೇಶಗಳನ್ನು ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+  "bindings": "ಬೈಂಡಿಂಗ್ ಕೋಷ್ಟಕ",
+  "coordinator": "ಸಂಯೋಜಕ",
+  "device": "ಸಾಧನ",
+  "status_unavailable": "ಸ್ಥಿತಿ ಲಭ್ಯವಿಲ್ಲ",
   "node_inclusion": "ಸಾಧನವನ್ನು ಸೇರಿಸಿ",
   "node_exclusion": "ಸಾಧನ ತೆಗೆದುಹಾಕಿ",
   "operation_timed_out": "ಕಾರ್ಯಾಚರಣೆಯ ಸಮಯ ಮೀರಿದೆ.",
@@ -8,5 +14,8 @@
   "status_updates": "ಸ್ಥಿತಿಯ ನವೀಕರಣಗಳು",
   "brightness": "ಹೊಳಪು",
   "linked_coordinator": "ಸಂಯೋಜಕಕ್ಕೆ ಸಂಪರ್ಕಿಸಲಾಗಿದೆ",
-  "device_reporting": "ಸಾಧನದ ವರದಿಗಳು"
+  "device_reporting": "ಸಾಧನದ ವರದಿಗಳು",
+  "unsupported": "ಬೆಂಬಲವಿಲ್ಲ",
+  "acknowledged": "ಸ್ವೀಕೃತಿ ದೃಢಪಟ್ಟಿದೆ",
+  "unverified": "ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ"
 }

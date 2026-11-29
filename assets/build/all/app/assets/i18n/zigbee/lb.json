@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Bindung ewechhuelen",
+  "remove_binding_hint": "Iwwer dës Bindung gi keng Noriichte méi un d’Zil geschéckt.",
+  "bindings": "Tabell vun de Bindungen",
+  "coordinator": "Koordinator",
+  "device": "Apparat",
+  "status_unavailable": "Status net disponibel",
   "node_inclusion": "Apparat derbäisetzen",
   "node_exclusion": "Apparat ewechhuelen",
   "operation_timed_out": "D'Operatioun ass ofgelaf.",
@@ -8,5 +14,8 @@
   "status_updates": "Statusaktualiséierungen",
   "brightness": "Hellegkeet",
   "linked_coordinator": "Mam Koordinator verbonnen",
-  "device_reporting": "Rapporte vum Apparat"
+  "device_reporting": "Rapporte vum Apparat",
+  "unsupported": "Net ënnerstëtzt",
+  "acknowledged": "Empfang bestätegt",
+  "unverified": "Net iwwerpréift"
 }

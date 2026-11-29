@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Düğüm destekliyor",
+    "cc_controlled": "Düğüm denetliyor",
   "heal_network_button": "İyileştirme ağı",
   "hard_reset_button": "Fabrika ayarlarına sıfırlama",
   "node_inclusion": "Cihaz ekle",

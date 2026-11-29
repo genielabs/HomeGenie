@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Підтримується вузлом",
+    "cc_controlled": "Керується вузлом",
   "heal_network_button": "Мережа зцілення",
   "hard_reset_button": "Скидання до заводських налаштувань",
   "node_inclusion": "Додати пристрій",

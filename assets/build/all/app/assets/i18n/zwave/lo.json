@@ -1,4 +1,6 @@
 {
+    "cc_supported": "ອຸປະກອນຮອງຮັບ",
+    "cc_controlled": "ອຸປະກອນຄວບຄຸມ",
   "heal_network_button": "ເຄືອຂ່າຍປິ່ນປົວ",
   "hard_reset_button": "ຣີເຊັດເປັນຄ່າໂຮງງານ",
   "node_inclusion": "ເພີ່ມອຸປະກອນ",

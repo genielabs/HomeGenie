@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Kötés eltávolítása",
+  "remove_binding_hint": "Ezen a kötésen keresztül többé nem jutnak el üzenetek a célhoz.",
+  "bindings": "Kötési táblázat",
+  "coordinator": "Koordinátor",
+  "device": "Eszköz",
+  "status_unavailable": "Az állapot nem érhető el",
   "node_inclusion": "Eszköz hozzáadása",
   "node_exclusion": "Eszköz eltávolítása",
   "operation_timed_out": "A művelet időtúllépést okozott.",
@@ -8,5 +14,8 @@
   "status_updates": "Állapotfrissítések",
   "brightness": "Fényerő",
   "linked_coordinator": "A koordinátorhoz társítva",
-  "device_reporting": "Eszközjelentések"
+  "device_reporting": "Eszközjelentések",
+  "unsupported": "Nem támogatott",
+  "acknowledged": "A fogadás visszaigazolva",
+  "unverified": "Nincs ellenőrizve"
 }

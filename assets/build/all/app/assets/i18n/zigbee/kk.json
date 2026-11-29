@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Байланысты жою",
+  "remove_binding_hint": "Бұл байланыс арқылы хабарлар енді межелі жерге жіберілмейді.",
+  "bindings": "Байланыстар кестесі",
+  "coordinator": "Үйлестіруші",
+  "device": "Құрылғы",
+  "status_unavailable": "Күйі туралы ақпарат қолжетімсіз",
   "node_inclusion": "Құрылғыны қосыңыз",
   "node_exclusion": "Құрылғыны алып тастаңыз",
   "operation_timed_out": "Операция уақыты аяқталды.",
@@ -8,5 +14,8 @@
   "status_updates": "Күй жаңартулары",
   "brightness": "Жарықтық",
   "linked_coordinator": "Үйлестірушіге байланыстырылған",
-  "device_reporting": "Құрылғы есептері"
+  "device_reporting": "Құрылғы есептері",
+  "unsupported": "Қолдау көрсетілмейді",
+  "acknowledged": "Қабылдау расталды",
+  "unverified": "Тексерілмеген"
 }

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "נתמכת על ידי ההתקן",
+    "cc_controlled": "נשלטת על ידי ההתקן",
   "heal_network_button": "רשת ריפוי",
   "hard_reset_button": "איפוס להגדרות היצרן",
   "node_inclusion": "הוסף מכשיר",

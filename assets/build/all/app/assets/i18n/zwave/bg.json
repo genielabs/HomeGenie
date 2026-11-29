@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Поддържа се",
+    "cc_controlled": "Управлява се от устройството",
   "heal_network_button": "Лечебна мрежа",
   "hard_reset_button": "Фабрично нулиране",
   "node_inclusion": "Добавяне на устройство",

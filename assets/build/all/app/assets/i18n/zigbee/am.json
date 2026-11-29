@@ -1,4 +1,10 @@
 {
+  "remove_binding": "ትስስሩን አስወግድ",
+  "remove_binding_hint": "መልዕክቶች በዚህ ትስስር ወደ መድረሻው አይላኩም።",
+  "bindings": "የትስስሮች ሰንጠረዥ",
+  "coordinator": "አስተባባሪ",
+  "device": "መሣሪያ",
+  "status_unavailable": "ሁኔታው አይገኝም",
   "node_inclusion": "መሣሪያ ያክሉ",
   "node_exclusion": "መሣሪያን ያስወግዱ",
   "operation_timed_out": "ክዋኔው አልቋል።",
@@ -8,5 +14,8 @@
   "status_updates": "የሁኔታ ማዘመኛዎች",
   "brightness": "ብሩህነት",
   "linked_coordinator": "ከአስተባባሪው ጋር ተገናኝቷል",
-  "device_reporting": "የመሣሪያው ሪፖርት"
+  "device_reporting": "የመሣሪያው ሪፖርት",
+  "unsupported": "የማይደገፍ",
+  "acknowledged": "ተቀብሏል",
+  "unverified": "አልተረጋገጠም"
 }

@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Eliminar vinculación",
+  "remove_binding_hint": "Dejarán de enviarse mensajes al destino a través de esta vinculación.",
+  "bindings": "Tabla de vinculaciones",
+  "coordinator": "Coordinador",
+  "device": "Dispositivo",
+  "status_unavailable": "Estado no disponible",
   "node_inclusion": "Agregar dispositivo",
   "node_exclusion": "Quitar dispositivo",
   "operation_timed_out": "Se agotó el tiempo de operación.",
@@ -8,5 +14,8 @@
   "status_updates": "Actualizaciones de estado",
   "brightness": "Brillo",
   "linked_coordinator": "Vinculado al coordinador",
-  "device_reporting": "Informes del dispositivo"
+  "device_reporting": "Informes del dispositivo",
+  "unsupported": "No compatible",
+  "acknowledged": "Recepción confirmada",
+  "unverified": "Sin verificar"
 }

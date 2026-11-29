@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Eemalda seos",
+  "remove_binding_hint": "Selle seose kaudu ei saadeta enam sihtkohta sõnumeid.",
+  "bindings": "Seoste tabel",
+  "coordinator": "Koordinaator",
+  "device": "Seade",
+  "status_unavailable": "Olek pole saadaval",
   "node_inclusion": "Lisa seade",
   "node_exclusion": "Eemalda seade",
   "operation_timed_out": "Toiming aegus.",
@@ -8,5 +14,8 @@
   "status_updates": "Olekuvärskendused",
   "brightness": "Heledus",
   "linked_coordinator": "Koordinaatoriga seotud",
-  "device_reporting": "Seadme aruandlus"
+  "device_reporting": "Seadme aruandlus",
+  "unsupported": "Pole toetatud",
+  "acknowledged": "Vastuvõtt kinnitatud",
+  "unverified": "Kontrollimata"
 }

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Az eszköz támogatja",
+    "cc_controlled": "Az eszköz vezérli",
   "heal_network_button": "Gyógyító hálózat",
   "hard_reset_button": "Gyári visszaállítás",
   "node_inclusion": "Eszköz hozzáadása",

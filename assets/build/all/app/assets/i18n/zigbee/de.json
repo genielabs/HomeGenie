@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Bindung entfernen",
+  "remove_binding_hint": "Über diese Bindung werden keine Nachrichten mehr an das Ziel gesendet.",
+  "bindings": "Bindungstabelle",
+  "coordinator": "Koordinator",
+  "device": "Gerät",
+  "status_unavailable": "Status nicht verfügbar",
   "node_inclusion": "Gerät hinzufügen",
   "node_exclusion": "Gerät entfernen",
   "operation_timed_out": "Beim Vorgang ist eine Zeitüberschreitung aufgetreten.",
@@ -8,5 +14,8 @@
   "status_updates": "Statusmeldungen",
   "brightness": "Helligkeit",
   "linked_coordinator": "Mit dem Koordinator verbunden",
-  "device_reporting": "Gerätemeldungen"
+  "device_reporting": "Gerätemeldungen",
+  "unsupported": "Nicht unterstützt",
+  "acknowledged": "Empfang bestätigt",
+  "unverified": "Nicht verifiziert"
 }

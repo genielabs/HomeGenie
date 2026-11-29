@@ -1,4 +1,10 @@
 {
+  "remove_binding": "הסרת הקישור",
+  "remove_binding_hint": "הודעות לא יישלחו עוד ליעד דרך קישור זה.",
+  "bindings": "טבלת הקישורים",
+  "coordinator": "מתאם הרשת",
+  "device": "התקן",
+  "status_unavailable": "המצב אינו זמין",
   "node_inclusion": "הוסף מכשיר",
   "node_exclusion": "הסר את המכשיר",
   "operation_timed_out": "זמן הפעולה הסתיים.",
@@ -8,5 +14,8 @@
   "status_updates": "עדכוני מצב",
   "brightness": "בהירות",
   "linked_coordinator": "מקושר לרכז",
-  "device_reporting": "דיווח מהמכשיר"
+  "device_reporting": "דיווח מהמכשיר",
+  "unsupported": "לא נתמך",
+  "acknowledged": "התקבל אישור מהמכשיר",
+  "unverified": "לא אומת"
 }

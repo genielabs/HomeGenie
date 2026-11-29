@@ -1,4 +1,10 @@
 {
+  "remove_binding": "ବାଇଣ୍ଡିଂ ହଟାନ୍ତୁ",
+  "remove_binding_hint": "ଏହି ବାଇଣ୍ଡିଂ ମାଧ୍ୟମରେ ଗନ୍ତବ୍ୟସ୍ଥଳକୁ ଆଉ ବାର୍ତ୍ତା ପଠାଯିବ ନାହିଁ।",
+  "bindings": "ବାଇଣ୍ଡିଂ ସାରଣୀ",
+  "coordinator": "ସମନ୍ୱୟକ",
+  "device": "ଉପକରଣ",
+  "status_unavailable": "ସ୍ଥିତି ଉପଲବ୍ଧ ନାହିଁ",
   "node_inclusion": "ଡିଭାଇସ୍ ଯୋଡ଼ନ୍ତୁ",
   "node_exclusion": "ଡିଭାଇସ୍‌କୁ କାଢ଼ିଦିଅନ୍ତୁ",
   "operation_timed_out": "କାର୍ଯ୍ୟର ସମୟ ସମାପ୍ତ ହୋଇଛି।",
@@ -8,5 +14,8 @@
   "status_updates": "ସ୍ଥିତି ଅଦ୍ୟତନ",
   "brightness": "ଉଜ୍ଜ୍ୱଳତା",
   "linked_coordinator": "ସମନ୍ୱୟକ ସହିତ ସଂଯୁକ୍ତ",
-  "device_reporting": "ଉପକରଣର ରିପୋର୍ଟ"
+  "device_reporting": "ଉପକରଣର ରିପୋର୍ଟ",
+  "unsupported": "ସମର୍ଥିତ ନୁହେଁ",
+  "acknowledged": "ପ୍ରାପ୍ତି ସ୍ୱୀକାର ହୋଇଛି",
+  "unverified": "ଯାଞ୍ଚ ହୋଇନାହିଁ"
 }

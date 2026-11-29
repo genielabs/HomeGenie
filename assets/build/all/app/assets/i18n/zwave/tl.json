@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Sinusuportahan ng device",
+    "cc_controlled": "Kinokontrol ng device",
   "heal_network_button": "Pagalingin ang network",
   "hard_reset_button": "Factory reset",
   "node_inclusion": "Magdagdag ng device",

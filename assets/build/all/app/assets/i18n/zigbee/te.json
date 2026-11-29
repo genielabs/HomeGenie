@@ -1,4 +1,10 @@
 {
+  "remove_binding": "బైండింగ్‌ను తీసివేయండి",
+  "remove_binding_hint": "ఈ బైండింగ్ ద్వారా ఇకపై గమ్యస్థానానికి సందేశాలు పంపబడవు.",
+  "bindings": "బైండింగ్ పట్టిక",
+  "coordinator": "సమన్వయకర్త",
+  "device": "పరికరం",
+  "status_unavailable": "స్థితి అందుబాటులో లేదు",
   "node_inclusion": "పరికరాన్ని జోడించండి",
   "node_exclusion": "పరికరాన్ని తీసివేయండి",
   "operation_timed_out": "ఆపరేషన్ సమయం ముగిసింది.",
@@ -8,5 +14,8 @@
   "status_updates": "స్థితి నవీకరణలు",
   "brightness": "ప్రకాశం",
   "linked_coordinator": "సమన్వయకర్తకు అనుసంధానమైంది",
-  "device_reporting": "పరికర నివేదికలు"
+  "device_reporting": "పరికర నివేదికలు",
+  "unsupported": "మద్దతు లేదు",
+  "acknowledged": "అందినట్లు నిర్ధారించబడింది",
+  "unverified": "ధృవీకరించలేదు"
 }

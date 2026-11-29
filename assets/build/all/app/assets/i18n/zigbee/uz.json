@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Bog‘lanishni olib tashlash",
+  "remove_binding_hint": "Bu bog‘lanish orqali manzilga boshqa xabar yuborilmaydi.",
+  "bindings": "Bog‘lanishlar jadvali",
+  "coordinator": "Koordinator",
+  "device": "Qurilma",
+  "status_unavailable": "Holat haqida maʼlumot mavjud emas",
   "node_inclusion": "Qurilma qo'shing",
   "node_exclusion": "Qurilmani olib tashlang",
   "operation_timed_out": "Operatsiya vaqti tugadi.",
@@ -8,5 +14,8 @@
   "status_updates": "Holat yangilanishlari",
   "brightness": "Yorqinlik",
   "linked_coordinator": "Koordinatorga bog‘langan",
-  "device_reporting": "Qurilma hisobotlari"
+  "device_reporting": "Qurilma hisobotlari",
+  "unsupported": "Qo‘llab-quvvatlanmaydi",
+  "acknowledged": "Qabul qilingani tasdiqlandi",
+  "unverified": "Tekshirilmagan"
 }

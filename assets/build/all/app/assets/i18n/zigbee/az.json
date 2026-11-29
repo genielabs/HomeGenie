@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Bağlantını sil",
+  "remove_binding_hint": "Mesajlar artıq bu bağlantı vasitəsilə təyinat nöqtəsinə göndərilməyəcək.",
+  "bindings": "Bağlantılar cədvəli",
+  "coordinator": "Koordinator",
+  "device": "Cihaz",
+  "status_unavailable": "Vəziyyət haqqında məlumat yoxdur",
   "node_inclusion": "Cihaz əlavə edin",
   "node_exclusion": "Cihazı çıxarın",
   "operation_timed_out": "Əməliyyat vaxtı bitdi.",
@@ -8,5 +14,8 @@
   "status_updates": "Vəziyyət yeniləmələri",
   "brightness": "Parlaqlıq",
   "linked_coordinator": "Koordinatora qoşulub",
-  "device_reporting": "Cihazın hesabat göndərməsi"
+  "device_reporting": "Cihazın hesabat göndərməsi",
+  "unsupported": "Dəstəklənmir",
+  "acknowledged": "Qəbul edilib",
+  "unverified": "Yoxlanılmayıb"
 }

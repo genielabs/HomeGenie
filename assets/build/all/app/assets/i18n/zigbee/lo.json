@@ -1,4 +1,10 @@
 {
+  "remove_binding": "ລຶບການເຊື່ອມຕໍ່",
+  "remove_binding_hint": "ຈະບໍ່ສົ່ງຂໍ້ຄວາມໄປຫາປາຍທາງຜ່ານການເຊື່ອມຕໍ່ນີ້ອີກ.",
+  "bindings": "ຕາຕະລາງການເຊື່ອມຕໍ່",
+  "coordinator": "ຕົວປະສານງານ",
+  "device": "ອຸປະກອນ",
+  "status_unavailable": "ບໍ່ມີຂໍ້ມູນສະຖານະ",
   "node_inclusion": "ເພີ່ມອຸປະກອນ",
   "node_exclusion": "ເອົາອຸປະກອນອອກ",
   "operation_timed_out": "ການດໍາເນີນງານຫມົດເວລາ.",
@@ -8,5 +14,8 @@
   "status_updates": "ການອັບເດດສະຖານະ",
   "brightness": "ຄວາມສະຫວ່າງ",
   "linked_coordinator": "ເຊື່ອມຕໍ່ກັບຕົວປະສານງານແລ້ວ",
-  "device_reporting": "ການລາຍງານຂອງອຸປະກອນ"
+  "device_reporting": "ການລາຍງານຂອງອຸປະກອນ",
+  "unsupported": "ບໍ່ຮອງຮັບ",
+  "acknowledged": "ຢືນຢັນການຮັບແລ້ວ",
+  "unverified": "ຍັງບໍ່ໄດ້ກວດສອບ"
 }

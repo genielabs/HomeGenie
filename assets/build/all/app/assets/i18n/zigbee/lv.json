@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Noņemt sasaisti",
+  "remove_binding_hint": "Ziņojumi vairs netiks sūtīti adresātam, izmantojot šo sasaisti.",
+  "bindings": "Sasaišu tabula",
+  "coordinator": "Koordinators",
+  "device": "Ierīce",
+  "status_unavailable": "Statuss nav pieejams",
   "node_inclusion": "Pievienot ierīci",
   "node_exclusion": "Noņemt ierīci",
   "operation_timed_out": "Darbība ir beigusies.",
@@ -8,5 +14,8 @@
   "status_updates": "Stāvokļa atjauninājumi",
   "brightness": "Spilgtums",
   "linked_coordinator": "Saistīts ar koordinatoru",
-  "device_reporting": "Ierīces ziņojumi"
+  "device_reporting": "Ierīces ziņojumi",
+  "unsupported": "Netiek atbalstīts",
+  "acknowledged": "Saņemšana apstiprināta",
+  "unverified": "Nav pārbaudīts"
 }

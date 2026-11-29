@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Støttet av enheten",
+    "cc_controlled": "Styrt av enheten",
   "heal_network_button": "Heal-nettverket",
   "hard_reset_button": "Fabrikkinnstilling",
   "node_inclusion": "Legg til enhet",

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "ഉപകരണം പിന്തുണയ്ക്കുന്നു",
+    "cc_controlled": "ഉപകരണം നിയന്ത്രിക്കുന്നു",
   "heal_network_button": "ഹീൽ നെറ്റ്‌വർക്ക്",
   "hard_reset_button": "ഫാക്ടറി റീസെറ്റ്",
   "node_inclusion": "ഉപകരണം ചേർക്കുക",

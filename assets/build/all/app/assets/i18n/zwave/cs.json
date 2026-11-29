@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Podporována zařízením",
+    "cc_controlled": "Ovládána zařízením",
   "heal_network_button": "Léčebná síť",
   "hard_reset_button": "Obnovení továrního nastavení",
   "node_inclusion": "Přidat zařízení",

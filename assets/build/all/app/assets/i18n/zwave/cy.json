@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Yn cael ei chynnal",
+    "cc_controlled": "Dan reolaeth y ddyfais",
   "heal_network_button": "Rhwydwaith iacháu",
   "hard_reset_button": "Ailosod ffatri",
   "node_inclusion": "Ychwanegu dyfais",

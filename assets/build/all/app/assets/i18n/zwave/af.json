@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Ondersteun",
+    "cc_controlled": "Beheer",
   "heal_network_button": "Genees netwerk",
   "hard_reset_button": "Fabrieksherstel",
   "node_inclusion": "Voeg toestel by",

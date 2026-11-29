@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Chotsani kulumikizana",
+  "remove_binding_hint": "Mauthenga sadzatumizidwanso kwa wolandira kudzera pa kulumikizana kumeneku.",
+  "bindings": "Tebulo la malumikizidwe",
+  "coordinator": "Wogwirizanitsa",
+  "device": "Chipangizo",
+  "status_unavailable": "Palibe uthenga wokhudza momwe zilili",
   "node_inclusion": "Onjezani chipangizo",
   "node_exclusion": "Chotsani chipangizo",
   "operation_timed_out": "Ntchito yatha.",
@@ -8,5 +14,8 @@
   "status_updates": "Zosintha za mmene chipangizo chilili",
   "brightness": "Kuwala",
   "linked_coordinator": "Cholumikizidwa ndi wogwirizanitsa",
-  "device_reporting": "Malipoti a chipangizo"
+  "device_reporting": "Malipoti a chipangizo",
+  "unsupported": "Sichithandizidwa",
+  "acknowledged": "Chipangizo chatsimikiza kulandira",
+  "unverified": "Sizinatsimikizidwe"
 }

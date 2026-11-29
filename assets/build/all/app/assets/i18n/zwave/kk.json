@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Құрылғы қолдайды",
+    "cc_controlled": "Құрылғы басқарады",
   "heal_network_button": "Емдеу желісі",
   "hard_reset_button": "Зауыттық параметрлерді қалпына келтіру",
   "node_inclusion": "Құрылғыны қосыңыз",

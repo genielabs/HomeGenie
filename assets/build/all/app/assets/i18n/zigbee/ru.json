@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Удалить привязку",
+  "remove_binding_hint": "Сообщения больше не будут отправляться получателю через эту привязку.",
+  "bindings": "Таблица привязок",
+  "coordinator": "Координатор",
+  "device": "Устройство",
+  "status_unavailable": "Состояние недоступно",
   "node_inclusion": "Добавить устройство",
   "node_exclusion": "Удалить устройство",
   "operation_timed_out": "Время ожидания операции истекло.",
@@ -8,5 +14,8 @@
   "status_updates": "Обновления состояния",
   "brightness": "Яркость",
   "linked_coordinator": "Связано с координатором",
-  "device_reporting": "Отчёты устройства"
+  "device_reporting": "Отчёты устройства",
+  "unsupported": "Не поддерживается",
+  "acknowledged": "Получение подтверждено",
+  "unverified": "Не проверено"
 }

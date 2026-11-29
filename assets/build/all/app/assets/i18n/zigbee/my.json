@@ -1,4 +1,10 @@
 {
+  "remove_binding": "ချိတ်ဆက်မှုကို ဖယ်ရှားပါ",
+  "remove_binding_hint": "ဤချိတ်ဆက်မှုမှတစ်ဆင့် သတ်မှတ်ရာသို့ မက်ဆေ့ချ်များ ပို့တော့မည်မဟုတ်ပါ။",
+  "bindings": "ချိတ်ဆက်မှုဇယား",
+  "coordinator": "ညှိနှိုင်းကိရိယာ",
+  "device": "စက်ပစ္စည်း",
+  "status_unavailable": "အခြေအနေကို မသိရှိနိုင်ပါ",
   "node_inclusion": "စက်ထည့်ပါ။",
   "node_exclusion": "စက်ပစ္စည်းကို ဖယ်ရှားပါ။",
   "operation_timed_out": "လည်ပတ်မှု အချိန်ကုန်သွားသည်။",
@@ -8,5 +14,8 @@
   "status_updates": "အခြေအနေ အပ်ဒိတ်များ",
   "brightness": "တောက်ပမှု",
   "linked_coordinator": "ညှိနှိုင်းကိရိယာနှင့် ချိတ်ဆက်ထားသည်",
-  "device_reporting": "စက်၏ အစီရင်ခံမှု"
+  "device_reporting": "စက်၏ အစီရင်ခံမှု",
+  "unsupported": "မပံ့ပိုးပါ",
+  "acknowledged": "လက်ခံရရှိကြောင်း အတည်ပြုပြီး",
+  "unverified": "မစစ်ဆေးရသေးပါ"
 }

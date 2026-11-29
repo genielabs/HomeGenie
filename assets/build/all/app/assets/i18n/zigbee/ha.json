@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Cire haɗin",
+  "remove_binding_hint": "Ba za a sake aika saƙonni zuwa wurin da aka nufa ta wannan haɗin ba.",
+  "bindings": "Teburin haɗe-haɗe",
+  "coordinator": "Mai daidaitawa",
+  "device": "Na’ura",
+  "status_unavailable": "Ba a sami bayanin hali ba",
   "node_inclusion": "Ƙara na'ura",
   "node_exclusion": "Cire na'urar",
   "operation_timed_out": "Lokacin aiki ya ƙare.",
@@ -8,5 +14,8 @@
   "status_updates": "Sabunta matsayi",
   "brightness": "Haske",
   "linked_coordinator": "An haɗa da mai daidaitawa",
-  "device_reporting": "Rahotannin na’ura"
+  "device_reporting": "Rahotannin na’ura",
+  "unsupported": "Babu tallafi",
+  "acknowledged": "An tabbatar da karɓa",
+  "unverified": "Ba a tantance ba"
 }

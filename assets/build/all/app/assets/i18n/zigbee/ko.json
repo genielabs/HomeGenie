@@ -1,4 +1,10 @@
 {
+  "remove_binding": "바인딩 삭제",
+  "remove_binding_hint": "이 바인딩을 통한 대상 메시지 전송이 중단됩니다.",
+  "bindings": "바인딩 테이블",
+  "coordinator": "코디네이터",
+  "device": "기기",
+  "status_unavailable": "상태를 확인할 수 없음",
   "node_inclusion": "장치 추가",
   "node_exclusion": "장치 제거",
   "operation_timed_out": "작업 시간이 초과되었습니다.",
@@ -8,5 +14,8 @@
   "status_updates": "상태 업데이트",
   "brightness": "밝기",
   "linked_coordinator": "코디네이터에 연결됨",
-  "device_reporting": "장치 보고"
+  "device_reporting": "장치 보고",
+  "unsupported": "지원되지 않음",
+  "acknowledged": "기기에서 수신 확인",
+  "unverified": "미검증"
 }

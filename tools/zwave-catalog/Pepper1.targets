@@ -1,0 +1,84 @@
+<Project>
+  <PropertyGroup>
+    <Pepper1Archive>$(MSBuildThisFileDirectory)../../docs/data/zwave/pepper1_device_archive.zip</Pepper1Archive>
+  </PropertyGroup>
+
+  <UsingTask TaskName="BuildPepper1Database" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Archive ParameterType="System.String" Required="true" />
+      <Database ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Xml" />
+      <Using Namespace="System.Xml.Linq" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        // Pepper1Db queries unqualified elements but uses attributes such as xml:lang.
+        XElement Normalize(XElement source)
+        {
+            return new XElement(source.Name.LocalName,
+                source.Attributes().Where(a => !a.IsNamespaceDeclaration),
+                source.HasElements ? (object)source.Elements().Select(Normalize) : source.Value);
+        }
+
+        var temporary = Database + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            int records = 0;
+            using (var file = File.OpenRead(Archive))
+            using (var zip = new ZipArchive(file, ZipArchiveMode.Read))
+            using (var writer = XmlWriter.Create(temporary, new XmlWriterSettings { NewLineChars = "\n" }))
+            {
+                writer.WriteStartElement("Devices");
+                foreach (var entry in zip.Entries)
+                {
+                    if (entry.FullName != entry.Name || !entry.Name.EndsWith(".xml", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    XElement device;
+                    try
+                    {
+                        using (var stream = entry.Open()) device = XElement.Load(stream);
+                    }
+                    catch (XmlException) when (entry.Name == "880-024d-4761-0001-03-03-63-01-50.xml")
+                    {
+                        // The original archive contains an invalid XML character in this record.
+                        Log.LogMessage("Skipping malformed Pepper1 device {0}", entry.Name);
+                        continue;
+                    }
+                    if (device.Name.LocalName != "ZWaveDevice")
+                        throw new InvalidDataException("Unexpected Pepper1 device in " + entry.Name);
+                    Normalize(device).WriteTo(writer);
+                    records++;
+                }
+                if (records == 0) throw new InvalidDataException("Empty Pepper1 device archive");
+                writer.WriteEndElement();
+            }
+            try { File.Move(temporary, Database); }
+            catch (IOException) when (File.Exists(Database)) { File.Replace(temporary, Database, null); }
+            Log.LogMessage(MessageImportance.High, "Generated Pepper1 database with {0} device records.", records);
+        }
+        finally
+        {
+            File.Delete(temporary);
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="GeneratePepper1Catalog" Inputs="$(Pepper1Archive);$(MSBuildThisFileFullPath)"
+          Outputs="$(IntermediateOutputPath)zwave/p1db.xml">
+    <MakeDir Directories="$(IntermediateOutputPath)zwave" />
+    <BuildPepper1Database Archive="$(Pepper1Archive)" Database="$(IntermediateOutputPath)zwave/p1db.xml" />
+  </Target>
+
+  <Target Name="IncludePepper1Catalog" BeforeTargets="AssignTargetPaths" DependsOnTargets="GeneratePepper1Catalog">
+    <ItemGroup>
+      <None Include="$(IntermediateOutputPath)zwave/p1db.xml" Link="data/mig/zwave/p1db.xml"
+            CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+      <FileWrites Include="$(IntermediateOutputPath)zwave/p1db.xml" />
+    </ItemGroup>
+  </Target>
+</Project>

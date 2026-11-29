@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Xóa liên kết",
+  "remove_binding_hint": "Tin nhắn sẽ không còn được gửi đến đích qua liên kết này.",
+  "bindings": "Bảng liên kết",
+  "coordinator": "Bộ điều phối",
+  "device": "Thiết bị",
+  "status_unavailable": "Không có thông tin trạng thái",
   "node_inclusion": "Thêm thiết bị",
   "node_exclusion": "Xóa thiết bị",
   "operation_timed_out": "Đã hết thời gian thao tác.",
@@ -8,5 +14,8 @@
   "status_updates": "Cập nhật trạng thái",
   "brightness": "Độ sáng",
   "linked_coordinator": "Đã liên kết với bộ điều phối",
-  "device_reporting": "Báo cáo của thiết bị"
+  "device_reporting": "Báo cáo của thiết bị",
+  "unsupported": "Không hỗ trợ",
+  "acknowledged": "Thiết bị đã xác nhận nhận lệnh",
+  "unverified": "Chưa xác minh"
 }

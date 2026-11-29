@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Disokong oleh peranti",
+    "cc_controlled": "Dikawal oleh peranti",
   "heal_network_button": "Pulihkan rangkaian",
   "hard_reset_button": "Tetapan semula kilang",
   "node_inclusion": "Tambah peranti",

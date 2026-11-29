@@ -1,4 +1,6 @@
 {
+    "cc_supported": "A nodo sustinetur",
+    "cc_controlled": "A nodo regitur",
   "heal_network_button": "Sana rete",
   "hard_reset_button": "Restitutio ad fabricam",
   "node_inclusion": "Adde instrumentum",

@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Սարքն աջակցում է",
+    "cc_controlled": "Սարքը կառավարում է",
   "heal_network_button": "Բուժել ցանցը",
   "hard_reset_button": "Գործարանային վերականգնում",
   "node_inclusion": "Ավելացնել սարք",

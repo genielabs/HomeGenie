@@ -1,4 +1,6 @@
 {
+    "cc_supported": "የሚደገፍ",
+    "cc_controlled": "በመሣሪያው የሚቆጣጠር",
   "heal_network_button": "አውታረ መረብን ፈውሱ",
   "hard_reset_button": "የፋብሪካ ዳግም ማስጀመር",
   "node_inclusion": "መሣሪያ ያክሉ",

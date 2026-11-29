@@ -1,4 +1,6 @@
 {
+    "cc_supported": "Palaikoma įrenginio",
+    "cc_controlled": "Valdoma įrenginio",
   "heal_network_button": "Gydymo tinklas",
   "hard_reset_button": "Gamyklinių parametrų atkūrimas",
   "node_inclusion": "Pridėti įrenginį",

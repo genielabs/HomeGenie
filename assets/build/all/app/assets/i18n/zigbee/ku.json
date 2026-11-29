@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Girêdanê rake",
+  "remove_binding_hint": "Êdî peyam bi vê girêdanê ji bo armancê nayên şandin.",
+  "bindings": "Tabloya girêdanan",
+  "coordinator": "Hevrêzker",
+  "device": "Amûr",
+  "status_unavailable": "Agahiya rewşê berdest nîne",
   "node_inclusion": "Amûrê lê zêde bike",
   "node_exclusion": "Amûrê jê bibe",
   "operation_timed_out": "Demê operasyonê qediya.",
@@ -8,5 +14,8 @@
   "status_updates": "Nûvekirinên rewşê",
   "brightness": "Ronahî",
   "linked_coordinator": "Bi koordînatorê ve girêdayî ye",
-  "device_reporting": "Raporên amûrê"
+  "device_reporting": "Raporên amûrê",
+  "unsupported": "Nayê piştgirîkirin",
+  "acknowledged": "Wergirtin hate pejirandin",
+  "unverified": "Nehatiye verastkirin"
 }

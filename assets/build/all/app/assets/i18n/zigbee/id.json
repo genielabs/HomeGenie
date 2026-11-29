@@ -1,4 +1,10 @@
 {
+  "remove_binding": "Hapus pengikatan",
+  "remove_binding_hint": "Pesan tidak akan lagi dikirim ke tujuan melalui pengikatan ini.",
+  "bindings": "Tabel pengikatan",
+  "coordinator": "Koordinator",
+  "device": "Perangkat",
+  "status_unavailable": "Status tidak tersedia",
   "node_inclusion": "Tambahkan perangkat",
   "node_exclusion": "Hapus perangkat",
   "operation_timed_out": "Waktu operasi habis.",
@@ -8,5 +14,8 @@
   "status_updates": "Pembaruan status",
   "brightness": "Kecerahan",
   "linked_coordinator": "Terhubung ke koordinator",
-  "device_reporting": "Pelaporan perangkat"
+  "device_reporting": "Pelaporan perangkat",
+  "unsupported": "Tidak didukung",
+  "acknowledged": "Penerimaan dikonfirmasi",
+  "unverified": "Belum diverifikasi"
 }
