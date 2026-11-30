@@ -4,8 +4,8 @@
     {"id": "home", "order": 0},
     {"id": "information", "order": 1},
     {"id": "productivity", "order": 2},
-    {"id": "games", "order": 3},
-    {"id": "seasonal", "order": 4}
+    {"id": "seasonal", "order": 3},
+    {"id": "games", "order": 4}
   ],
   "widgets": [
     {
@@ -137,7 +137,7 @@
     },
     {
       "id": "weather-station",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Weather Station",
       "description": {
         "en": "A weather console for a bound weather module.",
@@ -145,7 +145,7 @@
       },
       "category": "information",
       "dashboard": false,
-      "base": "weather-station/1.0.2/",
+      "base": "weather-station/1.0.3/",
       "path": "station",
       "preview": "preview.png",
       "files": [
