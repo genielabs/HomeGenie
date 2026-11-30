@@ -1,5 +1,12 @@
 {
   "schemaVersion": 1,
+  "categories": [
+    {"id": "home", "order": 0},
+    {"id": "information", "order": 1},
+    {"id": "productivity", "order": 2},
+    {"id": "games", "order": 3},
+    {"id": "seasonal", "order": 4}
+  ],
   "widgets": [
     {
       "id": "focus-timer",
@@ -9,7 +16,7 @@
         "en": "Focus sessions, short and long breaks, with an optional focus light.",
         "it": "Sessioni di concentrazione e pause brevi o lunghe, con luce opzionale."
       },
-      "category": "tools",
+      "category": "productivity",
       "dashboard": false,
       "base": "focus-timer/1.1.0/",
       "path": "timer",
@@ -136,7 +143,7 @@
         "en": "A weather console for a bound weather module.",
         "it": "Una console meteo per il modulo associato."
       },
-      "category": "tools",
+      "category": "information",
       "dashboard": false,
       "base": "weather-station/1.0.2/",
       "path": "station",
@@ -238,7 +245,7 @@
         "en": "A switch for a bound light or outlet, with a local demo.",
         "it": "Un interruttore per una luce o presa associata, con demo locale."
       },
-      "category": "tools",
+      "category": "home",
       "dashboard": false,
       "base": "toggle-widget/1.0.1/",
       "path": "toggle",
@@ -257,7 +264,7 @@
       "description": {
         "en": "Tap a 3D lever to control a light, or drag to look around. Includes an interactive preview."
       },
-      "category": "tools",
+      "category": "home",
       "dashboard": false,
       "base": "toggle-switch-3d/1.0.0/",
       "path": "toggle",
