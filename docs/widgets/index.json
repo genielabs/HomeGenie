@@ -251,6 +251,25 @@
       ]
     },
     {
+      "id": "toggle-switch-3d",
+      "version": "1.0.0",
+      "name": "3D Toggle Switch",
+      "description": {
+        "en": "Tap a 3D lever to control a light, or drag to look around. Includes an interactive preview."
+      },
+      "category": "tools",
+      "dashboard": false,
+      "base": "toggle-switch-3d/1.0.0/",
+      "path": "toggle",
+      "preview": "preview.png",
+      "files": [
+        "toggle.html",
+        "toggle.js",
+        "toggle.css",
+        "toggle.module.js"
+      ]
+    },
+    {
       "id": "afterglow-circuit",
       "version": "1.0.0",
       "name": "Afterglow Circuit | Neon Pinball",

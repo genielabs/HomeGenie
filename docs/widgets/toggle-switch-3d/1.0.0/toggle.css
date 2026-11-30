@@ -1,0 +1,208 @@
+.switch3d-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 38%, #262e3d 0%, #151a24 68%, #0d1017 100%);
+  color: #edf2f7;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  transition: background 0.35s ease;
+}
+
+.switch3d-root.is-on {
+  background: radial-gradient(circle at 50% 36%, #3b3324 0%, #1b1d26 65%, #0e1118 100%);
+}
+
+.switch3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+  cursor: grab;
+}
+
+.switch3d-canvas:active {
+  cursor: grabbing;
+}
+
+.switch3d-canvas.over-lever {
+  cursor: pointer;
+}
+
+.switch3d-canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(255, 200, 87, 0.75);
+  border-radius: 16px;
+}
+
+.switch3d-header {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.switch3d-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.switch3d-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(241, 245, 249, 0.94);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.switch3d-badge {
+  pointer-events: auto;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.65);
+  color: rgba(226, 232, 240, 0.88);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.switch3d-badge.is-clickable {
+  cursor: pointer;
+}
+
+.switch3d-badge.is-clickable:hover {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(255, 200, 87, 0.45);
+}
+
+.switch3d-badge.is-offline {
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+.switch3d-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(15, 20, 30, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(203, 213, 225, 0.9);
+  backdrop-filter: blur(6px);
+  flex-shrink: 0;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.switch3d-root.is-on .switch3d-status {
+  border-color: rgba(255, 200, 87, 0.48);
+  background: rgba(56, 42, 16, 0.68);
+  color: #fde68a;
+}
+
+.switch3d-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.switch3d-root.is-on .switch3d-dot {
+  background: #ffc857;
+  box-shadow: 0 0 8px rgba(255, 200, 87, 0.9);
+}
+
+.switch3d-footer {
+  position: absolute;
+  left: 12px;
+  right: 10px;
+  bottom: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.switch3d-hint {
+  font-size: 11px;
+  color: rgba(203, 213, 225, 0.58);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.switch3d-reset {
+  pointer-events: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 20, 30, 0.62);
+  color: rgba(226, 232, 240, 0.82);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.switch3d-reset:hover {
+  background: rgba(30, 41, 59, 0.85);
+  color: #ffffff;
+}
+
+.switch3d-reset:active {
+  transform: scale(0.92);
+}
+
+.switch3d-error {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 42px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(127, 29, 29, 0.9);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  color: #fee2e2;
+  font-size: 11.5px;
+  line-height: 1.3;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+@media (max-height: 185px) {
+  .switch3d-hint {
+    display: none;
+  }
+}
