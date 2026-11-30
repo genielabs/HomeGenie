@@ -368,6 +368,30 @@
       "Simula soltanto"
     },
 
+    "17": {
+      "Title": "Sensori di sicurezza RF X10",
+      "Description": "Scegli il tipo per ciascuno dei cinque sensori. Acquisisci i segnali di riposo e di allarme per mostrare il modulo. Se disponibile, acquisisci anche la manomissione. Cancella uno dei due segnali obbligatori per rimuovere il modulo.",
+      "ConfigureOptions.Sensor1.Type": "Sensore 1 · 1. Tipo",
+      "ConfigureOptions.Sensor1.Normal": "Sensore 1 · 2. Normale",
+      "ConfigureOptions.Sensor1.Alarmed": "Sensore 1 · 3. In Allarme",
+      "ConfigureOptions.Sensor1.Tampered": "Sensore 1 · 4. Manomissione (Opzionale)",
+      "ConfigureOptions.Sensor2.Type": "Sensore 2 · 1. Tipo",
+      "ConfigureOptions.Sensor2.Normal": "Sensore 2 · 2. Normale",
+      "ConfigureOptions.Sensor2.Alarmed": "Sensore 2 · 3. In Allarme",
+      "ConfigureOptions.Sensor2.Tampered": "Sensore 2 · 4. Manomissione (Opzionale)",
+      "ConfigureOptions.Sensor3.Type": "Sensore 3 · 1. Tipo",
+      "ConfigureOptions.Sensor3.Normal": "Sensore 3 · 2. Normale",
+      "ConfigureOptions.Sensor3.Alarmed": "Sensore 3 · 3. In Allarme",
+      "ConfigureOptions.Sensor3.Tampered": "Sensore 3 · 4. Manomissione (Opzionale)",
+      "ConfigureOptions.Sensor4.Type": "Sensore 4 · 1. Tipo",
+      "ConfigureOptions.Sensor4.Normal": "Sensore 4 · 2. Normale",
+      "ConfigureOptions.Sensor4.Alarmed": "Sensore 4 · 3. In Allarme",
+      "ConfigureOptions.Sensor4.Tampered": "Sensore 4 · 4. Manomissione (Opzionale)",
+      "ConfigureOptions.Sensor5.Type": "Sensore 5 · 1. Tipo",
+      "ConfigureOptions.Sensor5.Normal": "Sensore 5 · 2. Normale",
+      "ConfigureOptions.Sensor5.Alarmed": "Sensore 5 · 3. In Allarme",
+      "ConfigureOptions.Sensor5.Tampered": "Sensore 5 · 4. Manomissione (Opzionale)"
+    },
     "26": {
       "Title":
         "Luci colorate",

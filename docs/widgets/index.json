@@ -249,6 +249,25 @@
         "toggle.css",
         "toggle.module.js"
       ]
+    },
+    {
+      "id": "afterglow-circuit",
+      "version": "1.0.0",
+      "name": "Afterglow Circuit | Neon Pinball",
+      "description": {
+        "en": "A neon-lit 3D pinball table with flippers, a plunger and tilt. Play three balls with touch or keyboard."
+      },
+      "category": "games",
+      "dashboard": true,
+      "base": "afterglow-circuit/1.0.0/",
+      "path": "afterglow-circuit",
+      "preview": "preview.png",
+      "files": [
+        "afterglow-circuit.html",
+        "afterglow-circuit.js",
+        "afterglow-circuit.css",
+        "afterglow-circuit.module.js"
+      ]
     }
   ]
 }
