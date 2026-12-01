@@ -1,0 +1,16 @@
+<div #root class="switch3d-root">
+  <canvas #canvas class="switch3d-canvas" tabindex="0" role="switch" aria-checked="false" aria-label="3D Rocker Switch"></canvas>
+
+  <div class="switch3d-header">
+    <div class="switch3d-meta">
+      <span #title class="switch3d-title">Light</span>
+      <button #modeBadge type="button" class="switch3d-badge" hidden>Preview</button>
+    </div>
+    <div #statusPill class="switch3d-status">
+      <span class="switch3d-dot"></span>
+      <span #statusText>OFF</span>
+    </div>
+  </div>
+
+  <div #errorBox class="switch3d-error" role="alert" hidden></div>
+</div>

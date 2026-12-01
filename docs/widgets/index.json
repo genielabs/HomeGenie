@@ -137,7 +137,7 @@
     },
     {
       "id": "weather-station",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "name": "Weather Station",
       "description": {
         "en": "A weather console for a bound weather module.",
@@ -145,7 +145,7 @@
       },
       "category": "information",
       "dashboard": false,
-      "base": "weather-station/1.0.3/",
+      "base": "weather-station/1.0.4/",
       "path": "station",
       "preview": "preview.png",
       "files": [
@@ -239,7 +239,7 @@
     },
     {
       "id": "toggle-widget",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Toggle Switch",
       "description": {
         "en": "A switch for a bound light or outlet, with a local demo.",
@@ -247,7 +247,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "toggle-widget/1.0.1/",
+      "base": "toggle-widget/1.0.2/",
       "path": "toggle",
       "preview": "preview.png",
       "files": [
@@ -259,14 +259,14 @@
     },
     {
       "id": "toggle-switch-3d",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "3D Toggle Switch",
       "description": {
-        "en": "Tap a 3D lever to control a light, or drag to look around. Includes an interactive preview."
+        "en": "A 3D lever to control a light. Press and hold before dragging to rotate. Includes an interactive preview."
       },
       "category": "home",
       "dashboard": false,
-      "base": "toggle-switch-3d/1.0.1/",
+      "base": "toggle-switch-3d/1.0.2/",
       "path": "toggle",
       "preview": "preview.png",
       "files": [
@@ -278,15 +278,15 @@
     },
     {
       "id": "rocker-switch-3d",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "3D Rocker Switch",
       "description": {
-        "en": "A 3D wall rocker for a light or switch. Tap to toggle and drag to rotate the view.",
-        "it": "Un interruttore a bilanciere 3D per una luce o una presa. Tocca per azionarlo e trascina per ruotare la vista."
+        "en": "A 3D wall rocker for a light or switch. Tap to toggle, or press and hold before dragging to rotate.",
+        "it": "Un interruttore a bilanciere 3D per una luce o una presa. Tocca per azionarlo, oppure tieni premuto prima di trascinare per ruotare."
       },
       "category": "home",
       "dashboard": false,
-      "base": "rocker-switch-3d/1.0.1/",
+      "base": "rocker-switch-3d/1.0.2/",
       "path": "rocker",
       "preview": "preview.png",
       "files": [
