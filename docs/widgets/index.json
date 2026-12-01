@@ -335,6 +335,27 @@
         "afterglow-circuit.css",
         "afterglow-circuit.module.js"
       ]
+    },
+    {
+      "id": "pole-racing-2",
+      "version": "1.0.0",
+      "name": "Pole Racing 2",
+      "description": {
+        "en": "Race a full lap at sunset on the Capo Vela coastal circuit. Seven rivals, with touch, keyboard or tilt steering.",
+        "it": "Corri un giro al tramonto sul circuito costiero di Capo Vela. Sette avversari e comandi touch, da tastiera o con giroscopio."
+      },
+      "category": "games",
+      "dashboard": true,
+      "base": "pole-racing-2/1.0.0/",
+      "path": "pole-racing-2",
+      "preview": "preview.png",
+      "files": [
+        "pole-racing-2.html",
+        "pole-racing-2.js",
+        "pole-racing-2.css",
+        "pole-racing-2.i18n.json",
+        "pole-racing-2.module.js"
+      ]
     }
   ]
 }
