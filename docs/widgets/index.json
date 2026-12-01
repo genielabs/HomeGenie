@@ -277,6 +277,26 @@
       ]
     },
     {
+      "id": "rocker-switch-3d",
+      "version": "1.0.0",
+      "name": "3D Rocker Switch",
+      "description": {
+        "en": "A 3D wall rocker for a light or switch. Tap to toggle and drag to rotate the view.",
+        "it": "Un interruttore a bilanciere 3D per una luce o una presa. Tocca per azionarlo e trascina per ruotare la vista."
+      },
+      "category": "home",
+      "dashboard": false,
+      "base": "rocker-switch-3d/1.0.0/",
+      "path": "rocker",
+      "preview": "preview.png",
+      "files": [
+        "rocker.html",
+        "rocker.js",
+        "rocker.css",
+        "rocker.module.js"
+      ]
+    },
+    {
       "id": "afterglow-circuit",
       "version": "1.0.0",
       "name": "Afterglow Circuit | Neon Pinball",
