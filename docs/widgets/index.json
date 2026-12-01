@@ -51,7 +51,7 @@
     },
     {
       "id": "natale",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Natale",
       "description": {
         "en": "A Christmas countdown with two controllable holiday lights.",
@@ -59,7 +59,7 @@
       },
       "category": "seasonal",
       "dashboard": true,
-      "base": "natale/1.0.0/",
+      "base": "natale/1.0.1/",
       "path": "dashboard",
       "preview": "preview.jpg",
       "files": [
