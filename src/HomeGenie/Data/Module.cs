@@ -26,6 +26,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
 using HomeGenie.Service;
+using HomeGenie.Service.Constants;
 using MIG.Interfaces.HomeAutomation.Commons;
 
 namespace HomeGenie.Data
@@ -59,7 +60,11 @@ namespace HomeGenie.Data
             get => deviceType;
             set
             {
-                if (value != deviceType) FollowsZigBeeDeviceType = false;
+                if (value != deviceType)
+                {
+                    FollowsZigBeeDeviceType = false;
+                    FollowsZWaveDeviceType = false;
+                }
                 deviceType = value;
             }
         }
@@ -70,13 +75,25 @@ namespace HomeGenie.Data
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
         public bool FollowsZigBeeDeviceType { get; set; }
 
+        [System.ComponentModel.DefaultValue(false)]
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+        public bool FollowsZWaveDeviceType { get; set; }
+
+        internal bool CanApplyInterfaceDeviceType =>
+            DeviceType == ModuleTypes.Generic ||
+            (Domain == "HomeAutomation.ZigBee" && FollowsZigBeeDeviceType) ||
+            (Domain == Domains.HomeAutomation_ZWave && FollowsZWaveDeviceType);
+
         internal void ApplyInterfaceDeviceType(ModuleTypes reported)
         {
-            bool zigbee = Domain == "HomeAutomation.ZigBee";
-            if (DeviceType != ModuleTypes.Generic && !(zigbee && FollowsZigBeeDeviceType)) return;
-            if (reported == ModuleTypes.Generic) return;
+            if (!CanApplyInterfaceDeviceType || reported == ModuleTypes.Generic) return;
+            bool zwave = Domain == Domains.HomeAutomation_ZWave;
+            // Until the Color Switch interview completes, MIG reports the generic switch type.
+            if (zwave && DeviceType == ModuleTypes.Color &&
+                (reported == ModuleTypes.Dimmer || reported == ModuleTypes.Switch)) return;
             DeviceType = reported;
-            FollowsZigBeeDeviceType = zigbee;
+            FollowsZigBeeDeviceType = Domain == "HomeAutomation.ZigBee";
+            FollowsZWaveDeviceType = zwave;
         }
 
         /// <summary>
@@ -119,6 +136,7 @@ namespace HomeGenie.Data
                 Address = Address,
                 DeviceType = DeviceType,
                 FollowsZigBeeDeviceType = FollowsZigBeeDeviceType,
+                FollowsZWaveDeviceType = FollowsZWaveDeviceType,
                 Name = Name,
                 Description = Description,
                 Properties = new TsList<ModuleParameter>(Properties),
