@@ -297,6 +297,27 @@
       ]
     },
     {
+      "id": "color-light-3d",
+      "version": "1.0.0",
+      "name": "3D Color Light",
+      "description": {
+        "en": "Control a color light with an interactive 3D bulb, a brightness slider, and six color presets. Press and hold before dragging to rotate.",
+        "it": "Controlla una luce RGB con una lampadina 3D interattiva, un cursore per la luminosità e sei colori predefiniti. Tieni premuto prima di trascinare per ruotare."
+      },
+      "category": "home",
+      "dashboard": false,
+      "base": "color-light-3d/1.0.0/",
+      "path": "light",
+      "preview": "preview.png",
+      "files": [
+        "light.html",
+        "light.js",
+        "light.css",
+        "light.i18n.json",
+        "light.module.js"
+      ]
+    },
+    {
       "id": "afterglow-circuit",
       "version": "1.0.0",
       "name": "Afterglow Circuit | Neon Pinball",
