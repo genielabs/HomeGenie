@@ -1,0 +1,38 @@
+{
+  "en": {
+    "light": "Color light",
+    "unassigned": "Select a color light in Configure.",
+    "unavailable": "Light unavailable",
+    "on": "On",
+    "off": "Off",
+    "bulb": "Interactive 3D bulb",
+    "power": "Toggle power",
+    "brightness": "Brightness",
+    "warm_white": "Warm white",
+    "cool_white": "Cool white",
+    "amber": "Amber",
+    "coral": "Coral",
+    "aqua": "Aqua",
+    "violet": "Violet",
+    "command_failed": "Could not control the light.",
+    "render_failed": "Could not start the 3D view."
+  },
+  "it": {
+    "light": "Luce colore",
+    "unassigned": "Seleziona una luce colore in Configura.",
+    "unavailable": "Luce non disponibile",
+    "on": "Accesa",
+    "off": "Spenta",
+    "bulb": "Lampadina 3D interattiva",
+    "power": "Accendi o spegni",
+    "brightness": "Luminosità",
+    "warm_white": "Bianco caldo",
+    "cool_white": "Bianco freddo",
+    "amber": "Ambra",
+    "coral": "Corallo",
+    "aqua": "Acqua",
+    "violet": "Viola",
+    "command_failed": "Impossibile controllare la luce.",
+    "render_failed": "Impossibile avviare la vista 3D."
+  }
+}

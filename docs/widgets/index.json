@@ -298,7 +298,7 @@
     },
     {
       "id": "color-light-3d",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "3D Color Light",
       "description": {
         "en": "Control a color light with an interactive 3D bulb, a brightness slider, and six color presets. Press and hold before dragging to rotate.",
@@ -306,7 +306,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "color-light-3d/1.0.0/",
+      "base": "color-light-3d/1.0.1/",
       "path": "light",
       "preview": "preview.png",
       "files": [
