@@ -259,14 +259,14 @@
     },
     {
       "id": "toggle-switch-3d",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "3D Toggle Switch",
       "description": {
         "en": "Tap a 3D lever to control a light, or drag to look around. Includes an interactive preview."
       },
       "category": "home",
       "dashboard": false,
-      "base": "toggle-switch-3d/1.0.0/",
+      "base": "toggle-switch-3d/1.0.1/",
       "path": "toggle",
       "preview": "preview.png",
       "files": [
@@ -278,7 +278,7 @@
     },
     {
       "id": "rocker-switch-3d",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "3D Rocker Switch",
       "description": {
         "en": "A 3D wall rocker for a light or switch. Tap to toggle and drag to rotate the view.",
@@ -286,7 +286,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "rocker-switch-3d/1.0.0/",
+      "base": "rocker-switch-3d/1.0.1/",
       "path": "rocker",
       "preview": "preview.png",
       "files": [
