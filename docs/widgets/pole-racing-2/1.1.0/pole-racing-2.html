@@ -1,0 +1,79 @@
+<main class="racing" @set="void 0">
+  <header class="brand">
+    <div class="wordmark">POLE <strong>RACING</strong> <b>2</b></div>
+    <div class="header-buttons">
+      <button type="button" #quality_button class="quality" (click)="quality()"
+              data-label-aria="graphics_quality" aria-label="Graphics quality"><span #quality_text></span></button>
+      <button type="button" (click)="camera()" data-label-text="camera_alt">CAMERA</button>
+      <button type="button" (click)="audio()"><span #audio_text></span></button>
+      <button type="button" #pause_button hidden (click)="pause()" aria-label="Pause or resume"
+              data-label-aria="pause_or_resume"><span #pause_icon></span></button>
+    </div>
+  </header>
+  <section class="stage">
+    <div class="viewport" #viewport></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="top-hud">
+      <div class="hud-side">
+        <div class="metric"><label data-label-text="position">POSITION</label><div><b #position_text></b><small #position_total></small></div></div>
+        <div class="map">
+          <svg viewBox="0 0 200 130" aria-label="Circuit map" data-label-aria="circuit_map">
+            <polyline #map_track fill="none" stroke="#fdedd8" stroke-opacity=".65" stroke-width="6" stroke-linejoin="round"></polyline>
+            <circle #map_dot r="6" fill="#ff7047" stroke="#fff4e5" stroke-width="2"></circle>
+          </svg>
+          <span #track_name></span>
+        </div>
+      </div>
+      <div class="timing">
+        <label data-label-text="race_time">RACE TIME</label><b #time_text></b><span #best_text></span>
+      </div>
+      <div class="hud-side hud-side-right">
+        <div class="metric"><label data-label-text="lap">LAP</label><div><b #lap_text></b><small #lap_total></small></div></div>
+        <div class="speed">
+          <div><b #speed_text></b><span> km/h</span></div>
+          <div class="rev-track"><i #rev_bar></i></div>
+          <small><span data-label-text="gear">GEAR</span> <strong #gear_text></strong><span #surface_text></span></small>
+        </div>
+      </div>
+    </div>
+    <div class="announcement" #announcement role="status" aria-live="polite"></div>
+    <div class="controls" #controls>
+      <div class="steering">
+        <button type="button" data-input="left" aria-label="Steer to the left" data-label-aria="steer_to_the_left">‹</button>
+        <button type="button" data-input="right" aria-label="Steer to the right" data-label-aria="steer_to_the_right">›</button>
+      </div>
+      <div class="pedals">
+        <button type="button" class="brake" data-input="brake" data-label-text="brake_alt">BRAKE</button>
+        <button type="button" class="gas" data-input="gas" data-label-text="accelerate">ACCELERATE</button>
+      </div>
+    </div>
+    <div class="overlay" #overlay>
+      <div class="intro">
+        <h1 #panel_title></h1>
+        <div class="mode-picker" #mode_picker role="group" aria-label="Game mode" data-label-aria="game_mode">
+          <button type="button" #practice_mode (click)="practice()" aria-pressed="false" data-label-text="practice">Practice</button>
+          <button type="button" #campaign_mode (click)="campaign()" aria-pressed="true" data-label-text="championship">Race</button>
+        </div>
+        <p #panel_message></p>
+        <ol class="race-summary" #summary hidden aria-label="Championship results" data-label-aria="championship_standings" role="list"></ol>
+        <div class="intro-actions">
+          <label class="track-picker" #track_picker>
+            <span data-label-text="circuit">Circuit</span>
+            <select #track_select></select>
+          </label>
+          <button class="primary" type="button" #primary_button (click)="primary()"><span #primary_text></span><span aria-hidden="true">→</span></button>
+          <button class="secondary" type="button" #secondary_button hidden (click)="menu()"><span #secondary_text></span></button>
+          <button class="secondary" type="button" #restart_button hidden (click)="restart()"><span #restart_text></span></button>
+        </div>
+        <div class="instructions" #intro_instructions>
+          <span data-label-text="speed_up"><kbd>W</kbd> / <kbd>↑</kbd> Speed up</span>
+          <span data-label-text="brake"><kbd>S</kbd> / <kbd>↓</kbd> Brake</span>
+          <span data-label-text="steer"><kbd>A D</kbd> / <kbd>← →</kbd> Steer</span>
+          <span data-label-text="on_phone_tilt_to_steer">On phone: Tilt to steer</span>
+        </div>
+      </div>
+    </div>
+    <div class="loading" #loading role="status" data-label-text="preparing_the_3d_circuit">Preparing the 3D circuit…</div>
+    <p class="audio-status" #audio_status role="status" aria-live="polite"></p>
+  </section>
+</main>

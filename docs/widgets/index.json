@@ -338,15 +338,15 @@
     },
     {
       "id": "pole-racing-2",
-      "version": "1.0.5",
+      "version": "1.1.0",
       "name": "Pole Racing 2",
       "description": {
-        "en": "Race on four circuits, from the coast of Capo Vela to the Cava del Merlo quarry. Take on thirteen faster rivals through the quarry's tight bends and steep ramps.",
-        "it": "Corri su quattro circuiti, dalla costa di Capo Vela alla Cava del Merlo. Sfida tredici avversari più veloci tra le curve strette e le rampe della cava."
+        "en": "Practice any of the four circuits or enter a three-lap championship from Capo Vela to Cava del Merlo. Finish in the top five to unlock the next circuit and save your progress.",
+        "it": "Scegli una delle quattro piste in Prova o affronta la Gara da Capo Vela a Cava del Merlo, con tre giri per circuito. Arriva tra i primi cinque per avanzare e salvare i progressi."
       },
       "category": "games",
       "dashboard": true,
-      "base": "pole-racing-2/1.0.5/",
+      "base": "pole-racing-2/1.1.0/",
       "path": "pole-racing-2",
       "preview": "preview.png",
       "files": [
