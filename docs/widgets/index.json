@@ -338,7 +338,7 @@
     },
     {
       "id": "pole-racing-2",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Pole Racing 2",
       "description": {
         "en": "Race a full lap at sunset on the Capo Vela coastal circuit. Seven rivals, with touch, keyboard or tilt steering.",
@@ -346,7 +346,7 @@
       },
       "category": "games",
       "dashboard": true,
-      "base": "pole-racing-2/1.0.1/",
+      "base": "pole-racing-2/1.0.2/",
       "path": "pole-racing-2",
       "preview": "preview.png",
       "files": [
