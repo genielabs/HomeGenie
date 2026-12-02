@@ -338,15 +338,15 @@
     },
     {
       "id": "pole-racing-2",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "name": "Pole Racing 2",
       "description": {
-        "en": "Race at Capo Vela, Baia del Sale or Passo dell’Aquila. The mountain pass has blind crests, downhill hairpins and a twelve-car grid.",
-        "it": "Corri a Capo Vela, Baia del Sale o Passo dell’Aquila. Sul passo montano ti aspettano creste cieche, tornanti in discesa e dodici auto in griglia."
+        "en": "Race on four circuits, from the coast of Capo Vela to the Cava del Merlo quarry. Take on thirteen faster rivals through the quarry's tight bends and steep ramps.",
+        "it": "Corri su quattro circuiti, dalla costa di Capo Vela alla Cava del Merlo. Sfida tredici avversari più veloci tra le curve strette e le rampe della cava."
       },
       "category": "games",
       "dashboard": true,
-      "base": "pole-racing-2/1.0.4/",
+      "base": "pole-racing-2/1.0.5/",
       "path": "pole-racing-2",
       "preview": "preview.png",
       "files": [
