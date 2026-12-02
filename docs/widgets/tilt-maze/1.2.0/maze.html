@@ -1,0 +1,21 @@
+<section class="maze">
+  <header>
+    <h1>Tilt Maze</h1>
+    <span class="course" #status role="status"></span>
+  </header>
+  <canvas #board width="680" height="480" tabindex="0" aria-label="Maze board"></canvas>
+  <footer>
+    <div class="controls">
+      <button type="button" class="tilt" #tilt aria-pressed="false">Tilt</button>
+      <button type="button" class="center" #center hidden>Recenter</button>
+      <div class="direction-pad">
+        <button type="button" #left aria-label="Left">←</button>
+        <button type="button" #up aria-label="Up">↑</button>
+        <button type="button" #down aria-label="Down">↓</button>
+        <button type="button" #right aria-label="Right">→</button>
+      </div>
+      <button type="button" class="reset" #reset aria-label="Restart current course">↻</button>
+    </div>
+    <p #hint aria-live="polite"></p>
+  </footer>
+</section>

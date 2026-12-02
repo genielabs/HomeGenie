@@ -1,0 +1,71 @@
+:host {
+    display: inline-block;
+    max-width: 100%;
+    font-family: system-ui, sans-serif;
+}
+
+.toggle-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 200px;
+    max-width: 420px;
+    box-sizing: border-box;
+    padding: 20px;
+    border: 1px solid rgba(72, 105, 94, .72);
+    border-radius: 14px;
+    background: linear-gradient(130deg, rgba(24, 51, 47, .88), rgba(36, 71, 74, .88));
+    color: #edf7ef;
+}
+
+.toggle-container h2 {
+    overflow: hidden;
+    margin: 0;
+    font: 500 18px system-ui, sans-serif;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    border: 0;
+    border-radius: 15px;
+    background: #ccc;
+    cursor: pointer;
+    transition: background-color .3s ease;
+}
+
+.toggle-switch:disabled {
+    cursor: default;
+}
+
+.toggle-handle {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+    transition: transform .3s cubic-bezier(.68, -.55, .265, 1.55);
+}
+
+.toggle-switch.active { background: #69b789; }
+.toggle-switch.active .toggle-handle { transform: translateX(30px); }
+.toggle-switch[data-unknown="true"] { background: #667474; }
+.toggle-switch[data-unknown="true"] .toggle-handle { left: 50%; transform: translateX(-50%); }
+
+.status-label {
+    grid-column: 1 / -1;
+    color: #c1e6da;
+    font: 500 14px system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toggle-switch, .toggle-handle { transition: none; }
+}

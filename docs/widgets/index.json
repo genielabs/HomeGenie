@@ -30,15 +30,15 @@
     },
     {
       "id": "tilt-maze",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "name": "Tilt Maze",
       "description": {
-        "en": "Roll a brass marble through two sculpted mazes using tilt or touch.",
-        "it": "Guida una biglia di ottone in due labirinti a rilievo, con inclinazione o touch."
+        "en": "Roll a brass marble through two 3D mazes with momentum and rebounds. Steer by tilting or dragging.",
+        "it": "Guida una biglia di ottone in due labirinti 3D con inerzia e rimbalzi. Inclina il dispositivo o trascina per giocare."
       },
       "category": "games",
       "dashboard": true,
-      "base": "tilt-maze/1.1.0/",
+      "base": "tilt-maze/1.2.0/",
       "path": "maze",
       "preview": "preview.png",
       "files": [
@@ -73,15 +73,15 @@
     },
     {
       "id": "neon-breaker",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Neon Breaker",
       "description": {
-        "en": "Break neon bricks using touch or arrow keys.",
-        "it": "Rompi i mattoni al neon con il touch o i tasti freccia."
+        "en": "Break neon bricks using touch or arrow keys, with arcade sound effects.",
+        "it": "Rompi i mattoni al neon usando il touch o i tasti freccia, con effetti sonori arcade."
       },
       "category": "games",
       "dashboard": false,
-      "base": "neon-breaker/1.0.0/",
+      "base": "neon-breaker/1.0.1/",
       "path": "neon-breaker",
       "preview": "preview.jpg",
       "files": [
@@ -239,15 +239,15 @@
     },
     {
       "id": "toggle-widget",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Toggle Switch",
       "description": {
-        "en": "A switch for a bound light or outlet, with a local demo.",
-        "it": "Un interruttore per una luce o presa associata, con demo locale."
+        "en": "Control a bound light or outlet and see its on/off state and watts when available. Includes a local demo.",
+        "it": "Controlla una luce o presa associata e visualizza lo stato e i watt quando disponibili. Include una demo locale."
       },
       "category": "home",
       "dashboard": false,
-      "base": "toggle-widget/1.0.2/",
+      "base": "toggle-widget/1.0.3/",
       "path": "toggle",
       "preview": "preview.png",
       "files": [
@@ -319,14 +319,14 @@
     },
     {
       "id": "afterglow-circuit",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "name": "Afterglow Circuit | Neon Pinball",
       "description": {
-        "en": "A neon-lit 3D pinball table with flippers, a plunger and tilt. Play three balls with touch or keyboard."
+        "en": "A full-screen neon 3D pinball table with flippers, plunger and tilt. Play three balls with touch or keyboard."
       },
       "category": "games",
       "dashboard": true,
-      "base": "afterglow-circuit/1.0.0/",
+      "base": "afterglow-circuit/1.1.0/",
       "path": "afterglow-circuit",
       "preview": "preview.png",
       "files": [
