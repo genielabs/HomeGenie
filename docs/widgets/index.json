@@ -338,15 +338,15 @@
     },
     {
       "id": "pole-racing-2",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Pole Racing 2",
       "description": {
-        "en": "Race a full lap at sunset on the Capo Vela coastal circuit. Seven rivals, with touch, keyboard or tilt steering.",
-        "it": "Corri un giro al tramonto sul circuito costiero di Capo Vela. Sette avversari e comandi touch, da tastiera o con giroscopio."
+        "en": "Choose Capo Vela or take on nine rivals at Baia del Sale, with a fast harbor straight and a tight chicane. Touch, keyboard or tilt steering.",
+        "it": "Corri a Capo Vela oppure sfida nove avversari a Baia del Sale, tra il rettilineo sul porto e la chicane. Comandi touch, tastiera o giroscopio."
       },
       "category": "games",
       "dashboard": true,
-      "base": "pole-racing-2/1.0.2/",
+      "base": "pole-racing-2/1.0.3/",
       "path": "pole-racing-2",
       "preview": "preview.png",
       "files": [
