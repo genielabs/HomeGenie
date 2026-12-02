@@ -338,15 +338,15 @@
     },
     {
       "id": "pole-racing-2",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "name": "Pole Racing 2",
       "description": {
-        "en": "Choose Capo Vela or take on nine rivals at Baia del Sale, with a fast harbor straight and a tight chicane. Touch, keyboard or tilt steering.",
-        "it": "Corri a Capo Vela oppure sfida nove avversari a Baia del Sale, tra il rettilineo sul porto e la chicane. Comandi touch, tastiera o giroscopio."
+        "en": "Race at Capo Vela, Baia del Sale or Passo dell’Aquila. The mountain pass has blind crests, downhill hairpins and a twelve-car grid.",
+        "it": "Corri a Capo Vela, Baia del Sale o Passo dell’Aquila. Sul passo montano ti aspettano creste cieche, tornanti in discesa e dodici auto in griglia."
       },
       "category": "games",
       "dashboard": true,
-      "base": "pole-racing-2/1.0.3/",
+      "base": "pole-racing-2/1.0.4/",
       "path": "pole-racing-2",
       "preview": "preview.png",
       "files": [
