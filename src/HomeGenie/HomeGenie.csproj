@@ -81,7 +81,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.0" />
     <PackageReference Include="System.Device.Gpio" Version="4.2.0" />
     <PackageReference Include="Iot.Device.Bindings" Version="4.2.0" />
   </ItemGroup>
