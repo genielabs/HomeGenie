@@ -23,7 +23,8 @@
       - SYSLIB0024: 'AppDomain.Unload(AppDomain)' is obsolete.
       - NU1701: Allows using old .NET Framework packages (like KNX.net) on modern .NET targets.
       - SYSLIB0014: Allows using the obsolete WebClient for synchronous API compatibility, avoiding a major refactor to async/await.
-      - NU1902 / NU1903: Suppresses package vulnerability warnings for SixLabors.ImageSharp (3.1.12) to prevent upgrading to 4.x (which enforces strict compile-time license file requirements).
+      - NU1902 / NU1903: Suppress moderate and high severity NuGet vulnerability warnings for all packages.
+      ImageSharp 3.2.1 validates the assembly-scoped sixlabors.lic in this project directory at build time.
     -->
     <NoWarn>$(NoWarn);SYSLIB0024;NU1701;SYSLIB0014;NU1902;NU1903</NoWarn>
     <TargetFramework>net10.0</TargetFramework>
@@ -41,13 +42,13 @@
     <PackageReference Include="Esprima" Version="3.0.6" />
     <PackageReference Include="IronPython" Version="3.4.2" />
     <PackageReference Include="IronPython.StdLib" Version="3.4.2" />
-    <PackageReference Include="Jint" Version="4.18.1" />
+    <PackageReference Include="Jint" Version="4.18.2" />
     <PackageReference Include="KNX.net" Version="1.1.10" />
     <PackageReference Include="SerialPortStream" Version="2.4.2" />
     <PackageReference Include="SharpZipLib" Version="1.4.2" />
     <PackageReference Include="SolarCalculator" Version="3.6.1" />
 
-    <PackageReference Include="CronExpressionDescriptor" Version="3.5.0" />
+    <PackageReference Include="CronExpressionDescriptor" Version="3.7.0" />
     <PackageReference Include="LiteDB" Version="5.0.21" />
 
     <PackageReference Include="MQTTnet" Version="4.3.7.1207" />
@@ -81,7 +82,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.1" />
     <PackageReference Include="System.Device.Gpio" Version="4.2.0" />
     <PackageReference Include="Iot.Device.Bindings" Version="4.2.0" />
   </ItemGroup>
