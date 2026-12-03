@@ -707,5 +707,16 @@
   "preset_conflict": "Wannan saiti ya canza akan sabar. Canje-canjenku har yanzu suna nan a cikin wannan mazuruf.",
   "preset_conflict_recovery": "Zaɓi Sabuntawa don loda kwafin daga uwar garken kuma maye gurbin canje-canje na gida, ko adana canje-canjenku azaman sabon saiti.",
   "preset_updated_elsewhere": "An canza wannan saiti a wani zama.",
-  "preset_deleted_elsewhere": "An share wannan saiti a wani zama. Kuna iya ajiye kwafin gida azaman sabon saiti."
+  "preset_deleted_elsewhere": "An share wannan saiti a wani zama. Kuna iya ajiye kwafin gida azaman sabon saiti.",
+  "widget_tab_installed": "Waɗanda aka girka",
+  "widget_filter_all": "Duka",
+  "repository_category_home": "Gida da sarrafawa",
+  "repository_category_information": "Bayani da yanayi",
+  "repository_category_productivity": "Ingancin aiki",
+  "repository_category_seasonal": "Na yanayi",
+  "repository_category_games": "Wasanni",
+  "widget_frameless": "Ba tare da firam ba",
+  "repository_create_dashboard": "Ƙirƙiri allon sarrafawa",
+  "repository_dashboard_created": "An ƙirƙiri allon sarrafawa",
+  "repository_go_to_dashboard": "Je zuwa allon sarrafawa"
 }

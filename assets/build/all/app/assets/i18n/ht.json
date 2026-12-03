@@ -707,5 +707,16 @@
   "preset_conflict": "Prereglaj sa a chanje sou sèvè a. Chanjman ou yo toujou disponib nan navigatè sa a.",
   "preset_conflict_recovery": "Pou chaje kopi a nan sèvè a epi ranplase chanjman lokal ou yo, chwazi “Mizajou”. Pou kenbe chanjman ou yo, sove yo kòm yon nouvo prereglaj.",
   "preset_updated_elsewhere": "Prereglaj sa a te chanje nan yon lòt sesyon.",
-  "preset_deleted_elsewhere": "Prereglaj sa a te efase nan yon lòt sesyon. Ou ka sove kopi lokal ou a kòm yon nouvo prereglaj."
+  "preset_deleted_elsewhere": "Prereglaj sa a te efase nan yon lòt sesyon. Ou ka sove kopi lokal ou a kòm yon nouvo prereglaj.",
+  "widget_tab_installed": "Enstale",
+  "widget_filter_all": "Tout",
+  "repository_category_home": "Kay ak kontwòl",
+  "repository_category_information": "Enfòmasyon ak meteyo",
+  "repository_category_productivity": "Pwodiktivite",
+  "repository_category_seasonal": "Sezon",
+  "repository_category_games": "Jwèt",
+  "widget_frameless": "San ankadreman",
+  "repository_create_dashboard": "Kreye yon tablodbò",
+  "repository_dashboard_created": "Tablodbò a kreye",
+  "repository_go_to_dashboard": "Ale nan tablodbò a"
 }

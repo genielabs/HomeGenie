@@ -707,5 +707,16 @@
   "preset_conflict": "تم تغيير هذا الإعداد المسبق على الخادم. لا تزال تغييراتك متاحة في هذا المتصفح.",
   "preset_conflict_recovery": "لتحميل النسخة من الخادم واستبدال التغييرات المحلية، حدد “تحديث”. للاحتفاظ بالتغييرات، احفظها كإعداد مسبق جديد.",
   "preset_updated_elsewhere": "تم تغيير هذا الإعداد المسبق في جلسة أخرى.",
-  "preset_deleted_elsewhere": "تم حذف هذا الإعداد المسبق في جلسة أخرى. يمكنك حفظ نسختك المحلية كإعداد مسبق جديد."
+  "preset_deleted_elsewhere": "تم حذف هذا الإعداد المسبق في جلسة أخرى. يمكنك حفظ نسختك المحلية كإعداد مسبق جديد.",
+  "widget_tab_installed": "المثبّتة",
+  "widget_filter_all": "الكل",
+  "repository_category_home": "المنزل والتحكم",
+  "repository_category_information": "المعلومات والطقس",
+  "repository_category_productivity": "الإنتاجية",
+  "repository_category_seasonal": "الموسمية",
+  "repository_category_games": "الألعاب",
+  "widget_frameless": "بلا إطار",
+  "repository_create_dashboard": "إنشاء لوحة تحكم",
+  "repository_dashboard_created": "تم إنشاء لوحة التحكم",
+  "repository_go_to_dashboard": "الانتقال إلى لوحة التحكم"
 }

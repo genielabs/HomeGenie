@@ -707,5 +707,16 @@
   "preset_conflict": "Esta predefinição foi alterada no servidor. Suas alterações ainda estão disponíveis neste navegador.",
   "preset_conflict_recovery": "Para carregar a cópia do servidor e substituir as alterações locais, selecione “Atualizar”. Para manter as alterações, salve-as como uma nova predefinição.",
   "preset_updated_elsewhere": "Esta predefinição foi alterada em outra sessão.",
-  "preset_deleted_elsewhere": "Esta predefinição foi excluída em outra sessão. Você pode salvar sua cópia local como uma nova predefinição."
+  "preset_deleted_elsewhere": "Esta predefinição foi excluída em outra sessão. Você pode salvar sua cópia local como uma nova predefinição.",
+  "widget_tab_installed": "Instalados",
+  "widget_filter_all": "Todos",
+  "repository_category_home": "Casa e controlo",
+  "repository_category_information": "Informações e meteorologia",
+  "repository_category_productivity": "Produtividade",
+  "repository_category_seasonal": "Sazonais",
+  "repository_category_games": "Jogos",
+  "widget_frameless": "Sem moldura",
+  "repository_create_dashboard": "Criar painel",
+  "repository_dashboard_created": "Painel criado",
+  "repository_go_to_dashboard": "Ir para o painel"
 }

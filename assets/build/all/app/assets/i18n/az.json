@@ -707,5 +707,16 @@
   "preset_conflict": "Bu əvvəlcədən təyin edilmiş serverdə dəyişdirildi. Dəyişiklikləriniz hələ də bu brauzerdə əlçatandır.",
   "preset_conflict_recovery": "Surəti serverdən yükləmək və yerli dəyişiklikləri əvəz etmək üçün “Yeniləmə” seçin. Dəyişikliklərinizi saxlamaq üçün onları yeni əvvəlcədən təyin edilmiş kimi yadda saxlayın.",
   "preset_updated_elsewhere": "Bu əvvəlcədən təyin başqa sessiyada dəyişdirildi.",
-  "preset_deleted_elsewhere": "Bu əvvəlcədən təyin başqa sessiyada silindi. Siz yerli nüsxənizi yeni əvvəlcədən təyin edilmiş kimi saxlaya bilərsiniz."
+  "preset_deleted_elsewhere": "Bu əvvəlcədən təyin başqa sessiyada silindi. Siz yerli nüsxənizi yeni əvvəlcədən təyin edilmiş kimi saxlaya bilərsiniz.",
+  "widget_tab_installed": "Quraşdırılmış",
+  "widget_filter_all": "Hamısı",
+  "repository_category_home": "Ev və idarəetmə",
+  "repository_category_information": "Məlumat və hava",
+  "repository_category_productivity": "Məhsuldarlıq",
+  "repository_category_seasonal": "Mövsümi",
+  "repository_category_games": "Oyunlar",
+  "widget_frameless": "Çərçivəsiz",
+  "repository_create_dashboard": "İdarə paneli yarat",
+  "repository_dashboard_created": "İdarə paneli yaradıldı",
+  "repository_go_to_dashboard": "İdarə panelinə keç"
 }

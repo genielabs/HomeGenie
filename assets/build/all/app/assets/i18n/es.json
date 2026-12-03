@@ -707,5 +707,16 @@
   "preset_conflict": "Este ajuste preestablecido cambió en el servidor. Sus cambios todavía están disponibles en este navegador.",
   "preset_conflict_recovery": "Para cargar la copia desde el servidor y reemplazar sus cambios locales, seleccione “Actualizar”. Para conservar sus cambios, guárdelos como un nuevo ajuste preestablecido.",
   "preset_updated_elsewhere": "Este ajuste preestablecido se modificó en otra sesión.",
-  "preset_deleted_elsewhere": "Este ajuste preestablecido fue eliminado en otra sesión. Puede guardar su copia local como un nuevo ajuste preestablecido."
+  "preset_deleted_elsewhere": "Este ajuste preestablecido fue eliminado en otra sesión. Puede guardar su copia local como un nuevo ajuste preestablecido.",
+  "widget_tab_installed": "Instalados",
+  "widget_filter_all": "Todos",
+  "repository_category_home": "Hogar y control",
+  "repository_category_information": "Información y tiempo",
+  "repository_category_productivity": "Productividad",
+  "repository_category_seasonal": "Temporada",
+  "repository_category_games": "Juegos",
+  "widget_frameless": "Sin marco",
+  "repository_create_dashboard": "Crear panel",
+  "repository_dashboard_created": "Panel creado",
+  "repository_go_to_dashboard": "Ir al panel"
 }

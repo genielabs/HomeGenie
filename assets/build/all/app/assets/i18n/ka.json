@@ -707,5 +707,16 @@
   "preset_conflict": "ეს წინასწარ დაყენება შეიცვალა სერვერზე. თქვენი ცვლილებები კვლავ ხელმისაწვდომია ამ ბრაუზერში.",
   "preset_conflict_recovery": "სერვერიდან ასლის ჩასატვირთად და ლოკალური ცვლილებების ჩასანაცვლებლად აირჩიეთ “განახლება”. ცვლილებების შესანარჩუნებლად შეინახეთ ისინი ახალ წინასწარ დაყენებულად.",
   "preset_updated_elsewhere": "ეს წინასწარ დაყენება შეიცვალა სხვა სესიაზე.",
-  "preset_deleted_elsewhere": "ეს წინასწარ დაყენება წაიშალა სხვა სესიაზე. თქვენ შეგიძლიათ შეინახოთ თქვენი ადგილობრივი ასლი, როგორც ახალი წინასწარ დაყენებული."
+  "preset_deleted_elsewhere": "ეს წინასწარ დაყენება წაიშალა სხვა სესიაზე. თქვენ შეგიძლიათ შეინახოთ თქვენი ადგილობრივი ასლი, როგორც ახალი წინასწარ დაყენებული.",
+  "widget_tab_installed": "დაყენებული",
+  "widget_filter_all": "ყველა",
+  "repository_category_home": "სახლი და მართვა",
+  "repository_category_information": "ინფორმაცია და ამინდი",
+  "repository_category_productivity": "პროდუქტიულობა",
+  "repository_category_seasonal": "სეზონური",
+  "repository_category_games": "თამაშები",
+  "widget_frameless": "ჩარჩოს გარეშე",
+  "repository_create_dashboard": "მართვის პანელის შექმნა",
+  "repository_dashboard_created": "მართვის პანელი შეიქმნა",
+  "repository_go_to_dashboard": "მართვის პანელზე გადასვლა"
 }

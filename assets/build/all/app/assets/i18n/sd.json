@@ -707,5 +707,16 @@
   "preset_conflict": "هي اڳوڻو سرور تي تبديل ڪيو ويو آهي. توھان جون تبديليون اڃا تائين ھن برائوزر ۾ موجود آھن.",
   "preset_conflict_recovery": "سرور مان ڪاپي لوڊ ڪرڻ ۽ مقامي تبديلين کي مٽائڻ لاءِ، “تازه ڪاري” چونڊيو. پنھنجيون تبديليون رکڻ لاءِ، انھن کي نئين پريزٽ طور محفوظ ڪريو.",
   "preset_updated_elsewhere": "هي اڳوڻو هڪ ٻئي سيشن ۾ تبديل ڪيو ويو.",
-  "preset_deleted_elsewhere": "هي اڳواٽ ڪنهن ٻئي سيشن ۾ ڊهي ويو. توھان پنھنجي مقامي ڪاپي کي نئين پيش ڪيل طور محفوظ ڪري سگھو ٿا."
+  "preset_deleted_elsewhere": "هي اڳواٽ ڪنهن ٻئي سيشن ۾ ڊهي ويو. توھان پنھنجي مقامي ڪاپي کي نئين پيش ڪيل طور محفوظ ڪري سگھو ٿا.",
+  "widget_tab_installed": "انسٽال ٿيل",
+  "widget_filter_all": "سڀ",
+  "repository_category_home": "گهر ۽ ڪنٽرول",
+  "repository_category_information": "معلومات ۽ موسم",
+  "repository_category_productivity": "پيداوار",
+  "repository_category_seasonal": "موسمي",
+  "repository_category_games": "رانديون",
+  "widget_frameless": "فريم کان سواءِ",
+  "repository_create_dashboard": "ڊيش بورڊ ٺاهيو",
+  "repository_dashboard_created": "ڊيش بورڊ ٺهي ويو",
+  "repository_go_to_dashboard": "ڊيش بورڊ ڏانهن وڃو"
 }

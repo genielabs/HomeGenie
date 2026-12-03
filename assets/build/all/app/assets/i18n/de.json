@@ -707,5 +707,16 @@
   "preset_conflict": "Diese Voreinstellung wurde auf dem Server geändert. Ihre Änderungen sind in diesem Browser weiterhin verfügbar.",
   "preset_conflict_recovery": "Um die Kopie vom Server zu laden und Ihre lokalen Änderungen zu ersetzen, wählen Sie “Aktualisieren”. Um Ihre Änderungen beizubehalten, speichern Sie sie als neue Voreinstellung.",
   "preset_updated_elsewhere": "Diese Voreinstellung wurde in einer anderen Sitzung geändert.",
-  "preset_deleted_elsewhere": "Diese Voreinstellung wurde in einer anderen Sitzung gelöscht. Sie können Ihre lokale Kopie als neue Voreinstellung speichern."
+  "preset_deleted_elsewhere": "Diese Voreinstellung wurde in einer anderen Sitzung gelöscht. Sie können Ihre lokale Kopie als neue Voreinstellung speichern.",
+  "widget_tab_installed": "Installiert",
+  "widget_filter_all": "Alle",
+  "repository_category_home": "Zuhause und Steuerung",
+  "repository_category_information": "Informationen und Wetter",
+  "repository_category_productivity": "Produktivität",
+  "repository_category_seasonal": "Saisonal",
+  "repository_category_games": "Spiele",
+  "widget_frameless": "Rahmenlos",
+  "repository_create_dashboard": "Dashboard erstellen",
+  "repository_dashboard_created": "Dashboard erstellt",
+  "repository_go_to_dashboard": "Zum Dashboard"
 }

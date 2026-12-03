@@ -707,5 +707,16 @@
   "preset_conflict": "Овај профил је промењен на серверу. Ваше измене су и даље доступне у овом прегледачу.",
   "preset_conflict_recovery": "Изаберите „Ажурирање“ да бисте учитали копију са сервера и заменили локалне измене. Ако желите да их задржите, сачувајте их као нови профил.",
   "preset_updated_elsewhere": "Овај профил је промењен у другој сесији.",
-  "preset_deleted_elsewhere": "Овај профил је избрисан у другој сесији. Локалну копију можете сачувати као нови профил."
+  "preset_deleted_elsewhere": "Овај профил је избрисан у другој сесији. Локалну копију можете сачувати као нови профил.",
+  "widget_tab_installed": "Инсталирани",
+  "widget_filter_all": "Сви",
+  "repository_category_home": "Дом и управљање",
+  "repository_category_information": "Информације и време",
+  "repository_category_productivity": "Продуктивност",
+  "repository_category_seasonal": "Сезонски",
+  "repository_category_games": "Игре",
+  "widget_frameless": "Без оквира",
+  "repository_create_dashboard": "Направи контролну таблу",
+  "repository_dashboard_created": "Контролна табла је направљена",
+  "repository_go_to_dashboard": "Иди на контролну таблу"
 }

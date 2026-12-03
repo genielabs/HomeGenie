@@ -707,5 +707,16 @@
   "preset_conflict": "Ова меморирање се смени на серверот. Вашите промени сè уште се достапни во овој прелистувач.",
   "preset_conflict_recovery": "За да ја вчитате копијата од серверот и да ги замените вашите локални промени, изберете “Ажурирање”. За да ги задржите промените, зачувајте ги како ново претходно поставено.",
   "preset_updated_elsewhere": "Ова претходно поставено е променето во друга сесија.",
-  "preset_deleted_elsewhere": "Оваа меморираност беше избришана во друга сесија. Можете да ја зачувате вашата локална копија како нова претходно поставена."
+  "preset_deleted_elsewhere": "Оваа меморираност беше избришана во друга сесија. Можете да ја зачувате вашата локална копија како нова претходно поставена.",
+  "widget_tab_installed": "Инсталирани",
+  "widget_filter_all": "Сите",
+  "repository_category_home": "Дом и управување",
+  "repository_category_information": "Информации и време",
+  "repository_category_productivity": "Продуктивност",
+  "repository_category_seasonal": "Сезонски",
+  "repository_category_games": "Игри",
+  "widget_frameless": "Без рамка",
+  "repository_create_dashboard": "Создај контролна табла",
+  "repository_dashboard_created": "Контролната табла е создадена",
+  "repository_go_to_dashboard": "Оди на контролната табла"
 }

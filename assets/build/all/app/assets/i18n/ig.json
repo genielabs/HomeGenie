@@ -707,5 +707,16 @@
   "preset_conflict": "Ihe atọrọ atọ a gbanwere na sava ahụ. Mgbanwe gị ka dị na ihe nchọgharị a.",
   "preset_conflict_recovery": "Ka ibuo oyiri site na ihe nkesa wee dochie mgbanwe mpaghara gị, họrọ “Mmelite”. Ka idobe mgbanwe gị, chekwaa ha dị ka ihe atọrọ ọhụrụ.",
   "preset_updated_elsewhere": "Agbanwere ntọala a na nnọkọ ọzọ.",
-  "preset_deleted_elsewhere": "E ehichapụrụ atọrọ atọ a na nnọkọ ọzọ. Ị nwere ike ichekwa nnomi mpaghara gị dị ka ihe atọrọ ọhụrụ."
+  "preset_deleted_elsewhere": "E ehichapụrụ atọrọ atọ a na nnọkọ ọzọ. Ị nwere ike ichekwa nnomi mpaghara gị dị ka ihe atọrọ ọhụrụ.",
+  "widget_tab_installed": "Ndị etinyere",
+  "widget_filter_all": "Niile",
+  "repository_category_home": "Ụlọ na njikwa",
+  "repository_category_information": "Ozi na ihu igwe",
+  "repository_category_productivity": "Ịrụpụta ihe",
+  "repository_category_seasonal": "Nke oge",
+  "repository_category_games": "Egwuregwu",
+  "widget_frameless": "Enweghị fremụ",
+  "repository_create_dashboard": "Mepụta dashbọọdụ",
+  "repository_dashboard_created": "Emepụtara dashbọọdụ",
+  "repository_go_to_dashboard": "Gaa na dashbọọdụ"
 }

@@ -707,5 +707,16 @@
   "preset_conflict": "Niova io preset io tao amin'ny server. Mbola misy amin'ity mpitety tranonkala ity ny fanovana nataonao.",
   "preset_conflict_recovery": "Raha te hampiditra ny kopia avy amin'ny mpizara ary hanolo ny fanovana eo an-toerana, safidio ny “vaovao farany”. Mba hitazonana ny fanovanao dia tehirizo ho preset vaovao.",
   "preset_updated_elsewhere": "Ity preset ity dia novana tamin'ny fivoriana hafa.",
-  "preset_deleted_elsewhere": "Voafafa tao anatin'ny session hafa ity preset ity. Azonao atao ny mitahiry ny kopia eo an-toerana ho preset vaovao."
+  "preset_deleted_elsewhere": "Voafafa tao anatin'ny session hafa ity preset ity. Azonao atao ny mitahiry ny kopia eo an-toerana ho preset vaovao.",
+  "widget_tab_installed": "Voapetraka",
+  "widget_filter_all": "Rehetra",
+  "repository_category_home": "Trano sy fanaraha-maso",
+  "repository_category_information": "Fampahalalana sy toetrandro",
+  "repository_category_productivity": "Famokarana",
+  "repository_category_seasonal": "Araka ny vanim-potoana",
+  "repository_category_games": "Lalao",
+  "widget_frameless": "Tsy misy sisiny",
+  "repository_create_dashboard": "Mamorona tabilao fanaraha-maso",
+  "repository_dashboard_created": "Voaforona ny tabilao fanaraha-maso",
+  "repository_go_to_dashboard": "Mandehana any amin’ny tabilao fanaraha-maso"
 }

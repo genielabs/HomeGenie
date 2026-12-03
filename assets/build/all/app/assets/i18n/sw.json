@@ -707,5 +707,16 @@
   "preset_conflict": "Mpangilio huu wa awali ulibadilika kwenye seva. Mabadiliko yako bado yanapatikana katika kivinjari hiki.",
   "preset_conflict_recovery": "Ili kupakia nakala kutoka kwa seva na kubadilisha mabadiliko yako ya ndani, chagua “Sasisho”. Ili kuhifadhi mabadiliko yako, yahifadhi kama uwekaji upya mapema.",
   "preset_updated_elsewhere": "Uwekaji mapema huu ulibadilishwa katika kipindi kingine.",
-  "preset_deleted_elsewhere": "Uwekaji mapema huu ulifutwa katika kipindi kingine. Unaweza kuhifadhi nakala yako ya ndani kama uwekaji upya mapema."
+  "preset_deleted_elsewhere": "Uwekaji mapema huu ulifutwa katika kipindi kingine. Unaweza kuhifadhi nakala yako ya ndani kama uwekaji upya mapema.",
+  "widget_tab_installed": "Zilizosakinishwa",
+  "widget_filter_all": "Zote",
+  "repository_category_home": "Nyumba na udhibiti",
+  "repository_category_information": "Taarifa na hali ya hewa",
+  "repository_category_productivity": "Tija",
+  "repository_category_seasonal": "Za msimu",
+  "repository_category_games": "Michezo",
+  "widget_frameless": "Bila fremu",
+  "repository_create_dashboard": "Unda dashibodi",
+  "repository_dashboard_created": "Dashibodi imeundwa",
+  "repository_go_to_dashboard": "Nenda kwenye dashibodi"
 }

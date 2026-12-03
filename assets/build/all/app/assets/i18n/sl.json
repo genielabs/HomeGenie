@@ -707,5 +707,16 @@
   "preset_conflict": "Ta prednastavitev se je spremenila na strežniku. Vaše spremembe so še vedno na voljo v tem brskalniku.",
   "preset_conflict_recovery": "Če želite naložiti kopijo s strežnika in zamenjati svoje lokalne spremembe, izberite “Posodobitev”. Če želite ohraniti svoje spremembe, jih shranite kot novo prednastavitev.",
   "preset_updated_elsewhere": "Ta prednastavitev je bila spremenjena v drugi seji.",
-  "preset_deleted_elsewhere": "Ta prednastavitev je bila izbrisana v drugi seji. Lokalno kopijo lahko shranite kot novo prednastavitev."
+  "preset_deleted_elsewhere": "Ta prednastavitev je bila izbrisana v drugi seji. Lokalno kopijo lahko shranite kot novo prednastavitev.",
+  "widget_tab_installed": "Nameščeni",
+  "widget_filter_all": "Vsi",
+  "repository_category_home": "Dom in upravljanje",
+  "repository_category_information": "Informacije in vreme",
+  "repository_category_productivity": "Produktivnost",
+  "repository_category_seasonal": "Sezonsko",
+  "repository_category_games": "Igre",
+  "widget_frameless": "Brez okvirja",
+  "repository_create_dashboard": "Ustvari nadzorno ploščo",
+  "repository_dashboard_created": "Nadzorna plošča je ustvarjena",
+  "repository_go_to_dashboard": "Pojdi na nadzorno ploščo"
 }

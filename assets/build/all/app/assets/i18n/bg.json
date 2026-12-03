@@ -707,5 +707,16 @@
   "preset_conflict": "Тази предварителна настройка се промени на сървъра. Вашите промени все още са налични в този браузър.",
   "preset_conflict_recovery": "За да заредите копието от сървъра и да замените вашите локални промени, изберете “Актуализация”. За да запазите промените си, запишете ги като нова предварителна настройка.",
   "preset_updated_elsewhere": "Тази предварителна настройка беше променена в друга сесия.",
-  "preset_deleted_elsewhere": "Тази предварителна настройка беше изтрита в друга сесия. Можете да запазите вашето локално копие като нова предварителна настройка."
+  "preset_deleted_elsewhere": "Тази предварителна настройка беше изтрита в друга сесия. Можете да запазите вашето локално копие като нова предварителна настройка.",
+  "widget_tab_installed": "Инсталирани",
+  "widget_filter_all": "Всички",
+  "repository_category_home": "Дом и управление",
+  "repository_category_information": "Информация и време",
+  "repository_category_productivity": "Продуктивност",
+  "repository_category_seasonal": "Сезонни",
+  "repository_category_games": "Игри",
+  "widget_frameless": "Без рамка",
+  "repository_create_dashboard": "Създай табло",
+  "repository_dashboard_created": "Таблото е създадено",
+  "repository_go_to_dashboard": "Към таблото"
 }

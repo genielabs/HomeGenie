@@ -707,5 +707,16 @@
   "preset_conflict": "Denne forhåndsinnstillingen endret på serveren. Endringene dine er fortsatt tilgjengelige i denne nettleseren.",
   "preset_conflict_recovery": "For å laste inn kopien fra serveren og erstatte de lokale endringene, velg “Oppdatering”. For å beholde endringene, lagre dem som en ny forhåndsinnstilling.",
   "preset_updated_elsewhere": "Denne forhåndsinnstillingen ble endret i en annen økt.",
-  "preset_deleted_elsewhere": "Denne forhåndsinnstillingen ble slettet i en annen økt. Du kan lagre din lokale kopi som en ny forhåndsinnstilling."
+  "preset_deleted_elsewhere": "Denne forhåndsinnstillingen ble slettet i en annen økt. Du kan lagre din lokale kopi som en ny forhåndsinnstilling.",
+  "widget_tab_installed": "Installert",
+  "widget_filter_all": "Alle",
+  "repository_category_home": "Hjem og styring",
+  "repository_category_information": "Informasjon og vær",
+  "repository_category_productivity": "Produktivitet",
+  "repository_category_seasonal": "Sesong",
+  "repository_category_games": "Spill",
+  "widget_frameless": "Uten ramme",
+  "repository_create_dashboard": "Opprett dashbord",
+  "repository_dashboard_created": "Dashbord opprettet",
+  "repository_go_to_dashboard": "Gå til dashbordet"
 }

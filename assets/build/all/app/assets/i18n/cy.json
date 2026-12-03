@@ -707,5 +707,16 @@
   "preset_conflict": "Newidiodd y rhagosodiad hwn ar y gweinydd. Mae eich newidiadau dal ar gael yn y porwr hwn.",
   "preset_conflict_recovery": "I lwytho'r copi o'r gweinydd ac amnewid eich newidiadau lleol, dewiswch “Diweddariad”. I gadw'ch newidiadau, cadwch nhw fel rhagosodiad newydd.",
   "preset_updated_elsewhere": "Newidiwyd y rhagosodiad hwn mewn sesiwn arall.",
-  "preset_deleted_elsewhere": "Cafodd y rhagosodiad hwn ei ddileu mewn sesiwn arall. Gallwch arbed eich copi lleol fel rhagosodiad newydd."
+  "preset_deleted_elsewhere": "Cafodd y rhagosodiad hwn ei ddileu mewn sesiwn arall. Gallwch arbed eich copi lleol fel rhagosodiad newydd.",
+  "widget_tab_installed": "Wedi’u gosod",
+  "widget_filter_all": "Pob un",
+  "repository_category_home": "Cartref a rheoli",
+  "repository_category_information": "Gwybodaeth a’r tywydd",
+  "repository_category_productivity": "Cynhyrchiant",
+  "repository_category_seasonal": "Tymhorol",
+  "repository_category_games": "Gemau",
+  "widget_frameless": "Heb ffrâm",
+  "repository_create_dashboard": "Creu dangosfwrdd",
+  "repository_dashboard_created": "Crëwyd y dangosfwrdd",
+  "repository_go_to_dashboard": "Mynd i’r dangosfwrdd"
 }

@@ -707,5 +707,16 @@
   "preset_conflict": "このプリセットはサーバー上で変更されました。変更内容は引き続きこのブラウザで利用できます。",
   "preset_conflict_recovery": "サーバーからコピーをロードしてローカルの変更を置き換えるには、“アップデート” を選択します。変更を保持するには、新しいプリセットとして保存します。",
   "preset_updated_elsewhere": "このプリセットは別のセッションで変更されました。",
-  "preset_deleted_elsewhere": "このプリセットは別のセッションで削除されました。ローカル コピーを新しいプリセットとして保存できます。"
+  "preset_deleted_elsewhere": "このプリセットは別のセッションで削除されました。ローカル コピーを新しいプリセットとして保存できます。",
+  "widget_tab_installed": "インストール済み",
+  "widget_filter_all": "すべて",
+  "repository_category_home": "ホームと制御",
+  "repository_category_information": "情報と天気",
+  "repository_category_productivity": "生産性",
+  "repository_category_seasonal": "季節",
+  "repository_category_games": "ゲーム",
+  "widget_frameless": "枠なし",
+  "repository_create_dashboard": "ダッシュボードを作成",
+  "repository_dashboard_created": "ダッシュボードを作成しました",
+  "repository_go_to_dashboard": "ダッシュボードに移動"
 }

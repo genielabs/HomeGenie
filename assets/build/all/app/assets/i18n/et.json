@@ -707,5 +707,16 @@
   "preset_conflict": "Seda eelseadistust serveris muudeti. Teie muudatused on selles brauseris endiselt saadaval.",
   "preset_conflict_recovery": "Koopia laadimiseks serverist ja kohalike muudatuste asendamiseks valige “Värskendus”. Muudatuste säilitamiseks salvestage need uue eelseadena.",
   "preset_updated_elsewhere": "Seda eelseadistust muudeti teises seansis.",
-  "preset_deleted_elsewhere": "See eelseade kustutati teises seansis. Saate oma kohaliku koopia salvestada uue eelseadena."
+  "preset_deleted_elsewhere": "See eelseade kustutati teises seansis. Saate oma kohaliku koopia salvestada uue eelseadena.",
+  "widget_tab_installed": "Paigaldatud",
+  "widget_filter_all": "Kõik",
+  "repository_category_home": "Kodu ja juhtimine",
+  "repository_category_information": "Teave ja ilm",
+  "repository_category_productivity": "Tootlikkus",
+  "repository_category_seasonal": "Hooajalised",
+  "repository_category_games": "Mängud",
+  "widget_frameless": "Raamita",
+  "repository_create_dashboard": "Loo töölaud",
+  "repository_dashboard_created": "Töölaud on loodud",
+  "repository_go_to_dashboard": "Ava töölaud"
 }

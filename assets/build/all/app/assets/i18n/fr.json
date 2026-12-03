@@ -707,5 +707,16 @@
   "preset_conflict": "Ce préréglage a changé sur le serveur. Vos modifications sont toujours disponibles dans ce navigateur.",
   "preset_conflict_recovery": "Pour charger la copie depuis le serveur et remplacer vos modifications locales, sélectionnez “Mise à jour”. Pour conserver vos modifications, enregistrez-les en tant que nouveau préréglage.",
   "preset_updated_elsewhere": "Ce préréglage a été modifié lors d'une autre session.",
-  "preset_deleted_elsewhere": "Ce préréglage a été supprimé dans une autre session. Vous pouvez enregistrer votre copie locale en tant que nouveau préréglage."
+  "preset_deleted_elsewhere": "Ce préréglage a été supprimé dans une autre session. Vous pouvez enregistrer votre copie locale en tant que nouveau préréglage.",
+  "widget_tab_installed": "Installés",
+  "widget_filter_all": "Tous",
+  "repository_category_home": "Maison et contrôle",
+  "repository_category_information": "Informations et météo",
+  "repository_category_productivity": "Productivité",
+  "repository_category_seasonal": "Saisonniers",
+  "repository_category_games": "Jeux",
+  "widget_frameless": "Sans cadre",
+  "repository_create_dashboard": "Créer un tableau de bord",
+  "repository_dashboard_created": "Tableau de bord créé",
+  "repository_go_to_dashboard": "Accéder au tableau de bord"
 }

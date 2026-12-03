@@ -23,6 +23,44 @@ public class WidgetCatalogTest
     public void ReadsOnlyDeclarativeControllerSettings(string source, bool expected) =>
         Assert.That(WidgetCatalog.IsDashboard(source), Is.EqualTo(expected));
 
+    [Test]
+    public void ReadsRoleLabelsDefaultsAndFiltersWithoutRunningTheWidget()
+    {
+        var roles = WidgetCatalog.ReadBoundModules("""
+            class Panel extends ControllerInstance {
+                settings = {boundModules: {
+                    light: {label:'Light', labelKey:'light_1', typeFilter:'Color', defaultModule:'Demo:1'},
+                    camera: {label:'Camera', fieldFilter:'Image.Resolution', includeDomains:'Media.Video'},
+                    dynamic: {label:'Unknown', typeFilter:calculateFilter()}
+                }};
+                onCreate() { throw Error('Must never run'); }
+            }
+            """);
+        Assert.That(roles.Keys, Is.EquivalentTo(new[] { "light", "camera" }));
+        Assert.That(roles["light"]["labelKey"], Is.EqualTo("light_1"));
+        Assert.That(roles["light"]["defaultModule"], Is.EqualTo("Demo:1"));
+        Assert.That(roles["camera"]["includeDomains"], Is.EqualTo("Media.Video"));
+    }
+
+    [Test]
+    public void ReadsPrimaryModuleFiltersEvenWhenThereAreNoNamedRoles()
+    {
+        var roles = WidgetCatalog.ReadBoundModules("""
+            class Dimmer extends ControllerInstance {
+                settings = {moduleSelect: {typeFilter:'Dimmer,Color', fieldFilter:'Status.Level'}};
+            }
+            """, out var primary);
+        Assert.That(roles, Is.Empty);
+        Assert.That(primary["typeFilter"], Is.EqualTo("Dimmer,Color"));
+        Assert.That(primary["fieldFilter"], Is.EqualTo("Status.Level"));
+    }
+
+    [TestCase("settings = {defaultSize:'dashboard'}")]
+    [TestCase("settings = {boundModules: other()}")]
+    [TestCase("settings = {boundModules: {light:{label:'Lamp'}, ...other}}")]
+    public void MissingOrDynamicRoleDeclarationsHaveNoCreationFields(string settings) =>
+        Assert.That(WidgetCatalog.ReadBoundModules("class Panel extends ControllerInstance {" + settings + "}"), Is.Empty);
+
     [Test] public void ListsNestedCompleteDashboardWidgetsAndIgnoresOtherFiles()
     {
         string root=Path.Combine(Path.GetTempPath(),"hg-widget-catalog-"+Guid.NewGuid().ToString("N"));

@@ -707,5 +707,16 @@
   "preset_conflict": "આ પ્રીસેટ સર્વર પર બદલાઈ ગયું છે. તમારા ફેરફારો હજુ પણ આ બ્રાઉઝરમાં ઉપલબ્ધ છે.",
   "preset_conflict_recovery": "સર્વરમાંથી નકલ લોડ કરવા અને તમારા સ્થાનિક ફેરફારોને બદલવા માટે, “અપડેટ” પસંદ કરો. તમારા ફેરફારો રાખવા માટે, તેમને નવા પ્રીસેટ તરીકે સાચવો.",
   "preset_updated_elsewhere": "આ પ્રીસેટ બીજા સત્રમાં બદલવામાં આવ્યું હતું.",
-  "preset_deleted_elsewhere": "આ પ્રીસેટ બીજા સત્રમાં કાઢી નાખવામાં આવ્યું હતું. તમે તમારી સ્થાનિક નકલને નવા પ્રીસેટ તરીકે સાચવી શકો છો."
+  "preset_deleted_elsewhere": "આ પ્રીસેટ બીજા સત્રમાં કાઢી નાખવામાં આવ્યું હતું. તમે તમારી સ્થાનિક નકલને નવા પ્રીસેટ તરીકે સાચવી શકો છો.",
+  "widget_tab_installed": "ઇન્સ્ટૉલ કરેલા",
+  "widget_filter_all": "બધા",
+  "repository_category_home": "ઘર અને નિયંત્રણ",
+  "repository_category_information": "માહિતી અને હવામાન",
+  "repository_category_productivity": "ઉત્પાદકતા",
+  "repository_category_seasonal": "મોસમી",
+  "repository_category_games": "રમતો",
+  "widget_frameless": "ફ્રેમ વિના",
+  "repository_create_dashboard": "ડેશબોર્ડ બનાવો",
+  "repository_dashboard_created": "ડેશબોર્ડ બનાવ્યું",
+  "repository_go_to_dashboard": "ડેશબોર્ડ પર જાઓ"
 }

@@ -707,5 +707,16 @@
   "preset_conflict": "Այս նախադրյալը փոխվել է սերվերում: Ձեր փոփոխությունները դեռ հասանելի են այս դիտարկիչում:",
   "preset_conflict_recovery": "Պատճենը սերվերից բեռնելու և ձեր տեղական փոփոխությունները փոխարինելու համար ընտրեք “Թարմացում”: Փոփոխությունները պահելու համար պահեք դրանք որպես նոր նախադրյալ:",
   "preset_updated_elsewhere": "Այս նախադրյալը փոխվել է մեկ այլ նիստում:",
-  "preset_deleted_elsewhere": "Այս նախադրյալը ջնջվել է մեկ այլ նստաշրջանում: Դուք կարող եք պահպանել ձեր տեղական պատճենը որպես նոր նախադրված:"
+  "preset_deleted_elsewhere": "Այս նախադրյալը ջնջվել է մեկ այլ նստաշրջանում: Դուք կարող եք պահպանել ձեր տեղական պատճենը որպես նոր նախադրված:",
+  "widget_tab_installed": "Տեղադրված",
+  "widget_filter_all": "Բոլորը",
+  "repository_category_home": "Տուն և կառավարում",
+  "repository_category_information": "Տեղեկություններ և եղանակ",
+  "repository_category_productivity": "Արտադրողականություն",
+  "repository_category_seasonal": "Սեզոնային",
+  "repository_category_games": "Խաղեր",
+  "widget_frameless": "Առանց շրջանակի",
+  "repository_create_dashboard": "Ստեղծել կառավարման վահանակ",
+  "repository_dashboard_created": "Կառավարման վահանակը ստեղծվել է",
+  "repository_go_to_dashboard": "Անցնել կառավարման վահանակ"
 }

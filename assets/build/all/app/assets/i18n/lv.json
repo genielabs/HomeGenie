@@ -707,5 +707,16 @@
   "preset_conflict": "Šis iepriekšējais iestatījums ir mainīts serverī. Jūsu izmaiņas joprojām ir pieejamas šajā pārlūkprogrammā.",
   "preset_conflict_recovery": "Lai ielādētu kopiju no servera un aizstātu vietējās izmaiņas, atlasiet “Atjauninājums”. Lai saglabātu izmaiņas, saglabājiet tās kā jaunu sākotnējo iestatījumu.",
   "preset_updated_elsewhere": "Šis iepriekšējais iestatījums tika mainīts citā sesijā.",
-  "preset_deleted_elsewhere": "Šis iepriekšējais iestatījums tika izdzēsts citā sesijā. Varat saglabāt savu lokālo kopiju kā jaunu sākotnējo iestatījumu."
+  "preset_deleted_elsewhere": "Šis iepriekšējais iestatījums tika izdzēsts citā sesijā. Varat saglabāt savu lokālo kopiju kā jaunu sākotnējo iestatījumu.",
+  "widget_tab_installed": "Instalētie",
+  "widget_filter_all": "Visi",
+  "repository_category_home": "Māja un vadība",
+  "repository_category_information": "Informācija un laikapstākļi",
+  "repository_category_productivity": "Produktivitāte",
+  "repository_category_seasonal": "Sezonāli",
+  "repository_category_games": "Spēles",
+  "widget_frameless": "Bez rāmja",
+  "repository_create_dashboard": "Izveidot informācijas paneli",
+  "repository_dashboard_created": "Informācijas panelis izveidots",
+  "repository_go_to_dashboard": "Doties uz informācijas paneli"
 }

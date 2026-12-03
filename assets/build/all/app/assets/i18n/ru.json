@@ -707,5 +707,16 @@
   "preset_conflict": "Этот пресет изменился на сервере. Ваши изменения по-прежнему доступны в этом браузере.",
   "preset_conflict_recovery": "Чтобы загрузить копию с сервера и заменить локальные изменения, выберите “Обновлять”. Чтобы сохранить изменения, сохраните их как новую предустановку.",
   "preset_updated_elsewhere": "Эта предустановка была изменена в другом сеансе.",
-  "preset_deleted_elsewhere": "Этот пресет был удален в другом сеансе. Вы можете сохранить локальную копию как новый пресет."
+  "preset_deleted_elsewhere": "Этот пресет был удален в другом сеансе. Вы можете сохранить локальную копию как новый пресет.",
+  "widget_tab_installed": "Установленные",
+  "widget_filter_all": "Все",
+  "repository_category_home": "Дом и управление",
+  "repository_category_information": "Информация и погода",
+  "repository_category_productivity": "Продуктивность",
+  "repository_category_seasonal": "Сезонные",
+  "repository_category_games": "Игры",
+  "widget_frameless": "Без рамки",
+  "repository_create_dashboard": "Создать панель",
+  "repository_dashboard_created": "Панель создана",
+  "repository_go_to_dashboard": "Перейти к панели"
 }

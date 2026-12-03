@@ -707,5 +707,16 @@
   "preset_conflict": "Ин танзимоти пешакӣ дар сервер тағир ёфт. Тағироти шумо ҳоло ҳам дар ин браузер дастрасанд.",
   "preset_conflict_recovery": "Барои бор кардани нусха аз сервер ва иваз кардани тағйироти маҳаллии худ, “Навсозӣ” -ро интихоб кунед. Барои нигоҳ доштани тағиротҳои худ, онҳоро ҳамчун пешакии нав захира кунед.",
   "preset_updated_elsewhere": "Ин танзимоти пешакӣ дар сеанси дигар иваз карда шуд.",
-  "preset_deleted_elsewhere": "Ин танзимоти пешакӣ дар сеанси дигар нест карда шуд. Шумо метавонед нусхаи маҳаллии худро ҳамчун пешакии нав захира кунед."
+  "preset_deleted_elsewhere": "Ин танзимоти пешакӣ дар сеанси дигар нест карда шуд. Шумо метавонед нусхаи маҳаллии худро ҳамчун пешакии нав захира кунед.",
+  "widget_tab_installed": "Насбшуда",
+  "widget_filter_all": "Ҳама",
+  "repository_category_home": "Хона ва идоракунӣ",
+  "repository_category_information": "Маълумот ва обу ҳаво",
+  "repository_category_productivity": "Маҳсулнокӣ",
+  "repository_category_seasonal": "Мавсимӣ",
+  "repository_category_games": "Бозиҳо",
+  "widget_frameless": "Бе чорчӯба",
+  "repository_create_dashboard": "Сохтани лавҳаи идоракунӣ",
+  "repository_dashboard_created": "Лавҳаи идоракунӣ сохта шуд",
+  "repository_go_to_dashboard": "Ба лавҳаи идоракунӣ гузаред"
 }

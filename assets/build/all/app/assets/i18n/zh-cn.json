@@ -707,5 +707,16 @@
   "preset_conflict": "此预设已在服务器上更改。你的更改仍保留在此浏览器中。",
   "preset_conflict_recovery": "选择“更新”可加载服务器上的副本并覆盖本地更改。如果要保留更改，请将其另存为新预设。",
   "preset_updated_elsewhere": "此预设已在另一个会话中更改。",
-  "preset_deleted_elsewhere": "此预设已在另一个会话中删除。你可以将本地副本另存为新预设。"
+  "preset_deleted_elsewhere": "此预设已在另一个会话中删除。你可以将本地副本另存为新预设。",
+  "widget_tab_installed": "已安装",
+  "widget_filter_all": "全部",
+  "repository_category_home": "家居与控制",
+  "repository_category_information": "信息与天气",
+  "repository_category_productivity": "效率工具",
+  "repository_category_seasonal": "季节主题",
+  "repository_category_games": "游戏",
+  "widget_frameless": "无边框",
+  "repository_create_dashboard": "创建仪表板",
+  "repository_dashboard_created": "已创建仪表板",
+  "repository_go_to_dashboard": "前往仪表板"
 }

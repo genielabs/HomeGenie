@@ -707,5 +707,16 @@
   "preset_conflict": "Aquest valor predefinit ha canviat al servidor. Els vostres canvis encara estan disponibles en aquest navegador.",
   "preset_conflict_recovery": "Per carregar la còpia des del servidor i substituir els canvis locals, seleccioneu “Actualització”. Per conservar els canvis, deseu-los com a preajust nou.",
   "preset_updated_elsewhere": "Aquest valor predefinit s'ha canviat en una altra sessió.",
-  "preset_deleted_elsewhere": "Aquest valor predefinit s'ha suprimit en una altra sessió. Podeu desar la vostra còpia local com a preajust nou."
+  "preset_deleted_elsewhere": "Aquest valor predefinit s'ha suprimit en una altra sessió. Podeu desar la vostra còpia local com a preajust nou.",
+  "widget_tab_installed": "Instal·lats",
+  "widget_filter_all": "Tots",
+  "repository_category_home": "Llar i control",
+  "repository_category_information": "Informació i temps",
+  "repository_category_productivity": "Productivitat",
+  "repository_category_seasonal": "Temporada",
+  "repository_category_games": "Jocs",
+  "widget_frameless": "Sense marc",
+  "repository_create_dashboard": "Crea un tauler",
+  "repository_dashboard_created": "Tauler creat",
+  "repository_go_to_dashboard": "Ves al tauler"
 }

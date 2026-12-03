@@ -707,5 +707,16 @@
   "preset_conflict": "Tämä esiasetus muuttui palvelimella. Muutokset ovat edelleen käytettävissä tässä selaimessa.",
   "preset_conflict_recovery": "Jos haluat ladata kopion palvelimelta ja korvata paikalliset muutokset, valitse “Päivittää”. Jos haluat säilyttää muutokset, tallenna ne uutena esiasetuksena.",
   "preset_updated_elsewhere": "Tätä esiasetusta muutettiin toisessa istunnossa.",
-  "preset_deleted_elsewhere": "Tämä esiasetus poistettiin toisessa istunnossa. Voit tallentaa paikallisen kopion uutena esiasetuksena."
+  "preset_deleted_elsewhere": "Tämä esiasetus poistettiin toisessa istunnossa. Voit tallentaa paikallisen kopion uutena esiasetuksena.",
+  "widget_tab_installed": "Asennetut",
+  "widget_filter_all": "Kaikki",
+  "repository_category_home": "Koti ja ohjaus",
+  "repository_category_information": "Tiedot ja sää",
+  "repository_category_productivity": "Tuottavuus",
+  "repository_category_seasonal": "Kausittaiset",
+  "repository_category_games": "Pelit",
+  "widget_frameless": "Kehyksetön",
+  "repository_create_dashboard": "Luo hallintapaneeli",
+  "repository_dashboard_created": "Hallintapaneeli luotu",
+  "repository_go_to_dashboard": "Siirry hallintapaneeliin"
 }

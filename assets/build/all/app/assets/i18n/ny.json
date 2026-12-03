@@ -707,5 +707,16 @@
   "preset_conflict": "Izi zasintha pa seva. Zosintha zanu zikadalipo mumsakatuliwu.",
   "preset_conflict_recovery": "Kuti mukweze kopi kuchokera pa seva ndikusintha kusintha kwanu komweko, sankhani “Zosintha”. Kuti musunge zosintha zanu, zisungeni ngati zokonzedweratu zatsopano.",
   "preset_updated_elsewhere": "Zokonzeratu izi zidasinthidwa gawo lina.",
-  "preset_deleted_elsewhere": "Zokonzeratu izi zidachotsedwa gawo lina. Mutha kusunga kopi yanu yakumaloko ngati chosinthira chatsopano."
+  "preset_deleted_elsewhere": "Zokonzeratu izi zidachotsedwa gawo lina. Mutha kusunga kopi yanu yakumaloko ngati chosinthira chatsopano.",
+  "widget_tab_installed": "Zoikidwa",
+  "widget_filter_all": "Zonse",
+  "repository_category_home": "Nyumba ndi ulamuliro",
+  "repository_category_information": "Zambiri ndi nyengo",
+  "repository_category_productivity": "Kugwira ntchito bwino",
+  "repository_category_seasonal": "Za nyengo",
+  "repository_category_games": "Masewera",
+  "widget_frameless": "Popanda chimango",
+  "repository_create_dashboard": "Pangani dashibodi",
+  "repository_dashboard_created": "Dashibodi yapangidwa",
+  "repository_go_to_dashboard": "Pitani ku dashibodi"
 }

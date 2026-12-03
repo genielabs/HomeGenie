@@ -707,5 +707,16 @@
   "preset_conflict": "یہ پیش سیٹ سرور پر تبدیل ہو گیا ہے۔ آپ کی تبدیلیاں اب بھی اس براؤزر میں دستیاب ہیں۔",
   "preset_conflict_recovery": "سرور سے کاپی لوڈ کرنے اور اپنی مقامی تبدیلیوں کو تبدیل کرنے کے لیے، “اپڈیٹ کریں۔” کو منتخب کریں۔ اپنی تبدیلیوں کو برقرار رکھنے کے لیے، انہیں نئے پیش سیٹ کے طور پر محفوظ کریں۔",
   "preset_updated_elsewhere": "یہ پیش سیٹ ایک اور سیشن میں تبدیل کر دیا گیا تھا۔",
-  "preset_deleted_elsewhere": "یہ پیش سیٹ دوسرے سیشن میں حذف کر دیا گیا تھا۔ آپ اپنی مقامی کاپی کو نئے پیش سیٹ کے طور پر محفوظ کر سکتے ہیں۔"
+  "preset_deleted_elsewhere": "یہ پیش سیٹ دوسرے سیشن میں حذف کر دیا گیا تھا۔ آپ اپنی مقامی کاپی کو نئے پیش سیٹ کے طور پر محفوظ کر سکتے ہیں۔",
+  "widget_tab_installed": "انسٹال شدہ",
+  "widget_filter_all": "سبھی",
+  "repository_category_home": "گھر اور کنٹرول",
+  "repository_category_information": "معلومات اور موسم",
+  "repository_category_productivity": "پیداواری صلاحیت",
+  "repository_category_seasonal": "موسمی",
+  "repository_category_games": "کھیل",
+  "widget_frameless": "فریم کے بغیر",
+  "repository_create_dashboard": "ڈیش بورڈ بنائیں",
+  "repository_dashboard_created": "ڈیش بورڈ بن گیا",
+  "repository_go_to_dashboard": "ڈیش بورڈ پر جائیں"
 }

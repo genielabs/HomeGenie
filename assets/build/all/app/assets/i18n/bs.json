@@ -707,5 +707,16 @@
   "preset_conflict": "Ovaj preset se promijenio na serveru. Vaše promjene su i dalje dostupne u ovom pretraživaču.",
   "preset_conflict_recovery": "Da biste učitali kopiju sa servera i zamijenili svoje lokalne promjene, odaberite “Ažuriranje”. Da biste zadržali svoje promjene, spremite ih kao novi unaprijed postavljeni.",
   "preset_updated_elsewhere": "Ova postavka je promijenjena u drugoj sesiji.",
-  "preset_deleted_elsewhere": "Ova predpostavka je izbrisana u drugoj sesiji. Možete sačuvati svoju lokalnu kopiju kao novi unapred podešen."
+  "preset_deleted_elsewhere": "Ova predpostavka je izbrisana u drugoj sesiji. Možete sačuvati svoju lokalnu kopiju kao novi unapred podešen.",
+  "widget_tab_installed": "Instalirani",
+  "widget_filter_all": "Sve",
+  "repository_category_home": "Dom i upravljanje",
+  "repository_category_information": "Informacije i vrijeme",
+  "repository_category_productivity": "Produktivnost",
+  "repository_category_seasonal": "Sezonski",
+  "repository_category_games": "Igre",
+  "widget_frameless": "Bez okvira",
+  "repository_create_dashboard": "Kreiraj kontrolnu ploču",
+  "repository_dashboard_created": "Kontrolna ploča je kreirana",
+  "repository_go_to_dashboard": "Idi na kontrolnu ploču"
 }

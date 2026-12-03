@@ -707,5 +707,16 @@
   "preset_conflict": "Bu oldindan sozlash serverda o'zgartirildi. Sizning o'zgarishlaringiz hali ham ushbu brauzerda mavjud.",
   "preset_conflict_recovery": "Nusxani serverdan yuklash va mahalliy oʻzgarishlarni almashtirish uchun “Yangilash” ni tanlang. Oʻzgarishlarni saqlab qolish uchun ularni yangi oldindan oʻrnatish sifatida saqlang.",
   "preset_updated_elsewhere": "Bu oldindan sozlama boshqa seansda o'zgartirildi.",
-  "preset_deleted_elsewhere": "Bu oldindan sozlama boshqa seansda oʻchirildi. Mahalliy nusxangizni yangi oldindan sozlash sifatida saqlashingiz mumkin."
+  "preset_deleted_elsewhere": "Bu oldindan sozlama boshqa seansda oʻchirildi. Mahalliy nusxangizni yangi oldindan sozlash sifatida saqlashingiz mumkin.",
+  "widget_tab_installed": "O‘rnatilgan",
+  "widget_filter_all": "Barchasi",
+  "repository_category_home": "Uy va boshqaruv",
+  "repository_category_information": "Ma’lumot va ob-havo",
+  "repository_category_productivity": "Unumdorlik",
+  "repository_category_seasonal": "Mavsumiy",
+  "repository_category_games": "O‘yinlar",
+  "widget_frameless": "Ramkasiz",
+  "repository_create_dashboard": "Boshqaruv panelini yaratish",
+  "repository_dashboard_created": "Boshqaruv paneli yaratildi",
+  "repository_go_to_dashboard": "Boshqaruv paneliga oʻtish"
 }

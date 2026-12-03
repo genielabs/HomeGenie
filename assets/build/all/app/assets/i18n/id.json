@@ -707,5 +707,16 @@
   "preset_conflict": "Preset ini diubah di server. Perubahan Anda masih tersedia di browser ini.",
   "preset_conflict_recovery": "Untuk memuat salinan dari server dan mengganti perubahan lokal Anda, pilih “Memperbarui”. Untuk menyimpan perubahan Anda, simpan sebagai preset baru.",
   "preset_updated_elsewhere": "Preset ini diubah di sesi lain.",
-  "preset_deleted_elsewhere": "Preset ini telah dihapus di sesi lain. Anda dapat menyimpan salinan lokal Anda sebagai preset baru."
+  "preset_deleted_elsewhere": "Preset ini telah dihapus di sesi lain. Anda dapat menyimpan salinan lokal Anda sebagai preset baru.",
+  "widget_tab_installed": "Terpasang",
+  "widget_filter_all": "Semua",
+  "repository_category_home": "Rumah dan kontrol",
+  "repository_category_information": "Informasi dan cuaca",
+  "repository_category_productivity": "Produktivitas",
+  "repository_category_seasonal": "Musiman",
+  "repository_category_games": "Permainan",
+  "widget_frameless": "Tanpa bingkai",
+  "repository_create_dashboard": "Buat dasbor",
+  "repository_dashboard_created": "Dasbor dibuat",
+  "repository_go_to_dashboard": "Buka dasbor"
 }

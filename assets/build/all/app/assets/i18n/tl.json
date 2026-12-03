@@ -707,5 +707,16 @@
   "preset_conflict": "Binago ang preset na ito sa server. Available pa rin ang iyong mga pagbabago sa browser na ito.",
   "preset_conflict_recovery": "Upang i-load ang kopya mula sa server at palitan ang iyong mga lokal na pagbabago, piliin ang “I-update”. Upang panatilihin ang iyong mga pagbabago, i-save ang mga ito bilang isang bagong preset.",
   "preset_updated_elsewhere": "Ang preset na ito ay binago sa isa pang session.",
-  "preset_deleted_elsewhere": "Ang preset na ito ay tinanggal sa isa pang session. Maaari mong i-save ang iyong lokal na kopya bilang isang bagong preset."
+  "preset_deleted_elsewhere": "Ang preset na ito ay tinanggal sa isa pang session. Maaari mong i-save ang iyong lokal na kopya bilang isang bagong preset.",
+  "widget_tab_installed": "Naka-install",
+  "widget_filter_all": "Lahat",
+  "repository_category_home": "Bahay at kontrol",
+  "repository_category_information": "Impormasyon at panahon",
+  "repository_category_productivity": "Produktibidad",
+  "repository_category_seasonal": "Pana-panahon",
+  "repository_category_games": "Mga laro",
+  "widget_frameless": "Walang frame",
+  "repository_create_dashboard": "Gumawa ng dashboard",
+  "repository_dashboard_created": "Nagawa na ang dashboard",
+  "repository_go_to_dashboard": "Pumunta sa dashboard"
 }

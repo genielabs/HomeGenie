@@ -707,5 +707,16 @@
   "preset_conflict": "Táto predvoľba sa na serveri zmenila. Vaše zmeny sú stále dostupné v tomto prehliadači.",
   "preset_conflict_recovery": "Ak chcete načítať kópiu zo servera a nahradiť lokálne zmeny, vyberte “Aktualizácia”. Ak chcete svoje zmeny zachovať, uložte ich ako novú predvoľbu.",
   "preset_updated_elsewhere": "Táto predvoľba bola zmenená v inej relácii.",
-  "preset_deleted_elsewhere": "Táto predvoľba bola vymazaná v inej relácii. Lokálnu kópiu si môžete uložiť ako novú predvoľbu."
+  "preset_deleted_elsewhere": "Táto predvoľba bola vymazaná v inej relácii. Lokálnu kópiu si môžete uložiť ako novú predvoľbu.",
+  "widget_tab_installed": "Nainštalované",
+  "widget_filter_all": "Všetky",
+  "repository_category_home": "Domov a ovládanie",
+  "repository_category_information": "Informácie a počasie",
+  "repository_category_productivity": "Produktivita",
+  "repository_category_seasonal": "Sezónne",
+  "repository_category_games": "Hry",
+  "widget_frameless": "Bez rámika",
+  "repository_create_dashboard": "Vytvoriť nástenku",
+  "repository_dashboard_created": "Nástenka bola vytvorená",
+  "repository_go_to_dashboard": "Prejsť na nástenku"
 }

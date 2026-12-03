@@ -707,5 +707,16 @@
   "preset_conflict": "I huri tenei tatūkē i runga i te tūmau. Kei te waatea tonu o huringa ki tenei tirotiro.",
   "preset_conflict_recovery": "Hei uta i te kape mai i te tūmau me te whakakapi i ō huringa paetata, tīpakohia “Whakahōu”. Hei pupuri i ō huringa, tiakina hei tatūkē hōu.",
   "preset_updated_elsewhere": "I hurihia tenei tatūkē i tētahi atu wātū.",
-  "preset_deleted_elsewhere": "I mukua tenei tatūkē i tētahi atu wātū. Ka taea e koe te tiaki i to kape rohe hei tatūkē hou."
+  "preset_deleted_elsewhere": "I mukua tenei tatūkē i tētahi atu wātū. Ka taea e koe te tiaki i to kape rohe hei tatūkē hou.",
+  "widget_tab_installed": "Kua tāuta",
+  "widget_filter_all": "Katoa",
+  "repository_category_home": "Kāinga me te mana whakahaere",
+  "repository_category_information": "Mōhiohio me te huarere",
+  "repository_category_productivity": "Whai hua",
+  "repository_category_seasonal": "Ngā wā o te tau",
+  "repository_category_games": "Kēmu",
+  "widget_frameless": "Kāore he tāpare",
+  "repository_create_dashboard": "Waihangatia he papatohu",
+  "repository_dashboard_created": "Kua waihangatia te papatohu",
+  "repository_go_to_dashboard": "Haere ki te papatohu"
 }

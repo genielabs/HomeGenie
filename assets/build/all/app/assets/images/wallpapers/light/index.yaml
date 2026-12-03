@@ -35,3 +35,41 @@ wallpapers:
       color: "#f0f0f0"
       opacity: 65
       blur: 50
+
+  - background:
+      folder: common
+      file: linen-dunes.jpg
+      title: Linen Dunes
+      copyright: OpenAI ImageGen
+    card:
+      color: "#fffaf1"
+      opacity: 70
+      blur: 35
+
+  - background:
+      folder: common
+      file: sea-glass.jpg
+      title: Sea Glass
+      copyright: OpenAI ImageGen
+    card:
+      color: "#f4fbff"
+      opacity: 72
+      blur: 35
+
+  - background:
+      file: apricot-arches.jpg
+      title: Apricot Arches
+      copyright: OpenAI ImageGen
+    card:
+      color: "#fff6ee"
+      opacity: 72
+      blur: 35
+
+  - background:
+      file: wisteria-mist.jpg
+      title: Wisteria Mist
+      copyright: OpenAI ImageGen
+    card:
+      color: "#faf6ff"
+      opacity: 70
+      blur: 35

@@ -707,5 +707,16 @@
   "preset_conflict": "Ev pêşdibistanê li ser serverê hate guhertin. Guhertinên we hîn di vê gerokê de berdest in.",
   "preset_conflict_recovery": "Ji bo barkirina kopiyê ji serverê û li şûna guhertinên xwe yên herêmî, “Nûvekirin” hilbijêrin.",
   "preset_updated_elsewhere": "Ev pêşdibistanê di danişîneke din de hate guherandin.",
-  "preset_deleted_elsewhere": "Ev pêşdibistanê di danişîneke din de hat jêbirin. Hûn dikarin kopiyek xweya herêmî wekî pêşekek nû hilînin."
+  "preset_deleted_elsewhere": "Ev pêşdibistanê di danişîneke din de hat jêbirin. Hûn dikarin kopiyek xweya herêmî wekî pêşekek nû hilînin.",
+  "widget_tab_installed": "Sazkirî",
+  "widget_filter_all": "Hemû",
+  "repository_category_home": "Mal û kontrol",
+  "repository_category_information": "Agahî û hewa",
+  "repository_category_productivity": "Berhemdarî",
+  "repository_category_seasonal": "Demsalî",
+  "repository_category_games": "Lîstik",
+  "widget_frameless": "Bê çarçove",
+  "repository_create_dashboard": "Panelê biafirîne",
+  "repository_dashboard_created": "Panel hat afirandin",
+  "repository_go_to_dashboard": "Biçe panelê"
 }

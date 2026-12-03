@@ -707,5 +707,16 @@
   "preset_conflict": "Бұл алдын ала орнату серверде өзгертілді. Сіздің өзгертулеріңіз осы браузерде әлі де қолжетімді.",
   "preset_conflict_recovery": "Серверден көшірмені жүктеп, жергілікті өзгертулерді ауыстыру үшін “Жаңарту” таңдаңыз. Өзгерістерді сақтау үшін оларды жаңа алдын ала орнату ретінде сақтаңыз.",
   "preset_updated_elsewhere": "Бұл алдын ала орнату басқа сеанста өзгертілді.",
-  "preset_deleted_elsewhere": "Бұл алдын ала орнату басқа сеанста жойылды. Жергілікті көшірмені жаңа алдын ала орнату ретінде сақтауға болады."
+  "preset_deleted_elsewhere": "Бұл алдын ала орнату басқа сеанста жойылды. Жергілікті көшірмені жаңа алдын ала орнату ретінде сақтауға болады.",
+  "widget_tab_installed": "Орнатылған",
+  "widget_filter_all": "Барлығы",
+  "repository_category_home": "Үй және басқару",
+  "repository_category_information": "Ақпарат және ауа райы",
+  "repository_category_productivity": "Өнімділік",
+  "repository_category_seasonal": "Маусымдық",
+  "repository_category_games": "Ойындар",
+  "widget_frameless": "Жақтаусыз",
+  "repository_create_dashboard": "Басқару тақтасын жасау",
+  "repository_dashboard_created": "Басқару тақтасы жасалды",
+  "repository_go_to_dashboard": "Басқару тақтасына өту"
 }

@@ -707,5 +707,16 @@
   "preset_conflict": "Энэ урьдчилан тохиргоо сервер дээр өөрчлөгдсөн. Таны өөрчлөлтүүд энэ хөтөч дээр боломжтой хэвээр байна.",
   "preset_conflict_recovery": "Хуулбарыг серверээс ачаалж, локал өөрчлөлтөө солихын тулд “Шинэчлэлт”-г сонгоно уу. Өөрчлөлтүүдийг хадгалахын тулд тэдгээрийг шинэ урьдчилан тохируулсан байдлаар хадгална уу.",
   "preset_updated_elsewhere": "Энэ урьдчилан тохируулгыг өөр сессээр өөрчилсөн.",
-  "preset_deleted_elsewhere": "Энэ урьдчилан тохируулгыг өөр сессээр устгасан. Та өөрийн орон нутгийн хуулбарыг шинэ урьдчилан тохируулсан хэлбэрээр хадгалах боломжтой."
+  "preset_deleted_elsewhere": "Энэ урьдчилан тохируулгыг өөр сессээр устгасан. Та өөрийн орон нутгийн хуулбарыг шинэ урьдчилан тохируулсан хэлбэрээр хадгалах боломжтой.",
+  "widget_tab_installed": "Суулгасан",
+  "widget_filter_all": "Бүгд",
+  "repository_category_home": "Гэр ба удирдлага",
+  "repository_category_information": "Мэдээлэл ба цаг агаар",
+  "repository_category_productivity": "Бүтээмж",
+  "repository_category_seasonal": "Улирлын",
+  "repository_category_games": "Тоглоом",
+  "widget_frameless": "Хүрээгүй",
+  "repository_create_dashboard": "Хяналтын самбар үүсгэх",
+  "repository_dashboard_created": "Хяналтын самбар үүслээ",
+  "repository_go_to_dashboard": "Хяналтын самбар руу очих"
 }

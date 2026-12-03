@@ -707,5 +707,16 @@
   "preset_conflict": "ይህ ቅድመ ዝግጅት በአገልጋዩ ላይ ተቀይሯል። የእርስዎ ለውጦች አሁንም በዚህ አሳሽ ውስጥ ይገኛሉ።",
   "preset_conflict_recovery": "ቅጂውን ከአገልጋዩ ላይ ለመጫን እና የአካባቢ ለውጦችን ለመተካት “አዘምን” የሚለውን ይምረጡ። ለውጦችዎን ለማቆየት እንደ አዲስ ቅድመ-ቅምጥ ያስቀምጡ።",
   "preset_updated_elsewhere": "ይህ ቅድመ ዝግጅት በሌላ ክፍለ ጊዜ ውስጥ ተቀይሯል።",
-  "preset_deleted_elsewhere": "ይህ ቅድመ ዝግጅት በሌላ ክፍለ ጊዜ ተሰርዟል። የአካባቢዎን ቅጂ እንደ አዲስ ቅድመ ዝግጅት አድርገው ማስቀመጥ ይችላሉ።"
+  "preset_deleted_elsewhere": "ይህ ቅድመ ዝግጅት በሌላ ክፍለ ጊዜ ተሰርዟል። የአካባቢዎን ቅጂ እንደ አዲስ ቅድመ ዝግጅት አድርገው ማስቀመጥ ይችላሉ።",
+  "widget_tab_installed": "የተጫኑ",
+  "widget_filter_all": "ሁሉም",
+  "repository_category_home": "ቤት እና ቁጥጥር",
+  "repository_category_information": "መረጃ እና የአየር ሁኔታ",
+  "repository_category_productivity": "ምርታማነት",
+  "repository_category_seasonal": "ወቅታዊ",
+  "repository_category_games": "ጨዋታዎች",
+  "widget_frameless": "ያለ ፍሬም",
+  "repository_create_dashboard": "ዳሽቦርድ ፍጠር",
+  "repository_dashboard_created": "ዳሽቦርዱ ተፈጥሯል",
+  "repository_go_to_dashboard": "ወደ ዳሽቦርዱ ሂድ"
 }

@@ -707,5 +707,16 @@
   "preset_conflict": "இந்த முன்னமைவு சேவையகத்தில் மாற்றப்பட்டது. உங்கள் மாற்றங்கள் இந்த உலாவியில் இன்னும் உள்ளன.",
   "preset_conflict_recovery": "சேவையகத்திலிருந்து நகலை ஏற்றவும், உங்கள் உள்ளூர் மாற்றங்களை மாற்றவும், “புதுப்பிப்பு” ஐத் தேர்ந்தெடுக்கவும். உங்கள் மாற்றங்களைத் தொடர, அவற்றை புதிய முன்னமைவாகச் சேமிக்கவும்.",
   "preset_updated_elsewhere": "இந்த முன்னமைவு மற்றொரு அமர்வில் மாற்றப்பட்டது.",
-  "preset_deleted_elsewhere": "இந்த முன்னமைவு மற்றொரு அமர்வில் நீக்கப்பட்டது. உங்கள் உள்ளூர் நகலை புதிய முன்னமைவாக சேமிக்கலாம்."
+  "preset_deleted_elsewhere": "இந்த முன்னமைவு மற்றொரு அமர்வில் நீக்கப்பட்டது. உங்கள் உள்ளூர் நகலை புதிய முன்னமைவாக சேமிக்கலாம்.",
+  "widget_tab_installed": "நிறுவப்பட்டவை",
+  "widget_filter_all": "அனைத்தும்",
+  "repository_category_home": "வீடு மற்றும் கட்டுப்பாடு",
+  "repository_category_information": "தகவல் மற்றும் வானிலை",
+  "repository_category_productivity": "உற்பத்தித்திறன்",
+  "repository_category_seasonal": "பருவகாலம்",
+  "repository_category_games": "விளையாட்டுகள்",
+  "widget_frameless": "சட்டகம் இல்லாமல்",
+  "repository_create_dashboard": "டாஷ்போர்டை உருவாக்கு",
+  "repository_dashboard_created": "டாஷ்போர்டு உருவாக்கப்பட்டது",
+  "repository_go_to_dashboard": "டாஷ்போர்டுக்குச் செல்"
 }

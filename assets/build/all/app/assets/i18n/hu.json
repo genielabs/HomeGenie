@@ -707,5 +707,16 @@
   "preset_conflict": "Ez az előbeállítás megváltozott a szerveren. A módosítások továbbra is elérhetők ebben a böngészőben.",
   "preset_conflict_recovery": "A másolat kiszolgálóról történő betöltéséhez és a helyi módosítások cseréjéhez válassza a “Frissítés” lehetőséget. A módosítások megtartásához mentse el őket új előre beállított értékként.",
   "preset_updated_elsewhere": "Ez az előbeállítás egy másik munkamenetben módosult.",
-  "preset_deleted_elsewhere": "Ezt az előbeállítást egy másik munkamenetben törölték. A helyi másolatot új előre beállított értékként mentheti."
+  "preset_deleted_elsewhere": "Ezt az előbeállítást egy másik munkamenetben törölték. A helyi másolatot új előre beállított értékként mentheti.",
+  "widget_tab_installed": "Telepítve",
+  "widget_filter_all": "Összes",
+  "repository_category_home": "Otthon és vezérlés",
+  "repository_category_information": "Információ és időjárás",
+  "repository_category_productivity": "Hatékonyság",
+  "repository_category_seasonal": "Szezonális",
+  "repository_category_games": "Játékok",
+  "widget_frameless": "Keret nélkül",
+  "repository_create_dashboard": "Irányítópult létrehozása",
+  "repository_dashboard_created": "Az irányítópult létrejött",
+  "repository_go_to_dashboard": "Ugrás az irányítópultra"
 }

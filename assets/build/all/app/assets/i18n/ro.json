@@ -707,5 +707,16 @@
   "preset_conflict": "Această presetare s-a schimbat pe server. Modificările dvs. sunt încă disponibile în acest browser.",
   "preset_conflict_recovery": "Pentru a încărca copia de pe server și a înlocui modificările locale, selectați “Actualizare”. Pentru a păstra modificările, salvați-le ca o nouă presetare.",
   "preset_updated_elsewhere": "Această presetare a fost schimbată într-o altă sesiune.",
-  "preset_deleted_elsewhere": "Această presetare a fost ștearsă într-o altă sesiune. Puteți salva copia locală ca o nouă presetare."
+  "preset_deleted_elsewhere": "Această presetare a fost ștearsă într-o altă sesiune. Puteți salva copia locală ca o nouă presetare.",
+  "widget_tab_installed": "Instalate",
+  "widget_filter_all": "Toate",
+  "repository_category_home": "Casă și control",
+  "repository_category_information": "Informații și vreme",
+  "repository_category_productivity": "Productivitate",
+  "repository_category_seasonal": "Sezoniere",
+  "repository_category_games": "Jocuri",
+  "widget_frameless": "Fără cadru",
+  "repository_create_dashboard": "Creează un tablou de bord",
+  "repository_dashboard_created": "Tabloul de bord a fost creat",
+  "repository_go_to_dashboard": "Mergi la tabloul de bord"
 }

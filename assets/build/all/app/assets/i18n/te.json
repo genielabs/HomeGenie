@@ -707,5 +707,16 @@
   "preset_conflict": "ఈ ప్రీసెట్ సర్వర్‌లో మార్చబడింది. మీ మార్పులు ఇప్పటికీ ఈ బ్రౌజర్‌లో అందుబాటులో ఉన్నాయి.",
   "preset_conflict_recovery": "సర్వర్ నుండి కాపీని లోడ్ చేయడానికి మరియు మీ స్థానిక మార్పులను భర్తీ చేయడానికి, “నవీకరణ”ని ఎంచుకోండి. మీ మార్పులను ఉంచడానికి, వాటిని కొత్త ప్రీసెట్‌గా సేవ్ చేయండి.",
   "preset_updated_elsewhere": "ఈ ప్రీసెట్ మరొక సెషన్‌లో మార్చబడింది.",
-  "preset_deleted_elsewhere": "ఈ ప్రీసెట్ మరొక సెషన్‌లో తొలగించబడింది. మీరు మీ స్థానిక కాపీని కొత్త ప్రీసెట్‌గా సేవ్ చేయవచ్చు."
+  "preset_deleted_elsewhere": "ఈ ప్రీసెట్ మరొక సెషన్‌లో తొలగించబడింది. మీరు మీ స్థానిక కాపీని కొత్త ప్రీసెట్‌గా సేవ్ చేయవచ్చు.",
+  "widget_tab_installed": "ఇన్‌స్టాల్ చేసినవి",
+  "widget_filter_all": "అన్నీ",
+  "repository_category_home": "ఇల్లు మరియు నియంత్రణ",
+  "repository_category_information": "సమాచారం మరియు వాతావరణం",
+  "repository_category_productivity": "ఉత్పాదకత",
+  "repository_category_seasonal": "కాలానుగుణమైనవి",
+  "repository_category_games": "ఆటలు",
+  "widget_frameless": "ఫ్రేమ్ లేకుండా",
+  "repository_create_dashboard": "డాష్‌బోర్డ్‌ను సృష్టించండి",
+  "repository_dashboard_created": "డాష్‌బోర్డ్ సృష్టించబడింది",
+  "repository_go_to_dashboard": "డాష్‌బోర్డ్‌కు వెళ్లండి"
 }

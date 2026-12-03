@@ -707,5 +707,16 @@
   "preset_conflict": "Цей стиль змінився на сервері. Ваші зміни все ще доступні в цьому браузері.",
   "preset_conflict_recovery": "Щоб завантажити копію з сервера та замінити локальні зміни, виберіть “Оновлення”. Щоб зберегти зміни, збережіть їх як новий стиль.",
   "preset_updated_elsewhere": "Цей стиль було змінено в іншому сеансі.",
-  "preset_deleted_elsewhere": "Цей стиль було видалено в іншому сеансі. Ви можете зберегти локальну копію як новий стиль."
+  "preset_deleted_elsewhere": "Цей стиль було видалено в іншому сеансі. Ви можете зберегти локальну копію як новий стиль.",
+  "widget_tab_installed": "Встановлені",
+  "widget_filter_all": "Усі",
+  "repository_category_home": "Дім і керування",
+  "repository_category_information": "Інформація та погода",
+  "repository_category_productivity": "Продуктивність",
+  "repository_category_seasonal": "Сезонні",
+  "repository_category_games": "Ігри",
+  "widget_frameless": "Без рамки",
+  "repository_create_dashboard": "Створити панель",
+  "repository_dashboard_created": "Панель створено",
+  "repository_go_to_dashboard": "Перейти до панелі"
 }

@@ -707,5 +707,16 @@
   "preset_conflict": "این پیش تنظیم در سرور تغییر کرد. تغییرات شما همچنان در این مرورگر موجود است.",
   "preset_conflict_recovery": "برای بارگیری کپی از سرور و جایگزینی تغییرات محلی خود، “به‌روزرسانی” را انتخاب کنید. برای حفظ تغییرات، آنها را به عنوان یک پیش تنظیم جدید ذخیره کنید.",
   "preset_updated_elsewhere": "این پیش تنظیم در جلسه دیگری تغییر کرد.",
-  "preset_deleted_elsewhere": "این پیش تنظیم در جلسه دیگری حذف شد. می توانید کپی محلی خود را به عنوان یک پیش تنظیم جدید ذخیره کنید."
+  "preset_deleted_elsewhere": "این پیش تنظیم در جلسه دیگری حذف شد. می توانید کپی محلی خود را به عنوان یک پیش تنظیم جدید ذخیره کنید.",
+  "widget_tab_installed": "نصب‌شده‌ها",
+  "widget_filter_all": "همه",
+  "repository_category_home": "خانه و کنترل",
+  "repository_category_information": "اطلاعات و آب‌وهوا",
+  "repository_category_productivity": "بهره‌وری",
+  "repository_category_seasonal": "فصلی",
+  "repository_category_games": "بازی‌ها",
+  "widget_frameless": "بدون قاب",
+  "repository_create_dashboard": "ایجاد داشبورد",
+  "repository_dashboard_created": "داشبورد ایجاد شد",
+  "repository_go_to_dashboard": "رفتن به داشبورد"
 }

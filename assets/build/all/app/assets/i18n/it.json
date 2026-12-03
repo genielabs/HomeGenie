@@ -709,5 +709,16 @@
   "preset_conflict": "Questo preset è cambiato sul server. Le tue modifiche sono ancora disponibili in questo browser.",
   "preset_conflict_recovery": "Aggiorna per caricare la copia del server e sostituire le modifiche locali, oppure salva le tue modifiche come nuovo preset.",
   "preset_updated_elsewhere": "Questo preset è stato modificato da un’altra istanza.",
-  "preset_deleted_elsewhere": "Questo preset è stato eliminato da un’altra istanza. Puoi salvare la tua copia locale come nuovo preset."
+  "preset_deleted_elsewhere": "Questo preset è stato eliminato da un’altra istanza. Puoi salvare la tua copia locale come nuovo preset.",
+  "widget_tab_installed": "Installati",
+  "widget_filter_all": "Tutti",
+  "repository_category_home": "Casa e controllo",
+  "repository_category_information": "Informazioni e meteo",
+  "repository_category_productivity": "Produttività",
+  "repository_category_seasonal": "Stagionali",
+  "repository_category_games": "Giochi",
+  "widget_frameless": "Senza cornice",
+  "repository_create_dashboard": "Crea dashboard",
+  "repository_dashboard_created": "Dashboard creata",
+  "repository_go_to_dashboard": "Vai alla dashboard"
 }

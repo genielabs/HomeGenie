@@ -707,5 +707,16 @@
   "preset_conflict": "To ustawienie wstępne zostało zmienione na serwerze. Twoje zmiany są nadal dostępne w tej przeglądarce.",
   "preset_conflict_recovery": "Aby załadować kopię z serwera i zastąpić lokalne zmiany, wybierz “Aktualizacja”. Aby zachować zmiany, zapisz je jako nowe ustawienie wstępne.",
   "preset_updated_elsewhere": "To ustawienie wstępne zostało zmienione w innej sesji.",
-  "preset_deleted_elsewhere": "To ustawienie wstępne zostało usunięte w innej sesji. Możesz zapisać swoją lokalną kopię jako nowe ustawienie wstępne."
+  "preset_deleted_elsewhere": "To ustawienie wstępne zostało usunięte w innej sesji. Możesz zapisać swoją lokalną kopię jako nowe ustawienie wstępne.",
+  "widget_tab_installed": "Zainstalowane",
+  "widget_filter_all": "Wszystkie",
+  "repository_category_home": "Dom i sterowanie",
+  "repository_category_information": "Informacje i pogoda",
+  "repository_category_productivity": "Produktywność",
+  "repository_category_seasonal": "Sezonowe",
+  "repository_category_games": "Gry",
+  "widget_frameless": "Bez ramki",
+  "repository_create_dashboard": "Utwórz pulpit",
+  "repository_dashboard_created": "Utworzono pulpit",
+  "repository_go_to_dashboard": "Przejdź do pulpitu"
 }

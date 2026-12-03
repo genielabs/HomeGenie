@@ -91,7 +91,7 @@
     },
     {
       "id": "natale",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Natale",
       "description": {
         "en": "A Christmas countdown with two controllable holiday lights.",
@@ -99,7 +99,7 @@
       },
       "category": "seasonal",
       "dashboard": true,
-      "base": "natale/1.0.1/",
+      "base": "natale/1.0.2/",
       "path": "dashboard",
       "preview": "preview.jpg",
       "files": [
@@ -113,7 +113,7 @@
     },
     {
       "id": "neon-breaker",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Neon Breaker",
       "description": {
         "en": "Break neon bricks using touch or arrow keys, with arcade sound effects.",
@@ -121,7 +121,7 @@
       },
       "category": "games",
       "dashboard": false,
-      "base": "neon-breaker/1.0.1/",
+      "base": "neon-breaker/1.0.2/",
       "path": "neon-breaker",
       "preview": "preview.jpg",
       "files": [
@@ -135,7 +135,7 @@
     },
     {
       "id": "break-out",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Breakout",
       "description": {
         "en": "A 3D brick breaker with touch and tilt steering.",
@@ -143,12 +143,10 @@
       },
       "category": "games",
       "dashboard": true,
-      "base": "break-out/1.0.0/",
+      "base": "break-out/1.0.1/",
       "path": "game",
       "preview": "preview.png",
       "files": [
-        "three.module.js",
-        "three-license.txt",
         "game.html",
         "game.js",
         "game.css",
@@ -237,7 +235,7 @@
     },
     {
       "id": "space-invaders-3d",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Space Invaders 3D",
       "description": {
         "en": "Defend the grid in a 3D arcade shooter with touch and tilt.",
@@ -245,12 +243,10 @@
       },
       "category": "games",
       "dashboard": true,
-      "base": "space-invaders-3d/1.0.2/",
+      "base": "space-invaders-3d/1.0.3/",
       "path": "game",
       "preview": "preview.png",
       "files": [
-        "three.module.js",
-        "three-license.txt",
         "game.html",
         "game.js",
         "game.css",
@@ -299,26 +295,27 @@
     },
     {
       "id": "toggle-switch-3d",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "3D Toggle Switch",
       "description": {
         "en": "A 3D lever to control a light. Press and hold before dragging to rotate. Includes an interactive preview."
       },
       "category": "home",
       "dashboard": false,
-      "base": "toggle-switch-3d/1.0.2/",
+      "base": "toggle-switch-3d/1.0.3/",
       "path": "toggle",
       "preview": "preview.png",
       "files": [
         "toggle.html",
         "toggle.js",
         "toggle.css",
+        "toggle.i18n.json",
         "toggle.module.js"
       ]
     },
     {
       "id": "rocker-switch-3d",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "3D Rocker Switch",
       "description": {
         "en": "A 3D wall rocker for a light or switch. Tap to toggle, or press and hold before dragging to rotate.",
@@ -326,13 +323,14 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "rocker-switch-3d/1.0.2/",
+      "base": "rocker-switch-3d/1.0.3/",
       "path": "rocker",
       "preview": "preview.png",
       "files": [
         "rocker.html",
         "rocker.js",
         "rocker.css",
+        "rocker.i18n.json",
         "rocker.module.js"
       ]
     },

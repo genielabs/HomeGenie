@@ -707,5 +707,16 @@
   "preset_conflict": "這個預設已在伺服器上變更。你的變更仍保留在此瀏覽器中。",
   "preset_conflict_recovery": "選取「更新」可載入伺服器上的副本並取代本機變更。如果要保留變更，請另存為新的預設。",
   "preset_updated_elsewhere": "這個預設已在另一個工作階段中變更。",
-  "preset_deleted_elsewhere": "這個預設已在另一個工作階段中刪除。你可以將本機副本另存為新的預設。"
+  "preset_deleted_elsewhere": "這個預設已在另一個工作階段中刪除。你可以將本機副本另存為新的預設。",
+  "widget_tab_installed": "已安裝",
+  "widget_filter_all": "全部",
+  "repository_category_home": "居家與控制",
+  "repository_category_information": "資訊與天氣",
+  "repository_category_productivity": "生產力",
+  "repository_category_seasonal": "季節主題",
+  "repository_category_games": "遊戲",
+  "widget_frameless": "無邊框",
+  "repository_create_dashboard": "建立儀表板",
+  "repository_dashboard_created": "已建立儀表板",
+  "repository_go_to_dashboard": "前往儀表板"
 }

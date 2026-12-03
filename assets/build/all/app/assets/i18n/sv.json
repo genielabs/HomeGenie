@@ -707,5 +707,16 @@
   "preset_conflict": "Denna förinställning ändrades på servern. Dina ändringar är fortfarande tillgängliga i den här webbläsaren.",
   "preset_conflict_recovery": "För att ladda kopian från servern och ersätta dina lokala ändringar, välj “Uppdatera”. För att behålla dina ändringar, spara dem som en ny förinställning.",
   "preset_updated_elsewhere": "Denna förinställning ändrades i en annan session.",
-  "preset_deleted_elsewhere": "Denna förinställning raderades i en annan session. Du kan spara din lokala kopia som en ny förinställning."
+  "preset_deleted_elsewhere": "Denna förinställning raderades i en annan session. Du kan spara din lokala kopia som en ny förinställning.",
+  "widget_tab_installed": "Installerade",
+  "widget_filter_all": "Alla",
+  "repository_category_home": "Hem och styrning",
+  "repository_category_information": "Information och väder",
+  "repository_category_productivity": "Produktivitet",
+  "repository_category_seasonal": "Säsong",
+  "repository_category_games": "Spel",
+  "widget_frameless": "Utan ram",
+  "repository_create_dashboard": "Skapa instrumentpanel",
+  "repository_dashboard_created": "Instrumentpanelen har skapats",
+  "repository_go_to_dashboard": "Gå till instrumentpanelen"
 }

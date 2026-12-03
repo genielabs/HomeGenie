@@ -707,5 +707,16 @@
   "preset_conflict": "സെർവറിൽ ഈ പ്രീസെറ്റ് മാറി. നിങ്ങളുടെ മാറ്റങ്ങൾ ഇപ്പോഴും ഈ ബ്രൗസറിൽ ലഭ്യമാണ്.",
   "preset_conflict_recovery": "സെർവറിൽ നിന്ന് പകർപ്പ് ലോഡുചെയ്യുന്നതിനും നിങ്ങളുടെ പ്രാദേശിക മാറ്റങ്ങൾ മാറ്റിസ്ഥാപിക്കുന്നതിനും, “അപ്ഡേറ്റ് ചെയ്യുക” തിരഞ്ഞെടുക്കുക. നിങ്ങളുടെ മാറ്റങ്ങൾ നിലനിർത്താൻ, അവ ഒരു പുതിയ പ്രീസെറ്റായി സംരക്ഷിക്കുക.",
   "preset_updated_elsewhere": "ഈ പ്രീസെറ്റ് മറ്റൊരു സെഷനിൽ മാറ്റി.",
-  "preset_deleted_elsewhere": "ഈ പ്രീസെറ്റ് മറ്റൊരു സെഷനിൽ ഇല്ലാതാക്കി. നിങ്ങളുടെ പ്രാദേശിക പകർപ്പ് ഒരു പുതിയ പ്രീസെറ്റായി സംരക്ഷിക്കാൻ കഴിയും."
+  "preset_deleted_elsewhere": "ഈ പ്രീസെറ്റ് മറ്റൊരു സെഷനിൽ ഇല്ലാതാക്കി. നിങ്ങളുടെ പ്രാദേശിക പകർപ്പ് ഒരു പുതിയ പ്രീസെറ്റായി സംരക്ഷിക്കാൻ കഴിയും.",
+  "widget_tab_installed": "ഇൻസ്റ്റാൾ ചെയ്തവ",
+  "widget_filter_all": "എല്ലാം",
+  "repository_category_home": "വീടും നിയന്ത്രണവും",
+  "repository_category_information": "വിവരങ്ങളും കാലാവസ്ഥയും",
+  "repository_category_productivity": "ഉൽപ്പാദനക്ഷമത",
+  "repository_category_seasonal": "സീസണൽ",
+  "repository_category_games": "ഗെയിമുകൾ",
+  "widget_frameless": "ഫ്രെയിം ഇല്ലാതെ",
+  "repository_create_dashboard": "ഡാഷ്ബോർഡ് സൃഷ്ടിക്കുക",
+  "repository_dashboard_created": "ഡാഷ്ബോർഡ് സൃഷ്ടിച്ചു",
+  "repository_go_to_dashboard": "ഡാഷ്ബോർഡിലേക്ക് പോകുക"
 }

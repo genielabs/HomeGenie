@@ -707,5 +707,16 @@
   "preset_conflict": "دا پریزیټ په سرور کې بدل شوی. ستاسو بدلونونه لاهم په دې براوزر کې شتون لري.",
   "preset_conflict_recovery": "د سرور څخه کاپي پورته کولو او خپل محلي بدلونونو بدلولو لپاره، “تازه کول” غوره کړئ. د خپلو بدلونونو ساتلو لپاره، دوی د نوي پریزټ په توګه خوندي کړئ.",
   "preset_updated_elsewhere": "دا پیشنهاد په بله غونډه کې بدل شو.",
-  "preset_deleted_elsewhere": "دا پیشنهاد په بله ناسته کې حذف شو. تاسو کولی شئ خپل محلي کاپي د نوي پریزټ په توګه خوندي کړئ."
+  "preset_deleted_elsewhere": "دا پیشنهاد په بله ناسته کې حذف شو. تاسو کولی شئ خپل محلي کاپي د نوي پریزټ په توګه خوندي کړئ.",
+  "widget_tab_installed": "نصب شوي",
+  "widget_filter_all": "ټول",
+  "repository_category_home": "کور او کنټرول",
+  "repository_category_information": "معلومات او هوا",
+  "repository_category_productivity": "ګټورتیا",
+  "repository_category_seasonal": "موسمي",
+  "repository_category_games": "لوبې",
+  "widget_frameless": "له چوکاټ پرته",
+  "repository_create_dashboard": "ډشبورډ جوړ کړئ",
+  "repository_dashboard_created": "ډشبورډ جوړ شو",
+  "repository_go_to_dashboard": "ډشبورډ ته لاړ شئ"
 }

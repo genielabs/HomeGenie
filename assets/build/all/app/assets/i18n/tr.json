@@ -707,5 +707,16 @@
   "preset_conflict": "Bu ön ayar sunucuda değişti. Değişiklikleriniz hâlâ bu tarayıcıda mevcut.",
   "preset_conflict_recovery": "Kopyayı sunucudan yüklemek ve yerel değişikliklerinizi değiştirmek için “Güncelleme”'yi seçin. Değişikliklerinizi saklamak için bunları yeni bir ön ayar olarak kaydedin.",
   "preset_updated_elsewhere": "Bu ön ayar başka bir oturumda değiştirildi.",
-  "preset_deleted_elsewhere": "Bu ön ayar başka bir oturumda silindi. Yerel kopyanızı yeni bir ön ayar olarak kaydedebilirsiniz."
+  "preset_deleted_elsewhere": "Bu ön ayar başka bir oturumda silindi. Yerel kopyanızı yeni bir ön ayar olarak kaydedebilirsiniz.",
+  "widget_tab_installed": "Yüklü",
+  "widget_filter_all": "Tümü",
+  "repository_category_home": "Ev ve kontrol",
+  "repository_category_information": "Bilgi ve hava durumu",
+  "repository_category_productivity": "Üretkenlik",
+  "repository_category_seasonal": "Mevsimlik",
+  "repository_category_games": "Oyunlar",
+  "widget_frameless": "Çerçevesiz",
+  "repository_create_dashboard": "Pano oluştur",
+  "repository_dashboard_created": "Pano oluşturuldu",
+  "repository_go_to_dashboard": "Panoya git"
 }

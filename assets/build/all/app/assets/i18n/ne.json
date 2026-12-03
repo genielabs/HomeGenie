@@ -707,5 +707,16 @@
   "preset_conflict": "यो प्रिसेट सर्भरमा परिवर्तन भयो। तपाईंका परिवर्तनहरू अझै पनि यो ब्राउजरमा उपलब्ध छन्।",
   "preset_conflict_recovery": "सर्भरबाट प्रतिलिपि लोड गर्न र स्थानीय परिवर्तनहरू प्रतिस्थापन गर्न, “अपडेट गर्नुहोस्” चयन गर्नुहोस्। आफ्ना परिवर्तनहरू राख्न, तिनीहरूलाई नयाँ प्रिसेटको रूपमा बचत गर्नुहोस्।",
   "preset_updated_elsewhere": "यो प्रिसेट अर्को सत्रमा परिवर्तन गरिएको थियो।",
-  "preset_deleted_elsewhere": "यो प्रिसेट अर्को सत्रमा मेटाइएको थियो। तपाईंले आफ्नो स्थानीय प्रतिलिपिलाई नयाँ प्रिसेटको रूपमा बचत गर्न सक्नुहुन्छ।"
+  "preset_deleted_elsewhere": "यो प्रिसेट अर्को सत्रमा मेटाइएको थियो। तपाईंले आफ्नो स्थानीय प्रतिलिपिलाई नयाँ प्रिसेटको रूपमा बचत गर्न सक्नुहुन्छ।",
+  "widget_tab_installed": "स्थापित",
+  "widget_filter_all": "सबै",
+  "repository_category_home": "घर र नियन्त्रण",
+  "repository_category_information": "जानकारी र मौसम",
+  "repository_category_productivity": "उत्पादकता",
+  "repository_category_seasonal": "मौसमी",
+  "repository_category_games": "खेलहरू",
+  "widget_frameless": "फ्रेमबिना",
+  "repository_create_dashboard": "ड्यासबोर्ड सिर्जना गर्नुहोस्",
+  "repository_dashboard_created": "ड्यासबोर्ड सिर्जना भयो",
+  "repository_go_to_dashboard": "ड्यासबोर्डमा जानुहोस्"
 }

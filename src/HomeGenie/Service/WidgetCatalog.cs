@@ -12,6 +12,13 @@ namespace HomeGenie.Service;
 /// <summary>Reads declarative widget capabilities without executing controller code.</summary>
 public static class WidgetCatalog
 {
+    internal static string CreateModule(string widgetRoot, string component)
+    {
+        return File.ReadAllText(Path.Combine(widgetRoot, ".template.module.js"))
+            .Replace("{{CustomId}}", component.Replace('/', '-'))
+            .Replace("{{WidgetName}}", Path.GetFileName(component));
+    }
+
     internal const int TranslationCatalogMaxBytes = 512 * 1024;
 
     // MIG currently serves JSON files as HTML. Preserve literal text while preventing
@@ -34,21 +41,63 @@ public static class WidgetCatalog
         catch (JsonException) { return false; }
     }
 
-    public static bool IsDashboard(string source)
+    static ObjectExpression ControllerSettings(string source)
     {
         try
         {
             var controllers = new JavaScriptParser().ParseScript(source).Body.OfType<ClassDeclaration>()
                 .Where(c => c.SuperClass is Identifier { Name: "ControllerInstance" }).ToArray();
-            if (controllers.Length != 1) return false;
+            if (controllers.Length != 1) return null;
             var field = controllers[0].Body.Body.OfType<PropertyDefinition>()
                 .LastOrDefault(p => !p.Static && !p.Computed && Key(p.Key) == "settings");
-            if (field?.Value is not ObjectExpression settings ||
-                settings.Properties.Any(p => p is not Property property || property.Computed)) return false;
-            var size = settings.Properties.OfType<Property>().LastOrDefault(p => Key(p.Key) == "defaultSize");
-            return size?.Value is Literal { Value: "dashboard" };
+            return PlainObject(field?.Value);
         }
-        catch (ParserException) { return false; }
+        catch (ParserException) { return null; }
+    }
+
+    static ObjectExpression PlainObject(Node node) => node is ObjectExpression obj &&
+        obj.Properties.All(p => p is Property { Computed: false }) ? obj : null;
+
+    static Node Value(ObjectExpression obj, string key) =>
+        obj?.Properties.OfType<Property>().LastOrDefault(p => Key(p.Key) == key)?.Value;
+
+    public static bool IsDashboard(string source) =>
+        Value(ControllerSettings(source), "defaultSize") is Literal { Value: "dashboard" };
+
+    static Dictionary<string, string> StringFields(Node value)
+    {
+        var obj = PlainObject(value);
+        if (obj == null) return null;
+        var fields = new Dictionary<string, string>();
+        foreach (var field in obj.Properties.OfType<Property>())
+        {
+            if (field.Value is not Literal { Value: string text }) return null;
+            var key = Key(field.Key);
+            if (key != null) fields[key] = text;
+        }
+        return fields;
+    }
+
+    public static Dictionary<string, Dictionary<string, string>> ReadBoundModules(string source) =>
+        ReadBoundModules(source, out _);
+
+    public static Dictionary<string, Dictionary<string, string>> ReadBoundModules(string source, out Dictionary<string, string> moduleSelect)
+    {
+        var settings = ControllerSettings(source);
+        moduleSelect = StringFields(Value(settings, "moduleSelect"));
+        var result = new Dictionary<string, Dictionary<string, string>>();
+        var roles = PlainObject(Value(settings, "boundModules"));
+        if (roles == null) return result;
+        foreach (var role in roles.Properties.OfType<Property>())
+        {
+            var name = Key(role.Key);
+            if (string.IsNullOrEmpty(name)) continue;
+            result.Remove(name);
+            var fields = StringFields(role.Value);
+            if (fields != null && fields.TryGetValue("label", out var label) && !string.IsNullOrWhiteSpace(label))
+                result[name] = fields;
+        }
+        return result;
     }
 
     static string Key(Node node) => node is Identifier identifier ? identifier.Name :

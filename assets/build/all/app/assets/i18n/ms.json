@@ -707,5 +707,16 @@
   "preset_conflict": "Pratetap ini ditukar pada pelayan. Perubahan anda masih tersedia dalam penyemak imbas ini.",
   "preset_conflict_recovery": "Untuk memuatkan salinan daripada pelayan dan menggantikan perubahan setempat anda, pilih “Kemas kini”. Untuk menyimpan perubahan anda, simpannya sebagai pratetap baharu.",
   "preset_updated_elsewhere": "Pratetap ini telah ditukar dalam sesi lain.",
-  "preset_deleted_elsewhere": "Pratetap ini telah dipadamkan dalam sesi lain. Anda boleh menyimpan salinan tempatan anda sebagai pratetap baharu."
+  "preset_deleted_elsewhere": "Pratetap ini telah dipadamkan dalam sesi lain. Anda boleh menyimpan salinan tempatan anda sebagai pratetap baharu.",
+  "widget_tab_installed": "Dipasang",
+  "widget_filter_all": "Semua",
+  "repository_category_home": "Rumah dan kawalan",
+  "repository_category_information": "Maklumat dan cuaca",
+  "repository_category_productivity": "Produktiviti",
+  "repository_category_seasonal": "Bermusim",
+  "repository_category_games": "Permainan",
+  "widget_frameless": "Tanpa bingkai",
+  "repository_create_dashboard": "Cipta papan pemuka",
+  "repository_dashboard_created": "Papan pemuka telah dicipta",
+  "repository_go_to_dashboard": "Pergi ke papan pemuka"
 }

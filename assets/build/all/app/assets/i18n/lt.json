@@ -707,5 +707,16 @@
   "preset_conflict": "Šis išankstinis nustatymas serveryje pasikeitė. Jūsų pakeitimai vis dar pasiekiami šioje naršyklėje.",
   "preset_conflict_recovery": "Norėdami įkelti kopiją iš serverio ir pakeisti vietinius pakeitimus, pasirinkite “Atnaujinimas”. Jei norite išsaugoti pakeitimus, išsaugokite juos kaip naują išankstinį nustatymą.",
   "preset_updated_elsewhere": "Šis išankstinis nustatymas buvo pakeistas kitoje sesijoje.",
-  "preset_deleted_elsewhere": "Šis išankstinis nustatymas buvo ištrintas kitoje sesijoje. Galite išsaugoti vietinę kopiją kaip naują išankstinį nustatymą."
+  "preset_deleted_elsewhere": "Šis išankstinis nustatymas buvo ištrintas kitoje sesijoje. Galite išsaugoti vietinę kopiją kaip naują išankstinį nustatymą.",
+  "widget_tab_installed": "Įdiegti",
+  "widget_filter_all": "Visi",
+  "repository_category_home": "Namai ir valdymas",
+  "repository_category_information": "Informacija ir orai",
+  "repository_category_productivity": "Produktyvumas",
+  "repository_category_seasonal": "Sezoniniai",
+  "repository_category_games": "Žaidimai",
+  "widget_frameless": "Be rėmelio",
+  "repository_create_dashboard": "Sukurti skydelį",
+  "repository_dashboard_created": "Skydelis sukurtas",
+  "repository_go_to_dashboard": "Eiti į skydelį"
 }

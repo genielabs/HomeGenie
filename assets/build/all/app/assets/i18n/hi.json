@@ -707,5 +707,16 @@
   "preset_conflict": "यह प्रीसेट सर्वर पर बदल गया. आपके परिवर्तन अभी भी इस ब्राउज़र में उपलब्ध हैं.",
   "preset_conflict_recovery": "सर्वर से कॉपी लोड करने और अपने स्थानीय परिवर्तनों को बदलने के लिए, “अद्यतन” चुनें। अपने परिवर्तनों को रखने के लिए, उन्हें एक नए प्रीसेट के रूप में सहेजें।",
   "preset_updated_elsewhere": "इस प्रीसेट को दूसरे सत्र में बदल दिया गया था.",
-  "preset_deleted_elsewhere": "यह प्रीसेट किसी अन्य सत्र में हटा दिया गया था. आप अपनी स्थानीय प्रतिलिपि को नए प्रीसेट के रूप में सहेज सकते हैं।"
+  "preset_deleted_elsewhere": "यह प्रीसेट किसी अन्य सत्र में हटा दिया गया था. आप अपनी स्थानीय प्रतिलिपि को नए प्रीसेट के रूप में सहेज सकते हैं।",
+  "widget_tab_installed": "इंस्टॉल किए गए",
+  "widget_filter_all": "सभी",
+  "repository_category_home": "घर और नियंत्रण",
+  "repository_category_information": "जानकारी और मौसम",
+  "repository_category_productivity": "उत्पादकता",
+  "repository_category_seasonal": "मौसमी",
+  "repository_category_games": "खेल",
+  "widget_frameless": "बिना फ़्रेम",
+  "repository_create_dashboard": "डैशबोर्ड बनाएँ",
+  "repository_dashboard_created": "डैशबोर्ड बन गया",
+  "repository_go_to_dashboard": "डैशबोर्ड पर जाएँ"
 }

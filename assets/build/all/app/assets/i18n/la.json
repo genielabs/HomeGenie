@@ -707,5 +707,16 @@
   "preset_conflict": "Haec praeordinatio in servo mutata est. Mutationes tuae adhuc in hoc navigatro praesto sunt.",
   "preset_conflict_recovery": "Elige “Renovatio” ut exemplar e servo recipias et mutationes locales substituas. Si mutationes tuas retinere vis, eas ut novam praeordinationem serva.",
   "preset_updated_elsewhere": "Haec praeordinatio in alia sessione mutata est.",
-  "preset_deleted_elsewhere": "Haec praeordinatio in alia sessione deleta est. Exemplar locale ut novam praeordinationem servare potes."
+  "preset_deleted_elsewhere": "Haec praeordinatio in alia sessione deleta est. Exemplar locale ut novam praeordinationem servare potes.",
+  "widget_tab_installed": "Instituta",
+  "widget_filter_all": "Omnia",
+  "repository_category_home": "Domus et moderatio",
+  "repository_category_information": "Notitiae et tempestas",
+  "repository_category_productivity": "Efficientia",
+  "repository_category_seasonal": "Temporalia",
+  "repository_category_games": "Ludi",
+  "widget_frameless": "Sine margine",
+  "repository_create_dashboard": "Tabulam crea",
+  "repository_dashboard_created": "Tabula creata est",
+  "repository_go_to_dashboard": "Ad tabulam"
 }

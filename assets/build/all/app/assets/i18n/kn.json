@@ -707,5 +707,16 @@
   "preset_conflict": "ಈ ಪೂರ್ವನಿಗದಿಯು ಸರ್ವರ್‌ನಲ್ಲಿ ಬದಲಾಗಿದೆ. ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಇನ್ನೂ ಲಭ್ಯವಿವೆ.",
   "preset_conflict_recovery": "ಸರ್ವರ್‌ನಿಂದ ನಕಲನ್ನು ಲೋಡ್ ಮಾಡಲು ಮತ್ತು ನಿಮ್ಮ ಸ್ಥಳೀಯ ಬದಲಾವಣೆಗಳನ್ನು ಬದಲಿಸಲು, “ನವೀಕರಿಸಿ” ಆಯ್ಕೆಮಾಡಿ. ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಇರಿಸಿಕೊಳ್ಳಲು, ಅವುಗಳನ್ನು ಹೊಸ ಪೂರ್ವನಿಗದಿಯಂತೆ ಉಳಿಸಿ.",
   "preset_updated_elsewhere": "ಈ ಪೂರ್ವನಿಗದಿಯನ್ನು ಮತ್ತೊಂದು ಅಧಿವೇಶನದಲ್ಲಿ ಬದಲಾಯಿಸಲಾಗಿದೆ.",
-  "preset_deleted_elsewhere": "ಈ ಪೂರ್ವನಿಗದಿಯನ್ನು ಮತ್ತೊಂದು ಸೆಶನ್‌ನಲ್ಲಿ ಅಳಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಸ್ಥಳೀಯ ನಕಲನ್ನು ಹೊಸ ಪೂರ್ವನಿಗದಿಯಂತೆ ನೀವು ಉಳಿಸಬಹುದು."
+  "preset_deleted_elsewhere": "ಈ ಪೂರ್ವನಿಗದಿಯನ್ನು ಮತ್ತೊಂದು ಸೆಶನ್‌ನಲ್ಲಿ ಅಳಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಸ್ಥಳೀಯ ನಕಲನ್ನು ಹೊಸ ಪೂರ್ವನಿಗದಿಯಂತೆ ನೀವು ಉಳಿಸಬಹುದು.",
+  "widget_tab_installed": "ಸ್ಥಾಪಿಸಲಾಗಿದೆ",
+  "widget_filter_all": "ಎಲ್ಲವೂ",
+  "repository_category_home": "ಮನೆ ಮತ್ತು ನಿಯಂತ್ರಣ",
+  "repository_category_information": "ಮಾಹಿತಿ ಮತ್ತು ಹವಾಮಾನ",
+  "repository_category_productivity": "ಉತ್ಪಾದಕತೆ",
+  "repository_category_seasonal": "ಋತುಮಾನಕ್ಕೆ ತಕ್ಕವು",
+  "repository_category_games": "ಆಟಗಳು",
+  "widget_frameless": "ಚೌಕಟ್ಟು ಇಲ್ಲದೆ",
+  "repository_create_dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ರಚಿಸಿ",
+  "repository_dashboard_created": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ರಚಿಸಲಾಗಿದೆ",
+  "repository_go_to_dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹೋಗಿ"
 }

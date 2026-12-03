@@ -707,5 +707,16 @@
   "preset_conflict": "මෙම පෙරසිටුව සේවාදායකයේ වෙනස් විය. ඔබගේ වෙනස්කම් තවමත් මෙම බ්‍රවුසරයේ ඇත.",
   "preset_conflict_recovery": "සේවාදායකයෙන් පිටපත පූරණය කිරීමට සහ ඔබේ දේශීය වෙනස්කම් ප්‍රතිස්ථාපනය කිරීමට, “යාවත්කාලීන කරන්න” තෝරන්න. ඔබේ වෙනස්කම් තබා ගැනීමට, ඒවා නව පෙරසිටුවක් ලෙස සුරකින්න.",
   "preset_updated_elsewhere": "මෙම පෙරසිටුව වෙනත් සැසියකදී වෙනස් කරන ලදී.",
-  "preset_deleted_elsewhere": "මෙම පෙරසිටුව වෙනත් සැසියකදී මකා දමන ලදී. ඔබට ඔබගේ දේශීය පිටපත නව පෙරසිටුවක් ලෙස සුරැකිය හැක."
+  "preset_deleted_elsewhere": "මෙම පෙරසිටුව වෙනත් සැසියකදී මකා දමන ලදී. ඔබට ඔබගේ දේශීය පිටපත නව පෙරසිටුවක් ලෙස සුරැකිය හැක.",
+  "widget_tab_installed": "ස්ථාපිත",
+  "widget_filter_all": "සියල්ල",
+  "repository_category_home": "නිවස සහ පාලනය",
+  "repository_category_information": "තොරතුරු සහ කාලගුණය",
+  "repository_category_productivity": "ඵලදායිතාව",
+  "repository_category_seasonal": "සෘතුමය",
+  "repository_category_games": "ක්‍රීඩා",
+  "widget_frameless": "රාමුවක් රහිත",
+  "repository_create_dashboard": "උපකරණ පුවරුව සාදන්න",
+  "repository_dashboard_created": "උපකරණ පුවරුව සාදන ලදී",
+  "repository_go_to_dashboard": "උපකරණ පුවරුව වෙත යන්න"
 }

@@ -1502,6 +1502,29 @@ namespace HomeGenie.Service.Handlers
                 }
                 break;
 
+            case "Widgets.RepositoryInstall":
+                try
+                {
+                    var selection = JObject.Parse(request.RequestText ?? "");
+                    var path = WidgetRepository.Install(widgetBasePath, (string)selection["id"], (string)selection["version"])
+                        .GetAwaiter().GetResult();
+                    request.ResponseData = new { path };
+                }
+                catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                break;
+
+            case "Widgets.BoundModules":
+                try
+                {
+                    var component = (string)JObject.Parse(request.RequestText ?? "")["component"];
+                    var file = new FileInfo(GetWidgetFilePath(component, "js"));
+                    if (file.Length > 1024 * 1024) throw new InvalidDataException("Widget controller too large.");
+                    var boundModules = WidgetCatalog.ReadBoundModules(File.ReadAllText(file.FullName), out var moduleSelect);
+                    request.ResponseData = new { boundModules, moduleSelect };
+                }
+                catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                break;
+
             case "Widgets.DashboardList":
                 request.ResponseData = WidgetCatalog.ListDashboardWidgets(widgetBasePath);
                 break;
@@ -1614,13 +1637,7 @@ namespace HomeGenie.Service.Handlers
 
                         if (fileType == "js")
                         {
-                            string widgetName = Path.GetFileName(widgetPath);
-                            string customId = widgetPath.Replace("/", "-");
-
-                            string jsModuleTemplate = File.ReadAllText(Path.Combine(widgetBasePath, ".template.module.js"));
-                            string jsModule = jsModuleTemplate
-                                .Replace("{{CustomId}}", customId)
-                                .Replace("{{WidgetName}}", widgetName);
+                            string jsModule = WidgetCatalog.CreateModule(widgetBasePath, widgetPath);
 
                             modulePath = GetWidgetFilePath(widgetPath, "module.js");
                             File.WriteAllText(modulePath, jsModule);
@@ -1650,6 +1667,11 @@ namespace HomeGenie.Service.Handlers
                 {
                     var status = Status.Error;
                     string widgetId = migCommand.GetOption(0);
+                    if (WidgetRepository.DeleteIfInstalled(widgetBasePath, widgetId))
+                    {
+                        request.ResponseData = new ResponseStatus(Status.Ok);
+                        break;
+                    }
                     string[] extensions = { "html", "css", "js", "module.js", "i18n.json" };
 
                     // Validate every destination before deleting the first file.

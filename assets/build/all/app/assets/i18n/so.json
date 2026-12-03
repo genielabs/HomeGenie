@@ -707,5 +707,16 @@
   "preset_conflict": "Qalabkan horudhaca ah ayaa isku beddelay serfarka Isbeddeladaada wali waa laga heli karaa browserkan.",
   "preset_conflict_recovery": "Si aad nuqulka uga soo dejiso server-ka oo aad u bedesho isbeddellada degaankaaga, dooro “Cusbooneysii”. Si aad u ilaaliso isbeddelladaada, u kaydso sidii hore oo cusub.",
   "preset_updated_elsewhere": "Qaabka hore waxa lagu bedelay fadhi kale.",
-  "preset_deleted_elsewhere": "Qaabka hore loo diyaariyey ayaa lagu tirtiray fadhi kale. Waxaad u kaydin kartaa nuqulka deegaankaaga sidii hore oo cusub."
+  "preset_deleted_elsewhere": "Qaabka hore loo diyaariyey ayaa lagu tirtiray fadhi kale. Waxaad u kaydin kartaa nuqulka deegaankaaga sidii hore oo cusub.",
+  "widget_tab_installed": "La rakibay",
+  "widget_filter_all": "Dhammaan",
+  "repository_category_home": "Guriga iyo xakamaynta",
+  "repository_category_information": "Macluumaad iyo cimilo",
+  "repository_category_productivity": "Wax-soo-saar",
+  "repository_category_seasonal": "Xilliyeed",
+  "repository_category_games": "Ciyaaro",
+  "widget_frameless": "Bilaa jir",
+  "repository_create_dashboard": "Samee shaashadda maamulka",
+  "repository_dashboard_created": "Shaashadda maamulka waa la sameeyay",
+  "repository_go_to_dashboard": "Tag shaashadda maamulka"
 }

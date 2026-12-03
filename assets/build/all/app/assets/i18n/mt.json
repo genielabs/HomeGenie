@@ -707,5 +707,16 @@
   "preset_conflict": "Dan issettjat minn qabel inbidel fuq is-server. Il-bidliet tiegħek għadhom disponibbli f'dan il-browser.",
   "preset_conflict_recovery": "Biex tgħabbi l-kopja mis-server u tissostitwixxi l-bidliet lokali tiegħek, agħżel “Aġġornament”. Biex iżżomm il-bidliet tiegħek, issalvahom bħala presett ġdid.",
   "preset_updated_elsewhere": "Dan il-preset inbidel f'sessjoni oħra.",
-  "preset_deleted_elsewhere": "Dan issettjat minn qabel tħassar f'sessjoni oħra. Tista 'tiffranka l-kopja lokali tiegħek bħala ssettjar minn qabel ġdid."
+  "preset_deleted_elsewhere": "Dan issettjat minn qabel tħassar f'sessjoni oħra. Tista 'tiffranka l-kopja lokali tiegħek bħala ssettjar minn qabel ġdid.",
+  "widget_tab_installed": "Installati",
+  "widget_filter_all": "Kollha",
+  "repository_category_home": "Dar u kontroll",
+  "repository_category_information": "Informazzjoni u temp",
+  "repository_category_productivity": "Produttività",
+  "repository_category_seasonal": "Staġjonali",
+  "repository_category_games": "Logħob",
+  "widget_frameless": "Mingħajr qafas",
+  "repository_create_dashboard": "Oħloq pannell tal-kontroll",
+  "repository_dashboard_created": "Inħoloq il-pannell tal-kontroll",
+  "repository_go_to_dashboard": "Mur fil-pannell tal-kontroll"
 }

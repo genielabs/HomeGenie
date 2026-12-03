@@ -708,5 +708,16 @@
   "preset_conflict": "This preset changed on the server. Your changes are still available in this browser.",
   "preset_conflict_recovery": "Update to load the server copy and replace local changes, or save your changes as a new preset.",
   "preset_updated_elsewhere": "This preset was changed in another session.",
-  "preset_deleted_elsewhere": "This preset was deleted in another session. You can save your local copy as a new preset."
+  "preset_deleted_elsewhere": "This preset was deleted in another session. You can save your local copy as a new preset.",
+  "widget_tab_installed": "Installed",
+  "widget_filter_all": "All",
+  "repository_category_home": "Home and control",
+  "repository_category_information": "Information and weather",
+  "repository_category_productivity": "Productivity",
+  "repository_category_seasonal": "Seasonal",
+  "repository_category_games": "Games",
+  "widget_frameless": "Frameless",
+  "repository_create_dashboard": "Create dashboard",
+  "repository_dashboard_created": "Dashboard created",
+  "repository_go_to_dashboard": "Go to dashboard"
 }

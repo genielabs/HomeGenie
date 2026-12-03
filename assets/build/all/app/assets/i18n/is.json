@@ -707,5 +707,16 @@
   "preset_conflict": "Þessari forstillingu breyttist á þjóninum. Breytingarnar þínar eru enn tiltækar í þessum vafra.",
   "preset_conflict_recovery": "Til að hlaða afritinu af þjóninum og skipta um staðbundnar breytingar þínar skaltu velja “Uppfæra”. Til að halda breytingunum þínum skaltu vista þær sem nýja forstillingu.",
   "preset_updated_elsewhere": "Þessari forstillingu var breytt í annarri lotu.",
-  "preset_deleted_elsewhere": "Þessari forstillingu var eytt í annarri lotu. Þú getur vistað staðbundið afrit sem nýja forstillingu."
+  "preset_deleted_elsewhere": "Þessari forstillingu var eytt í annarri lotu. Þú getur vistað staðbundið afrit sem nýja forstillingu.",
+  "widget_tab_installed": "Uppsett",
+  "widget_filter_all": "Allt",
+  "repository_category_home": "Heimili og stýring",
+  "repository_category_information": "Upplýsingar og veður",
+  "repository_category_productivity": "Framleiðni",
+  "repository_category_seasonal": "Árstíðabundið",
+  "repository_category_games": "Leikir",
+  "widget_frameless": "Án ramma",
+  "repository_create_dashboard": "Búa til stjórnborð",
+  "repository_dashboard_created": "Stjórnborð búið til",
+  "repository_go_to_dashboard": "Fara á stjórnborðið"
 }

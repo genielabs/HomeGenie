@@ -707,5 +707,16 @@
   "preset_conflict": "Giá trị đặt trước này đã thay đổi trên máy chủ. Những thay đổi của bạn vẫn có sẵn trong trình duyệt này.",
   "preset_conflict_recovery": "Để tải bản sao từ máy chủ và thay thế các thay đổi cục bộ của bạn, hãy chọn “Cập nhật”. Để giữ các thay đổi của bạn, hãy lưu chúng làm giá trị đặt trước mới.",
   "preset_updated_elsewhere": "Giá trị đặt trước này đã được thay đổi trong một phiên khác.",
-  "preset_deleted_elsewhere": "Giá trị đặt trước này đã bị xóa trong một phiên khác. Bạn có thể lưu bản sao cục bộ của mình làm cài đặt trước mới."
+  "preset_deleted_elsewhere": "Giá trị đặt trước này đã bị xóa trong một phiên khác. Bạn có thể lưu bản sao cục bộ của mình làm cài đặt trước mới.",
+  "widget_tab_installed": "Đã cài đặt",
+  "widget_filter_all": "Tất cả",
+  "repository_category_home": "Nhà và điều khiển",
+  "repository_category_information": "Thông tin và thời tiết",
+  "repository_category_productivity": "Năng suất",
+  "repository_category_seasonal": "Theo mùa",
+  "repository_category_games": "Trò chơi",
+  "widget_frameless": "Không khung",
+  "repository_create_dashboard": "Tạo bảng điều khiển",
+  "repository_dashboard_created": "Đã tạo bảng điều khiển",
+  "repository_go_to_dashboard": "Đi tới bảng điều khiển"
 }

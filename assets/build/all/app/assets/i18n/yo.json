@@ -707,5 +707,16 @@
   "preset_conflict": "Tito tẹlẹ yii yipada lori olupin naa. Awọn ayipada rẹ tun wa ni ẹrọ aṣawakiri yii.",
   "preset_conflict_recovery": "Lati gbe ẹda lati ọdọ olupin naa ki o rọpo awọn ayipada agbegbe, yan “Imudojuiwọn”. Lati tọju awọn ayipada rẹ, fi wọn pamọ bi tito tẹlẹ.",
   "preset_updated_elsewhere": "A ti yipada tito tẹlẹ ni igba miiran.",
-  "preset_deleted_elsewhere": "Tito tẹlẹ yii ti paarẹ ni igba miiran. O le fi ẹda agbegbe rẹ pamọ bi tito tẹlẹ."
+  "preset_deleted_elsewhere": "Tito tẹlẹ yii ti paarẹ ni igba miiran. O le fi ẹda agbegbe rẹ pamọ bi tito tẹlẹ.",
+  "widget_tab_installed": "Tí a ti fi sílẹ̀",
+  "widget_filter_all": "Gbogbo",
+  "repository_category_home": "Ilé àti ìṣàkóso",
+  "repository_category_information": "Ìsọfúnni àti ojú ọjọ́",
+  "repository_category_productivity": "Ìmúṣẹ iṣẹ́",
+  "repository_category_seasonal": "Ti àkókò",
+  "repository_category_games": "Àwọn eré",
+  "widget_frameless": "Láìsí férémù",
+  "repository_create_dashboard": "Ṣẹ̀dá pátákó ìṣàkóso",
+  "repository_dashboard_created": "A ti ṣẹ̀dá pátákó ìṣàkóso",
+  "repository_go_to_dashboard": "Lọ sí pátákó ìṣàkóso"
 }

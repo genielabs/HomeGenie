@@ -707,5 +707,16 @@
   "preset_conflict": "ਇਹ ਪ੍ਰੀਸੈਟ ਸਰਵਰ 'ਤੇ ਬਦਲ ਗਿਆ ਹੈ। ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਅਜੇ ਵੀ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਉਪਲਬਧ ਹਨ।",
   "preset_conflict_recovery": "ਸਰਵਰ ਤੋਂ ਕਾਪੀ ਲੋਡ ਕਰਨ ਲਈ ਅੱਪਡੇਟ ਚੁਣੋ ਅਤੇ ਆਪਣੀਆਂ ਸਥਾਨਕ ਤਬਦੀਲੀਆਂ ਨੂੰ ਬਦਲੋ, ਜਾਂ ਆਪਣੀਆਂ ਤਬਦੀਲੀਆਂ ਨੂੰ ਇੱਕ ਨਵੇਂ ਪ੍ਰੀ-ਸੈੱਟ ਵਜੋਂ ਸੁਰੱਖਿਅਤ ਕਰੋ।",
   "preset_updated_elsewhere": "ਇਹ ਪ੍ਰੀਸੈਟ ਕਿਸੇ ਹੋਰ ਸੈਸ਼ਨ ਵਿੱਚ ਬਦਲਿਆ ਗਿਆ ਸੀ।",
-  "preset_deleted_elsewhere": "ਇਹ ਪ੍ਰੀਸੈਟ ਕਿਸੇ ਹੋਰ ਸੈਸ਼ਨ ਵਿੱਚ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਸੀ। ਤੁਸੀਂ ਆਪਣੀ ਸਥਾਨਕ ਕਾਪੀ ਨੂੰ ਇੱਕ ਨਵੇਂ ਪ੍ਰੀ-ਸੈੱਟ ਵਜੋਂ ਸੁਰੱਖਿਅਤ ਕਰ ਸਕਦੇ ਹੋ।"
+  "preset_deleted_elsewhere": "ਇਹ ਪ੍ਰੀਸੈਟ ਕਿਸੇ ਹੋਰ ਸੈਸ਼ਨ ਵਿੱਚ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਸੀ। ਤੁਸੀਂ ਆਪਣੀ ਸਥਾਨਕ ਕਾਪੀ ਨੂੰ ਇੱਕ ਨਵੇਂ ਪ੍ਰੀ-ਸੈੱਟ ਵਜੋਂ ਸੁਰੱਖਿਅਤ ਕਰ ਸਕਦੇ ਹੋ।",
+  "widget_tab_installed": "ਸਥਾਪਤ ਕੀਤੇ",
+  "widget_filter_all": "ਸਾਰੇ",
+  "repository_category_home": "ਘਰ ਅਤੇ ਕੰਟਰੋਲ",
+  "repository_category_information": "ਜਾਣਕਾਰੀ ਅਤੇ ਮੌਸਮ",
+  "repository_category_productivity": "ਉਤਪਾਦਕਤਾ",
+  "repository_category_seasonal": "ਮੌਸਮੀ",
+  "repository_category_games": "ਖੇਡਾਂ",
+  "widget_frameless": "ਫਰੇਮ ਤੋਂ ਬਿਨਾਂ",
+  "repository_create_dashboard": "ਡੈਸ਼ਬੋਰਡ ਬਣਾਓ",
+  "repository_dashboard_created": "ਡੈਸ਼ਬੋਰਡ ਬਣਾਇਆ ਗਿਆ",
+  "repository_go_to_dashboard": "ਡੈਸ਼ਬੋਰਡ 'ਤੇ ਜਾਓ"
 }

@@ -707,5 +707,16 @@
   "preset_conflict": "Deze voorinstelling is gewijzigd op de server. Uw wijzigingen zijn nog steeds beschikbaar in deze browser.",
   "preset_conflict_recovery": "Om de kopie van de server te laden en uw lokale wijzigingen te vervangen, selecteert u “Update”. Om uw wijzigingen te behouden, slaat u ze op als een nieuwe voorinstelling.",
   "preset_updated_elsewhere": "Deze voorinstelling is in een andere sessie gewijzigd.",
-  "preset_deleted_elsewhere": "Deze voorinstelling is in een andere sessie verwijderd. U kunt uw lokale kopie opslaan als een nieuwe voorinstelling."
+  "preset_deleted_elsewhere": "Deze voorinstelling is in een andere sessie verwijderd. U kunt uw lokale kopie opslaan als een nieuwe voorinstelling.",
+  "widget_tab_installed": "Geïnstalleerd",
+  "widget_filter_all": "Alle",
+  "repository_category_home": "Huis en bediening",
+  "repository_category_information": "Informatie en weer",
+  "repository_category_productivity": "Productiviteit",
+  "repository_category_seasonal": "Seizoensgebonden",
+  "repository_category_games": "Spellen",
+  "widget_frameless": "Zonder kader",
+  "repository_create_dashboard": "Dashboard maken",
+  "repository_dashboard_created": "Dashboard gemaakt",
+  "repository_go_to_dashboard": "Naar dashboard"
 }

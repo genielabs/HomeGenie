@@ -707,5 +707,16 @@
   "preset_conflict": "بۇ ئالدىن بەلگىلەش مۇلازىمېتىردا ئۆزگەردى. ئۆزگەرتىشلىرىڭىز بۇ توركۆرگۈدە يەنىلا بار.",
   "preset_conflict_recovery": "كۆپەيتىلگەن نۇسخىسىنى مۇلازىمېتىردىن يۈكلەش ۋە يەرلىك ئۆزگەرتىشلىرىڭىزنى ئالماشتۇرۇش ئۈچۈن “يېڭىلاش” نى تاللاڭ. ئۆزگەرتىشلىرىڭىزنى ساقلاپ قېلىش ئۈچۈن ئۇلارنى يېڭى ئالدىن بەلگىلەڭ.",
   "preset_updated_elsewhere": "بۇ ئالدىن بەلگىلەش باشقا بىر يىغىندا ئۆزگەرتىلدى.",
-  "preset_deleted_elsewhere": "بۇ ئالدىن بەلگىلەش باشقا بىر يىغىندا ئۆچۈرۈلدى. يەرلىك نۇسخىسىنى يېڭى ئالدىن زاكاس قىلىپ ساقلىۋالالايسىز."
+  "preset_deleted_elsewhere": "بۇ ئالدىن بەلگىلەش باشقا بىر يىغىندا ئۆچۈرۈلدى. يەرلىك نۇسخىسىنى يېڭى ئالدىن زاكاس قىلىپ ساقلىۋالالايسىز.",
+  "widget_tab_installed": "ئورنىتىلغان",
+  "widget_filter_all": "ھەممىسى",
+  "repository_category_home": "ئۆي ۋە كونترول",
+  "repository_category_information": "ئۇچۇر ۋە ھاۋارايى",
+  "repository_category_productivity": "ئۈنۈمدارلىق",
+  "repository_category_seasonal": "پەسىللىك",
+  "repository_category_games": "ئويۇنلار",
+  "widget_frameless": "رامكىسىز",
+  "repository_create_dashboard": "باشقۇرۇش تاختىسى قۇرۇش",
+  "repository_dashboard_created": "باشقۇرۇش تاختىسى قۇرۇلدى",
+  "repository_go_to_dashboard": "باشقۇرۇش تاختىسىغا بېرىش"
 }

@@ -707,5 +707,16 @@
   "preset_conflict": "Hierdie voorafinstelling het op die bediener verander. Jou veranderinge is steeds beskikbaar in hierdie blaaier.",
   "preset_conflict_recovery": "Om die kopie van die bediener af te laai en jou plaaslike veranderinge te vervang, kies “Opdatering”. Om jou veranderinge te behou, stoor dit as 'n nuwe voorafinstelling.",
   "preset_updated_elsewhere": "Hierdie voorafinstelling is in 'n ander sessie verander.",
-  "preset_deleted_elsewhere": "Hierdie voorafinstelling is in 'n ander sessie uitgevee. Jy kan jou plaaslike kopie as 'n nuwe voorafinstelling stoor."
+  "preset_deleted_elsewhere": "Hierdie voorafinstelling is in 'n ander sessie uitgevee. Jy kan jou plaaslike kopie as 'n nuwe voorafinstelling stoor.",
+  "widget_tab_installed": "Geïnstalleer",
+  "widget_filter_all": "Alles",
+  "repository_category_home": "Huis en beheer",
+  "repository_category_information": "Inligting en weer",
+  "repository_category_productivity": "Produktiwiteit",
+  "repository_category_seasonal": "Seisoenaal",
+  "repository_category_games": "Speletjies",
+  "widget_frameless": "Sonder raam",
+  "repository_create_dashboard": "Skep ’n kontroleskerm",
+  "repository_dashboard_created": "Kontroleskerm geskep",
+  "repository_go_to_dashboard": "Gaan na die kontroleskerm"
 }

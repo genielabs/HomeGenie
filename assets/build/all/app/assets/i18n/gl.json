@@ -707,5 +707,16 @@
   "preset_conflict": "Esta configuración predeterminada cambiou no servidor. Os teus cambios aínda están dispoñibles neste navegador.",
   "preset_conflict_recovery": "Para cargar a copia desde o servidor e substituír os cambios locais, selecciona “Actualizar”. Para conservar os cambios, gárdaos como un novo predefinido.",
   "preset_updated_elsewhere": "Esta configuración predeterminada cambiouse noutra sesión.",
-  "preset_deleted_elsewhere": "Este axuste predeterminado eliminouse noutra sesión. Podes gardar a túa copia local como unha nova configuración predeterminada."
+  "preset_deleted_elsewhere": "Este axuste predeterminado eliminouse noutra sesión. Podes gardar a túa copia local como unha nova configuración predeterminada.",
+  "widget_tab_installed": "Instalados",
+  "widget_filter_all": "Todos",
+  "repository_category_home": "Fogar e control",
+  "repository_category_information": "Información e tempo",
+  "repository_category_productivity": "Produtividade",
+  "repository_category_seasonal": "De tempada",
+  "repository_category_games": "Xogos",
+  "widget_frameless": "Sen marco",
+  "repository_create_dashboard": "Crear panel",
+  "repository_dashboard_created": "Panel creado",
+  "repository_go_to_dashboard": "Ir ao panel"
 }

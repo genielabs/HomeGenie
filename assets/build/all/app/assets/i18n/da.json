@@ -707,5 +707,16 @@
   "preset_conflict": "Denne forudindstilling blev ændret på serveren. Dine ændringer er stadig tilgængelige i denne browser.",
   "preset_conflict_recovery": "For at indlæse kopien fra serveren og erstatte dine lokale ændringer skal du vælge “Opdatering”. Gem dem som en ny forudindstilling for at beholde dine ændringer.",
   "preset_updated_elsewhere": "Denne forudindstilling blev ændret i en anden session.",
-  "preset_deleted_elsewhere": "Denne forudindstilling blev slettet i en anden session. Du kan gemme din lokale kopi som en ny forudindstilling."
+  "preset_deleted_elsewhere": "Denne forudindstilling blev slettet i en anden session. Du kan gemme din lokale kopi som en ny forudindstilling.",
+  "widget_tab_installed": "Installerede",
+  "widget_filter_all": "Alle",
+  "repository_category_home": "Hjem og styring",
+  "repository_category_information": "Information og vejr",
+  "repository_category_productivity": "Produktivitet",
+  "repository_category_seasonal": "Sæson",
+  "repository_category_games": "Spil",
+  "widget_frameless": "Uden ramme",
+  "repository_create_dashboard": "Opret dashboard",
+  "repository_dashboard_created": "Dashboard oprettet",
+  "repository_go_to_dashboard": "Gå til dashboardet"
 }

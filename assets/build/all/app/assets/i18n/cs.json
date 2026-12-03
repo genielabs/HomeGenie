@@ -707,5 +707,16 @@
   "preset_conflict": "Tato předvolba se na serveru změnila. Vaše změny jsou v tomto prohlížeči stále dostupné.",
   "preset_conflict_recovery": "Chcete-li načíst kopii ze serveru a nahradit své místní změny, vyberte “Aktualizovat”. Chcete-li změny zachovat, uložte je jako nové přednastavení.",
   "preset_updated_elsewhere": "Tato předvolba byla změněna v jiné relaci.",
-  "preset_deleted_elsewhere": "Tato předvolba byla odstraněna v jiné relaci. Místní kopii můžete uložit jako novou předvolbu."
+  "preset_deleted_elsewhere": "Tato předvolba byla odstraněna v jiné relaci. Místní kopii můžete uložit jako novou předvolbu.",
+  "widget_tab_installed": "Nainstalované",
+  "widget_filter_all": "Vše",
+  "repository_category_home": "Domov a ovládání",
+  "repository_category_information": "Informace a počasí",
+  "repository_category_productivity": "Produktivita",
+  "repository_category_seasonal": "Sezónní",
+  "repository_category_games": "Hry",
+  "widget_frameless": "Bez rámečku",
+  "repository_create_dashboard": "Vytvořit nástěnku",
+  "repository_dashboard_created": "Nástěnka byla vytvořena",
+  "repository_go_to_dashboard": "Přejít na nástěnku"
 }

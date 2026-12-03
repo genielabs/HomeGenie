@@ -707,5 +707,16 @@
   "preset_conflict": "Ky paracaktim ndryshoi në server. Ndryshimet tuaja janë ende të disponueshme në këtë shfletues.",
   "preset_conflict_recovery": "Për të ngarkuar kopjen nga serveri dhe për të zëvendësuar ndryshimet tuaja lokale, zgjidhni “Përditëso”. Për të mbajtur ndryshimet tuaja, ruajini ato si një paravendosje të re.",
   "preset_updated_elsewhere": "Ky paracaktim u ndryshua në një sesion tjetër.",
-  "preset_deleted_elsewhere": "Ky paracaktim u fshi në një sesion tjetër. Mund ta ruani kopjen tuaj lokale si një paravendosje të re."
+  "preset_deleted_elsewhere": "Ky paracaktim u fshi në një sesion tjetër. Mund ta ruani kopjen tuaj lokale si një paravendosje të re.",
+  "widget_tab_installed": "Të instaluara",
+  "widget_filter_all": "Të gjitha",
+  "repository_category_home": "Shtëpi dhe kontroll",
+  "repository_category_information": "Informacion dhe mot",
+  "repository_category_productivity": "Produktivitet",
+  "repository_category_seasonal": "Sezonale",
+  "repository_category_games": "Lojëra",
+  "widget_frameless": "Pa kornizë",
+  "repository_create_dashboard": "Krijo panelin",
+  "repository_dashboard_created": "Paneli u krijua",
+  "repository_go_to_dashboard": "Shko te paneli"
 }

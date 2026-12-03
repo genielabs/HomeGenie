@@ -707,5 +707,16 @@
   "preset_conflict": "ການຕັ້ງຄ່າລ່ວງໜ້ານີ້ມີການປ່ຽນແປງຢູ່ໃນເຊີບເວີ. ການປ່ຽນແປງຂອງທ່ານຍັງມີຢູ່ໃນຕົວທ່ອງເວັບນີ້.",
   "preset_conflict_recovery": "ເພື່ອໂຫຼດສຳເນົາຈາກເຊີບເວີ ແລະປ່ຽນແທນການປ່ຽນແປງໃນທ້ອງຖິ່ນຂອງທ່ານ, ເລືອກ “ອັບເດດ”. ເພື່ອຮັກສາການປ່ຽນແປງຂອງທ່ານ, ບັນທຶກພວກມັນເປັນການຕັ້ງຄ່າໃໝ່.",
   "preset_updated_elsewhere": "ຄ່າລ່ວງໜ້ານີ້ຖືກປ່ຽນແປງໃນເຊດຊັນອື່ນ.",
-  "preset_deleted_elsewhere": "ການຕັ້ງຄ່າລ່ວງໜ້ານີ້ຖືກລຶບໃນເຊດຊັນອື່ນ. ທ່ານ​ສາ​ມາດ​ບັນ​ທຶກ​ສໍາ​ເນົາ​ໃນ​ທ້ອງ​ຖິ່ນ​ຂອງ​ທ່ານ​ເປັນ preset ໃຫມ່​."
+  "preset_deleted_elsewhere": "ການຕັ້ງຄ່າລ່ວງໜ້ານີ້ຖືກລຶບໃນເຊດຊັນອື່ນ. ທ່ານ​ສາ​ມາດ​ບັນ​ທຶກ​ສໍາ​ເນົາ​ໃນ​ທ້ອງ​ຖິ່ນ​ຂອງ​ທ່ານ​ເປັນ preset ໃຫມ່​.",
+  "widget_tab_installed": "ຕິດຕັ້ງແລ້ວ",
+  "widget_filter_all": "ທັງໝົດ",
+  "repository_category_home": "ເຮືອນ ແລະ ການຄວບຄຸມ",
+  "repository_category_information": "ຂໍ້ມູນ ແລະ ອາກາດ",
+  "repository_category_productivity": "ຜະລິດຕະພາບ",
+  "repository_category_seasonal": "ຕາມລະດູການ",
+  "repository_category_games": "ເກມ",
+  "widget_frameless": "ບໍ່ມີຂອບ",
+  "repository_create_dashboard": "ສ້າງແຜງຄວບຄຸມ",
+  "repository_dashboard_created": "ສ້າງແຜງຄວບຄຸມແລ້ວ",
+  "repository_go_to_dashboard": "ໄປທີ່ແຜງຄວບຄຸມ"
 }

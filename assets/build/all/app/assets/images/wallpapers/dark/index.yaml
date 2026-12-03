@@ -35,3 +35,41 @@ wallpapers:
       color: "#71fedb"
       opacity: 10
       blur: 60
+
+  - background:
+      file: copper-horizon.jpg
+      title: Copper Horizon
+      copyright: OpenAI ImageGen
+    card:
+      color: "#30232d"
+      opacity: 78
+      blur: 40
+
+  - background:
+      file: fjord-blue.jpg
+      title: Fjord Blue
+      copyright: OpenAI ImageGen
+    card:
+      color: "#162d42"
+      opacity: 78
+      blur: 40
+
+  - background:
+      folder: common
+      file: midnight-inlet.jpg
+      title: Midnight Inlet
+      copyright: OpenAI ImageGen
+    card:
+      color: "#10262e"
+      opacity: 68
+      blur: 35
+
+  - background:
+      folder: common
+      file: plum-slate.jpg
+      title: Plum Slate
+      copyright: OpenAI ImageGen
+    card:
+      color: "#291e29"
+      opacity: 72
+      blur: 35

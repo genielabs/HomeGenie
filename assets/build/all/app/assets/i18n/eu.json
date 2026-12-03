@@ -707,5 +707,16 @@
   "preset_conflict": "Aurrez ezarri da zerbitzarian. Zure aldaketak eskuragarri daude arakatzaile honetan.",
   "preset_conflict_recovery": "Zerbitzaritik kopia kargatzeko eta tokiko aldaketak ordezkatzeko, hautatu “Eguneratu”. Aldaketak mantentzeko, gorde itzazu aurrezarpen berri gisa.",
   "preset_updated_elsewhere": "Aurrez aurreko ezarpena beste saio batean aldatu zen.",
-  "preset_deleted_elsewhere": "Aurrez ezarritako hau beste saio batean ezabatu da. Tokiko kopia aurrez ezarpen berri gisa gorde dezakezu."
+  "preset_deleted_elsewhere": "Aurrez ezarritako hau beste saio batean ezabatu da. Tokiko kopia aurrez ezarpen berri gisa gorde dezakezu.",
+  "widget_tab_installed": "Instalatuta",
+  "widget_filter_all": "Guztiak",
+  "repository_category_home": "Etxea eta kontrola",
+  "repository_category_information": "Informazioa eta eguraldia",
+  "repository_category_productivity": "Produktibitatea",
+  "repository_category_seasonal": "Sasoikoak",
+  "repository_category_games": "Jokoak",
+  "widget_frameless": "Markorik gabe",
+  "repository_create_dashboard": "Sortu aginte-panela",
+  "repository_dashboard_created": "Aginte-panela sortu da",
+  "repository_go_to_dashboard": "Joan aginte-panelera"
 }

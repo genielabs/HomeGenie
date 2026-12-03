@@ -707,5 +707,16 @@
   "preset_conflict": "এই প্রিসেট সার্ভারে পরিবর্তিত হয়েছে. আপনার পরিবর্তনগুলি এখনও এই ব্রাউজারে উপলব্ধ।",
   "preset_conflict_recovery": "সার্ভার থেকে অনুলিপি লোড করতে এবং আপনার স্থানীয় পরিবর্তনগুলি প্রতিস্থাপন করতে, “আপডেট” নির্বাচন করুন৷ আপনার পরিবর্তনগুলি রাখতে, সেগুলিকে একটি নতুন প্রিসেট হিসাবে সংরক্ষণ করুন৷",
   "preset_updated_elsewhere": "এই প্রিসেট অন্য অধিবেশনে পরিবর্তন করা হয়েছে.",
-  "preset_deleted_elsewhere": "এই প্রিসেটটি অন্য সেশনে মুছে ফেলা হয়েছে। আপনি একটি নতুন প্রিসেট হিসাবে আপনার স্থানীয় কপি সংরক্ষণ করতে পারেন."
+  "preset_deleted_elsewhere": "এই প্রিসেটটি অন্য সেশনে মুছে ফেলা হয়েছে। আপনি একটি নতুন প্রিসেট হিসাবে আপনার স্থানীয় কপি সংরক্ষণ করতে পারেন.",
+  "widget_tab_installed": "ইনস্টল করা",
+  "widget_filter_all": "সব",
+  "repository_category_home": "বাড়ি ও নিয়ন্ত্রণ",
+  "repository_category_information": "তথ্য ও আবহাওয়া",
+  "repository_category_productivity": "উৎপাদনশীলতা",
+  "repository_category_seasonal": "মৌসুমি",
+  "repository_category_games": "গেম",
+  "widget_frameless": "ফ্রেম ছাড়া",
+  "repository_create_dashboard": "ড্যাশবোর্ড তৈরি করুন",
+  "repository_dashboard_created": "ড্যাশবোর্ড তৈরি হয়েছে",
+  "repository_go_to_dashboard": "ড্যাশবোর্ডে যান"
 }

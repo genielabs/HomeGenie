@@ -707,5 +707,16 @@
   "preset_conflict": "D'athraigh an réamhshocrú seo ar an bhfreastalaí. Tá d'athruithe fós ar fáil sa bhrabhsálaí seo.",
   "preset_conflict_recovery": "Roghnaigh Nuashonrú chun an chóip a luchtú ón bhfreastalaí agus d'athruithe áitiúla a athsholáthar, nó sábháil do chuid athruithe mar réamhshocrú nua.",
   "preset_updated_elsewhere": "Athraíodh an réamhshocrú seo i seisiún eile.",
-  "preset_deleted_elsewhere": "Scriosadh an réamhshocrú seo i seisiún eile. Is féidir leat do chóip áitiúil a shábháil mar réamhshocrú nua."
+  "preset_deleted_elsewhere": "Scriosadh an réamhshocrú seo i seisiún eile. Is féidir leat do chóip áitiúil a shábháil mar réamhshocrú nua.",
+  "widget_tab_installed": "Suiteáilte",
+  "widget_filter_all": "Uile",
+  "repository_category_home": "Baile agus rialú",
+  "repository_category_information": "Eolas agus aimsir",
+  "repository_category_productivity": "Táirgiúlacht",
+  "repository_category_seasonal": "Séasúrach",
+  "repository_category_games": "Cluichí",
+  "widget_frameless": "Gan fráma",
+  "repository_create_dashboard": "Cruthaigh deais",
+  "repository_dashboard_created": "Cruthaíodh an deais",
+  "repository_go_to_dashboard": "Téigh chuig an deais"
 }
