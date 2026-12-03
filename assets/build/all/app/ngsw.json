@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1796262121986,
+  "timestamp": 1796310879599,
   "index": "/app/index.html",
   "assetGroups": [
     {
@@ -17,7 +17,7 @@
         "/app/943.7b18e78e5a3b47e0.js",
         "/app/favicon.svg",
         "/app/index.html",
-        "/app/main.c7e9937803708b54.js",
+        "/app/main.4aad5b7bfd1d0a8e.js",
         "/app/manifest.webmanifest",
         "/app/polyfills.a360d6e45b80c065.js",
         "/app/runtime.33b76f97ec8be8b1.js",
@@ -2765,8 +2765,8 @@
     "/app/assets/widgets/weather/images_alt/weather.svg": "c719c09048977fd40688272316b35ddf1bdf89e8",
     "/app/assets/workers/typings-worker.js": "8df10d867c12d36cdebfb7e16caacd0020db301f",
     "/app/favicon.svg": "cb2fda1cf9d5a63c77a053ea2e8e691a6d6d6599",
-    "/app/index.html": "f13fe198177ef85906d91425c297b18e5c6a7ee7",
-    "/app/main.c7e9937803708b54.js": "f7248ec06fd14b4beafe911404d80257438b50c1",
+    "/app/index.html": "53bbeba948dac4a92b8b4555b255639e42c48ec7",
+    "/app/main.4aad5b7bfd1d0a8e.js": "cf5886bce01babce82243176d85971652a553081",
     "/app/manifest.webmanifest": "519d8ee6b3b82c1add66c43f8ca2cf632326f342",
     "/app/material-symbols-outlined.f0999ac98285ec5d.woff2": "5e09a294eee959c4c036596eac4474acad069ae5",
     "/app/material-symbols-rounded.5ad4d570450b797e.woff2": "676252fdfc8dce42d98f435b7c4b9c1cfdee97bb",

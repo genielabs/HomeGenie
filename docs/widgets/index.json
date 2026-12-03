@@ -376,6 +376,26 @@
         "smart-light.css",
         "smart-light.module.js"
       ]
+    },
+    {
+      "id": "mini-robot-car",
+      "version": "1.0.0",
+      "name": "Mini - Robot Car",
+      "description": {
+        "en": "Drive your HomeGenie Mini Robot Car at five speeds, view its onboard camera and operate the arm and gripper with touch or a gamepad.",
+        "it": "Guida la Robot Car di HomeGenie Mini con cinque velocità, guarda la diretta della telecamera e controlla il braccio e la pinza con il touch o il gamepad."
+      },
+      "category": "home",
+      "dashboard": true,
+      "base": "mini/robot-car/1.0.0/",
+      "path": "robot-car",
+      "preview": "preview.png",
+      "files": [
+        "robot-car.html",
+        "robot-car.js",
+        "robot-car.css",
+        "robot-car.module.js"
+      ]
     }
   ]
 }

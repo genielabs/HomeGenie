@@ -1,0 +1,75 @@
+<section #root class="robot-car" aria-label="Robot Car dashboard">
+  <div class="rc-console">
+    <header class="rc-header">
+      <h1 #title>Robot Car</h1>
+      <div class="rc-tabs" role="group" aria-label="Robot Car controls">
+        <button #drive_tab type="button" aria-pressed="true">
+          <svg aria-hidden="true" viewBox="0 -960 960 960" width="20" height="20" fill="currentColor">
+            <path d="M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM440-164v-120q-60-12-102-54t-54-102H164q12 109 89.5 185T440-164Zm80 0q109-12 186.5-89.5T796-440H676q-12 60-54 102t-102 54v120ZM164-520h116l120-120h160l120 120h116q-15-121-105-200.5T480-800q-121 0-211 79.5T164-520Z"/>
+          </svg>
+          Drive
+        </button>
+        <button #arm_tab type="button" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 -960 960 960" width="20" height="20" fill="currentColor">
+            <path d="M159-120v-120h124L181-574q-27-15-44.5-44T119-680q0-50 35-85t85-35q39 0 69.5 22.5T351-720h128v-40q0-17 11.5-28.5T519-800q9 0 17.5 4t14.5 12l68-64q9-9 21.5-11.5T665-856l156 72q12 6 16.5 17.5T837-744q-6 12-17.5 15.5T797-730l-144-66-94 88v56l94 86 144-66q11-5 23-1t17 15q6 12 1 23t-17 17l-156 74q-12 6-24.5 3.5T619-512l-68-64q-6 6-14.5 11t-17.5 5q-17 0-28.5-11.5T479-600v-40H351q-3 8-6.5 15t-9.5 15l200 370h144v120H159Zm108.5-531.5Q279-663 279-680t-11.5-28.5Q256-720 239-720t-28.5 11.5Q199-697 199-680t11.5 28.5Q222-640 239-640t28.5-11.5ZM365-240h78L271-560h-4l98 320Zm78 0Z"/>
+          </svg>
+          Arm
+        </button>
+      </div>
+      <button #camera_settings class="rc-camera-settings" type="button" aria-label="Camera settings" title="Camera settings" hidden>
+        <svg aria-hidden="true" viewBox="0 -960 960 960" width="24" height="24" fill="currentColor">
+          <path d="M800-80H560q-17 0-28.5-11.5T520-120v-240q0-17 11.5-28.5T560-400h240q17 0 28.5 11.5T840-360v80l80-80v240l-80-80v80q0 17-11.5 28.5T800-80ZM480-480Zm2-140q-58 0-99 41t-41 99q0 48 27 84t71 50v-90q-8-8-13-20.5t-5-23.5q0-25 17.5-42.5T482-540q25 0 42 17.5t17 42.5h81q0-58-41-99t-99-41ZM370-80l-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v13.5h-80q-1-19-3-33.5t-6-27.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q24 25 54 42t65 22v184h-70Z"/>
+        </svg>
+      </button>
+      <span #drive_status class="rc-drive-status" role="status">Select a Mini</span>
+    </header>
+
+    <section class="rc-view" aria-label="Onboard camera">
+      <img #camera_image class="rc-camera-image" alt="View from the Robot Car" draggable="false" hidden>
+      <span #camera_placeholder class="rc-camera-placeholder" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="8" width="19" height="16" rx="3"/><path d="m22 13 7-4v14l-7-4z"/>
+        </svg>
+      </span>
+      <span #camera_status class="rc-camera-status" role="status">Waiting for camera</span>
+    </section>
+
+    <fieldset #drive_controls class="rc-controls" aria-label="Drive controls" disabled>
+      <div class="rc-speed">
+        <span class="rc-speed-label" aria-hidden="true">Speed</span>
+        <div class="rc-presets" role="group" aria-label="Speed">
+          <button #speed_0 type="button" aria-label="Speed 1: Precision" title="Precision" aria-pressed="true">1</button>
+          <button #speed_1 type="button" aria-label="Speed 2: Slow" title="Slow" aria-pressed="false">2</button>
+          <button #speed_2 type="button" aria-label="Speed 3: Cruise" title="Cruise" aria-pressed="false">3</button>
+          <button #speed_3 type="button" aria-label="Speed 4: Fast" title="Fast" aria-pressed="false">4</button>
+          <button #speed_4 type="button" aria-label="Speed 5: Full speed" title="Full speed" aria-pressed="false">5</button>
+        </div>
+        <button #gamepad class="rc-gamepad" type="button" aria-pressed="false" aria-label="Gamepad" title="Gamepad">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 6.5h9.2c2.2 0 3.2 1.2 3.8 3.7l1.1 5.2c.6 3.1-1.6 4.5-3.6 2.4l-2.2-2.4H8.3l-2.2 2.4c-2 2.1-4.2.7-3.6-2.4l1.1-5.2c.6-2.5 1.6-3.7 3.8-3.7z"/><path d="M6.5 10.8h4m-2-2v4"/><circle cx="15.7" cy="11.8" r=".65"/><circle cx="18" cy="9.7" r=".65"/></svg>
+          <span>Gamepad</span>
+        </button>
+      </div>
+      <div class="rc-pad" aria-label="Movement" role="group">
+        <button #drive_forward class="rc-key" type="button" data-drive="forward"><span class="rc-arrow" aria-hidden="true"></span>Forward</button>
+        <button #drive_reverse class="rc-key" type="button" data-drive="reverse"><span class="rc-arrow" aria-hidden="true"></span>Reverse</button>
+        <button #drive_left class="rc-key" type="button" data-drive="left"><span class="rc-arrow" aria-hidden="true"></span>Left</button>
+        <button #drive_right class="rc-key" type="button" data-drive="right"><span class="rc-arrow" aria-hidden="true"></span>Right</button>
+      </div>
+    </fieldset>
+    <section #arm_controls class="rc-arm" aria-label="Arm and gripper" hidden>
+      <div class="rc-arm-status" role="status" #arm_status></div>
+      <div class="rc-joints">
+        <label data-joint="S8"><span>Base</span><input type="range" min="0" max="100" step="1" disabled><output>—</output></label>
+        <label data-joint="S7"><span>Elbow</span><input type="range" min="0" max="100" step="1" disabled><output>—</output></label>
+        <label data-joint="S6"><span>Wrist</span><input type="range" min="0" max="100" step="1" disabled><output>—</output></label>
+        <label data-joint="S5"><span>Gripper</span><input type="range" min="0" max="100" step="1" disabled><output>—</output></label>
+      </div>
+      <div class="rc-arm-actions">
+        <button #arm_gamepad type="button" aria-pressed="false">Gamepad</button>
+        <button #grip_less type="button" aria-label="Decrease gripper position by 5%" disabled>Gripper −</button>
+        <button #grip_more type="button" aria-label="Increase gripper position by 5%" disabled>Gripper +</button>
+      </div>
+    </section>
+  </div>
+  <div #notice class="rc-notice" role="status" hidden></div>
+</section>

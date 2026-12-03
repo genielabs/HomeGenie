@@ -1,0 +1,222 @@
+:host { display: block; min-width: 0; min-height: 100%; }
+
+.robot-car {
+  --rc-text: #f0f7f8;
+  --rc-muted: #a9bdc2;
+  --rc-line: #354750;
+  --rc-accent: #a3eddb;
+  --rc-surface: #1b2c33;
+  --rc-edge: 64px;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100%;
+  min-height: 290px;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(var(--rc-edge), env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  color: var(--rc-text);
+  color-scheme: dark;
+  background: linear-gradient(155deg, #1d3139, #101c24 54%, #111a22);
+  font: 500 16px/1.35 system-ui, -apple-system, sans-serif;
+}
+.robot-car *, .robot-car *::before, .robot-car *::after { box-sizing: border-box; }
+.robot-car [hidden] { display: none !important; }
+.rc-console {
+  width: min(100%, 76rem);
+  height: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto minmax(48px, 1fr) auto;
+  gap: clamp(8px, 2vh, 19px);
+}
+.rc-header, .rc-speed { display: flex; align-items: center; gap: 10px; }
+.rc-header {
+  justify-content: space-between;
+  /* YoT overlays a 40px options button in the widget's top-right corner. */
+  padding: 0 44px 0 4px;
+}
+.rc-tabs { display: flex; padding: 2px; gap: 2px; border: 1px solid var(--rc-line); border-radius: 12px; }
+.rc-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; min-width: 46px; border-radius: 9px; background: transparent; }
+.rc-tabs button[aria-pressed="true"] { background: var(--rc-surface); color: var(--rc-accent); }
+.rc-camera-settings { display: grid; place-items: center; min-width: 44px; padding: 0; border-radius: 50%; background: transparent; }
+.rc-camera-settings:hover, .rc-camera-settings:focus-visible { background: var(--rc-surface); }
+.rc-header .rc-drive-status { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rc-header h1 {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: clamp(22px, 3.2vw, 36px);
+  font-weight: 720;
+  letter-spacing: -.035em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rc-drive-status {
+  max-width: 55%;
+  color: var(--rc-accent);
+  font-size: 13px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.rc-view {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--rc-line);
+  border-radius: 16px;
+  background: #0c151c;
+}
+.rc-camera-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.rc-camera-placeholder { color: #647d85; }
+.rc-camera-status {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #0c1a21d9;
+  color: #cad9db;
+  font-size: 12px;
+}
+.rc-camera-status:empty { display: none; }
+.rc-controls {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  padding-inline: max(0px, calc(var(--rc-edge) - 12px));
+}
+.rc-speed { min-width: 0; color: var(--rc-muted); font-size: 14px; }
+.rc-presets { display: flex; padding: 2px; border: 1px solid var(--rc-line); border-radius: 11px; }
+.robot-car button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  color: var(--rc-text);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.robot-car button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.rc-presets button { min-width: 44px; border-radius: 8px; padding: 0 clamp(7px, 2vw, 16px); background: transparent; }
+.rc-speed button[aria-pressed="true"] { color: #112725; background: var(--rc-accent); font-weight: 650; }
+.rc-gamepad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  margin-inline-start: auto;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--rc-surface);
+}
+.rc-pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 1.5vw, 15px); }
+.robot-car .rc-key {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  padding: 8px 2px;
+  border-color: #435b64;
+  border-radius: 12px;
+  background: var(--rc-surface);
+  font-size: 13px;
+  font-weight: 650;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.robot-car .rc-key:active, .robot-car .rc-key[data-active="true"] {
+  background: var(--rc-accent); color: #12282a;
+}
+.rc-arrow {
+  display: block;
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+.rc-arrow::before, .rc-arrow::after { content: ''; position: absolute; }
+.rc-arrow::before {
+  top: 2px; left: 3px; width: 10px; height: 10px;
+  border: solid currentColor; border-width: 2px 0 0 2px;
+  transform: rotate(45deg);
+}
+.rc-arrow::after { left: 7px; top: 2px; width: 2px; height: 14px; background: currentColor; }
+[data-drive="reverse"] .rc-arrow { transform: rotate(180deg); }
+[data-drive="left"] .rc-arrow { transform: rotate(-90deg); }
+[data-drive="right"] .rc-arrow { transform: rotate(90deg); }
+.rc-controls:disabled button, .rc-controls button:disabled { opacity: .46; cursor: default; }
+.rc-arm { width: min(100%, 54rem); margin: 0 auto; display: grid; gap: 7px; }
+.rc-arm-status { font-size: 13px; color: var(--rc-muted); text-align: center; }
+.rc-arm-status:empty { display: none; }
+.rc-joints { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px clamp(10px, 3vw, 36px); }
+.rc-joints label { display: grid; grid-template-columns: 3.4em minmax(0,1fr) 3.2em; gap: 7px; align-items: center; min-height: 36px; font-size: 14px; }
+.rc-joints input { width: 100%; margin: 0; height: 32px; accent-color: var(--rc-accent); }
+.rc-joints input[data-unknown="true"]:not(:active) { opacity: .4; }
+.rc-joints output { text-align: right; color: var(--rc-muted); font-variant-numeric: tabular-nums; }
+.rc-arm-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.rc-arm-actions button { background: var(--rc-surface); border-color: var(--rc-line); border-radius: 9px; padding: 0 12px; }
+.rc-arm-actions button:disabled { opacity: .46; }
+.rc-arm-actions button[aria-pressed] { margin-inline-end: auto; }
+.rc-arm-actions button[aria-pressed="true"] { background: var(--rc-accent); color: #112725; }
+.rc-arm-actions button:active { background: #35565a; }
+.rc-notice {
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 8px 14px;
+  border: 1px solid #53666d;
+  border-radius: 8px;
+  color: #fff;
+  background: #202e35;
+  font-size: 14px;
+  pointer-events: none;
+}
+@media (max-width: 580px) {
+  .rc-header { gap: 5px; padding-left: 0; }
+  .rc-tabs button { min-width: 44px; padding-inline: 6px; }
+  .rc-joints { grid-template-columns: 1fr; }
+  .rc-pad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-drive="forward"] { grid-column: 1; grid-row: 1; }
+  [data-drive="reverse"] { grid-column: 1; grid-row: 2; }
+  [data-drive="left"] { grid-column: 2; grid-row: 1; }
+  [data-drive="right"] { grid-column: 2; grid-row: 2; }
+  .rc-gamepad span { display: none; }
+  .rc-speed-label { display: none; }
+}
+@media (max-width: 480px) {
+  .rc-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .rc-camera-settings { grid-area: 2 / 2; justify-self: end; }
+  .rc-camera-settings:not([hidden]) + .rc-drive-status { grid-area: 2 / 1; }
+  .rc-header .rc-drive-status {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    text-align: start;
+  }
+}
+@media (max-width: 410px) {
+  .rc-speed { gap: 6px; margin-inline: max(-40px, -10vw); }
+  .rc-presets button { padding: 0 4px; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .robot-car { padding-top: max(5px, env(safe-area-inset-top)); }
+  .rc-console { gap: 5px; }
+  .rc-header h1 { font-size: 20px; }
+  .rc-controls { gap: 4px; }
+  .rc-presets { padding: 0; }
+  .robot-car .rc-key { flex-direction: row; gap: 6px; min-height: 48px; }
+}
