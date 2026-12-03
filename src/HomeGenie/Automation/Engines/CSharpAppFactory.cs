@@ -241,6 +241,9 @@ namespace HomeGenie.Automation.Scripting
             assemblyPaths.Add(typeof(HomeGenieService).Assembly.Location);
             assemblyPaths.Add(typeof(Microsoft.CSharp.RuntimeBinder.CSharpArgumentInfo).Assembly.Location); // dynamic
             assemblyPaths.Add(typeof(System.Linq.Expressions.Expression).Assembly.Location);
+            assemblyPaths.Add(typeof(System.IO.Compression.ZipArchive).Assembly.Location);
+            assemblyPaths.Add(typeof(System.Net.Http.HttpClient).Assembly.Location);
+            assemblyPaths.Add(typeof(System.Text.RegularExpressions.Regex).Assembly.Location);
             assemblyPaths.Add(typeof(System.Runtime.CompilerServices.DynamicAttribute).Assembly.Location);
 
             // Old libraries dotNetCoreDir
