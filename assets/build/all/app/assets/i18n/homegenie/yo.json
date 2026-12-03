@@ -519,6 +519,7 @@
     "580": {
       "Title": "Àwọn Ìfitónilétí Páìlì HomeGenie",
       "Description": "Ó ń darí àwọn àyípadà àti àwọn ìkìlọ̀ sí àpìlẹ̀ HomeGenie Panel nípasẹ̀ àwọn ìkìlọ̀ títẹ̀ ní àkókò gidi.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Fi ìfitónilétí ránṣẹ́ sí Panel nígbà tí ìdágìrì bá dún",
       "HomeGeniePanel.Notifications": "Fi awọn iwifunni ranṣẹ",
       "ConfigureOptions.RegisteredDevices": "Àwọn Ẹ̀rọ Pánẹ́lì Tí A Forukọsilẹ (JSON)"
     }

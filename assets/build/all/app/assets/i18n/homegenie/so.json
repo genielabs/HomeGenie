@@ -519,6 +519,7 @@
     "580": {
       "Title": "Ogeysiisyada Guddiga HomeGenie",
       "Description": "Waxay u gudbisaa isbeddelada xaaladda qalabka iyo digniinaha barnaamijka HomeGenie Panel iyada oo loo marayo ogeysiisyada riixitaanka waqtiga-dhabta ah.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Ogeysiis u dir Panel marka digniintu dhawaaqdo",
       "HomeGeniePanel.Notifications": "Dir ogeysiisyada",
       "ConfigureOptions.RegisteredDevices": "Qalabka Guddiga Diiwaangashan (JSON)"
     }

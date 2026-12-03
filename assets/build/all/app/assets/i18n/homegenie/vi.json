@@ -519,6 +519,7 @@
     "580": {
       "Title": "Thông báo trên bảng điều khiển HomeGenie",
       "Description": "Chuyển hướng các thay đổi trạng thái thiết bị và cảnh báo đến ứng dụng HomeGenie Panel thông qua thông báo đẩy theo thời gian thực.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Gửi thông báo đến Panel khi báo động được kích hoạt",
       "HomeGeniePanel.Notifications": "Gửi thông báo",
       "ConfigureOptions.RegisteredDevices": "Thiết bị bảng điều khiển đã đăng ký (JSON)"
     }

@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie վահանակի ծանուցումներ",
       "Description": "Սարքի վիճակի փոփոխությունները և ահազանգերը ուղղորդում է HomeGenie Panel հավելվածին՝ իրական ժամանակի push ծանուցումների միջոցով։",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Ահազանգի դեպքում ծանուցում ուղարկել Panel-ին",
       "HomeGeniePanel.Notifications": "Ուղարկել ծանուցումներ",
       "ConfigureOptions.RegisteredDevices": "Գրանցված վահանակային սարքեր (JSON)"
     }

@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie-panelvarsler",
       "Description": "Sender endringer i enhetens tilstand og alarmer til HomeGenie Panel-appen via push-varsler i sanntid.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Send et varsel til Panel når alarmen utløses",
       "HomeGeniePanel.Notifications": "Send varsler",
       "ConfigureOptions.RegisteredDevices": "Registrerte panelenheter (JSON)"
     }

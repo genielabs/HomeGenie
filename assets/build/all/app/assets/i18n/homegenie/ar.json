@@ -519,6 +519,7 @@
     "580": {
       "Title": "إشعارات لوحة HomeGenie",
       "Description": "يقوم بتوجيه تغييرات حالة الجهاز والتنبيهات إلى تطبيق HomeGenie Panel عبر إشعارات الدفع في الوقت الفعلي.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "إرسال إشعار إلى Panel عند انطلاق الإنذار",
       "HomeGeniePanel.Notifications": "إرسال الإشعارات",
       "ConfigureOptions.RegisteredDevices": "أجهزة اللوحة المسجلة (JSON)"
     }

@@ -519,6 +519,7 @@
     "580": {
       "Title": "ஹோம்ஜீனி பேனல் அறிவிப்புகள்",
       "Description": "சாதனத்தின் நிலை மாற்றங்களையும் எச்சரிக்கைகளையும் நிகழ்நேர புஷ் அறிவிப்புகள் வழியாக HomeGenie Panel செயலிக்கு அனுப்புகிறது.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "அலாரம் ஒலிக்கும்போது Panel-க்கு அறிவிப்பை அனுப்பு",
       "HomeGeniePanel.Notifications": "அறிவிப்புகளை அனுப்பு",
       "ConfigureOptions.RegisteredDevices": "பதிவுசெய்யப்பட்ட பேனல் சாதனங்கள் (JSON)"
     }

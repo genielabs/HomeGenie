@@ -519,6 +519,7 @@
     "580": {
       "Title": "การแจ้งเตือนแผงควบคุม HomeGenie",
       "Description": "ส่งการแจ้งเตือนแบบเรียลไทม์ไปยังแอป HomeGenie Panel เพื่อแจ้งการเปลี่ยนแปลงสถานะของอุปกรณ์และสัญญาณเตือนต่างๆ",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "ส่งการแจ้งเตือนไปยัง Panel เมื่อสัญญาณเตือนภัยทำงาน",
       "HomeGeniePanel.Notifications": "ส่งการแจ้งเตือน",
       "ConfigureOptions.RegisteredDevices": "อุปกรณ์แผงควบคุมที่ลงทะเบียนแล้ว (JSON)"
     }

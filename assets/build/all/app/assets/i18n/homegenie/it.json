@@ -730,6 +730,8 @@
         "IA Locale",
       "Description":
         "Esegui LLM all'avanguardia direttamente sul tuo server HomeGenie. Include un'API completa per controllare l'IA da altri programmi e script.",
+      "ConfigureOptions.ModelPath":
+        "Percorso del file GGUF locale",
       "ConfigureOptions.ModelFile":
         "Modello IA",
       "ConfigureOptions.SendContextData":

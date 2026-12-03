@@ -519,6 +519,7 @@
     "580": {
       "Title": "Известия от панела HomeGenie",
       "Description": "Пренасочва промените в състоянието на устройството и алармите към приложението HomeGenie Panel чрез push известия в реално време.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Изпращай известие до Panel при задействане на алармата",
       "HomeGeniePanel.Notifications": "Изпращане на известия",
       "ConfigureOptions.RegisteredDevices": "Регистрирани панелни устройства (JSON)"
     }

@@ -519,6 +519,7 @@
     "580": {
       "Title": "ການແຈ້ງເຕືອນແຜງ HomeGenie",
       "Description": "ສົ່ງການປ່ຽນແປງສະຖານະຂອງອຸປະກອນ ແລະ ສັນຍານເຕືອນໄປຫາແອັບ HomeGenie Panel ຜ່ານການແຈ້ງເຕືອນແບບເວລາຈິງ.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "ສົ່ງການແຈ້ງເຕືອນໄປຫາ Panel ເມື່ອສັນຍານເຕືອນໄພດັງຂຶ້ນ",
       "HomeGeniePanel.Notifications": "ສົ່ງການແຈ້ງເຕືອນ",
       "ConfigureOptions.RegisteredDevices": "ອຸປະກອນແຜງທີ່ລົງທະບຽນ (JSON)"
     }

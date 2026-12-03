@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie Paneel Kennisgewings",
       "Description": "Roeteer toestelstatusveranderinge en alarms na die HomeGenie Panel-app via intydse stootkennisgewings.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Stuur ’n kennisgewing na Panel wanneer die alarm afgaan",
       "HomeGeniePanel.Notifications": "Stuur kennisgewings",
       "ConfigureOptions.RegisteredDevices": "Geregistreerde Paneeltoestelle (JSON)"
     }

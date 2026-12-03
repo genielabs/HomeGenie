@@ -519,6 +519,7 @@
     "580": {
       "Title": "Ọkwa Panel HomeGenie",
       "Description": "Na-ebugharị mgbanwe na mkpu ọnọdụ ngwaọrụ na ngwa HomeGenie Panel site na ọkwa nkwado ozugbo.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Ziga ọkwa na Panel mgbe mkpu dara",
       "HomeGeniePanel.Notifications": "Zipu ọkwa",
       "ConfigureOptions.RegisteredDevices": "Ngwaọrụ Panel Edebanyere Aha (JSON)"
     }

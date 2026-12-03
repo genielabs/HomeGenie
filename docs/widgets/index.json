@@ -356,6 +356,26 @@
         "pole-racing-2.i18n.json",
         "pole-racing-2.module.js"
       ]
+    },
+    {
+      "id": "mini-smart-light",
+      "version": "1.0.0",
+      "name": "Mini - Smart Light",
+      "description": {
+        "en": "Control a HomeGenie Mini Smart Light and send presets or custom pixel art to its LED matrix.",
+        "it": "Controlla una Smart Light di HomeGenie Mini e invia preset o disegni personalizzati alla matrice LED."
+      },
+      "category": "home",
+      "dashboard": true,
+      "base": "mini/smart-light/1.0.0/",
+      "path": "smart-light",
+      "preview": "preview.png",
+      "files": [
+        "smart-light.html",
+        "smart-light.js",
+        "smart-light.css",
+        "smart-light.module.js"
+      ]
     }
   ]
 }

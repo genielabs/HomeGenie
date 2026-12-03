@@ -519,6 +519,7 @@
     "580": {
       "Title": "Огоҳиномаҳои панели HomeGenie",
       "Description": "Тағйирот дар ҳолати дастгоҳ ва огоҳиномаҳоро тавассути огоҳиномаҳои push-и вақти воқеӣ ба барномаи HomeGenie Panel равона мекунад.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Ҳангоми ба кор даромадани бонги хатар ба Panel огоҳинома фиристед",
       "HomeGeniePanel.Notifications": "Огоҳиномаҳоро фиристед",
       "ConfigureOptions.RegisteredDevices": "Дастгоҳҳои панели бақайдгирифташуда (JSON)"
     }

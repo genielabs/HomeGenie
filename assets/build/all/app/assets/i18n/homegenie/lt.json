@@ -519,6 +519,7 @@
     "580": {
       "Title": "„HomeGenie“ skydelio pranešimai",
       "Description": "Įrenginio būsenos pakeitimus ir signalizacijas nukreipia į „HomeGenie Panel“ programėlę per realaus laiko tiesioginius pranešimus.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Siųsti pranešimą į „Panel“ programėlę suveikus signalizacijai",
       "HomeGeniePanel.Notifications": "Siųsti pranešimus",
       "ConfigureOptions.RegisteredDevices": "Registruoti skydo įrenginiai (JSON)"
     }

@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie面板通知",
       "Description": "将设备状态变化和警报通过实时推送通知发送到 HomeGenie Panel 应用程序。",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "警报触发时向 Panel 发送通知",
       "HomeGeniePanel.Notifications": "发送通知",
       "ConfigureOptions.RegisteredDevices": "已注册面板设备（JSON）"
     }

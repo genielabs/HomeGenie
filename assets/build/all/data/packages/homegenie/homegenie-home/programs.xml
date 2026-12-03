@@ -147,7 +147,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.5</PackageVersion>
+      <PackageVersion>1.0.6</PackageVersion>
       <Id>philips-hue-bridge</Id>
       <Version>1.0.4</Version>
       <Required>false</Required>
@@ -197,7 +197,7 @@ try
       history.Add(new ValueStatistics.StatValue(reader.ReadDouble(), DateTime.FromBinary(reader.ReadInt64())));
     }
     wattCounter.SetData(savedCounter);
-    wattCounterToday.SetData(savedCounterToday);
+    wattCounterToday.SetData(File.GetLastWriteTime(dataFilePath).Date == DateTime.Today ? savedCounterToday : 0);
     foreach (var item in history) {
       wattLoad.Statistics.History.Add(item);
     }
@@ -223,8 +223,8 @@ operatingSwitches.Value = "0";
 
 // select all modules supporting metering
 var monitorModules = Modules.WithFeature("EnergyManagement.MonitorStatus,EnergyManagement.MonitorWatts");
-var updateRequired = false;
-var counterUpdateTimestamp = DateTime.Now;
+int updateRequired = 0;
+var counterUpdateTimestamp = DateTime.UtcNow;
 
 var emit = new Func&lt;ModuleParameter,bool&gt;((p) =&gt; {
   energyMonitor.Emit(p.Name, p.Value);
@@ -234,89 +234,87 @@ var emit = new Func&lt;ModuleParameter,bool&gt;((p) =&gt; {
 When.ModuleParameterChanged((module, property) =&gt; {
   if (module.HasFeature("EnergyManagement.MonitorStatus") || module.HasFeature("EnergyManagement.MonitorWatts")) {
     if (property.Is("Status.Level") || property.Is("Meter.Watts")) {
-		  updateRequired = true;
+
+      System.Threading.Interlocked.Exchange(ref updateRequired, 1);
     }
   }
   // returning true, will route event to other listeners
   return true;
 });
 
-double counterUpdateInterval = 10;
-var UpdateEnergyLoad = new Func&lt;bool&gt;(()=&gt;{
-  var totalLoad = 0d;
-  int devcount = 0, lightcount = 0, switchcount = 0;
-  var now = DateTime.UtcNow;
-  bool updateCounter = (DateTime.Now - counterUpdateTimestamp).TotalSeconds &gt;= counterUpdateInterval;
-  monitorModules.Each((mod) =&gt; {
-    var wattsParam = mod.Parameter("Meter.Watts");
-    if (wattsParam.DecimalValue &gt; 0 || mod.Parameter("Status.Level").DecimalValue &gt; 0)
-    {
-      if (mod.HasFeature("EnergyManagement.MonitorWatts") &amp;&amp; wattsParam.IdleTime &lt; 300) // drop value if not updated in the last 5 minutes
-      {
-        double w = wattsParam.DecimalValue;
+const double counterUpdateInterval = 10;
+var counterLock = new object();
+var lastSave = counterUpdateTimestamp;
+bool historyDirty = false;
+var UpdateEnergyLoad = new Action&lt;bool&gt;(resetCounter =&gt; {
+  lock (counterLock) {
+    var now = DateTime.UtcNow;
+    var midnight = now.ToLocalTime().Date.ToUniversalTime();
+    bool newDay = midnight &gt; counterUpdateTimestamp;
+    bool updateCounter = resetCounter || newDay || (now - counterUpdateTimestamp).TotalSeconds &gt;= counterUpdateInterval;
+    double totalLoad = 0, energy = 0, energyToday = 0;
+    int devcount = 0, lightcount = 0, switchcount = 0;
+    monitorModules.Each(mod =&gt; {
+      var wattsParam = mod.Parameter("Meter.Watts");
+      double watts = wattsParam.DecimalValue;
+      bool operating = watts &gt; 0 || mod.Parameter("Status.Level").DecimalValue &gt; 0;
+      if (mod.HasFeature("EnergyManagement.MonitorWatts")) {
+        var readings = wattsParam.Statistics.History;
         if (updateCounter) {
-          try
-          {
-            double currentVal = wattsParam.DecimalValue;
-            double defaultValue = (currentVal &gt;= 0 &amp;&amp; currentVal &lt;= WATT_VALUE_ERROR_MAX) ? currentVal : 0;;
-            double avgWatt = defaultValue;
-            avgWatt = wattsParam.Statistics.History
-              .FindAll(sv =&gt; sv.Value &gt;= 0 &amp;&amp; sv.Value &lt;= WATT_VALUE_ERROR_MAX &amp;&amp; (now - sv.Timestamp).TotalSeconds &lt; counterUpdateInterval)
-              .Select(sv =&gt; sv.Value)
-              .DefaultIfEmpty(defaultValue)
-              .Average();
-            totalLoad += avgWatt;
+          var oldest = counterUpdateTimestamp.AddSeconds(-METER_FRESH_SECONDS);
+          ValueStatistics.StatValue[] recent;
+          lock (readings.LockObject) {
+            recent = readings.TakeWhile(r =&gt; r.Timestamp &gt;= oldest).ToArray();
+            // A restored parameter can have an older UpdateTime than its in-memory sample.
+            if (recent.Length == 0 || recent[0].Timestamp &gt; wattsParam.UpdateTime) {
+              recent = new[] { new ValueStatistics.StatValue(wattsParam.DecimalValue, wattsParam.UpdateTime) };
+            }
           }
-          catch (Exception e)
-          {
-            Program.Log.Warn(e);
-            //Program.Notify(e.Message);
+          energy += EnergyWh(recent, counterUpdateTimestamp, now);
+          if (newDay) energyToday += EnergyWh(recent, midnight, now);
+          // Keep the existing ten-second smoothing of the displayed load.
+          if (operating &amp;&amp; wattsParam.IdleTime &lt; METER_FRESH_SECONDS) {
+            var since = now.AddSeconds(-counterUpdateInterval);
+            totalLoad += recent.Where(r =&gt; r.Timestamp &gt; since &amp;&amp; r.Timestamp &lt;= now &amp;&amp;
+                r.Value &gt;= 0 &amp;&amp; r.Value &lt;= WATT_VALUE_ERROR_MAX)
+              .Select(r =&gt; r.Value).DefaultIfEmpty(watts &gt;= 0 &amp;&amp; watts &lt;= WATT_VALUE_ERROR_MAX ? watts : 0).Average();
           }
-        } else if (w &gt; 0 &amp;&amp; w &lt;= WATT_VALUE_ERROR_MAX) {
-          totalLoad += mod.Parameter("Meter.Watts").DecimalValue;
+        } else if (wattsParam.IdleTime &lt; METER_FRESH_SECONDS &amp;&amp; watts &gt; 0 &amp;&amp; watts &lt;= WATT_VALUE_ERROR_MAX) {
+          totalLoad += watts;
         }
       }
-      if (mod.HasFeature("EnergyManagement.MonitorStatus"))
-      {
-        if (mod.IsOfDeviceType("Light") || mod.IsOfDeviceType("Dimmer") || mod.IsOfDeviceType("Color"))
-        {
-          lightcount++;
-        }
-        else
-        {
-          switchcount++;
-        }
+      if (operating &amp;&amp; mod.HasFeature("EnergyManagement.MonitorStatus")) {
+        if (mod.IsOfDeviceType("Light") || mod.IsOfDeviceType("Dimmer") || mod.IsOfDeviceType("Color")) lightcount++;
+        else switchcount++;
         devcount++;
       }
+      return false;
+    });
+    if (updateCounter) {
+      counterUpdateTimestamp = now;
+      if (energy &gt; 0 || resetCounter) {
+        wattCounter.SetData(resetCounter ? 0 : wattCounter.DecimalValue + energy);
+        emit(wattCounter);
+        historyDirty = true;
+      }
+      if (newDay || energy &gt; 0) {
+        wattCounterToday.SetData(newDay ? energyToday : wattCounterToday.DecimalValue + energy);
+        emit(wattCounterToday);
+        historyDirty = true;
+      }
     }
-    return false;
-  });
-  // Update kw and watt counters (every 60 seconds)
-  if (updateCounter)
-  {
-    counterUpdateTimestamp = DateTime.Now;
-    var totalWattCounter = wattCounter.DecimalValue + (totalLoad / 60 / (60 / counterUpdateInterval));
-    if (totalWattCounter != wattCounter.DecimalValue)
-    {
-      wattCounter.SetData(totalWattCounter);
-      emit(wattCounter);
-      var todayWattCounter = wattCounterToday.DecimalValue + (totalLoad / 60 / (60 / counterUpdateInterval));
-      wattCounterToday.SetData(todayWattCounter);
-      emit(wattCounterToday);
+    var load = totalLoad.ToString("0.000", CultureInfo.InvariantCulture);
+    if (wattLoad.Value != load) {
+      wattLoad.Value = load;
+      emit(wattLoad);
+      historyDirty = true;
     }
-  }
-  // Update current load/devices stats
-  var load = totalLoad.ToString("0.000", CultureInfo.InvariantCulture);
-  if (wattLoad.Value != load)
-  {
-    wattLoad.Value = load;
-    emit(wattLoad);
-    if (updateCounter)
-    {
-      // persist watt load data
+    if (historyDirty &amp;&amp; (resetCounter || newDay || (now - lastSave).TotalSeconds &gt;= 60)) {
       var temporaryFilePath = dataFilePath + ".tmp";
       try {
-        var history = wattLoad.Statistics.History.ToArray();
+        var samples = wattLoad.Statistics.History;
+        ValueStatistics.StatValue[] history;
+        lock (samples.LockObject) history = samples.ToArray();
         using (BinaryWriter writer = new BinaryWriter(File.Open(temporaryFilePath, FileMode.Create))) {
           writer.Write(wattCounter.DecimalValue);
           writer.Write(wattCounterToday.DecimalValue);
@@ -327,6 +325,8 @@ var UpdateEnergyLoad = new Func&lt;bool&gt;(()=&gt;{
           }
         }
         File.Move(temporaryFilePath, dataFilePath, true);
+        historyDirty = false;
+        lastSave = now;
       }
       catch (Exception e) {
         Program.Log.Warn(e);
@@ -340,31 +340,27 @@ var UpdateEnergyLoad = new Func&lt;bool&gt;(()=&gt;{
         }
       }
     }
+    if (operatingDevices.DecimalValue != devcount) {
+      operatingDevices.Value = devcount.ToString("0");
+      emit(operatingDevices);
+    }
+    if (operatingLights.DecimalValue != lightcount) {
+      operatingLights.Value = lightcount.ToString("0");
+      emit(operatingLights);
+    }
+    if (operatingSwitches.DecimalValue != switchcount) {
+      operatingSwitches.Value = switchcount.ToString("0");
+      emit(operatingSwitches);
+    }
   }
-  if (operatingDevices.DecimalValue != devcount)
-  {
-    operatingDevices.Value = devcount.ToString("0");
-    emit(operatingDevices);
-  }
-  if (operatingLights.DecimalValue != lightcount)
-  {
-    operatingLights.Value = lightcount.ToString("0");
-    emit(operatingLights);
-  }
-  if (operatingSwitches.DecimalValue != switchcount)
-  {
-    operatingSwitches.Value = switchcount.ToString("0");
-    emit(operatingSwitches);
-  }
-  return true;
 });
+
 
 Api.Handle("HomeAutomation.EnergyMonitor", (args)=&gt;{
   var api = Api.Parse(args);
   if (api.Command == "Counter.Reset")
   {
-    wattCounter.Value = "0";
-    UpdateEnergyLoad();
+    UpdateEnergyLoad(true);
   }
   dynamic response = new System.Dynamic.ExpandoObject();
   response.WattCounter = wattCounter.Value;
@@ -376,38 +372,48 @@ Api.Handle("HomeAutomation.EnergyMonitor", (args)=&gt;{
   return "[" + Newtonsoft.Json.JsonConvert.SerializeObject(response) + "]";
 });
 
-var midNightReset = false;
+var lastRefresh = DateTime.UtcNow;
 while (Program.IsRunning)
 {
-  if (updateRequired || (DateTime.Now - counterUpdateTimestamp).TotalSeconds &gt;= 60) {
-  	updateRequired = false;
-    UpdateEnergyLoad();
-  }
-  // Reset daily counters within first minute after midnight
-  if ((DateTime.Now - DateTime.Today).TotalSeconds &lt; 60 &amp;&amp; !midNightReset)
-  {
-    wattCounterToday.Value = "0";
-    midNightReset = true;
-  }
-  else if ((DateTime.Now - DateTime.Today).TotalSeconds &gt;= 60 &amp;&amp; midNightReset)
-  {
-    midNightReset = false;
+  if (System.Threading.Interlocked.Exchange(ref updateRequired, 0) != 0 || (DateTime.UtcNow - lastRefresh).TotalSeconds &gt;= 60) {
+    UpdateEnergyLoad(false);
+    lastRefresh = DateTime.UtcNow;
   }
   Pause(5);
 }
 </ScriptSource>
-    <ScriptContext>const int WATT_VALUE_ERROR_MAX =  7000;
+    <ScriptContext>const int WATT_VALUE_ERROR_MAX = 7000;
+const int METER_FRESH_SECONDS = 300;
+
+// History is newest first. Each reading applies until the next report or its expiry.
+public static double EnergyWh(IEnumerable&lt;ValueStatistics.StatValue&gt; readings, DateTime from, DateTime until)
+{
+  var boundary = until;
+  double wattHours = 0;
+  foreach (var reading in readings) {
+    if (reading.Timestamp &gt;= boundary) continue;
+    var start = reading.Timestamp &gt; from ? reading.Timestamp : from;
+    var expiry = reading.Timestamp.AddSeconds(METER_FRESH_SECONDS);
+    var end = boundary &lt; expiry ? boundary : expiry;
+    if (end &gt; start &amp;&amp; reading.Value &gt; 0 &amp;&amp; reading.Value &lt;= WATT_VALUE_ERROR_MAX) {
+      wattHours += reading.Value * (end - start).TotalHours;
+    }
+    if (reading.Timestamp &lt;= from) break;
+    boundary = reading.Timestamp;
+  }
+  return wattHours;
+}
 </ScriptContext>
     <ScriptErrors />
     <Data />
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.5</PackageVersion>
+      <PackageVersion>1.0.6</PackageVersion>
       <Id>energy-monitor</Id>
-      <Version>1.0.6</Version>
+      <Version>1.0.7</Version>
       <Required>true</Required>
-      <Checksum>9C2F7FF644F98579B7A5FF41C7C50943</Checksum>
+      <Checksum>B8D28074B95C5267C4D5112B71F2E843</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>81</Address>
@@ -471,7 +477,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.5</PackageVersion>
+      <PackageVersion>1.0.6</PackageVersion>
       <Id>energy-saving-mode</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -521,7 +527,7 @@ Modules
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.5</PackageVersion>
+      <PackageVersion>1.0.6</PackageVersion>
       <Id>group-lights-off</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -554,7 +560,7 @@ Modules
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.5</PackageVersion>
+      <PackageVersion>1.0.6</PackageVersion>
       <Id>group-lights-on</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -709,7 +715,7 @@ const string ADDRESS_PROPERTY = "KNX.Address";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.5</PackageVersion>
+      <PackageVersion>1.0.6</PackageVersion>
       <Id>knx-client</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -1048,7 +1054,7 @@ public List&lt;MigEvent&gt; GetLast48HoursEvents(string dataFilePath)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.5</PackageVersion>
+      <PackageVersion>1.0.6</PackageVersion>
       <Id>security-alarm-system</Id>
       <Version>1.0.8</Version>
       <Required>true</Required>
@@ -1188,7 +1194,7 @@ const string SMART_DEVICE_LAST_EVENT = "HomeGenie.SmartLights.LastEvent";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.5</PackageVersion>
+      <PackageVersion>1.0.6</PackageVersion>
       <Id>smart-device</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -1473,7 +1479,7 @@ const string OPTION_ENSURE_COMMAND_DELIVERY = "EnsureCommandDelivery";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.5</PackageVersion>
+      <PackageVersion>1.0.6</PackageVersion>
       <Id>smart-thermostat</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -1548,7 +1554,7 @@ Pause(10);</ScriptSource>
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.5</PackageVersion>
+      <PackageVersion>1.0.6</PackageVersion>
       <Id>sunrise-colors-scenario</Id>
       <Version>1.0.1</Version>
       <Required>false</Required>
@@ -1710,7 +1716,7 @@ const string WEMO_DOMAIN = "HomeAutomation.WeMo";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.5</PackageVersion>
+      <PackageVersion>1.0.6</PackageVersion>
       <Id>wemo</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>

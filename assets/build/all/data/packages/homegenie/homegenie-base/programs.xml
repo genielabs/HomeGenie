@@ -736,7 +736,7 @@ public static class ConversationTasks {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>chat-history-service</Id>
       <Version>1.0.19</Version>
       <Required>true</Required>
@@ -1138,7 +1138,7 @@ public class ClientPresetStore
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>client-configs</Id>
       <Version>1.0.11</Version>
       <Required>true</Required>
@@ -1509,7 +1509,7 @@ void SaveConfig(string filePath, YamlConfig config)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>daily-energy-report</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -1787,7 +1787,7 @@ List&lt;StatValue&gt; ApplyFilter(string storageDomain, NWaves.Filters.Base.IFil
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>stats-data-monitor</Id>
       <Version>1.0.5</Version>
       <Required>true</Required>
@@ -2435,7 +2435,7 @@ public class DownloadManager : IDisposable
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>download-manager</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -2478,7 +2478,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>e-mail-account</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -2806,7 +2806,7 @@ string GetDbName()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>energy-use-statistics</Id>
       <Version>1.0.9</Version>
       <Required>false</Required>
@@ -2981,7 +2981,7 @@ void InsertData(LiteDatabase db, LoggerEvent data) {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>events-logging</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -3136,7 +3136,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>file-manager</Id>
       <Version>1.0.0</Version>
       <Required>true</Required>
@@ -3458,7 +3458,7 @@ public static class HttpHelper {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>homegenie-panel-notifications</Id>
       <Version>1.0.5</Version>
       <Required>true</Required>
@@ -3534,7 +3534,7 @@ public string[] GetHourLabels()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>hourly-energy-use-chart</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -3632,7 +3632,10 @@ Action&lt;string&gt; apiHandle = (string cid) =&gt; {
       var mqttsrc = Program.SystemId;
       domain = domain.Substring(mqttend + 1);
       // send request
-      var cmd = new MqttCommand(mqttsrc, domain + "/" + address + "/" + command, request.Data);
+      // Script.Run accepts a UTF-8 text body. Preserve it as text when forwarding the command.
+      var payloadData = request.Command == "Script.Run" &amp;&amp; request.Data is byte[] scriptBytes
+          ? Encoding.UTF8.GetString(scriptBytes) : request.Data;
+      var cmd = new MqttCommand(mqttsrc, domain + "/" + address + "/" + command, payloadData);
       var tid = cmd.TransactionId;
       byte[] bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(cmd));
       string payload = Encoding.UTF8.GetString(bytes);
@@ -3996,11 +3999,11 @@ class MqttCommand: MigInterfaceCommand {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>mqtt-network</Id>
-      <Version>1.0.9</Version>
+      <Version>1.0.10</Version>
       <Required>true</Required>
-      <Checksum>8C0D66916C7D8071C71AA2527BE73D97</Checksum>
+      <Checksum>B04A5F760A4B02CF4A37174B9C8A5592</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>77</Address>
@@ -4255,7 +4258,7 @@ while (Program.IsRunning)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>openweathermap</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -4347,7 +4350,7 @@ const string dataApiUrl = "DataProcessing.Statistics/MyStat";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>pie-chart-stats-example</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -4439,7 +4442,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>remote-control</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -4511,7 +4514,7 @@ while (Program.IsRunning)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>sine-wave-signal</Id>
       <Version>1.0.3</Version>
       <Required>false</Required>
@@ -5504,7 +5507,7 @@ public sealed class FfmpegInstallation
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>video-input</Id>
       <Version>1.0.10</Version>
       <Required>true</Required>
@@ -6834,7 +6837,7 @@ public static class RecordingFfmpeg
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>video-recorder</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -6915,7 +6918,7 @@ public string[] GetDayLabels()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>weekly-energy-use-chart</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -7816,7 +7819,7 @@ public static class ModuleSettingAction
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>ai-action-executor</Id>
       <Version>1.2.20</Version>
       <Required>true</Required>
@@ -8193,7 +8196,7 @@ public static class ProgramUpdateNotification {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.137</PackageVersion>
+      <PackageVersion>1.0.138</PackageVersion>
       <Id>notification-archive</Id>
       <Version>1.2.0</Version>
       <Required>true</Required>
@@ -11923,7 +11926,7 @@ A dashboard container uses settings={defaultSize:'dashboard',sizeOptions:[]} as 
   <PackageInfo>
     <Repository>homegenie</Repository>
     <PackageId>homegenie-base</PackageId>
-    <PackageVersion>1.0.137</PackageVersion>
+    <PackageVersion>1.0.138</PackageVersion>
     <Id>ai-genie-service</Id>
     <Version>0.27.54</Version>
     <Required>true</Required>

@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie Panel Bildirişləri",
       "Description": "Cihazın vəziyyətindəki dəyişiklikləri və siqnalları real vaxt rejimində push bildirişləri vasitəsilə HomeGenie Panel tətbiqinə yönləndirir.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Həyəcan siqnalı işə düşəndə Panel tətbiqinə bildiriş göndər",
       "HomeGeniePanel.Notifications": "Bildirişlər göndərin",
       "ConfigureOptions.RegisteredDevices": "Qeydiyyatdan Keçmiş Panel Cihazları (JSON)"
     }

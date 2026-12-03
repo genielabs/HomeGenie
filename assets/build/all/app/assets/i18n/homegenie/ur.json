@@ -519,6 +519,7 @@
     "580": {
       "Title": "ہوم جینی پینل کی اطلاعات",
       "Description": "ریئل ٹائم پش نوٹیفیکیشنز کے ذریعے آلہ کی حالت میں تبدیلیوں اور الارم کو HomeGenie Panel ایپ پر روٹ کرتا ہے۔",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "الارم بجنے پر Panel کو اطلاع بھیجیں",
       "HomeGeniePanel.Notifications": "اطلاعات بھیجیں۔",
       "ConfigureOptions.RegisteredDevices": "رجسٹرڈ پینل ڈیوائسز (JSON)"
     }

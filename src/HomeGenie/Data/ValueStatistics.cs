@@ -148,37 +148,40 @@ namespace HomeGenie.Data
 
         internal void AddValue(string fieldName, double value, DateTime timestamp)
         {
-            // "value" is the occurring event in this very moment,
-            // so "Current" is holding previous value right now
-            if (Current != null && Current.Value != value)
+            lock (historyValues.LockObject)
             {
-                lastEvent = new StatValue(Current.Value, Current.Timestamp);
-                if (value == 0 && lastEvent.Value > 0)
+                // "value" is the occurring event in this very moment,
+                // so "Current" is holding previous value right now
+                if (Current != null && Current.Value != value)
                 {
-                    lastOn = lastEvent;
-                    lastOff = new StatValue(value, timestamp);
+                    lastEvent = new StatValue(Current.Value, Current.Timestamp);
+                    if (value == 0 && lastEvent.Value > 0)
+                    {
+                        lastOn = lastEvent;
+                        lastOff = new StatValue(value, timestamp);
+                    }
+                    else if (value > 0 && lastEvent.Value == 0)
+                    {
+                        lastOff = lastEvent;
+                        lastOn = new StatValue(value, timestamp);
+                    }
                 }
-                else if (value > 0 && lastEvent.Value == 0)
+                // keep size within historyLimit (minutes)
+                try
                 {
-                    lastOff = lastEvent;
-                    lastOn = new StatValue(value, timestamp);
-                }
+                    if (historyValues.Count > historyLimitSize)
+                    {
+                        historyValues.RemoveRange(historyLimitSize, historyValues.Count - historyLimitSize);
+                    }
+                    while (historyValues.Count > 0 && (DateTime.UtcNow - historyValues[historyValues.Count - 1].Timestamp).TotalMinutes > historyLimit)
+                    {
+                        historyValues.RemoveAll(sv => (DateTime.UtcNow - sv.Timestamp).TotalMinutes > historyLimit);
+                    }
+                    // leave this wrapped in a try..catch
+                } catch { }
+                // insert current value into history and so update "Current" to "value"
+                historyValues.Insert(0, new StatValue(value, timestamp));
             }
-            // keep size within historyLimit (minutes)
-            try
-            {
-                if (historyValues.Count > historyLimitSize)
-                {
-                    historyValues.RemoveRange(historyLimitSize, historyValues.Count - historyLimitSize);
-                }
-                while (historyValues.Count > 0 && (DateTime.UtcNow - historyValues[historyValues.Count - 1].Timestamp).TotalMinutes > historyLimit)
-                {
-                    historyValues.RemoveAll(sv => (DateTime.UtcNow - sv.Timestamp).TotalMinutes > historyLimit);
-                }
-                // leave this wrapped in a try..catch
-            } catch { }
-            // insert current value into history and so update "Current" to "value"
-            historyValues.Insert(0, new StatValue(value, timestamp));
         }
 
         /// <summary>

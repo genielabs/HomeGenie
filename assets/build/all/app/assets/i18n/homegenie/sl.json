@@ -519,6 +519,7 @@
     "580": {
       "Title": "Obvestila plošče HomeGenie",
       "Description": "Spremembe stanja naprave in alarme usmerja v aplikacijo HomeGenie Panel prek potisnih obvestil v realnem času.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Pošlji obvestilo v aplikacijo Panel, ko se sproži alarm",
       "HomeGeniePanel.Notifications": "Pošlji obvestila",
       "ConfigureOptions.RegisteredDevices": "Registrirane ploščne naprave (JSON)"
     }

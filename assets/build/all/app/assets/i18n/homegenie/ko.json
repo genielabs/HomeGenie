@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie 패널 알림",
       "Description": "기기 상태 변경 및 알람을 실시간 푸시 알림을 통해 HomeGenie Panel 앱으로 전송합니다.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "경보가 울리면 Panel에 알림 보내기",
       "HomeGeniePanel.Notifications": "알림 보내기",
       "ConfigureOptions.RegisteredDevices": "등록된 패널 장치(JSON)"
     }

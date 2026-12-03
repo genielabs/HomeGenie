@@ -519,6 +519,7 @@
     "580": {
       "Title": "اعلان‌های پنل HomeGenie",
       "Description": "تغییرات وضعیت دستگاه و هشدارها را از طریق اعلان‌های فوری به برنامه HomeGenie Panel هدایت می‌کند.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "هنگام به صدا درآمدن هشدار، به Panel اعلان بفرست",
       "HomeGeniePanel.Notifications": "ارسال اعلان‌ها",
       "ConfigureOptions.RegisteredDevices": "دستگاه‌های پنل ثبت‌شده (JSON)"
     }

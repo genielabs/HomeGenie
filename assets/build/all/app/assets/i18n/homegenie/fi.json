@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie-paneelin ilmoitukset",
       "Description": "Reitittää laitteen tilan muutokset ja hälytykset HomeGenie Panel -sovellukseen reaaliaikaisten push-ilmoitusten kautta.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Lähetä ilmoitus Panel-sovellukseen hälytyksen lauetessa",
       "HomeGeniePanel.Notifications": "Lähetä ilmoituksia",
       "ConfigureOptions.RegisteredDevices": "Rekisteröidyt paneelilaitteet (JSON)"
     }

@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie paneeli teavitused",
       "Description": "Suunab seadme oleku muutused ja alarmid HomeGenie paneeli rakendusse reaalajas tõuketeavituste kaudu.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Saada häire korral Paneli rakendusse teavitus",
       "HomeGeniePanel.Notifications": "Saada teavitusi",
       "ConfigureOptions.RegisteredDevices": "Registreeritud paneeliseadmed (JSON)"
     }

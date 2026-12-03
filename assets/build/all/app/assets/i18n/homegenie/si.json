@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie පැනල් දැනුම්දීම්",
       "Description": "උපාංග තත්ත්‍වයේ වෙනස්කම් සහ අනතුරු ඇඟවීම් තත්‍ය කාලීන තල්ලු දැනුම්දීම් හරහා HomeGenie Panel යෙදුම වෙත යොමු කරයි.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "අනතුරු ඇඟවීම ක්‍රියාත්මක වන විට Panel වෙත දැනුම්දීමක් යවන්න",
       "HomeGeniePanel.Notifications": "දැනුම්දීම් යවන්න",
       "ConfigureOptions.RegisteredDevices": "ලියාපදිංචි පැනල උපාංග (JSON)"
     }

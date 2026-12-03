@@ -519,6 +519,7 @@
     "580": {
       "Title": "হোমজিনি প্যানেল বিজ্ঞপ্তি",
       "Description": "ডিভাইসের অবস্থার পরিবর্তন এবং অ্যালার্মগুলো রিয়েল-টাইম পুশ নোটিফিকেশনের মাধ্যমে HomeGenie Panel অ্যাপে পাঠিয়ে দেয়।",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "অ্যালার্ম বেজে উঠলে Panel-এ বিজ্ঞপ্তি পাঠান",
       "HomeGeniePanel.Notifications": "বিজ্ঞপ্তি পাঠান",
       "ConfigureOptions.RegisteredDevices": "নিবন্ধিত প্যানেল ডিভাইস (JSON)"
     }

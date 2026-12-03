@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie самбарын мэдэгдлүүд",
       "Description": "Төхөөрөмжийн төлөвийн өөрчлөлт болон сэрүүлгийг бодит цагийн түлхэх мэдэгдлээр дамжуулан HomeGenie Panel апп руу чиглүүлдэг.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Дохиолол дуугарахад Panel руу мэдэгдэл илгээх",
       "HomeGeniePanel.Notifications": "Мэдэгдэл илгээх",
       "ConfigureOptions.RegisteredDevices": "Бүртгэлтэй самбарын төхөөрөмжүүд (JSON)"
     }

@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie paneli bildirishnomalari",
       "Description": "Qurilma holatidagi o'zgarishlar va signallarni real vaqt rejimida push-bildirishnomalar orqali HomeGenie Panel ilovasiga yo'naltiradi.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Signalizatsiya ishga tushganda Panel ilovasiga bildirishnoma yuborish",
       "HomeGeniePanel.Notifications": "Bildirishnomalarni yuborish",
       "ConfigureOptions.RegisteredDevices": "Ro'yxatdan o'tgan panel qurilmalari (JSON)"
     }

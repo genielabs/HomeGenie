@@ -519,6 +519,7 @@
     "580": {
       "Title": "Mga Abiso sa Panel ng HomeGenie",
       "Description": "Idinadaan ang mga pagbabago sa estado ng device at mga alarma sa HomeGenie Panel app sa pamamagitan ng mga real-time na push notification.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Magpadala ng abiso sa Panel kapag tumunog ang alarma",
       "HomeGeniePanel.Notifications": "Magpadala ng mga abiso",
       "ConfigureOptions.RegisteredDevices": "Mga Rehistradong Panel Device (JSON)"
     }

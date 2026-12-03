@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie панелінің хабарландырулары",
       "Description": "Құрылғы күйінің өзгерістері мен дабылдарын нақты уақыт режиміндегі push хабарландырулары арқылы HomeGenie Panel қолданбасына бағыттайды.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Дабыл іске қосылғанда Panel қолданбасына хабарландыру жіберу",
       "HomeGeniePanel.Notifications": "Хабарландырулар жіберу",
       "ConfigureOptions.RegisteredDevices": "Тіркелген панельдік құрылғылар (JSON)"
     }

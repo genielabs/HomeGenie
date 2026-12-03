@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenieパネル通知",
       "Description": "デバイスの状態変化やアラームを、リアルタイムのプッシュ通知を介してHomeGenie Panelアプリに送信します。",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "アラームが作動したときに Panel に通知を送る",
       "HomeGeniePanel.Notifications": "通知を送信する",
       "ConfigureOptions.RegisteredDevices": "登録済みパネルデバイス（JSON形式）"
     }

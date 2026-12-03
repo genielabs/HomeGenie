@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie Panel értesítések",
       "Description": "Valós idejű push értesítéseken keresztül továbbítja az eszközállapot-változásokat és riasztásokat a HomeGenie Panel alkalmazásba.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Értesítés küldése a Panel alkalmazásnak riasztáskor",
       "HomeGeniePanel.Notifications": "Értesítések küldése",
       "ConfigureOptions.RegisteredDevices": "Regisztrált paneleszközök (JSON)"
     }

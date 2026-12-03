@@ -519,6 +519,7 @@
     "580": {
       "Title": "התראות פאנל HomeGenie",
       "Description": "מנתב שינויים במצב המכשיר והתראות לאפליקציית HomeGenie Panel באמצעות התראות דחיפה בזמן אמת.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "שליחת התראה ל־Panel כשהאזעקה מופעלת",
       "HomeGeniePanel.Notifications": "שלח התראות",
       "ConfigureOptions.RegisteredDevices": "התקני פאנל רשומים (JSON)"
     }

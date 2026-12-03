@@ -519,6 +519,7 @@
     "580": {
       "Title": "Апавяшчэнні панэлі HomeGenie",
       "Description": "Напраўляе змены стану прылады і сігналы трывогі ў праграму HomeGenie Panel праз push-апавяшчэнні ў рэжыме рэальнага часу.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Адпраўляць апавяшчэнне ў Panel пры спрацоўванні сігналізацыі",
       "HomeGeniePanel.Notifications": "Адпраўляць апавяшчэнні",
       "ConfigureOptions.RegisteredDevices": "Зарэгістраваныя прылады панэлі (JSON)"
     }

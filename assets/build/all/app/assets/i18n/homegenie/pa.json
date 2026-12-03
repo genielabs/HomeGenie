@@ -519,6 +519,7 @@
     "580": {
       "Title": "ਹੋਮਜੀਨੀ ਪੈਨਲ ਸੂਚਨਾਵਾਂ",
       "Description": "ਰੀਅਲ-ਟਾਈਮ ਪੁਸ਼ ਸੂਚਨਾਵਾਂ ਰਾਹੀਂ ਡਿਵਾਈਸ ਸਥਿਤੀ ਵਿੱਚ ਬਦਲਾਅ ਅਤੇ ਅਲਾਰਮਾਂ ਨੂੰ HomeGenie ਪੈਨਲ ਐਪ ਵੱਲ ਭੇਜਦਾ ਹੈ।",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "ਅਲਾਰਮ ਵੱਜਣ ’ਤੇ Panel ਨੂੰ ਸੂਚਨਾ ਭੇਜੋ",
       "HomeGeniePanel.Notifications": "ਸੂਚਨਾਵਾਂ ਭੇਜੋ",
       "ConfigureOptions.RegisteredDevices": "ਰਜਿਸਟਰਡ ਪੈਨਲ ਡਿਵਾਈਸਾਂ (JSON)"
     }

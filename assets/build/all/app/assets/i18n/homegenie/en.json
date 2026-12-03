@@ -730,6 +730,8 @@
         "Local AI",
       "Description":
         "Run state-of-the-art LLMs directly on your HomeGenie server. Includes a full API to control the AI from other programs and scripts.",
+      "ConfigureOptions.ModelPath":
+        "Path to the local GGUF file",
       "ConfigureOptions.ModelFile":
         "AI Model",
       "ConfigureOptions.SendContextData":

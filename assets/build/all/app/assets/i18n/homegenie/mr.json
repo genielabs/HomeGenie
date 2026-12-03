@@ -519,6 +519,7 @@
     "580": {
       "Title": "होमजिनी पॅनेल सूचना",
       "Description": "डिव्हाइसच्या स्थितीतील बदल आणि अलार्म रिअल-टाइम पुश नोटिफिकेशन्सद्वारे होमजिनी पॅनेल ॲपवर पाठवते.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "अलार्म वाजल्यावर Panel वर सूचना पाठवा",
       "HomeGeniePanel.Notifications": "सूचना पाठवा",
       "ConfigureOptions.RegisteredDevices": "नोंदणीकृत पॅनेल उपकरणे (JSON)"
     }

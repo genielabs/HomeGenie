@@ -519,6 +519,7 @@
     "580": {
       "Title": "ഹോംജെനി പാനൽ അറിയിപ്പുകൾ",
       "Description": "ഉപകരണ നിലയിലെ മാറ്റങ്ങളും അലാറങ്ങളും തത്സമയ പുഷ് അറിയിപ്പുകൾ വഴി ഹോംജെനി പാനൽ ആപ്പിലേക്ക് നയിക്കുന്നു.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "അലാറം മുഴങ്ങുമ്പോൾ Panel-ലേക്ക് അറിയിപ്പ് അയയ്ക്കുക",
       "HomeGeniePanel.Notifications": "അറിയിപ്പുകൾ അയയ്ക്കുക",
       "ConfigureOptions.RegisteredDevices": "രജിസ്റ്റർ ചെയ്ത പാനൽ ഉപകരണങ്ങൾ (JSON)"
     }

@@ -519,6 +519,7 @@
     "580": {
       "Title": "Notificacions del panell HomeGenie",
       "Description": "Envia els canvis d'estat del dispositiu i les alarmes a l'aplicació HomeGenie Panel mitjançant notificacions push en temps real.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Envia una notificació a Panel quan salti l’alarma",
       "HomeGeniePanel.Notifications": "Enviar notificacions",
       "ConfigureOptions.RegisteredDevices": "Dispositius de panell registrats (JSON)"
     }

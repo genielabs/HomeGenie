@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie paneļa paziņojumi",
       "Description": "Nosūta ierīces stāvokļa izmaiņas un trauksmes signālus uz HomeGenie Panel lietotni, izmantojot reāllaika push paziņojumus.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Nosūtīt paziņojumu uz lietotni Panel, kad nostrādā signalizācija",
       "HomeGeniePanel.Notifications": "Sūtīt paziņojumus",
       "ConfigureOptions.RegisteredDevices": "Reģistrētas paneļa ierīces (JSON)"
     }

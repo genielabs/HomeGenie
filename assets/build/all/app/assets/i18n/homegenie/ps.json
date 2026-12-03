@@ -519,6 +519,7 @@
     "580": {
       "Title": "د هوم جینی پینل خبرتیاوې",
       "Description": "د وسیلې حالت بدلونونه او الارمونه د ریښتیني وخت فشار خبرتیاو له لارې د هوم جیني پینل ایپ ته لیږدوي.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "کله چې د خطر زنګ وغږېږي، Panel ته خبرتیا واستوئ",
       "HomeGeniePanel.Notifications": "خبرتیاوې واستوئ",
       "ConfigureOptions.RegisteredDevices": "ثبت شوي پینل وسایل (JSON)"
     }

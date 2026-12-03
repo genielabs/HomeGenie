@@ -519,6 +519,7 @@
     "580": {
       "Title": "Hysbysiadau Panel HomeGenie",
       "Description": "Yn llwybro newidiadau cyflwr dyfais a larymau i ap Panel HomeGenie trwy hysbysiadau gwthio amser real.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Anfon hysbysiad i Panel pan fydd y larwm yn canu",
       "HomeGeniePanel.Notifications": "Anfon hysbysiadau",
       "ConfigureOptions.RegisteredDevices": "Dyfeisiau Panel Cofrestredig (JSON)"
     }

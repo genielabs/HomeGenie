@@ -519,6 +519,7 @@
     "580": {
       "Title": "هوم جيني پينل نوٽيفڪيشن",
       "Description": "ريئل ٽائيم پش نوٽيفڪيشن ذريعي ڊوائيس جي حالت ۾ تبديلين ۽ الارم کي هوم جيني پينل ايپ ڏانهن روٽ ڪري ٿو.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "جڏهن الارم وڄي ته Panel ڏانهن اطلاع موڪليو",
       "HomeGeniePanel.Notifications": "اطلاع موڪليو",
       "ConfigureOptions.RegisteredDevices": "رجسٽرڊ پينل ڊوائيسز (JSON)"
     }

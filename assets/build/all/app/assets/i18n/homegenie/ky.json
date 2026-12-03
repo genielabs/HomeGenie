@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie панелинин эскертмелери",
       "Description": "Түзмөктүн абалынын өзгөрүшүн жана ойготкучтарды реалдуу убакыттагы push эскертмелери аркылуу HomeGenie Panel тиркемесине багыттайт.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Дабыл иштегенде Panel колдонмосуна билдирме жөнөтүү",
       "HomeGeniePanel.Notifications": "Эскертмелерди жөнөтүү",
       "ConfigureOptions.RegisteredDevices": "Катталган панелдик түзмөктөр (JSON)"
     }

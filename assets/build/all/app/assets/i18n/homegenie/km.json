@@ -519,6 +519,7 @@
     "580": {
       "Title": "ការជូនដំណឹងអំពីបន្ទះ HomeGenie",
       "Description": "បញ្ជូនការផ្លាស់ប្តូរស្ថានភាពឧបករណ៍ និងសំឡេងរោទិ៍ទៅកាន់កម្មវិធី HomeGenie Panel តាមរយៈការជូនដំណឹងតាមពេលវេលាជាក់ស្តែង។",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "ផ្ញើការជូនដំណឹងទៅ Panel នៅពេលសំឡេងរោទិ៍បន្លឺឡើង",
       "HomeGeniePanel.Notifications": "ផ្ញើការជូនដំណឹង",
       "ConfigureOptions.RegisteredDevices": "ឧបករណ៍បន្ទះដែលបានចុះឈ្មោះ (JSON)"
     }

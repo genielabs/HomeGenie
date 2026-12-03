@@ -519,6 +519,7 @@
     "580": {
       "Title": "Powiadomienia panelu HomeGenie",
       "Description": "Przesyła zmiany stanu urządzenia i alarmy do aplikacji HomeGenie Panel za pośrednictwem powiadomień push w czasie rzeczywistym.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Wyślij powiadomienie do aplikacji Panel, gdy uruchomi się alarm",
       "HomeGeniePanel.Notifications": "Wysyłaj powiadomienia",
       "ConfigureOptions.RegisteredDevices": "Zarejestrowane urządzenia panelowe (JSON)"
     }

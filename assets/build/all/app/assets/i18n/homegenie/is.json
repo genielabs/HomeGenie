@@ -519,6 +519,7 @@
     "580": {
       "Title": "Tilkynningar um HomeGenie-spjaldið",
       "Description": "Beinir breytingum á stöðu tækisins og viðvörunum til HomeGenie Panel appsins með rauntíma tilkynningum.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Senda tilkynningu í Panel þegar viðvörunarkerfið fer í gang",
       "HomeGeniePanel.Notifications": "Senda tilkynningar",
       "ConfigureOptions.RegisteredDevices": "Skráðir spjaldtæki (JSON)"
     }

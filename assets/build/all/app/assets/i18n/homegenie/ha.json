@@ -519,6 +519,7 @@
     "580": {
       "Title": "Sanarwa na Kwamitin GidaGenie",
       "Description": "Yana canja yanayin na'urar da ƙararrawa zuwa manhajar HomeGenie Panel ta hanyar sanarwar turawa ta ainihin lokaci.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Aika sanarwa zuwa Panel idan ƙararrawa ta tashi",
       "HomeGeniePanel.Notifications": "Aika sanarwa",
       "ConfigureOptions.RegisteredDevices": "Na'urorin Rukunin Rijista (JSON)"
     }

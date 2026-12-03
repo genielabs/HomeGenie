@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie पैनल सूचनाएं",
       "Description": "यह ऐप डिवाइस की स्थिति में होने वाले बदलावों और अलार्म की जानकारी को रीयल-टाइम पुश नोटिफिकेशन के माध्यम से HomeGenie पैनल ऐप तक पहुंचाता है।",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "अलार्म बजने पर Panel को सूचना भेजें",
       "HomeGeniePanel.Notifications": "सूचनाएं भेजें",
       "ConfigureOptions.RegisteredDevices": "पंजीकृत पैनल उपकरण (JSON)"
     }

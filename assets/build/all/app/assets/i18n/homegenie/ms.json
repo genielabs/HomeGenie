@@ -519,6 +519,7 @@
     "580": {
       "Title": "Pemberitahuan Panel HomeGenie",
       "Description": "Menghalakan perubahan keadaan peranti dan penggera ke aplikasi Panel HomeGenie melalui pemberitahuan tolak masa nyata.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Hantar pemberitahuan ke Panel apabila penggera dicetuskan",
       "HomeGeniePanel.Notifications": "Hantar pemberitahuan",
       "ConfigureOptions.RegisteredDevices": "Peranti Panel Berdaftar (JSON)"
     }

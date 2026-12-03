@@ -37,6 +37,7 @@ This is the active task list. Detailed stage-by-stage decisions, earlier API nam
 - [ ] At the end of the Panel 2.0.0 update, review the codebase and remove obsolete screens, navigation paths, resources and other unused code. Verify that existing installations can still upgrade and access their saved data.
 - [ ] In HomeGenie Panel, add **Remote Access** (working title) after **Preferences** in the Home screen's **Manage** section. Rework the existing **MQTT Network** screen so users can find and manage access to their home devices over the internet.
 - [ ] **Priority for HomeGenie Panel.** Fix intermittent scroll interruptions in custom dashboards. A swipe can stop mid-gesture and scrolling resumes on the next swipe. Verify that a continuous swipe scrolls smoothly as the collapsible header and WebView hand off scrolling in both directions.
+- [ ] **Priority for HomeGenie Panel.** Keep the screen awake during active games, including motion-only games such as Tilt Maze. Respect the global screen timeout preference when a game is paused, finished, closed or sent to the background. Verify in the Widgets Library and in a dashboard on a physical phone with Keep screen on disabled, beyond the configured screen timeout.
 - [ ] Support opening and editing HomeGenie program options from custom dashboards in HomeGenie Panel. Verify that the weather settings button in Cyberpunk (Neon District) opens the weather program options and saves changes.
 
 ## One-time scheduling
@@ -51,7 +52,13 @@ This is the active task list. Detailed stage-by-stage decisions, earlier API nam
 
 - [ ] **HomeGenie Robot Car.** Build an FPV dashboard that embeds the existing `specialized/fpv-control` widget as a custom element. Let the user select the motion controller and camera independently through named module bindings. Start with the live JPEG feed and gamepad driving on Vulkan. Show when the feed stops updating, and verify disconnect and tab-switch behavior before testing on the car. Keep arm and gripper controls optional.
 - [ ] **Robot Car 3D view.** Evaluate the original Blender files for GLB export once the FPV dashboard works. Use Three.js for the optional secondary view and animate separate wheels, steering, arm and gripper where available. Distinguish commanded positions from measured positions when the firmware supplies feedback.
-- [ ] **HomeGenie Smart Light.** After Robot Car, build a product dashboard with selectable Smart Light modules, controls for power, brightness, color and effects, and a visual preview for a strip or matrix. Reuse existing LED widgets and device APIs where they fit. Evaluate the auxiliary C2 LED as an optional control when the selected device exposes it. Verify on Vulkan and on a real Smart Light before bundling it.
+- [ ] **HomeGenie Smart Light.** Finish the product dashboard with selectable Smart Light modules, controls for power, brightness, color and effects, and a visual preview for a strip or matrix. Reuse existing LED widgets and device APIs where they fit. Evaluate the auxiliary C2 LED as an optional control when the selected device exposes it. Verify on Vulkan and on a real Smart Light before bundling it.
+- [x] **Smart Light settings.** The dashboard opens YoT’s standard settings dialog for the bound module. YoT builds numeric and checkbox controls from `Widget.OptionField.*` metadata, applies the declared field limits and saves through the module’s standard options command. The widget uses the module’s LED settings to size its preview and drawing grid.
+
+## HTTP request bodies in MIG and HomeGenie
+
+- [ ] Preserve the incoming HTTP `Content-Type` and any declared charset as internal metadata on `MigInterfaceCommand`. Keep the original request body bytes available to existing API handlers.
+- [ ] Normalize forwarded payloads in one place in `MQTT Network` (program `77`). Decode textual request bodies with the appropriate charset and preserve binary payload behavior. Replace the individual conversions for `Modules.UpdateInfo` and `Script.Run` after verifying plain text, JSON and binary forwarding. Verify on Vulkan that the program update reaches existing Mini connection clones.
 
 ## Client preset synchronization (2026-11-06)
 

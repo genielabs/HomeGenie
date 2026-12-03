@@ -519,6 +519,7 @@
     "580": {
       "Title": "Notifiki tal-Panel HomeGenie",
       "Description": "Jirrotta l-bidliet fl-istat tal-apparat u l-allarmi lejn l-app HomeGenie Panel permezz ta' notifiki push f'ħin reali.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Ibgħat notifika lil Panel meta jiskatta l-allarm",
       "HomeGeniePanel.Notifications": "Ibgħat notifiki",
       "ConfigureOptions.RegisteredDevices": "Apparati tal-Panel Reġistrati (JSON)"
     }

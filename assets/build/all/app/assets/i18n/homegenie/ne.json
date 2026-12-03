@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie प्यानल सूचनाहरू",
       "Description": "वास्तविक-समय पुश सूचनाहरू मार्फत उपकरणको स्थिति परिवर्तन र अलार्महरूलाई HomeGenie Panel एपमा रुट गर्छ।",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "अलार्म बज्दा Panel मा सूचना पठाउनुहोस्",
       "HomeGeniePanel.Notifications": "सूचनाहरू पठाउनुहोस्",
       "ConfigureOptions.RegisteredDevices": "दर्ता गरिएका प्यानल उपकरणहरू (JSON)"
     }

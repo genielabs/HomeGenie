@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie ፓነል ማሳወቂያዎች",
       "Description": "የመሣሪያ ሁኔታ ለውጦችን እና ማንቂያዎችን በእውነተኛ ጊዜ የግፊት ማሳወቂያዎች በኩል ወደ HomeGenie ፓነል መተግበሪያ ያስተላልፋል።",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "ማንቂያው ሲነሳ ወደ Panel ማሳወቂያ ላክ",
       "HomeGeniePanel.Notifications": "ማሳወቂያዎችን ላክ",
       "ConfigureOptions.RegisteredDevices": "የተመዘገቡ የፓናል መሳሪያዎች (JSON)"
     }

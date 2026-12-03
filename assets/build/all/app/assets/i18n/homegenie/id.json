@@ -519,6 +519,7 @@
     "580": {
       "Title": "Notifikasi Panel HomeGenie",
       "Description": "Mengirimkan perubahan status perangkat dan alarm ke aplikasi HomeGenie Panel melalui notifikasi push secara real-time.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Kirim notifikasi ke Panel saat alarm terpicu",
       "HomeGeniePanel.Notifications": "Kirim notifikasi",
       "ConfigureOptions.RegisteredDevices": "Perangkat Panel Terdaftar (JSON)"
     }

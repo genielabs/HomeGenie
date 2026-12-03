@@ -519,6 +519,7 @@
     "580": {
       "Title": "HomeGenie panelaren jakinarazpenak",
       "Description": "Gailuaren egoera-aldaketak eta alarmak HomeGenie Panel aplikaziora bideratzen ditu denbora errealeko push jakinarazpenen bidez.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Bidali jakinarazpen bat Panel aplikaziora alarmak jotzen duenean",
       "HomeGeniePanel.Notifications": "Bidali jakinarazpenak",
       "ConfigureOptions.RegisteredDevices": "Erregistratutako panel gailuak (JSON)"
     }

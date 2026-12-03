@@ -519,6 +519,7 @@
     "580": {
       "Title": "Notifikasyon Panèl HomeGenie",
       "Description": "Transmèt chanjman eta aparèy yo ak alam yo bay aplikasyon HomeGenie Panel la atravè notifikasyon an tan reyèl.",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "Voye yon notifikasyon bay Panel lè alam nan deklanche",
       "HomeGeniePanel.Notifications": "Voye notifikasyon",
       "ConfigureOptions.RegisteredDevices": "Aparèy Panel Anrejistre (JSON)"
     }

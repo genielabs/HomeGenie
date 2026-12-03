@@ -519,6 +519,7 @@
     "580": {
       "Title": "ହୋମଜେନି ପ୍ୟାନେଲ୍ ବିଜ୍ଞପ୍ତିଗୁଡ଼ିକ",
       "Description": "ରିଅଲ୍-ଟାଇମ୍ ପୁସ୍ ବିଜ୍ଞପ୍ତି ମାଧ୍ୟମରେ ଡିଭାଇସ୍ ସ୍ଥିତି ପରିବର୍ତ୍ତନ ଏବଂ ଆଲାର୍ମଗୁଡ଼ିକୁ HomeGenie Panel ଆପକୁ ପଠାଏ।",
+      "HomeGeniePanel.NotifyOnSecurityAlarm": "ଆଲାର୍ମ ବାଜିଲେ Panel କୁ ଏକ ବିଜ୍ଞପ୍ତି ପଠାନ୍ତୁ",
       "HomeGeniePanel.Notifications": "ବିଜ୍ଞପ୍ତି ପଠାନ୍ତୁ",
       "ConfigureOptions.RegisteredDevices": "ପଞ୍ଜିକୃତ ପ୍ୟାନେଲ୍ ଡିଭାଇସଗୁଡ଼ିକ (JSON)"
     }
