@@ -1,5 +1,5 @@
 (async () => {
-    const cid = 'isometric-led-panel';
+    const cid = 'hg-repo-room-light';
     const moduleUrl = new URL(import.meta.url);
     const baseUrl = moduleUrl.href.substring(0, moduleUrl.href.lastIndexOf('/') + 1);
     const shadowMode = moduleUrl.searchParams.get('mode') === 'open' ? 'open' : 'closed';
@@ -17,9 +17,9 @@
                 this.widgetOptions.forEach(([name, value]) => this.setAttribute(name, value));
                 this.widgetRoot = this.widgetRoot || this.attachShadow({mode: shadowMode});
                 const loader = customElements.get('zx-widget');
-                this.widgetBridge = loader?.mount?.(this, baseUrl + 'led-panel', {...params}, this.widgetRoot);
+                this.widgetBridge = loader?.mount?.(this, baseUrl + 'light', {...params}, this.widgetRoot);
                 if (!this.widgetBridge) {
-                    zuix.loadComponent(this, baseUrl + 'led-panel', undefined,
+                    zuix.loadComponent(this, baseUrl + 'light', undefined,
                         {...params, container: this.widgetRoot});
                 }
             }

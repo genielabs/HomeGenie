@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1796340093048,
+  "timestamp": 1796428490920,
   "index": "/app/index.html",
   "assetGroups": [
     {
@@ -17,7 +17,7 @@
         "/app/943.7b18e78e5a3b47e0.js",
         "/app/favicon.svg",
         "/app/index.html",
-        "/app/main.ff599383f862e3b9.js",
+        "/app/main.af0a322ee8bbf019.js",
         "/app/manifest.webmanifest",
         "/app/polyfills.a360d6e45b80c065.js",
         "/app/runtime.33b76f97ec8be8b1.js",
@@ -2465,7 +2465,7 @@
     "/app/assets/images/wallpapers/dark/04.jpg": "e5df4e16cafeb9f083649e4df5acb1e93640a5e3",
     "/app/assets/images/wallpapers/dark/copper-horizon.jpg": "40fc1d03ee63a45eb943fde260097b40c0d1c118",
     "/app/assets/images/wallpapers/dark/fjord-blue.jpg": "13b1608564360a8bb219865c2a5a9df335a34e53",
-    "/app/assets/images/wallpapers/dark/index.yaml": "662d0c5547eb70000154ecd64f2e6c68e619529c",
+    "/app/assets/images/wallpapers/dark/index.yaml": "995017f4a1ddf6ceeb55347e484ea2f607661f04",
     "/app/assets/images/wallpapers/light/01.jpg": "a391cccab1e12d6a24bfc7f6292773aebaf34d36",
     "/app/assets/images/wallpapers/light/02.jpg": "65217782fbf574d1f3ccc5fb3b56f671f79522c8",
     "/app/assets/images/wallpapers/light/03.jpg": "3ef3332ac8079caa49c57acc1c0ae87cbbb6818b",
@@ -2781,8 +2781,8 @@
     "/app/assets/widgets/weather/images_alt/weather.svg": "c719c09048977fd40688272316b35ddf1bdf89e8",
     "/app/assets/workers/typings-worker.js": "8df10d867c12d36cdebfb7e16caacd0020db301f",
     "/app/favicon.svg": "cb2fda1cf9d5a63c77a053ea2e8e691a6d6d6599",
-    "/app/index.html": "87b09e79ffe1e8a03bf266ccec719a4e3eecb009",
-    "/app/main.ff599383f862e3b9.js": "6f296d2493dcf74636534296d92ec1719271bb37",
+    "/app/index.html": "8682aad9aa49d598f8d4c2e5c31466af6ebe81a1",
+    "/app/main.af0a322ee8bbf019.js": "05f85d07d9d6abfb144a4c87106afd3aa6b31af1",
     "/app/manifest.webmanifest": "519d8ee6b3b82c1add66c43f8ca2cf632326f342",
     "/app/material-symbols-outlined.f0999ac98285ec5d.woff2": "5e09a294eee959c4c036596eac4474acad069ae5",
     "/app/material-symbols-rounded.5ad4d570450b797e.woff2": "676252fdfc8dce42d98f435b7c4b9c1cfdee97bb",

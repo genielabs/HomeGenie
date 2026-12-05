@@ -1,0 +1,30 @@
+<div class="game-wrap" @set="void 0">
+  <div class="canvas-container" #canvas_box></div>
+  <div class="hud-overlay">
+    <div class="top-bar">
+      <div class="brand">
+        <span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span><span class="game-title">CYBER GLIDER 3D</span>
+      </div>
+      <div class="stats-group">
+        <div class="stat-pill"><span class="stat-label"><span data-label="shield">Shield</span></span>
+          <div class="shield-bar">
+            <div class="shield-fill" #shield_fill></div>
+          </div>
+        </div>
+        <div class="stat-pill"><span class="stat-label"><span data-label="score">Score</span></span><span class="stat-val" #score_display>0</span></div>
+      </div>
+    </div>
+    <div class="screens-overlay" #screen_overlay>
+      <div class="card-modal" #modal_start>
+        <h1 class="glitch-title">CYBER GLIDER</h1>
+        <p class="instructions"><span data-label="steer">Drag or use the arrow keys to steer.</span><br><strong class="highlight-cyan"><span data-label="prism">Blue prisms</span></strong> +150 <span data-label="points">points</span><br><strong class="highlight-red"><span data-label="barrier">Red barriers</span></strong> −35% <span data-label="shield">Shield</span></p>
+        <button type="button" class="btn-glow" #btn_play><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span><span data-label="launch">Launch</span></button>
+      </div>
+      <div class="card-modal hidden" #modal_gameover>
+        <h2 class="gameover-title"><span data-label="lost">Signal lost</span></h2>
+        <p class="final-score-text"><span data-label="final">Final score</span> <span #final_score>0</span></p>
+        <button type="button" class="btn-glow" #btn_retry><span class="material-symbols-outlined" aria-hidden="true">replay</span><span data-label="restart">Restart</span></button>
+      </div>
+    </div>
+  </div>
+</div>

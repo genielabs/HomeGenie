@@ -1,5 +1,5 @@
 (async () => {
-    const cid = 'isometric-climate';
+    const cid = 'hg-repo-room-climate';
     const moduleUrl = new URL(import.meta.url);
     const baseUrl = moduleUrl.href.substring(0, moduleUrl.href.lastIndexOf('/') + 1);
     const shadowMode = moduleUrl.searchParams.get('mode') === 'open' ? 'open' : 'closed';

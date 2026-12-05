@@ -219,8 +219,8 @@ class EnergyToday extends ControllerInstance {
           }}
         },
         scales: {
-          x: {type: 'linear', grid: {display: false}, ticks: {
-            color: textColor, maxTicksLimit: 5,
+          x: {type: 'linear', offset: false, grid: {display: false}, ticks: {
+            color: textColor, count: 5, maxRotation: 0,
             callback: time => new Date(time).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})
           }},
           y: {beginAtZero: true, grid: {color: '#8794a625'}, ticks: {color: textColor, maxTicksLimit: 4}}

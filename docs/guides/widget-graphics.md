@@ -38,4 +38,4 @@ The shared AI widget reference and the legacy/unified widget prompts document th
 
 ## Interactive room dashboard
 
-`isometric/isometric-room` adds a procedural Three.js room with configurable light, climate and power modules. Unlike the three unbound graphics demonstrations above, it is a dashboard container using real module events and explicit user commands. See [setup and verification](three-room-dashboard.md).
+The **Isometric Room** dashboard in the Widgets Repository adds a procedural Three.js room with configurable light, climate and power modules. Unlike the three unbound graphics demonstrations above, it is a dashboard container using real module events and explicit user commands. See [setup and verification](three-room-dashboard.md).

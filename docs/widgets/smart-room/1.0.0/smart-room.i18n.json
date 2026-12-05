@@ -1,0 +1,67 @@
+{
+  "en": {
+    "title": "Smart Room",
+    "first": "First light",
+    "second": "Second light",
+    "climate": "Climate sensor",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "on": "On",
+    "off": "Off",
+    "unbound": "Not configured",
+    "unavailable": "Unavailable",
+    "failed": "Command failed"
+  },
+  "it": {
+    "title": "Smart Room",
+    "first": "Prima luce",
+    "second": "Seconda luce",
+    "climate": "Sensore ambiente",
+    "temperature": "Temperatura",
+    "humidity": "Umidità",
+    "on": "Accesa",
+    "off": "Spenta",
+    "unbound": "Non configurato",
+    "unavailable": "Non disponibile",
+    "failed": "Comando non riuscito"
+  },
+  "fr": {
+    "title": "Smart Room",
+    "first": "Première lumière",
+    "second": "Deuxième lumière",
+    "climate": "Capteur ambiant",
+    "temperature": "Température",
+    "humidity": "Humidité",
+    "on": "Allumée",
+    "off": "Éteinte",
+    "unbound": "Non configuré",
+    "unavailable": "Indisponible",
+    "failed": "Échec de la commande"
+  },
+  "de": {
+    "title": "Smart Room",
+    "first": "Erstes Licht",
+    "second": "Zweites Licht",
+    "climate": "Raumsensor",
+    "temperature": "Temperatur",
+    "humidity": "Luftfeuchtigkeit",
+    "on": "Ein",
+    "off": "Aus",
+    "unbound": "Nicht eingerichtet",
+    "unavailable": "Nicht verfügbar",
+    "failed": "Befehl fehlgeschlagen"
+  },
+  "es": {
+    "title": "Smart Room",
+    "first": "Primera luz",
+    "second": "Segunda luz",
+    "climate": "Sensor ambiental",
+    "temperature": "Temperatura",
+    "humidity": "Humedad",
+    "on": "Encendida",
+    "off": "Apagada",
+    "unbound": "Sin configurar",
+    "unavailable": "No disponible",
+    "failed": "Error al enviar la orden"
+  }
+}

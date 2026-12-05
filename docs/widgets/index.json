@@ -394,6 +394,118 @@
         "pole-racing-2.i18n.json",
         "pole-racing-2.module.js"
       ]
+    },
+    {
+      "id": "smart-room",
+      "version": "1.0.0",
+      "name": "Smart Room",
+      "description": {
+        "en": "Switch two lights and see room temperature and humidity in one card.",
+        "it": "Comanda due luci e controlla temperatura e umidità della stanza in una sola scheda."
+      },
+      "category": "home",
+      "dashboard": false,
+      "base": "smart-room/1.0.0/",
+      "path": "smart-room",
+      "preview": "preview.png",
+      "files": [
+        "smart-room.css",
+        "smart-room.html",
+        "smart-room.i18n.json",
+        "smart-room.js",
+        "smart-room.module.js"
+      ]
+    },
+    {
+      "id": "water-tank",
+      "version": "1.0.0",
+      "name": "Water Tank",
+      "description": {
+        "en": "See the fill level of a water tank using a water-level sensor.",
+        "it": "Visualizza il livello del serbatoio con un sensore di livello dell’acqua."
+      },
+      "category": "home",
+      "dashboard": false,
+      "base": "water-tank/1.0.0/",
+      "path": "water-tank",
+      "preview": "preview.png",
+      "files": [
+        "water-tank.css",
+        "water-tank.html",
+        "water-tank.i18n.json",
+        "water-tank.js",
+        "water-tank.module.js"
+      ]
+    },
+    {
+      "id": "isometric-room",
+      "version": "1.0.0",
+      "name": "Isometric Room",
+      "description": {
+        "en": "Explore a 3D room with an interactive lamp, LED matrix, climate readings and power history.",
+        "it": "Esplora una stanza 3D con lampada interattiva, matrice LED, sensori ambientali e storico della potenza."
+      },
+      "category": "home",
+      "dashboard": true,
+      "base": "isometric-room/1.0.0/",
+      "path": "isometric-room",
+      "preview": "preview.png",
+      "files": [
+        "climate.css",
+        "climate.html",
+        "climate.i18n.json",
+        "climate.js",
+        "climate.module.js",
+        "genie-figure.svg",
+        "genie.css",
+        "genie.html",
+        "genie.i18n.json",
+        "genie.js",
+        "genie.module.js",
+        "isometric-room.css",
+        "isometric-room.html",
+        "isometric-room.i18n.json",
+        "isometric-room.js",
+        "isometric-room.module.js",
+        "led-panel.css",
+        "led-panel.html",
+        "led-panel.i18n.json",
+        "led-panel.js",
+        "led-panel.module.js",
+        "light.css",
+        "light.html",
+        "light.i18n.json",
+        "light.js",
+        "light.module.js",
+        "matrix-scripts.js",
+        "power-history.js",
+        "power.css",
+        "power.html",
+        "power.i18n.json",
+        "power.js",
+        "power.module.js"
+      ]
+    },
+    {
+      "id": "cyber-glider-3d",
+      "version": "1.0.0",
+      "name": "Cyber Glider 3D",
+      "description": {
+        "en": "Pilot a glider through a neon tunnel. Collect blue prisms and dodge the red barriers.",
+        "it": "Pilota una navetta in un tunnel al neon. Raccogli i prismi azzurri e schiva le barriere rosse."
+      },
+      "category": "games",
+      "dashboard": true,
+      "base": "cyber-glider-3d/1.0.0/",
+      "path": "cyber-glider-3d",
+      "preview": "preview.png",
+      "files": [
+        "cyber-glider-3d.css",
+        "cyber-glider-3d.html",
+        "cyber-glider-3d.i18n.json",
+        "cyber-glider-3d.js",
+        "cyber-glider-3d.module.js"
+      ]
     }
   ]
 }

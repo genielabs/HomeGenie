@@ -72,7 +72,7 @@ Prefer HTML/CSS/SVG for simple graphics; Chart.js for ordinary data charts; Anim
 - Respect `prefers-reduced-motion`: start decorative scenes static or paused, while allowing deliberate user activation. All recurring work must follow section 2.12; asynchronous loading must never restart a disposed widget.
 - zuix allocates its main active-refresh loop when the view contains an active `@` directive or a refresh script. If an otherwise static HTML view relies on `refresh:active`/`refresh:inactive`, add a neutral `@set="void 0"` directive (optionally `@delay="500"`) to its visible root container. `#` fields and `(click)` bindings alone do not enable that loop. Do not add `@active`, which would bypass normal visibility suspension.
 
-The bundled `basic/energy-today` and `isometric/isometric-room` widgets show local Chart.js and Three.js imports.
+The bundled `basic/energy-today` widget and the Widgets Repository dashboard `repository/isometric-room/isometric-room` show local Chart.js and Three.js imports.
 
 ### Fluid width in chat previews
 

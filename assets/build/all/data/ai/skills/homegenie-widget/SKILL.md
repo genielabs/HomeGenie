@@ -233,7 +233,7 @@ Prefer HTML/CSS/SVG for simple graphics; Chart.js for ordinary data charts; Anim
 - Respect `prefers-reduced-motion`: start decorative scenes static or paused, while allowing deliberate user activation. All recurring work must follow section 2.12; asynchronous loading must never restart a disposed widget.
 - zuix allocates its main active-refresh loop when the view contains an active `@` directive or a refresh script. If an otherwise static HTML view relies on `refresh:active`/`refresh:inactive`, add a neutral `@set="void 0"` directive (optionally `@delay="500"`) to its visible root container. `#` fields and `(click)` bindings alone do not enable that loop. Do not add `@active`, which would bypass normal visibility suspension.
 
-The bundled `basic/energy-today` and `isometric/isometric-room` widgets show local Chart.js and Three.js imports.
+The bundled `basic/energy-today` widget and the Widgets Repository dashboard `repository/isometric-room/isometric-room` show local Chart.js and Three.js imports.
 
 ### Fluid width in chat previews
 
@@ -501,7 +501,7 @@ Use native zUIx option attributes (their values are JavaScript expressions evalu
 
 These are syntax examples: use actual saved component tags, confirmed module IDs and configured adapter IDs. `domain:address` identifies a bound module; API calls still use `domain/address/command`. Binding is available before `onCreate()`, including through nested components. An unknown explicit module stays unbound; it never silently uses the parent module. The controller accesses `this.boundModule` as usual. Check its presence and render unavailable readings as unavailable, not static values suggesting live data. A widget that controls several modules can stay unbound and use `this.apiCall`.
 
-Set `transparentCard: true` in the controller settings to remove the card frame in a Standard dashboard. The parent controls the placement of embedded widgets. See `assistants/genie` in `isometric/isometric-room`.
+Set `transparentCard: true` in the controller settings to remove the card frame in a Standard dashboard. The parent controls the placement of embedded widgets. See the Genie component in the Isometric Room repository package.
 
 The parent layout assigns each embedded widget its dimensions; `defaultSize` does not automatically size a raw custom tag. Use compact, responsive slots unless full-height cards are explicitly requested. Do not stretch every card across the remaining dashboard height by default. Child widgets that use height:100% need a slot with a defined height.
 

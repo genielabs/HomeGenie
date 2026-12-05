@@ -80,13 +80,7 @@ class IsometricRoom extends ControllerInstance {
     this.energy = this.getBoundModule('energy');
     this.rgbLight = this.getBoundModule('rgbLight');
     this.bindMatrixControls();
-    Promise.all([
-      import('/widgets/assistants/genie.module.js'),
-      import('/widgets/isometric/light.module.js'),
-      import('/widgets/isometric/led-panel.module.js'),
-      import('/widgets/isometric/climate.module.js'),
-      import('/widgets/isometric/power.module.js')
-    ]).catch(error => console.error('Could not load dashboard widgets', error));
+    this.loadCards();
     this.renderData();
     for (const module of new Set([this.light, this.energy].filter(Boolean)))
       this.subscribe(module, () => { if (!this.disposed) this.renderData(); });
@@ -113,6 +107,17 @@ class IsometricRoom extends ControllerInstance {
       this.showSceneMessage('scene_unavailable');
       this.field('scene_fallback').get().hidden = false;
     });
+  }
+
+  loadCards() {
+    const base = new URL(this.context.componentId, document.baseURI);
+    Promise.all([
+      import(new URL('genie.module.js', base).href),
+      import(new URL('light.module.js', base).href),
+      import(new URL('led-panel.module.js', base).href),
+      import(new URL('climate.module.js', base).href),
+      import(new URL('power.module.js', base).href)
+    ]).catch(error => console.error('Could not load dashboard widgets', error));
   }
 
   loadLabels() {
@@ -381,7 +386,7 @@ class IsometricRoom extends ControllerInstance {
     this.renderMatrix();
     if (effect !== 'ghost' && effect !== 'heart') return;
     try {
-      const {createMatrixScript} = await import(new URL('/widgets/isometric/matrix-demo/matrix-scripts.js', document.baseURI).href);
+      const {createMatrixScript} = await import(new URL('matrix-scripts.js', new URL(this.context.componentId, document.baseURI)).href);
       if (this.disposed || this.matrixEffect !== effect) return;
       this.matrixScript = createMatrixScript(effect);
       if (effect === 'heart') {

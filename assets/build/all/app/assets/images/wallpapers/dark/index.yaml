@@ -60,9 +60,9 @@ wallpapers:
       title: Midnight Inlet
       copyright: OpenAI ImageGen
     card:
-      color: "#10262e"
-      opacity: 68
-      blur: 35
+      color: "#377a90"
+      opacity: 30
+      blur: 50
 
   - background:
       folder: common
@@ -70,6 +70,6 @@ wallpapers:
       title: Plum Slate
       copyright: OpenAI ImageGen
     card:
-      color: "#291e29"
-      opacity: 72
-      blur: 35
+      color: "#603e60"
+      opacity: 40
+      blur: 50

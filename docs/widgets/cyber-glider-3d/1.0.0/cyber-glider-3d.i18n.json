@@ -1,0 +1,67 @@
+{
+  "en": {
+    "shield": "Shield",
+    "score": "Score",
+    "steer": "Drag or use the arrow keys to steer.",
+    "prism": "Blue prisms",
+    "barrier": "Red barriers",
+    "points": "points",
+    "launch": "Launch",
+    "lost": "Signal lost",
+    "final": "Final score",
+    "restart": "Restart",
+    "unavailable": "3D view unavailable"
+  },
+  "it": {
+    "shield": "Scudo",
+    "score": "Punti",
+    "steer": "Trascina o usa le frecce per pilotare.",
+    "prism": "Prismi azzurri",
+    "barrier": "Barriere rosse",
+    "points": "punti",
+    "launch": "Decolla",
+    "lost": "Segnale perso",
+    "final": "Punteggio finale",
+    "restart": "Ricomincia",
+    "unavailable": "Vista 3D non disponibile"
+  },
+  "de": {
+    "shield": "Schild",
+    "score": "Punkte",
+    "steer": "Zum Steuern ziehen oder die Pfeiltasten verwenden.",
+    "prism": "Blaue Prismen",
+    "barrier": "Rote Barrieren",
+    "points": "Punkte",
+    "launch": "Start",
+    "lost": "Signal verloren",
+    "final": "Endpunktzahl",
+    "restart": "Neustart",
+    "unavailable": "3D-Ansicht nicht verfügbar"
+  },
+  "fr": {
+    "shield": "Bouclier",
+    "score": "Score",
+    "steer": "Faites glisser ou utilisez les flèches pour piloter.",
+    "prism": "Prismes bleus",
+    "barrier": "Barrières rouges",
+    "points": "points",
+    "launch": "Décoller",
+    "lost": "Signal perdu",
+    "final": "Score final",
+    "restart": "Rejouer",
+    "unavailable": "Vue 3D indisponible"
+  },
+  "es": {
+    "shield": "Escudo",
+    "score": "Puntuación",
+    "steer": "Arrastra o usa las flechas para pilotar.",
+    "prism": "Prismas azules",
+    "barrier": "Barreras rojas",
+    "points": "puntos",
+    "launch": "Despegar",
+    "lost": "Señal perdida",
+    "final": "Puntuación final",
+    "restart": "Reiniciar",
+    "unavailable": "Vista 3D no disponible"
+  }
+}

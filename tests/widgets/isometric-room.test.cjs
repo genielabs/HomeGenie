@@ -3,11 +3,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const sourcePath = fs.existsSync(path.join(__dirname, '../../assets/build/all/data/widgets/isometric/isometric-room.js'))
-  ? path.join(__dirname, '../../assets/build/all/data/widgets/isometric/isometric-room.js') : path.join(__dirname, 'isometric-room.js');
+const catalogRoot = path.join(__dirname, '../../docs/widgets');
+const catalog = JSON.parse(fs.readFileSync(path.join(catalogRoot, 'index.json'), 'utf8'));
+const entry = catalog.widgets.find(widget => widget.id === 'isometric-room');
+const sourcePath = path.join(catalogRoot, entry.base, entry.path + '.js');
 const source = fs.readFileSync(sourcePath, 'utf8');
 const cards = ['Light', 'Climate', 'Power'].map(name => [
-  name, fs.readFileSync(path.join(path.dirname(sourcePath), '../isometric', name.toLowerCase() + '.js'), 'utf8')
+  name, fs.readFileSync(path.join(path.dirname(sourcePath), name.toLowerCase() + '.js'), 'utf8')
 ]);
 
 function node() {
@@ -42,13 +44,13 @@ function harness(roles = {}, reduced = false) {
     };}
     subscribe(module, listener) {module.listeners.push(listener);return {unsubscribe() {}};}
   }
-  const context = vm.createContext({ControllerInstance, console, URL, Event, document: doc, navigator: {language: 'en'},
+  const context = vm.createContext({ControllerInstance, console, URL, Event, AbortController, document: doc, navigator: {language: 'en'},
     window: {devicePixelRatio: 1}, utils: {preferences: {ui: {language: 'en'}}, format: {fieldValue: f => String(f.value)}},
     matchMedia: () => media, requestAnimationFrame: fn => {const id = ++nextId;frames.set(id, fn);return id;},
     cancelAnimationFrame: id => frames.delete(id), setTimeout: fn => {const id = ++nextId;timers.set(id, fn);return id;},
     clearTimeout: id => timers.delete(id)});
   vm.runInContext(source + '\nglobalThis.Widget = IsometricRoom;', context);
-  const widget = new context.Widget();widget.loadScene = async () => {};widget.onInit();widget.onCreate();
+  const widget = new context.Widget();widget.loadCards = () => {};widget.loadScene = async () => {};widget.onInit();widget.onCreate();
   widget.field('light_widget');
   const controllers = {};
   for (const [name, code] of cards) {

@@ -1,10 +1,10 @@
 # Isometric room dashboard
 
-`isometric/isometric-room` is a first interactive Three.js dashboard prototype. The room is built from procedural geometry; no external images, models, CDN or additional packages are needed.
+**Isometric Room** is an interactive Three.js dashboard in the Widgets Repository. The room is built from procedural geometry; no external images, models, CDN or additional packages are needed.
 
 ## Try it
 
-Select **Custom Widget** in dashboard settings and choose `isometric/isometric-room`. Use **Bound Modules** in the dashboard toolbar to select the room devices:
+Install **Isometric Room** from the Widgets Repository and choose **Create dashboard**. Use **Bound Modules** in the dashboard toolbar to select the room devices:
 
 - **Light / Luce**: a Light, Dimmer or Color device exposing `Status.Level` and `Control.On` / `Control.Off`.
 - **Climate / Clima**: a sensor exposing temperature and/or humidity.
@@ -31,7 +31,7 @@ These limits reduce unnecessary work; they are not a measured guarantee of GPU c
 Run from the HomeGenie repository:
 
 ```sh
-node --check assets/build/all/data/widgets/isometric/isometric-room.js
+node --check docs/widgets/isometric-room/1.0.0/isometric-room.js
 node --test tests/widgets/isometric-room.test.cjs
 ```
 
@@ -41,4 +41,4 @@ Initial Vulkan browser verification confirmed the room, named bindings, reactive
 
 References: [Three.js responsive rendering](https://threejs.org/manual/pages/responsive.html) and [resource cleanup](https://threejs.org/manual/pages/cleanup.html).
 
-The **Isometric** collection also includes reusable Light, Climate and Power widgets. The room dashboard embeds those widgets and passes its module selections down to them. When you add a card by itself, select its module in the card settings.
+The repository package includes the Light, Climate and Power widgets used by the dashboard. The room dashboard embeds those widgets and passes its module selections down to them. When you add a card by itself, select its module in the card settings.
