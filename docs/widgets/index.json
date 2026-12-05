@@ -199,6 +199,36 @@
       ]
     },
     {
+      "id": "room-air",
+      "version": "1.0.0",
+      "name": "Room Climate",
+      "description": {
+        "en": "See room temperature and humidity in a miniature living room. A kitten curls up in the cold and stretches out in the warmth. Tap to wake it.",
+        "it": "Leggi temperatura e umidità in un soggiorno in miniatura. Il gattino si acciambella al freddo e si distende al caldo. Toccalo per svegliarlo."
+      },
+      "category": "information",
+      "dashboard": false,
+      "base": "room-air/1.0.0/",
+      "path": "room-air",
+      "preview": "preview.png",
+      "files": [
+        "room-air.html",
+        "room-air.js",
+        "room-air.css",
+        "room-air.module.js",
+        "room-air.i18n.json",
+        "room.webp",
+        "room-square.webp",
+        "wood-frame.webp",
+        "curl-asleep.webp",
+        "curl-awake.webp",
+        "loaf-asleep.webp",
+        "loaf-awake.webp",
+        "stretch-asleep.webp",
+        "stretch-awake.webp"
+      ]
+    },
+    {
       "id": "weather-station",
       "version": "1.0.4",
       "name": "Weather Station",

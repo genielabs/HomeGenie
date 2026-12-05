@@ -1,0 +1,7 @@
+{
+  "en": {"title":"Room climate","temperature":"Temperature","humidity":"Humidity","wake":"Wake the kitten","demo":"Demo"},
+  "it": {"title":"Aria di casa","temperature":"Temperatura","humidity":"Umidità","wake":"Sveglia il gattino","demo":"Demo"},
+  "es": {"title":"Clima en casa","temperature":"Temperatura","humidity":"Humedad","wake":"Despertar al gatito","demo":"Demo"},
+  "fr": {"title":"Air intérieur","temperature":"Température","humidity":"Humidité","wake":"Réveiller le chaton","demo":"Démo"},
+  "de": {"title":"Raumklima","temperature":"Temperatur","humidity":"Luftfeuchte","wake":"Kätzchen wecken","demo":"Demo"}
+}
