@@ -92,6 +92,27 @@
       ]
     },
     {
+      "id": "laundry-console",
+      "version": "1.0.0",
+      "name": "Laundry Console",
+      "description": {
+        "en": "Track your wash cycle on an animated washing machine. Its front panel shows the current power, the last 30 minutes of readings and when the laundry is ready. Includes an interactive demo.",
+        "it": "Segui il lavaggio sul frontale di una lavatrice animata. Il display mostra la potenza e segnala quando il bucato è pronto. Il grafico riporta le letture degli ultimi 30 minuti. Include una demo interattiva."
+      },
+      "category": "productivity",
+      "dashboard": false,
+      "base": "laundry-console/1.0.0/",
+      "path": "laundry-console",
+      "preview": "preview.png",
+      "files": [
+        "laundry-console.html",
+        "laundry-console.js",
+        "laundry-console.css",
+        "laundry-console.module.js",
+        "laundry-console.i18n.json"
+      ]
+    },
+    {
       "id": "tilt-maze",
       "version": "1.2.0",
       "name": "Tilt Maze",
@@ -496,7 +517,7 @@
     },
     {
       "id": "water-tank",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Water Tank",
       "description": {
         "en": "See the fill level of a water tank using a water-level sensor.",
@@ -504,7 +525,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "water-tank/1.0.2/",
+      "base": "water-tank/1.0.3/",
       "path": "water-tank",
       "preview": "preview.png",
       "files": [
