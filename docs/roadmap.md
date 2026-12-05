@@ -14,6 +14,10 @@ This is the active task list. Detailed stage-by-stage decisions, earlier API nam
 
 - [x] Sensor Simulator 410 1.0.6 uses a ScriptContext date/time/type helper for bounded seasonal/daytime temperature, humidity and luminance, with stable per-module variation and no cumulative drift. Keep feature/frequency configuration and level-based power with regular off samples. Seven isolated distributed-script scenarios passed; Vulkan updated only 410 through the backed-up program-update flow, with compilation, running state and plausible live night readings confirmed. See [sensor profile](guides/sensor-simulator.md).
 
+## Localized clock times (YoT)
+
+- [ ] Audit user-facing times in the event log, weather widget, scheduler, charts and tooltips. Use the regional short time of the client (LT, or LTS for seconds), preserve milliseconds where needed and verify both 12-hour and 24-hour displays. Keep scheduling time zones, stored timestamps and API formats intact.
+
 ## Standard dashboard layout (YoT)
 
 - [ ] Fix vertical jitter when a scrolled dashboard reflows. The standard layout measures available height from the container's viewport-relative top, rewrites its height, and schedules another layout after 100 ms if the height changed. Trace this near the overflow threshold, including scrollbar width changes and the 200 ms widget transform transition. Verify that tall dashboards retain the visible scroll anchor and short dashboards settle immediately at the vertical center in both window and docked scrolling layouts.
