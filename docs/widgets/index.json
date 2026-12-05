@@ -69,6 +69,29 @@
       ]
     },
     {
+      "id": "laundry-cycle",
+      "version": "1.0.0",
+      "name": "Laundry Day",
+      "description": {
+        "en": "Follow a wash cycle using the power measured by a smart plug. See when the laundry is ready and mark it as collected. Includes an interactive demo.",
+        "it": "Segui il lavaggio tramite i watt misurati da una presa. Vedi da quanto tempo il bucato è pronto e segna quando lo ritiri. Include una demo interattiva."
+      },
+      "category": "productivity",
+      "dashboard": false,
+      "base": "laundry-cycle/1.0.0/",
+      "path": "laundry-cycle",
+      "preview": "preview.png",
+      "files": [
+        "laundry-cycle.html",
+        "laundry-cycle.js",
+        "laundry-cycle.css",
+        "laundry-cycle.module.js",
+        "laundry-cycle.i18n.json",
+        "laundry.webp",
+        "laundry-swirl.webp"
+      ]
+    },
+    {
       "id": "tilt-maze",
       "version": "1.2.0",
       "name": "Tilt Maze",
@@ -473,7 +496,7 @@
     },
     {
       "id": "water-tank",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Water Tank",
       "description": {
         "en": "See the fill level of a water tank using a water-level sensor.",
@@ -481,7 +504,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "water-tank/1.0.1/",
+      "base": "water-tank/1.0.2/",
       "path": "water-tank",
       "preview": "preview.png",
       "files": [
