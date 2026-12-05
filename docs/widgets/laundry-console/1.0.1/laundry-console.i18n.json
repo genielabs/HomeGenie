@@ -1,0 +1,72 @@
+{
+  "en": {
+    "title": "Washing machine",
+    "washer": "Washing machine power meter",
+    "demo": "Demo",
+    "next": "Advance demo",
+    "collect": "Laundry collected",
+    "idle": "On standby",
+    "wash": "Washing",
+    "pause": "Cycle paused",
+    "ready": "Laundry ready",
+    "unknown": "Waiting for readings",
+    "offline": "Meter unavailable",
+    "since": "For {n} min"
+  },
+  "it": {
+    "title": "Lavatrice",
+    "washer": "Presa con misuratore della lavatrice",
+    "demo": "Demo",
+    "next": "Avanza demo",
+    "collect": "Bucato ritirato",
+    "idle": "In attesa",
+    "wash": "Lavaggio",
+    "pause": "Ciclo in pausa",
+    "ready": "Bucato pronto",
+    "unknown": "In attesa di letture",
+    "offline": "Misuratore non disponibile",
+    "since": "Da {n} min"
+  },
+  "de": {
+    "title": "Waschmaschine",
+    "washer": "Leistungsmesser der Waschmaschine",
+    "demo": "Demo",
+    "next": "Demo weiter",
+    "collect": "Wäsche entnommen",
+    "idle": "In Bereitschaft",
+    "wash": "Waschgang läuft",
+    "pause": "Waschpause",
+    "ready": "Wäsche fertig",
+    "unknown": "Warte auf Messwerte",
+    "offline": "Messgerät nicht verfügbar",
+    "since": "Seit {n} Min."
+  },
+  "es": {
+    "title": "Lavadora",
+    "washer": "Medidor de potencia de la lavadora",
+    "demo": "Demo",
+    "next": "Avanzar demo",
+    "collect": "Colada recogida",
+    "idle": "En espera",
+    "wash": "Lavando",
+    "pause": "Ciclo en pausa",
+    "ready": "Colada lista",
+    "unknown": "Esperando lecturas",
+    "offline": "Medidor no disponible",
+    "since": "Desde hace {n} min"
+  },
+  "fr": {
+    "title": "Lave-linge",
+    "washer": "Wattmètre du lave-linge",
+    "demo": "Démo",
+    "next": "Étape suivante",
+    "collect": "Linge récupéré",
+    "idle": "En veille",
+    "wash": "Lavage en cours",
+    "pause": "Cycle en pause",
+    "ready": "Linge prêt",
+    "unknown": "En attente de mesures",
+    "offline": "Wattmètre indisponible",
+    "since": "Depuis {n} min"
+  }
+}

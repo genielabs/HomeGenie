@@ -70,7 +70,7 @@
     },
     {
       "id": "laundry-cycle",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Laundry Day",
       "description": {
         "en": "Follow a wash cycle using the power measured by a smart plug. See when the laundry is ready and mark it as collected. Includes an interactive demo.",
@@ -78,7 +78,7 @@
       },
       "category": "productivity",
       "dashboard": false,
-      "base": "laundry-cycle/1.0.0/",
+      "base": "laundry-cycle/1.0.1/",
       "path": "laundry-cycle",
       "preview": "preview.png",
       "files": [
@@ -93,7 +93,7 @@
     },
     {
       "id": "laundry-console",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Laundry Console",
       "description": {
         "en": "Track your wash cycle on an animated washing machine. Its front panel shows the current power, the last 30 minutes of readings and when the laundry is ready. Includes an interactive demo.",
@@ -101,7 +101,7 @@
       },
       "category": "productivity",
       "dashboard": false,
-      "base": "laundry-console/1.0.0/",
+      "base": "laundry-console/1.0.1/",
       "path": "laundry-console",
       "preview": "preview.png",
       "files": [
@@ -110,6 +110,27 @@
         "laundry-console.css",
         "laundry-console.module.js",
         "laundry-console.i18n.json"
+      ]
+    },
+    {
+      "id": "home-board",
+      "version": "1.0.0",
+      "name": "Home Board",
+      "description": {
+        "en": "Keep personal reminders on a magnetic board. Pin a note with the star, browse the others, and mark tasks as done. Recurring reminders count from the day you complete them.",
+        "it": "Raccogli i promemoria su una lavagna magnetica. Metti un foglietto in primo piano con la stella, sfoglia gli altri e spunta le cose fatte. Le ricorrenze ripartono dal giorno del completamento."
+      },
+      "category": "productivity",
+      "dashboard": false,
+      "base": "home-board/1.0.0/",
+      "path": "home-board",
+      "preview": "preview.png",
+      "files": [
+        "home-board.html",
+        "home-board.js",
+        "home-board.css",
+        "home-board.module.js",
+        "home-board.i18n.json"
       ]
     },
     {
