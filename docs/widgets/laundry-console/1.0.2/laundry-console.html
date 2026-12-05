@@ -1,0 +1,23 @@
+<article class="console" #card>
+  <div class="appliance">
+    <header class="rail"><h2 #title>Washing machine</h2><span #source></span></header>
+    <div class="controls">
+      <div class="drawer" aria-hidden="true">
+        <div class="drawer-handle"></div>
+        <div class="trend" #trend hidden>
+          <svg viewBox="0 0 100 24" preserveAspectRatio="none"><path #trace></path></svg>
+          <small #history_window>30 min</small>
+        </div>
+      </div>
+      <div class="selector" aria-hidden="true"><div class="dial"><i></i></div></div>
+      <div class="display">
+        <div class="status-line"><i aria-hidden="true"></i><strong #status></strong></div>
+        <div class="measure"><span #watts></span><small #detail></small></div>
+      </div>
+      <div class="touch-strip"><button #action type="button" hidden></button></div>
+    </div>
+    <div class="door-crop" aria-hidden="true">
+      <div class="door"><div class="glass"><div class="drum"><i></i><i></i><i></i></div></div></div>
+    </div>
+  </div>
+</article>

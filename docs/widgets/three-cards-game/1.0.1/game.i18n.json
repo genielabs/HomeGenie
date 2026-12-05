@@ -1,0 +1,912 @@
+{
+  "en": {
+    "correct_you_found_the_ace": "CORRECT! You found the Ace!",
+    "find_the_ace_of_hearts": "Find the Ace of Hearts!",
+    "find_the_ace": "Find the Ace!",
+    "pick_a_card": "Pick a card!",
+    "shuffle_cards": "SHUFFLE CARDS",
+    "score": "Score:",
+    "wrong_better_luck_next_time": "WRONG! Better luck next time.",
+    "watch_closely": "Watch closely..."
+  },
+  "af": {
+    "correct_you_found_the_ace": "KORREK! Jy het die Ace gevind!",
+    "find_the_ace_of_hearts": "Vind die Ace of Hearts!",
+    "find_the_ace": "Vind die Ace!",
+    "pick_a_card": "Kies 'n kaart!",
+    "shuffle_cards": "SHUFFLE KAARTE",
+    "score": "Speletjie telling:",
+    "wrong_better_luck_next_time": "VERKEERD! Beter geluk volgende keer.",
+    "watch_closely": "Hou fyn dop..."
+  },
+  "sq": {
+    "correct_you_found_the_ace": "E SAKTE! Ju gjetët Ace!",
+    "find_the_ace_of_hearts": "Gjeni Asin e Zemrave!",
+    "find_the_ace": "Gjeni Asin!",
+    "pick_a_card": "Zgjidh një kartë!",
+    "shuffle_cards": "PËRDORNI KARTELAT",
+    "score": "Rezultati i lojës:",
+    "wrong_better_luck_next_time": "GABIM! Më mirë fat herën tjetër.",
+    "watch_closely": "Shikoni nga afër..."
+  },
+  "am": {
+    "correct_you_found_the_ace": "ትክክል! Ace አገኘህ!",
+    "find_the_ace_of_hearts": "የልብን Ace ያግኙ!",
+    "find_the_ace": "Ace ያግኙ!",
+    "pick_a_card": "ካርድ ይምረጡ!",
+    "shuffle_cards": "ሹፌል ካርዶች",
+    "score": "የጨዋታ ነጥብ፡-",
+    "wrong_better_luck_next_time": "የተሳሳተ! በሚቀጥለው ጊዜ የተሻለ ዕድል.",
+    "watch_closely": "በቅርበት ይመልከቱ..."
+  },
+  "ar": {
+    "correct_you_found_the_ace": "صحيح! لقد وجدت الآس!",
+    "find_the_ace_of_hearts": "العثور على الآس القلوب!",
+    "find_the_ace": "العثور على الآس!",
+    "pick_a_card": "اختر بطاقة!",
+    "shuffle_cards": "خلط البطاقات",
+    "score": "نتيجة اللعبة:",
+    "wrong_better_luck_next_time": "خطأ! حظا أفضل في المرة القادمة.",
+    "watch_closely": "راقب عن كثب..."
+  },
+  "hy": {
+    "correct_you_found_the_ace": "ՃԻՇՏ Դուք գտաք Էյսին:",
+    "find_the_ace_of_hearts": "Գտեք Սրտերի Ace-ը:",
+    "find_the_ace": "Գտեք Էյսին:",
+    "pick_a_card": "Ընտրեք քարտ:",
+    "shuffle_cards": "ԽԱՂԱՐԿԵԼ ՔԱՐՏԵՐԸ",
+    "score": "Խաղի հաշիվը.",
+    "wrong_better_luck_next_time": "ՍԽԱԼ. Ավելի լավ հաջողություն հաջորդ անգամ:",
+    "watch_closely": "Ուշադիր դիտեք..."
+  },
+  "az": {
+    "correct_you_found_the_ace": "DÜZGÜN! Siz Ace tapdınız!",
+    "find_the_ace_of_hearts": "Hearts Ace tapın!",
+    "find_the_ace": "Ace tapın!",
+    "pick_a_card": "Bir kart seçin!",
+    "shuffle_cards": "KARTLARI qarışdırın",
+    "score": "Oyun hesabı:",
+    "wrong_better_luck_next_time": "SƏHV! Növbəti dəfə daha yaxşı.",
+    "watch_closely": "Diqqətlə izləyin..."
+  },
+  "eu": {
+    "correct_you_found_the_ace": "ZUZENA! Ace aurkitu duzu!",
+    "find_the_ace_of_hearts": "Aurkitu Bihotzetako Bata!",
+    "find_the_ace": "Aurkitu bata!",
+    "pick_a_card": "Aukeratu txartel bat!",
+    "shuffle_cards": "TXARTELAK NAHASI",
+    "score": "Jokoaren puntuazioa:",
+    "wrong_better_luck_next_time": "OKER! Zorte hobea hurrengoan.",
+    "watch_closely": "Begiratu arretaz..."
+  },
+  "be": {
+    "correct_you_found_the_ace": "ПРАВІЛЬНА! Вы знайшлі туза!",
+    "find_the_ace_of_hearts": "Знайдзі чарвовага туза!",
+    "find_the_ace": "Знайдзіце туза!",
+    "pick_a_card": "Выберыце карту!",
+    "shuffle_cards": "ЗТАСАВАЦЬ КАРТЫ",
+    "score": "Лік гульні:",
+    "wrong_better_luck_next_time": "НЕПРАВІЛЬНА! Пашанцавала наступным разам.",
+    "watch_closely": "Сачыце ўважліва..."
+  },
+  "bn": {
+    "correct_you_found_the_ace": "সঠিক! আপনি টেক্কা খুঁজে পেয়েছেন!",
+    "find_the_ace_of_hearts": "হৃদয়ের টেক্কা খুঁজুন!",
+    "find_the_ace": "টেক্কা খুঁজুন!",
+    "pick_a_card": "একটি কার্ড বাছুন!",
+    "shuffle_cards": "কার্ড শাফেল করুন",
+    "score": "খেলার স্কোর:",
+    "wrong_better_luck_next_time": "ভুল! পরের বার শুভকামনা।",
+    "watch_closely": "ঘনিষ্ঠভাবে দেখুন..."
+  },
+  "bs": {
+    "correct_you_found_the_ace": "TAČNO! Našli ste Asa!",
+    "find_the_ace_of_hearts": "Pronađite asa srca!",
+    "find_the_ace": "Pronađite Asa!",
+    "pick_a_card": "Izaberite kartu!",
+    "shuffle_cards": "MJEŠAJ KARTE",
+    "score": "Rezultat utakmice:",
+    "wrong_better_luck_next_time": "POGREŠNO! Više sreće sledeći put.",
+    "watch_closely": "Pažljivo gledajte..."
+  },
+  "bg": {
+    "correct_you_found_the_ace": "ПРАВИЛНО! Намерихте асото!",
+    "find_the_ace_of_hearts": "Намерете асото на червата!",
+    "find_the_ace": "Намерете асото!",
+    "pick_a_card": "Изберете карта!",
+    "shuffle_cards": "РАЗМЕСВАНЕ НА КАРТИ",
+    "score": "Резултат от играта:",
+    "wrong_better_luck_next_time": "ГРЕШНО! Повече късмет следващия път.",
+    "watch_closely": "Гледайте внимателно..."
+  },
+  "my": {
+    "correct_you_found_the_ace": "အမှန်အကန်။ အေ့စ်ကို သင်တွေ့ပြီ။",
+    "find_the_ace_of_hearts": "Ace of Hearts ကိုရှာပါ။",
+    "find_the_ace": "Ace ကိုရှာပါ။",
+    "pick_a_card": "ကတ်တစ်ခု ရွေးပါ။",
+    "shuffle_cards": "SHUFFLE ကတ်များ",
+    "score": "ဂိမ်းရမှတ်-",
+    "wrong_better_luck_next_time": "မှားသည် နောက်တစ်ကြိမ် ကံကောင်းပါစေ။",
+    "watch_closely": "အနီးကပ်ကြည့်..."
+  },
+  "ca": {
+    "correct_you_found_the_ace": "CORRECTE! Has trobat l'As!",
+    "find_the_ace_of_hearts": "Troba l'As de Cors!",
+    "find_the_ace": "Troba l'As!",
+    "pick_a_card": "Tria una targeta!",
+    "shuffle_cards": "REMESA TARGETES",
+    "score": "Resultat del joc:",
+    "wrong_better_luck_next_time": "MAL! Més sort la propera vegada.",
+    "watch_closely": "Observa de prop..."
+  },
+  "ny": {
+    "correct_you_found_the_ace": "ZOYENERA! Mwapeza Ace!",
+    "find_the_ace_of_hearts": "Pezani Ace ya Mitima!",
+    "find_the_ace": "Pezani Ace!",
+    "pick_a_card": "Sankhani khadi!",
+    "shuffle_cards": "SHUFFLE KHADI",
+    "score": "Zigoli zamasewera:",
+    "wrong_better_luck_next_time": "KULAKWA! Zabwino zonse nthawi ina.",
+    "watch_closely": "Penyani mwatcheru..."
+  },
+  "zh-cn": {
+    "correct_you_found_the_ace": "正确的！你找到了王牌！",
+    "find_the_ace_of_hearts": "找到红心王牌！",
+    "find_the_ace": "找到王牌！",
+    "pick_a_card": "选一张卡！",
+    "shuffle_cards": "洗牌",
+    "score": "游戏成绩：",
+    "wrong_better_luck_next_time": "错误的！下次好运。",
+    "watch_closely": "仔细观察..."
+  },
+  "zh-tw": {
+    "correct_you_found_the_ace": "正確的！你找到王牌了！",
+    "find_the_ace_of_hearts": "找到紅心王牌！",
+    "find_the_ace": "找到王牌！",
+    "pick_a_card": "選一張卡！",
+    "shuffle_cards": "洗牌",
+    "score": "遊戲成績：",
+    "wrong_better_luck_next_time": "錯誤的！下次好運。",
+    "watch_closely": "仔細觀察..."
+  },
+  "hr": {
+    "correct_you_found_the_ace": "ISPRAVNO! Pronašli ste Acea!",
+    "find_the_ace_of_hearts": "Pronađite asa srca!",
+    "find_the_ace": "Pronađite Acea!",
+    "pick_a_card": "Odaberite karticu!",
+    "shuffle_cards": "PROMJEŠAJ KARTE",
+    "score": "Rezultat igre:",
+    "wrong_better_luck_next_time": "POGREŠNO! Više sreće sljedeći put.",
+    "watch_closely": "Pažljivo gledajte..."
+  },
+  "cs": {
+    "correct_you_found_the_ace": "OPRAVIT! Našli jste Eso!",
+    "find_the_ace_of_hearts": "Najděte Srdcové eso!",
+    "find_the_ace": "Najděte eso!",
+    "pick_a_card": "Vyberte si kartu!",
+    "shuffle_cards": "ZAMĚNIT KARTY",
+    "score": "skóre hry:",
+    "wrong_better_luck_next_time": "ŠPATNĚ! Více štěstí příště.",
+    "watch_closely": "Pozorně sledujte..."
+  },
+  "da": {
+    "correct_you_found_the_ace": "KORREKT! Du fandt Esset!",
+    "find_the_ace_of_hearts": "Find hjertenes es!",
+    "find_the_ace": "Find Esset!",
+    "pick_a_card": "Vælg et kort!",
+    "shuffle_cards": "SHUFFLE KORT",
+    "score": "Spilresultat:",
+    "wrong_better_luck_next_time": "FORKERT! Bedre held næste gang.",
+    "watch_closely": "Hold øje med..."
+  },
+  "nl": {
+    "correct_you_found_the_ace": "JUIST! Je hebt de Aas gevonden!",
+    "find_the_ace_of_hearts": "Vind de Hartenaas!",
+    "find_the_ace": "Vind de Aas!",
+    "pick_a_card": "Kies een kaart!",
+    "shuffle_cards": "SCHUD KAARTEN",
+    "score": "Spelscore:",
+    "wrong_better_luck_next_time": "FOUT! Volgende keer meer geluk.",
+    "watch_closely": "Kijk goed..."
+  },
+  "et": {
+    "correct_you_found_the_ace": "ÕIGE! Sa leidsid ässa!",
+    "find_the_ace_of_hearts": "Leia südameäss!",
+    "find_the_ace": "Leia äss!",
+    "pick_a_card": "Vali kaart!",
+    "shuffle_cards": "SEGA KAARDID",
+    "score": "Mängu tulemus:",
+    "wrong_better_luck_next_time": "VALE! Parem õnne järgmine kord.",
+    "watch_closely": "Jälgige tähelepanelikult..."
+  },
+  "fi": {
+    "correct_you_found_the_ace": "KORJATA! Löysit Ässän!",
+    "find_the_ace_of_hearts": "Löydä sydämen ässä!",
+    "find_the_ace": "Etsi ässä!",
+    "pick_a_card": "Valitse kortti!",
+    "shuffle_cards": "KORTTIEN sekoittuminen",
+    "score": "Pelin tulos:",
+    "wrong_better_luck_next_time": "VÄÄRIN! Parempaa onnea ensi kerralla.",
+    "watch_closely": "Katso tarkkaan..."
+  },
+  "fr": {
+    "correct_you_found_the_ace": "CORRECT! Vous avez trouvé l'As !",
+    "find_the_ace_of_hearts": "Trouvez l'As de Cœur !",
+    "find_the_ace": "Trouvez l'As !",
+    "pick_a_card": "Choisissez une carte !",
+    "shuffle_cards": "Mélanger les cartes",
+    "score": "Score du jeu :",
+    "wrong_better_luck_next_time": "FAUX! Plus de chance la prochaine fois.",
+    "watch_closely": "Surveillez attentivement..."
+  },
+  "gl": {
+    "correct_you_found_the_ace": "CORRECTO! Atopaches o As!",
+    "find_the_ace_of_hearts": "Atopar o As de Corazóns!",
+    "find_the_ace": "Busca o As!",
+    "pick_a_card": "Escolle unha tarxeta!",
+    "shuffle_cards": "BARATO TARXETAS",
+    "score": "Puntuación do xogo:",
+    "wrong_better_luck_next_time": "INCORRECTO! Mellor sorte a próxima vez.",
+    "watch_closely": "Observa atentamente..."
+  },
+  "ka": {
+    "correct_you_found_the_ace": "სწორია! შენ იპოვე ტუზი!",
+    "find_the_ace_of_hearts": "იპოვე გულების ტუზი!",
+    "find_the_ace": "იპოვე ტუზი!",
+    "pick_a_card": "აირჩიე ბარათი!",
+    "shuffle_cards": "ბარათების შერწყმა",
+    "score": "თამაშის ქულა:",
+    "wrong_better_luck_next_time": "არასწორი! წარმატებები მომავალ ჯერზე.",
+    "watch_closely": "ყურადღებით დააკვირდით..."
+  },
+  "de": {
+    "correct_you_found_the_ace": "RICHTIG! Du hast das Ass gefunden!",
+    "find_the_ace_of_hearts": "Finde das Herz-Ass!",
+    "find_the_ace": "Finde das Ass!",
+    "pick_a_card": "Wähle eine Karte!",
+    "shuffle_cards": "Mische die Karten",
+    "score": "Spielstand:",
+    "wrong_better_luck_next_time": "FALSCH! Viel Glück beim nächsten Mal.",
+    "watch_closely": "Schauen Sie genau hin..."
+  },
+  "el": {
+    "correct_you_found_the_ace": "ΣΩΣΤΟΣ! Βρήκες τον Άσο!",
+    "find_the_ace_of_hearts": "Βρείτε τον Άσσο των Καρδιών!",
+    "find_the_ace": "Βρείτε τον Άσο!",
+    "pick_a_card": "Διάλεξε μια κάρτα!",
+    "shuffle_cards": "ΑΝΑΚΑΛΥΨΗ ΚΑΡΤΩΝ",
+    "score": "Η βαθμολογία του παιχνιδιού:",
+    "wrong_better_luck_next_time": "ΛΑΝΘΑΣΜΕΝΟΣ! Καλύτερη τύχη την επόμενη φορά.",
+    "watch_closely": "Παρακολουθήστε προσεκτικά..."
+  },
+  "gu": {
+    "correct_you_found_the_ace": "સાચું! તમે પાસાનો પો મળ્યો!",
+    "find_the_ace_of_hearts": "હૃદયનો પાસાનો પો શોધો!",
+    "find_the_ace": "એસ શોધો!",
+    "pick_a_card": "એક કાર્ડ ચૂંટો!",
+    "shuffle_cards": "શફલ કાર્ડ્સ",
+    "score": "રમતનો સ્કોર:",
+    "wrong_better_luck_next_time": "ખોટું! આગલી વખતે સારા નસીબ.",
+    "watch_closely": "નજીકથી જુઓ..."
+  },
+  "ht": {
+    "correct_you_found_the_ace": "KÒRÈ! Ou jwenn Ace a!",
+    "find_the_ace_of_hearts": "Jwenn Ace nan kè!",
+    "find_the_ace": "Jwenn Ace a!",
+    "pick_a_card": "Chwazi yon kat!",
+    "shuffle_cards": "SHUFFLE KAT",
+    "score": "Nòt jwèt:",
+    "wrong_better_luck_next_time": "MAL! Pi bon chans pwochen fwa.",
+    "watch_closely": "Gade byen..."
+  },
+  "ha": {
+    "correct_you_found_the_ace": "GYARA! Kun sami Ace!",
+    "find_the_ace_of_hearts": "Nemo Ace of Hearts!",
+    "find_the_ace": "Nemo Ace!",
+    "pick_a_card": "Zaɓi kati!",
+    "shuffle_cards": "KATUNAN SHAFA",
+    "score": "Sakamakon wasa:",
+    "wrong_better_luck_next_time": "KUSKURE! Mafi alheri a gaba.",
+    "watch_closely": "A kalla a hankali..."
+  },
+  "he": {
+    "correct_you_found_the_ace": "נָכוֹן! מצאת את האס!",
+    "find_the_ace_of_hearts": "מצא את אס הלבבות!",
+    "find_the_ace": "מצא את האס!",
+    "pick_a_card": "בחר כרטיס!",
+    "shuffle_cards": "SHUFFLE CARDS",
+    "score": "ציון המשחק:",
+    "wrong_better_luck_next_time": "טָעוּת! יותר מזל בפעם הבאה.",
+    "watch_closely": "צפו מקרוב..."
+  },
+  "hi": {
+    "correct_you_found_the_ace": "सही! आपको ऐस मिल गया!",
+    "find_the_ace_of_hearts": "दिलों का इक्का खोजें!",
+    "find_the_ace": "इक्का ढूंढो!",
+    "pick_a_card": "एक कार्ड उठाओ!",
+    "shuffle_cards": "कार्ड फेंटें",
+    "score": "गेम स्कोर:",
+    "wrong_better_luck_next_time": "गलत! अगली बार किस्मत तुम्हारा साथ देगी।",
+    "watch_closely": "ध्यान से देखो..."
+  },
+  "hu": {
+    "correct_you_found_the_ace": "HELYES! Megtaláltad az Ász-t!",
+    "find_the_ace_of_hearts": "Találd meg a Szívek Ászát!",
+    "find_the_ace": "Találd meg az ászt!",
+    "pick_a_card": "Válassz egy kártyát!",
+    "shuffle_cards": "KÁRTYÁK KEVERÉSE",
+    "score": "A játék eredménye:",
+    "wrong_better_luck_next_time": "ROSSZ! Több szerencsét legközelebb.",
+    "watch_closely": "Figyeld jól..."
+  },
+  "id": {
+    "correct_you_found_the_ace": "BENAR! Anda menemukan Ace!",
+    "find_the_ace_of_hearts": "Temukan As Hati!",
+    "find_the_ace": "Temukan Kartu As!",
+    "pick_a_card": "Pilih kartu!",
+    "shuffle_cards": "KARTU ACAK",
+    "score": "Skor permainan:",
+    "wrong_better_luck_next_time": "SALAH! Semoga beruntung lain kali.",
+    "watch_closely": "Perhatikan baik-baik..."
+  },
+  "ga": {
+    "correct_you_found_the_ace": "CEART! Fuair ​​​​tú an Ace!",
+    "find_the_ace_of_hearts": "Faigh Ace of Hearts!",
+    "find_the_ace": "Faigh an Ace!",
+    "pick_a_card": "Pioc cárta!",
+    "shuffle_cards": "CÁRTAÍ SHUFFLE",
+    "score": "Scór cluiche:",
+    "wrong_better_luck_next_time": "Mícheart! Ádh mór an chéad uair eile.",
+    "watch_closely": "Bígí ag faire go géar..."
+  },
+  "ig": {
+    "correct_you_found_the_ace": "EZIOKWU! Ị chọtara Ace!",
+    "find_the_ace_of_hearts": "Chọta Ace nke Obi!",
+    "find_the_ace": "Chọta Ace!",
+    "pick_a_card": "Họrọ kaadị!",
+    "shuffle_cards": "KADỊ AKWỤKWỌ",
+    "score": "Akara egwuregwu:",
+    "wrong_better_luck_next_time": "EZIGBO! Jisie ka mma oge ọzọ.",
+    "watch_closely": "Lelee anya nke ọma..."
+  },
+  "is": {
+    "correct_you_found_the_ace": "RÉTT! Þú fannst Ásinn!",
+    "find_the_ace_of_hearts": "Finndu hjartaásinn!",
+    "find_the_ace": "Finndu ásinn!",
+    "pick_a_card": "Veldu kort!",
+    "shuffle_cards": "SHOFFLE KORT",
+    "score": "Staða leiks:",
+    "wrong_better_luck_next_time": "RANGT! Gangi þér betur næst.",
+    "watch_closely": "Fylgstu vel með..."
+  },
+  "it": {
+    "correct_you_found_the_ace": "CORRETTO! Hai trovato l'asso!",
+    "find_the_ace_of_hearts": "Trova l'asso di cuori!",
+    "find_the_ace": "Trova l'asso!",
+    "pick_a_card": "Scegli una carta!",
+    "shuffle_cards": "MESCOLA LE CARTE",
+    "score": "Punteggio:",
+    "wrong_better_luck_next_time": "SBAGLIATO! Riprova.",
+    "watch_closely": "Osserva attentamente..."
+  },
+  "ja": {
+    "correct_you_found_the_ace": "正しい！エースを見つけました！",
+    "find_the_ace_of_hearts": "ハートのエースを探せ！",
+    "find_the_ace": "エースを探せ！",
+    "pick_a_card": "カードを選んでください！",
+    "shuffle_cards": "カードをシャッフルする",
+    "score": "ゲームスコア:",
+    "wrong_better_luck_next_time": "間違っている！次回は幸運を祈ります。",
+    "watch_closely": "よく見てください..."
+  },
+  "kn": {
+    "correct_you_found_the_ace": "ಸರಿ! ನೀವು ಏಸ್ ಅನ್ನು ಕಂಡುಕೊಂಡಿದ್ದೀರಿ!",
+    "find_the_ace_of_hearts": "ಏಸ್ ಆಫ್ ಹಾರ್ಟ್ಸ್ ಅನ್ನು ಹುಡುಕಿ!",
+    "find_the_ace": "ಏಸ್ ಅನ್ನು ಹುಡುಕಿ!",
+    "pick_a_card": "ಕಾರ್ಡ್ ಆರಿಸಿ!",
+    "shuffle_cards": "ಕಾರ್ಡ್‌ಗಳನ್ನು ಷಫಲ್ ಮಾಡಿ",
+    "score": "ಆಟದ ಸ್ಕೋರ್:",
+    "wrong_better_luck_next_time": "ತಪ್ಪು! ಮುಂದಿನ ಬಾರಿ ಶುಭವಾಗಲಿ.",
+    "watch_closely": "ಸೂಕ್ಷ್ಮವಾಗಿ ಗಮನಿಸಿ..."
+  },
+  "kk": {
+    "correct_you_found_the_ace": "ДҰРЫС! Сіз Эйсті таптыңыз!",
+    "find_the_ace_of_hearts": "Жүректердің әуенін табыңыз!",
+    "find_the_ace": "Эйсті табыңыз!",
+    "pick_a_card": "Картаны таңдаңыз!",
+    "shuffle_cards": "КАРТАЛАРДЫ АРАСТАУ",
+    "score": "Ойын нәтижесі:",
+    "wrong_better_luck_next_time": "ҚАТЕ! Келесі жолы сәттілік.",
+    "watch_closely": "Мұқият қараңыз..."
+  },
+  "km": {
+    "correct_you_found_the_ace": "ត្រឹមត្រូវ! អ្នកបានរកឃើញអាត់!",
+    "find_the_ace_of_hearts": "ស្វែងរកសន្លឹកបៀនៃបេះដូង!",
+    "find_the_ace": "ស្វែងរកអាត់!",
+    "pick_a_card": "រើសកាត!",
+    "shuffle_cards": "កាតសាប់",
+    "score": "ពិន្ទុហ្គេម៖",
+    "wrong_better_luck_next_time": "ខុស! សំណាងល្អពេលក្រោយ។",
+    "watch_closely": "ឃ្លាំមើលយ៉ាងដិតដល់..."
+  },
+  "ky": {
+    "correct_you_found_the_ace": "ТУУРА! Сиз Эйсти таптыңыз!",
+    "find_the_ace_of_hearts": "Hearts Ace табыңыз!",
+    "find_the_ace": "Эйсти тап!",
+    "pick_a_card": "Картаны тандаңыз!",
+    "shuffle_cards": "КАРТАЛАР",
+    "score": "Оюн эсеби:",
+    "wrong_better_luck_next_time": "КАТА! Кийинки жолу ийгилик.",
+    "watch_closely": "Жакшылап көрүңүз..."
+  },
+  "ko": {
+    "correct_you_found_the_ace": "옳은! 에이스를 찾았습니다!",
+    "find_the_ace_of_hearts": "하트 에이스를 찾아라!",
+    "find_the_ace": "에이스를 찾아라!",
+    "pick_a_card": "카드를 골라보세요!",
+    "shuffle_cards": "셔플 카드",
+    "score": "게임 점수:",
+    "wrong_better_luck_next_time": "잘못된! 다음에는 더 나은 행운을 빌어요.",
+    "watch_closely": "자세히 관찰하세요..."
+  },
+  "ku": {
+    "correct_you_found_the_ace": "SERRAST! We Ace dît!",
+    "find_the_ace_of_hearts": "Ace of Hearts bibînin!",
+    "find_the_ace": "Ace bibînin!",
+    "pick_a_card": "Kartekê hilbijêre!",
+    "shuffle_cards": "QERTÊN SHUFFLE",
+    "score": "Encama lîstikê:",
+    "wrong_better_luck_next_time": "QELP! Bextê pêştir çêtir be.",
+    "watch_closely": "Ji nêz ve temaşe bikin..."
+  },
+  "la": {
+    "correct_you_found_the_ace": "Recte! Invenisti Acc!",
+    "find_the_ace_of_hearts": "Cordis Ace invenire!",
+    "find_the_ace": "Reperio in Acc!",
+    "pick_a_card": "Colligunt chartam!",
+    "shuffle_cards": "TERGIVERSOR CARDS",
+    "score": "Ludus score:",
+    "wrong_better_luck_next_time": "MALIFICORUM! Felicior tunc temporis.",
+    "watch_closely": "Attende..."
+  },
+  "lb": {
+    "correct_you_found_the_ace": "KORREKT! Dir hutt den Ace fonnt!",
+    "find_the_ace_of_hearts": "Fannt den Ace of Hearts!",
+    "find_the_ace": "Fannt den Ace!",
+    "pick_a_card": "Wielt eng Kaart!",
+    "shuffle_cards": "SHUFFLE KARTEN",
+    "score": "Spill Score:",
+    "wrong_better_luck_next_time": "FALSCH! Besser Gléck nächst Kéier.",
+    "watch_closely": "Kuckt gutt ..."
+  },
+  "lo": {
+    "correct_you_found_the_ace": "ຖືກຕ້ອງ! ເຈົ້າ​ໄດ້​ພົບ Ace!",
+    "find_the_ace_of_hearts": "ຊອກຫາ Ace ຂອງຫົວໃຈ!",
+    "find_the_ace": "ຊອກເອເອສ!",
+    "pick_a_card": "ເລືອກບັດ!",
+    "shuffle_cards": "ບັດສະຫຼັບ",
+    "score": "ຄະແນນເກມ:",
+    "wrong_better_luck_next_time": "ຜິດ! ໂຊກດີຄັ້ງຕໍ່ໄປ.",
+    "watch_closely": "ສັງເກດເບິ່ງຢ່າງໃກ້ຊິດ ..."
+  },
+  "lt": {
+    "correct_you_found_the_ace": "TEISINGAI! Jūs radote Tūzą!",
+    "find_the_ace_of_hearts": "Raskite širdžių tūzą!",
+    "find_the_ace": "Rask Tūzą!",
+    "pick_a_card": "Pasirinkite kortelę!",
+    "shuffle_cards": "SUmaišyti kortas",
+    "score": "Žaidimo rezultatas:",
+    "wrong_better_luck_next_time": "NETEISINGAI! Sėkmės kitą kartą.",
+    "watch_closely": "Atidžiai stebėkite..."
+  },
+  "lv": {
+    "correct_you_found_the_ace": "PAREIZI! Jūs atradāt dūzi!",
+    "find_the_ace_of_hearts": "Atrodi Siržu dūzi!",
+    "find_the_ace": "Atrodi dūzi!",
+    "pick_a_card": "Izvēlies karti!",
+    "shuffle_cards": "KARTES JAUKŠANA",
+    "score": "Spēles rezultāts:",
+    "wrong_better_luck_next_time": "NEPAREIZI! Veiksmīgāk nākamreiz.",
+    "watch_closely": "Skaties uzmanīgi..."
+  },
+  "mk": {
+    "correct_you_found_the_ace": "ТОЧНО! Го најдовте кецот!",
+    "find_the_ace_of_hearts": "Најдете го кецот на срцата!",
+    "find_the_ace": "Најдете го кецот!",
+    "pick_a_card": "Изберете картичка!",
+    "shuffle_cards": "МЕШАЊЕ КАРТИ",
+    "score": "Резултат на играта:",
+    "wrong_better_luck_next_time": "ПОГРЕШНО! Со среќа следниот пат.",
+    "watch_closely": "Гледајте внимателно..."
+  },
+  "mg": {
+    "correct_you_found_the_ace": "MARINA! Hitanao ny Ace!",
+    "find_the_ace_of_hearts": "Tadiavo ny Ace of Hearts!",
+    "find_the_ace": "Tadiavo ny Ace!",
+    "pick_a_card": "Mifidiana karatra!",
+    "shuffle_cards": "SHUFFLE CARDS",
+    "score": "naoty lalao:",
+    "wrong_better_luck_next_time": "DISO! Tsara vintana amin'ny manaraka.",
+    "watch_closely": "Jereo tsara..."
+  },
+  "ms": {
+    "correct_you_found_the_ace": "BETUL! Awak jumpa Ace!",
+    "find_the_ace_of_hearts": "Cari Ace of Hearts!",
+    "find_the_ace": "Cari Ace!",
+    "pick_a_card": "Pilih kad!",
+    "shuffle_cards": "SHUFFLE KAD",
+    "score": "Markah permainan:",
+    "wrong_better_luck_next_time": "SALAH! Nasib baik lain kali.",
+    "watch_closely": "Perhatikan betul-betul..."
+  },
+  "ml": {
+    "correct_you_found_the_ace": "ശരിയാണ്! നിങ്ങൾ എസിനെ കണ്ടെത്തി!",
+    "find_the_ace_of_hearts": "ഹൃദയത്തിൻ്റെ ഏസ് കണ്ടെത്തുക!",
+    "find_the_ace": "ഏസ് കണ്ടെത്തുക!",
+    "pick_a_card": "ഒരു കാർഡ് തിരഞ്ഞെടുക്കുക!",
+    "shuffle_cards": "കാർഡുകൾ ഷഫിൾ ചെയ്യുക",
+    "score": "ഗെയിം സ്കോർ:",
+    "wrong_better_luck_next_time": "തെറ്റ്! അടുത്ത തവണ ഭാഗ്യം.",
+    "watch_closely": "സൂക്ഷ്മമായി നിരീക്ഷിക്കുക..."
+  },
+  "mt": {
+    "correct_you_found_the_ace": "KORRETT! Inti sibt l-Ass!",
+    "find_the_ace_of_hearts": "Sib l-Ass tal-Qlub!",
+    "find_the_ace": "Sib l-Ass!",
+    "pick_a_card": "Agħżel karta!",
+    "shuffle_cards": "KARTI SHUFFLE",
+    "score": "Punteġġ tal-logħba:",
+    "wrong_better_luck_next_time": "ĦAŻIN! Xorti aħjar id-darba li jmiss.",
+    "watch_closely": "Ara mill-qrib..."
+  },
+  "mi": {
+    "correct_you_found_the_ace": "TIKA! I kitea e koe te Ace!",
+    "find_the_ace_of_hearts": "Kimihia te Ace of Hearts!",
+    "find_the_ace": "Kimihia te Ace!",
+    "pick_a_card": "Whiriwhiria he kaari!",
+    "shuffle_cards": "RIRIHI KARI",
+    "score": "kaute kēmu:",
+    "wrong_better_luck_next_time": "HINO! Kia pai ake te waimarie a muri ake nei.",
+    "watch_closely": "Matakitaki mai..."
+  },
+  "mr": {
+    "correct_you_found_the_ace": "बरोबर! तुला निपुण सापडला!",
+    "find_the_ace_of_hearts": "हृदयाचा एक्का शोधा!",
+    "find_the_ace": "निपुण शोधा!",
+    "pick_a_card": "एक कार्ड निवडा!",
+    "shuffle_cards": "कार्ड शफल करा",
+    "score": "गेम स्कोअर:",
+    "wrong_better_luck_next_time": "चुकीचे! पुढच्या वेळी शुभेच्छा.",
+    "watch_closely": "बारकाईने पहा..."
+  },
+  "mn": {
+    "correct_you_found_the_ace": "ЗӨВ! Та Эйс-г оллоо!",
+    "find_the_ace_of_hearts": "Зүрхний хөзрийг олоорой!",
+    "find_the_ace": "Ace-г олоорой!",
+    "pick_a_card": "Карт сонгоно уу!",
+    "shuffle_cards": "ХОЛБООТОЙ КАРТ",
+    "score": "Тоглоомын оноо:",
+    "wrong_better_luck_next_time": "БУРУУ! Дараагийн удаа амжилт хүсье.",
+    "watch_closely": "анхааралтай ажигла..."
+  },
+  "ne": {
+    "correct_you_found_the_ace": "सही! तपाईंले ऐस फेला पार्नुभयो!",
+    "find_the_ace_of_hearts": "मुटुको एक्का खोज्नुहोस्!",
+    "find_the_ace": "Ace खोज्नुहोस्!",
+    "pick_a_card": "एक कार्ड छान्नुहोस्!",
+    "shuffle_cards": "शफल कार्डहरू",
+    "score": "खेल स्कोर:",
+    "wrong_better_luck_next_time": "गलत! अर्को पटक राम्रो भाग्य।",
+    "watch_closely": "नजिकबाट हेर..."
+  },
+  "no": {
+    "correct_you_found_the_ace": "KORREKT! Du fant Esset!",
+    "find_the_ace_of_hearts": "Finn hjerte-ess!",
+    "find_the_ace": "Finn esset!",
+    "pick_a_card": "Velg et kort!",
+    "shuffle_cards": "SHUFFLE KORT",
+    "score": "Spillresultat:",
+    "wrong_better_luck_next_time": "FEIL! Bedre lykke neste gang.",
+    "watch_closely": "Følg nøye med..."
+  },
+  "or": {
+    "correct_you_found_the_ace": "ସଂଶୋଧନ! ତୁମେ Ace ପାଇଲ!",
+    "find_the_ace_of_hearts": "ହୃଦୟର ଏସ୍ ଖୋଜ!",
+    "find_the_ace": "Ace ଖୋଜ!",
+    "pick_a_card": "ଏକ କାର୍ଡ ବାଛ!",
+    "shuffle_cards": "ଶଫଲ୍ କାର୍ଡ |",
+    "score": "ଖେଳ ସ୍କୋର:",
+    "wrong_better_luck_next_time": "ଭୁଲ! ପରବର୍ତ୍ତୀ ସମୟରେ ଭଲ ଭାଗ୍ୟ |",
+    "watch_closely": "ଅତି ନିକଟରୁ ଦେଖନ୍ତୁ ..."
+  },
+  "pa": {
+    "correct_you_found_the_ace": "ਸਹੀ! ਤੁਹਾਨੂੰ Ace ਮਿਲਿਆ!",
+    "find_the_ace_of_hearts": "ਦਿਲਾਂ ਦਾ ਏਕਾ ਲੱਭੋ!",
+    "find_the_ace": "Ace ਲੱਭੋ!",
+    "pick_a_card": "ਇੱਕ ਕਾਰਡ ਚੁਣੋ!",
+    "shuffle_cards": "ਕਾਰਡ ਸ਼ਫਲ ਕਰੋ",
+    "score": "ਗੇਮ ਸਕੋਰ:",
+    "wrong_better_luck_next_time": "ਗਲਤ! ਅਗਲੀ ਵਾਰ ਚੰਗੀ ਕਿਸਮਤ।",
+    "watch_closely": "ਧਿਆਨ ਨਾਲ ਦੇਖੋ..."
+  },
+  "fa": {
+    "correct_you_found_the_ace": "درست است! تو آس را پیدا کردی!",
+    "find_the_ace_of_hearts": "آس قلب ها را پیدا کنید!",
+    "find_the_ace": "آس را پیدا کن!",
+    "pick_a_card": "یک کارت انتخاب کنید!",
+    "shuffle_cards": "به هم زدن کارت ها",
+    "score": "امتیاز بازی:",
+    "wrong_better_luck_next_time": "اشتباه است! دفعه بعد بهتره موفق باشی",
+    "watch_closely": "از نزدیک تماشا کن..."
+  },
+  "pl": {
+    "correct_you_found_the_ace": "PRAWIDŁOWY! Znalazłeś Asa!",
+    "find_the_ace_of_hearts": "Znajdź asa kier!",
+    "find_the_ace": "Znajdź asa!",
+    "pick_a_card": "Wybierz kartę!",
+    "shuffle_cards": "POtasuj karty",
+    "score": "Wynik gry:",
+    "wrong_better_luck_next_time": "ZŁO! Więcej szczęścia następnym razem.",
+    "watch_closely": "Oglądaj uważnie..."
+  },
+  "ps": {
+    "correct_you_found_the_ace": "سمه ده! تاسو Ace وموندل!",
+    "find_the_ace_of_hearts": "د زړونو اکا ومومئ!",
+    "find_the_ace": "Ace ومومئ!",
+    "pick_a_card": "یو کارت غوره کړئ!",
+    "shuffle_cards": "د کارتونو بدلول",
+    "score": "د لوبې نمرې:",
+    "wrong_better_luck_next_time": "غلط! بل ځل ښه بخت.",
+    "watch_closely": "له نږدې وګورئ ..."
+  },
+  "pt": {
+    "correct_you_found_the_ace": "CORRETO! Você encontrou o Ás!",
+    "find_the_ace_of_hearts": "Encontre o Ás de Copas!",
+    "find_the_ace": "Encontre o Ás!",
+    "pick_a_card": "Escolha um cartão!",
+    "shuffle_cards": "BARALHAR CARTAS",
+    "score": "Pontuação do jogo:",
+    "wrong_better_luck_next_time": "ERRADO! Melhor sorte da próxima vez.",
+    "watch_closely": "Observe atentamente..."
+  },
+  "ro": {
+    "correct_you_found_the_ace": "CORECTA! Ai găsit Asul!",
+    "find_the_ace_of_hearts": "Găsiți Asul inimii!",
+    "find_the_ace": "Găsește Asul!",
+    "pick_a_card": "Alege un card!",
+    "shuffle_cards": "ALEGERĂ CARDURI",
+    "score": "Scorul jocului:",
+    "wrong_better_luck_next_time": "GREŞIT! Mai mult noroc data viitoare.",
+    "watch_closely": "Urmariti cu atentie..."
+  },
+  "ru": {
+    "correct_you_found_the_ace": "ПРАВИЛЬНЫЙ! Вы нашли Эйса!",
+    "find_the_ace_of_hearts": "Найдите туз червей!",
+    "find_the_ace": "Найдите туза!",
+    "pick_a_card": "Выберите карту!",
+    "shuffle_cards": "ПЕРЕТАСОВАТЬ КАРТЫ",
+    "score": "Счет игры:",
+    "wrong_better_luck_next_time": "НЕПРАВИЛЬНЫЙ! Удачи в следующий раз.",
+    "watch_closely": "Смотри внимательно..."
+  },
+  "sd": {
+    "correct_you_found_the_ace": "صحيح! توهان Ace مليو!",
+    "find_the_ace_of_hearts": "دل جي اک ڳوليو!",
+    "find_the_ace": "Ace ڳوليو!",
+    "pick_a_card": "هڪ ڪارڊ چونڊيو!",
+    "shuffle_cards": "شفل ڪارڊ",
+    "score": "راند جو نمبر:",
+    "wrong_better_luck_next_time": "غلط! ايندڙ ڀيري ڀلي قسمت.",
+    "watch_closely": "غور سان ڏسو..."
+  },
+  "sr": {
+    "correct_you_found_the_ace": "ТАЧНО! Нашли сте Аса!",
+    "find_the_ace_of_hearts": "Пронађите аса срца!",
+    "find_the_ace": "Пронађите аса!",
+    "pick_a_card": "Изаберите карту!",
+    "shuffle_cards": "ПРОМЕШАЈ КАРТЕ",
+    "score": "Резултат игре:",
+    "wrong_better_luck_next_time": "ПОГРЕШНО! Више среће следећи пут.",
+    "watch_closely": "Пажљиво гледај..."
+  },
+  "si": {
+    "correct_you_found_the_ace": "නිවැරදියි! ඔබ Ace සොයා ගත්තා!",
+    "find_the_ace_of_hearts": "Ace of Hearts සොයා ගන්න!",
+    "find_the_ace": "Ace එක සොයා ගන්න!",
+    "pick_a_card": "කාඩ්පතක් තෝරන්න!",
+    "shuffle_cards": "කාඩ්පත් මාරු කරන්න",
+    "score": "ක්‍රීඩා ලකුණු:",
+    "wrong_better_luck_next_time": "වැරදියි! ඊළඟ වතාවේ වාසනාව.",
+    "watch_closely": "හොඳින් නරඹන්න..."
+  },
+  "sk": {
+    "correct_you_found_the_ace": "SPRÁVNE! Našli ste Eso!",
+    "find_the_ace_of_hearts": "Nájdite srdcové eso!",
+    "find_the_ace": "Nájdite eso!",
+    "pick_a_card": "Vyberte si kartu!",
+    "shuffle_cards": "ZAMIIEHAŤ KARTY",
+    "score": "Skóre hry:",
+    "wrong_better_luck_next_time": "NESPRÁVNE! Viac šťastia nabudúce.",
+    "watch_closely": "Sledujte pozorne..."
+  },
+  "sl": {
+    "correct_you_found_the_ace": "PRAVILNO! Našli ste Ace!",
+    "find_the_ace_of_hearts": "Poiščite srčnega asa!",
+    "find_the_ace": "Poišči asa!",
+    "pick_a_card": "Izberi kartico!",
+    "shuffle_cards": "PREMEŠAJTE KARTE",
+    "score": "Rezultat igre:",
+    "wrong_better_luck_next_time": "NAROBA! Več sreče naslednjič.",
+    "watch_closely": "Pazi pozorno..."
+  },
+  "so": {
+    "correct_you_found_the_ace": "SAX! Waxaad heshay Ace!",
+    "find_the_ace_of_hearts": "Hel Ace of Quluubta!",
+    "find_the_ace": "Soo hel Ace!",
+    "pick_a_card": "Dooro kaadh!",
+    "shuffle_cards": "KAADHKA ISKU SHAACAYN",
+    "score": "Dhibcaha ciyaarta:",
+    "wrong_better_luck_next_time": "KHALAD! Nasiib wacan marka xigta.",
+    "watch_closely": "Si dhow ula soco..."
+  },
+  "es": {
+    "correct_you_found_the_ace": "¡CORRECTO! ¡Encontraste el As!",
+    "find_the_ace_of_hearts": "¡Encuentra el as de corazones!",
+    "find_the_ace": "¡Encuentra el as!",
+    "pick_a_card": "¡Elige una tarjeta!",
+    "shuffle_cards": "BARAJAR TARJETAS",
+    "score": "Puntuación del juego:",
+    "wrong_better_luck_next_time": "¡EQUIVOCADO! Más suerte la próxima vez.",
+    "watch_closely": "Observa atentamente..."
+  },
+  "sw": {
+    "correct_you_found_the_ace": "SAHIHI! Umepata Ace!",
+    "find_the_ace_of_hearts": "Tafuta Ace ya Mioyo!",
+    "find_the_ace": "Tafuta Ace!",
+    "pick_a_card": "Chagua kadi!",
+    "shuffle_cards": "SHINGA KADI",
+    "score": "Alama ya mchezo:",
+    "wrong_better_luck_next_time": "KOSA! Bahati nzuri wakati ujao.",
+    "watch_closely": "Tazama kwa makini..."
+  },
+  "sv": {
+    "correct_you_found_the_ace": "RÄTTA! Du hittade Esset!",
+    "find_the_ace_of_hearts": "Hitta hjärtans ess!",
+    "find_the_ace": "Hitta ess!",
+    "pick_a_card": "Välj ett kort!",
+    "shuffle_cards": "SHUFFLE KORT",
+    "score": "Spelresultat:",
+    "wrong_better_luck_next_time": "FEL! Bättre lycka nästa gång.",
+    "watch_closely": "Titta noga..."
+  },
+  "ta": {
+    "correct_you_found_the_ace": "சரி! நீங்கள் ஏஸைக் கண்டுபிடித்தீர்கள்!",
+    "find_the_ace_of_hearts": "இதயங்களின் ஏஸைக் கண்டுபிடி!",
+    "find_the_ace": "சீட்டைக் கண்டுபிடி!",
+    "pick_a_card": "ஒரு அட்டையைத் தேர்ந்தெடு!",
+    "shuffle_cards": "அட்டைகளை மாற்றவும்",
+    "score": "விளையாட்டு மதிப்பெண்:",
+    "wrong_better_luck_next_time": "தவறு! அடுத்த முறை நல்ல அதிர்ஷ்டம்.",
+    "watch_closely": "கூர்ந்து கவனியுங்கள்..."
+  },
+  "te": {
+    "correct_you_found_the_ace": "కరెక్ట్! మీరు ఏస్‌ని కనుగొన్నారు!",
+    "find_the_ace_of_hearts": "ఏస్ ఆఫ్ హార్ట్స్ కనుగొనండి!",
+    "find_the_ace": "ఏస్‌ను కనుగొనండి!",
+    "pick_a_card": "కార్డును ఎంచుకోండి!",
+    "shuffle_cards": "కార్డులను షఫుల్ చేయండి",
+    "score": "గేమ్ స్కోర్:",
+    "wrong_better_luck_next_time": "తప్పు! నెక్స్ట్ టైమ్ బెటర్ లక్.",
+    "watch_closely": "నిశితంగా గమనించండి..."
+  },
+  "tg": {
+    "correct_you_found_the_ace": "ДУРУСТ! Шумо Асро ёфтед!",
+    "find_the_ace_of_hearts": "Асти дилҳоро пайдо кунед!",
+    "find_the_ace": "Асро ёбед!",
+    "pick_a_card": "Корт интихоб кунед!",
+    "shuffle_cards": "КОРТҲОИ ШУФЛ",
+    "score": "Ҳисоби бозӣ:",
+    "wrong_better_luck_next_time": "НОТУ! Дафъаи оянда барори кор.",
+    "watch_closely": "Бодиққат тамошо кунед ..."
+  },
+  "th": {
+    "correct_you_found_the_ace": "ถูกต้อง! คุณพบเอซแล้ว!",
+    "find_the_ace_of_hearts": "ค้นหาเอซแห่งหัวใจ!",
+    "find_the_ace": "ค้นหาเอซ!",
+    "pick_a_card": "เลือกการ์ด!",
+    "shuffle_cards": "การ์ดสุ่ม",
+    "score": "คะแนนเกม:",
+    "wrong_better_luck_next_time": "ผิด! โชคดีในครั้งต่อไป",
+    "watch_closely": "จับตาอย่างใกล้ชิด..."
+  },
+  "tl": {
+    "correct_you_found_the_ace": "TAMA! Nahanap mo si Ace!",
+    "find_the_ace_of_hearts": "Hanapin ang Ace of Hearts!",
+    "find_the_ace": "Hanapin ang Ace!",
+    "pick_a_card": "Pumili ng card!",
+    "shuffle_cards": "SHUFFLE CARD",
+    "score": "Iskor ng laro:",
+    "wrong_better_luck_next_time": "MALI! Better luck sa susunod.",
+    "watch_closely": "Panoorin mabuti..."
+  },
+  "tr": {
+    "correct_you_found_the_ace": "DOĞRU! Ace'i buldun!",
+    "find_the_ace_of_hearts": "Kupa Asını Bulun!",
+    "find_the_ace": "As'ı bulun!",
+    "pick_a_card": "Bir kart seç!",
+    "shuffle_cards": "KARTLARI KARIŞIK",
+    "score": "Oyun puanı:",
+    "wrong_better_luck_next_time": "YANLIŞ! Bir dahaki sefere daha iyi şanslar.",
+    "watch_closely": "Yakından izleyin..."
+  },
+  "ug": {
+    "correct_you_found_the_ace": "CORRECT! سىز Ace نى تاپتىڭىز!",
+    "find_the_ace_of_hearts": "قەلبلەرنى تېپىڭ!",
+    "find_the_ace": "Ace نى تېپىڭ!",
+    "pick_a_card": "كارتا تاللاڭ!",
+    "shuffle_cards": "SHUFFLE كارتا",
+    "score": "ئويۇن نومۇرى:",
+    "wrong_better_luck_next_time": "خاتا! كېلەر قېتىم تېخىمۇ ياخشى تەلەي.",
+    "watch_closely": "يېقىندىن كۆزىتىڭ ..."
+  },
+  "uk": {
+    "correct_you_found_the_ace": "ПРАВИЛЬНО! Ви знайшли туза!",
+    "find_the_ace_of_hearts": "Знайди Червового туза!",
+    "find_the_ace": "Знайди туза!",
+    "pick_a_card": "Оберіть картку!",
+    "shuffle_cards": "ПЕРЕМІШУЙТЕ КАРТКИ",
+    "score": "Рахунок гри:",
+    "wrong_better_luck_next_time": "НЕПРАВИЛЬНО! Пощастить наступного разу.",
+    "watch_closely": "Дивіться уважно..."
+  },
+  "ur": {
+    "correct_you_found_the_ace": "درست! آپ کو اککا مل گیا!",
+    "find_the_ace_of_hearts": "دلوں کا اککا تلاش کریں!",
+    "find_the_ace": "اککا تلاش کریں!",
+    "pick_a_card": "ایک کارڈ اٹھاو!",
+    "shuffle_cards": "کارڈز شفل کریں۔",
+    "score": "گیم سکور:",
+    "wrong_better_luck_next_time": "غلط! اگلی بار اچھی قسمت۔",
+    "watch_closely": "قریب سے دیکھو..."
+  },
+  "uz": {
+    "correct_you_found_the_ace": "TO'G'RI! Siz Aceni topdingiz!",
+    "find_the_ace_of_hearts": "Hearts Ace toping!",
+    "find_the_ace": "Ace toping!",
+    "pick_a_card": "Karta tanlang!",
+    "shuffle_cards": "KARTALARNI SHUFFLE",
+    "score": "O'yin natijasi:",
+    "wrong_better_luck_next_time": "NOGIR! Keyingi safar omad.",
+    "watch_closely": "Diqqat bilan kuzatib boring..."
+  },
+  "vi": {
+    "correct_you_found_the_ace": "CHÍNH XÁC! Bạn đã tìm thấy Ace!",
+    "find_the_ace_of_hearts": "Tìm Ace of Hearts!",
+    "find_the_ace": "Tìm Át!",
+    "pick_a_card": "Chọn một thẻ!",
+    "shuffle_cards": "Xáo bài",
+    "score": "Điểm trò chơi:",
+    "wrong_better_luck_next_time": "SAI! Chúc may mắn lần sau.",
+    "watch_closely": "Hãy quan sát kỹ..."
+  },
+  "cy": {
+    "correct_you_found_the_ace": "CYWIR! Fe ddaethoch chi o hyd i'r Ace!",
+    "find_the_ace_of_hearts": "Dewch o hyd i Ace of Hearts!",
+    "find_the_ace": "Dewch o hyd i'r Ace!",
+    "pick_a_card": "Dewiswch gerdyn!",
+    "shuffle_cards": "CARDIAU SWIFF",
+    "score": "Sgôr gêm:",
+    "wrong_better_luck_next_time": "ANGHYWIR! Gwell lwc tro nesa.",
+    "watch_closely": "Gwyliwch yn ofalus..."
+  },
+  "yo": {
+    "correct_you_found_the_ace": "Atunse! O ti ri Ace!",
+    "find_the_ace_of_hearts": "Wa Ace ti Ọkàn!",
+    "find_the_ace": "Wa Ace naa!",
+    "pick_a_card": "Yan kaadi kan!",
+    "shuffle_cards": "Awọn kaadi Daarapọmọra",
+    "score": "Idiwon ere:",
+    "wrong_better_luck_next_time": "Aṣiṣe! Dara orire nigbamii ti akoko.",
+    "watch_closely": "Wo ni pẹkipẹki..."
+  }
+}

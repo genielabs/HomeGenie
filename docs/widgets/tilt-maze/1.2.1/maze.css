@@ -1,0 +1,143 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.maze {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 8px;
+  padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  overflow: hidden;
+  background: radial-gradient(ellipse at 42% 23%, #25414a, #111e2a 76%);
+  color: #f5e8d2;
+  font: 16px system-ui, sans-serif;
+}
+
+.maze header, .maze canvas, .maze footer {
+  width: min(100%, 760px);
+  min-width: 0;
+}
+
+.maze header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.maze h1 {
+  margin: 0;
+  font: 700 clamp(24px, 5vw, 37px)/1 Georgia, serif;
+  letter-spacing: -.025em;
+}
+
+.course {
+  padding: 5px 10px;
+  border: 1px solid #75989056;
+  border-radius: 12px;
+  background: #10232b91;
+  color: #d7e5df;
+  font-size: 13px;
+  text-align: center;
+}
+
+.maze canvas {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+}
+
+.maze canvas:active {
+  cursor: grabbing;
+}
+
+.maze footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.controls, .direction-pad {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.controls {
+  flex-wrap: wrap;
+}
+
+.controls button {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 9px;
+  border: 1px solid #76999b79;
+  border-radius: 9px;
+  background: #233841;
+  color: #fae7c7;
+  font: 650 14px/1 system-ui, sans-serif;
+}
+
+.controls button[hidden] {
+  display: none;
+}
+
+.maze canvas:focus-visible, .controls button:focus-visible {
+  outline: 2px solid #ffcf8f;
+  outline-offset: 2px;
+}
+
+.direction-pad button, .reset {
+  font-size: 21px;
+  touch-action: none;
+  user-select: none;
+}
+
+.controls button[aria-pressed="true"], .controls button:active {
+  background: #4a6f69;
+  border-color: #b6d2c2;
+}
+
+.maze footer p {
+  margin: 0;
+  min-height: 1.4em;
+  color: #b9cfcd;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 380px) {
+  .maze {
+    padding-inline: 8px;
+  }
+  .controls, .direction-pad {
+    gap: 3px;
+  }
+}
+
+@media (max-height: 465px) {
+  .maze {
+    gap: 3px;
+    padding-block: 8px;
+  }
+  .maze h1 {
+    font-size: 24px;
+  }
+  .maze footer p {
+    font-size: 11px;
+  }
+}

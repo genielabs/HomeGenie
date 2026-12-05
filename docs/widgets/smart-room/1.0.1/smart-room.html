@@ -1,0 +1,19 @@
+<section class="room">
+  <h2 #title>Smart Room</h2>
+  <div class="lights">
+    <button type="button" #light (click)="switchLight('light')" disabled>
+      <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
+      <strong #light_name>First light</strong><small #light_state></small>
+    </button>
+    <button type="button" #light2 (click)="switchLight('light2')" disabled>
+      <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
+      <strong #light2_name>Second light</strong><small #light2_state></small>
+    </button>
+  </div>
+  <div class="climate">
+    <h3 #sensor>Climate sensor</h3>
+    <dl><div><dt #temperature_label>Temperature</dt><dd #temperature>—</dd></div>
+        <div><dt #humidity_label>Humidity</dt><dd #humidity>—</dd></div></dl>
+  </div>
+  <div #feedback role="status"></div>
+</section>

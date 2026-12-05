@@ -1,0 +1,730 @@
+{
+  "en": {
+    "light_or_switch": "Light or switch",
+    "local_switch": "Local switch",
+    "off": "OFF",
+    "on": "ON",
+    "toggle_switch": "Toggle switch",
+    "unknown_state": "Unknown state"
+  },
+  "af": {
+    "light_or_switch": "Lig of skakelaar",
+    "local_switch": "Plaaslike skakelaar",
+    "off": "AF",
+    "on": "AAN",
+    "toggle_switch": "Wissel skakelaar",
+    "unknown_state": "Onbekende staat"
+  },
+  "sq": {
+    "light_or_switch": "Dritë ose çelës",
+    "local_switch": "Ndërprerës lokal",
+    "off": "FAKT",
+    "on": "AKTIV",
+    "toggle_switch": "Ndrysho çelësin",
+    "unknown_state": "Gjendje e panjohur"
+  },
+  "am": {
+    "light_or_switch": "መብራት ወይም መቀየር",
+    "local_switch": "የአካባቢ መቀየሪያ",
+    "off": "ጠፍቷል",
+    "on": "በርቷል",
+    "toggle_switch": "መቀየሪያን ቀያይር",
+    "unknown_state": "ያልታወቀ ሁኔታ"
+  },
+  "ar": {
+    "light_or_switch": "الضوء أو التبديل",
+    "local_switch": "التبديل المحلي",
+    "off": "إيقاف",
+    "on": "تشغيل",
+    "toggle_switch": "تبديل التبديل",
+    "unknown_state": "دولة غير معروفة"
+  },
+  "hy": {
+    "light_or_switch": "Լույս կամ անջատիչ",
+    "local_switch": "Տեղական անջատիչ",
+    "off": "ԱՆՋԱՏՎԱԾ",
+    "on": "ՄԻԱՑՎԱԾ",
+    "toggle_switch": "Միացնել անջատիչը",
+    "unknown_state": "Անհայտ վիճակ"
+  },
+  "az": {
+    "light_or_switch": "İşıq və ya açar",
+    "local_switch": "Yerli keçid",
+    "off": "OFF",
+    "on": "ON",
+    "toggle_switch": "Dəyişdirici",
+    "unknown_state": "Naməlum vəziyyət"
+  },
+  "eu": {
+    "light_or_switch": "Argia edo etengailua",
+    "local_switch": "Etengailu lokala",
+    "off": "OFF",
+    "on": "ON",
+    "toggle_switch": "Etengailua",
+    "unknown_state": "Egoera ezezaguna"
+  },
+  "be": {
+    "light_or_switch": "Святло або выключальнік",
+    "local_switch": "Лакальны перамыкач",
+    "off": "ВЫКЛ",
+    "on": "ВКЛ",
+    "toggle_switch": "Тумблер",
+    "unknown_state": "Невядомы стан"
+  },
+  "bn": {
+    "light_or_switch": "আলো বা সুইচ",
+    "local_switch": "স্থানীয় সুইচ",
+    "off": "বন্ধ",
+    "on": "চালু",
+    "toggle_switch": "সুইচ টগল করুন",
+    "unknown_state": "অজানা রাজ্য"
+  },
+  "bs": {
+    "light_or_switch": "Svjetlo ili prekidač",
+    "local_switch": "Lokalni prekidač",
+    "off": "OFF",
+    "on": "ON",
+    "toggle_switch": "Prekidač",
+    "unknown_state": "Nepoznato stanje"
+  },
+  "bg": {
+    "light_or_switch": "Светлина или ключ",
+    "local_switch": "Локален превключвател",
+    "off": "ИЗКЛ",
+    "on": "ВКЛ",
+    "toggle_switch": "Превключвател",
+    "unknown_state": "Неизвестно състояние"
+  },
+  "my": {
+    "light_or_switch": "မီး သို့မဟုတ် ခလုတ်",
+    "local_switch": "Local switch",
+    "off": "ပိတ်ပါ။",
+    "on": "ဖွင့်ထားသည်။",
+    "toggle_switch": "ခလုတ်ကို ပြောင်းပါ။",
+    "unknown_state": "အမည်မသိအခြေအနေ"
+  },
+  "ca": {
+    "light_or_switch": "Llum o interruptor",
+    "local_switch": "Interruptor local",
+    "off": "OFF",
+    "on": "ON",
+    "toggle_switch": "Interruptor de commutació",
+    "unknown_state": "Estat desconegut"
+  },
+  "ny": {
+    "light_or_switch": "Kuwala kapena kusintha",
+    "local_switch": "Kusintha kwanuko",
+    "off": "ZIZIMA",
+    "on": "ON",
+    "toggle_switch": "Sinthani kusintha",
+    "unknown_state": "Dziko losadziwika"
+  },
+  "zh-cn": {
+    "light_or_switch": "灯或开关",
+    "local_switch": "本地交换机",
+    "off": "关闭",
+    "on": "开",
+    "toggle_switch": "拨动开关",
+    "unknown_state": "未知状态"
+  },
+  "zh-tw": {
+    "light_or_switch": "燈或開關",
+    "local_switch": "本地交換機",
+    "off": "關閉",
+    "on": "開",
+    "toggle_switch": "撥動開關",
+    "unknown_state": "未知狀態"
+  },
+  "hr": {
+    "light_or_switch": "Svjetlo ili prekidač",
+    "local_switch": "Lokalni prekidač",
+    "off": "ISKLJUČENO",
+    "on": "UKLJUČENO",
+    "toggle_switch": "Preklopni prekidač",
+    "unknown_state": "Nepoznato stanje"
+  },
+  "cs": {
+    "light_or_switch": "Světlo nebo vypínač",
+    "local_switch": "Místní spínač",
+    "off": "VYPNUTO",
+    "on": "ON",
+    "toggle_switch": "Přepínač",
+    "unknown_state": "Neznámý stav"
+  },
+  "da": {
+    "light_or_switch": "Lys eller kontakt",
+    "local_switch": "Lokal switch",
+    "off": "FRA",
+    "on": "TIL",
+    "toggle_switch": "Vippekontakt",
+    "unknown_state": "Ukendt tilstand"
+  },
+  "nl": {
+    "light_or_switch": "Licht of schakelaar",
+    "local_switch": "Lokale schakelaar",
+    "off": "UIT",
+    "on": "AAN",
+    "toggle_switch": "Tuimelschakelaar",
+    "unknown_state": "Onbekende staat"
+  },
+  "et": {
+    "light_or_switch": "Valgus või lüliti",
+    "local_switch": "Kohalik lüliti",
+    "off": "VÄLJAS",
+    "on": "SEES",
+    "toggle_switch": "Lülituslüliti",
+    "unknown_state": "Tundmatu olek"
+  },
+  "fi": {
+    "light_or_switch": "Valo tai kytkin",
+    "local_switch": "Paikallinen kytkin",
+    "off": "POIS PÄÄLTÄ",
+    "on": "PÄÄLLÄ",
+    "toggle_switch": "Vaihtokytkin",
+    "unknown_state": "Tuntematon tila"
+  },
+  "fr": {
+    "light_or_switch": "Lumière ou interrupteur",
+    "local_switch": "Commutateur local",
+    "off": "DÉSACTIVÉ",
+    "on": "ACTIVÉ",
+    "toggle_switch": "Interrupteur à bascule",
+    "unknown_state": "État inconnu"
+  },
+  "gl": {
+    "light_or_switch": "Luz ou interruptor",
+    "local_switch": "Interruptor local",
+    "off": "DESACTIVADO",
+    "on": "ON",
+    "toggle_switch": "Interruptor de palanca",
+    "unknown_state": "Estado descoñecido"
+  },
+  "ka": {
+    "light_or_switch": "შუქი ან შეცვლა",
+    "local_switch": "ლოკალური გადამრთველი",
+    "off": "გამორთულია",
+    "on": "ჩართულია",
+    "toggle_switch": "გადართვა",
+    "unknown_state": "უცნობი მდგომარეობა"
+  },
+  "de": {
+    "light_or_switch": "Licht oder Schalter",
+    "local_switch": "Lokaler Schalter",
+    "off": "AUS",
+    "on": "EIN",
+    "toggle_switch": "Kippschalter",
+    "unknown_state": "Unbekannter Zustand"
+  },
+  "el": {
+    "light_or_switch": "Φως ή διακόπτης",
+    "local_switch": "Τοπικός διακόπτης",
+    "off": "ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ",
+    "on": "ΕΝΕΡΓΟΠΟΙΗΣΗ",
+    "toggle_switch": "Εναλλαγή διακόπτη",
+    "unknown_state": "Άγνωστη κατάσταση"
+  },
+  "gu": {
+    "light_or_switch": "લાઇટ અથવા સ્વીચ",
+    "local_switch": "સ્થાનિક સ્વિચ",
+    "off": "બંધ",
+    "on": "ચાલુ",
+    "toggle_switch": "ટૉગલ સ્વિચ",
+    "unknown_state": "અજ્ઞાત રાજ્ય"
+  },
+  "ht": {
+    "light_or_switch": "Limyè oswa switch",
+    "local_switch": "Chanjman lokal",
+    "off": "OFF",
+    "on": "ON",
+    "toggle_switch": "Baskile switch",
+    "unknown_state": "Eta enkoni"
+  },
+  "ha": {
+    "light_or_switch": "Haske ko sauyawa",
+    "local_switch": "Canjin gida",
+    "off": "KASHE",
+    "on": "ON",
+    "toggle_switch": "Juya canji",
+    "unknown_state": "Jihar da ba a sani ba\nSaukewa:"
+  },
+  "he": {
+    "light_or_switch": "אור או מתג",
+    "local_switch": "מתג מקומי",
+    "off": "כבוי",
+    "on": "מופעל",
+    "toggle_switch": "החלף מתג",
+    "unknown_state": "מצב לא ידוע"
+  },
+  "hi": {
+    "light_or_switch": "प्रकाश या स्विच",
+    "local_switch": "स्थानीय स्विच",
+    "off": "बंद",
+    "on": "चालू",
+    "toggle_switch": "गिल्ली टहनी",
+    "unknown_state": "अज्ञात अवस्था"
+  },
+  "hu": {
+    "light_or_switch": "Világítás vagy kapcsoló",
+    "local_switch": "Helyi kapcsoló",
+    "off": "KI",
+    "on": "BE",
+    "toggle_switch": "Váltókapcsoló",
+    "unknown_state": "Ismeretlen állapot"
+  },
+  "id": {
+    "light_or_switch": "Nyalakan atau alihkan",
+    "local_switch": "Saklar lokal",
+    "off": "MATI",
+    "on": "AKTIF",
+    "toggle_switch": "Sakelar sakelar",
+    "unknown_state": "Keadaan tidak diketahui"
+  },
+  "ga": {
+    "light_or_switch": "Solas nó lasc",
+    "local_switch": "Lasc áitiúil",
+    "off": "AS",
+    "on": "AR AGHAIDH",
+    "toggle_switch": "Scoránaigh lasc",
+    "unknown_state": "Stát anaithnid"
+  },
+  "ig": {
+    "light_or_switch": "Ìhè ma ọ bụ mgba ọkụ",
+    "local_switch": "Mgbanwe mpaghara",
+    "off": "Gbanyụọ",
+    "on": "GBANYE",
+    "toggle_switch": "Gbanwee mgba ọkụ",
+    "unknown_state": "Ọnọdụ amaghi ama"
+  },
+  "is": {
+    "light_or_switch": "Ljós eða rofi",
+    "local_switch": "Staðbundinn rofi",
+    "off": "SLÖKKT",
+    "on": "ON",
+    "toggle_switch": "Skiptu rofi",
+    "unknown_state": "Óþekkt ástand"
+  },
+  "it": {
+    "light_or_switch": "Luce o interruttore",
+    "local_switch": "Interruttore locale",
+    "off": "SPENTO",
+    "on": "ACCESO",
+    "toggle_switch": "Interruttore a levetta",
+    "unknown_state": "Stato sconosciuto"
+  },
+  "ja": {
+    "light_or_switch": "ライトとかスイッチとか",
+    "local_switch": "ローカルスイッチ",
+    "off": "オフ",
+    "on": "オン",
+    "toggle_switch": "トグルスイッチ",
+    "unknown_state": "不明な状態"
+  },
+  "kn": {
+    "light_or_switch": "ಬೆಳಕು ಅಥವಾ ಸ್ವಿಚ್",
+    "local_switch": "ಸ್ಥಳೀಯ ಸ್ವಿಚ್",
+    "off": "ಆಫ್ ಆಗಿದೆ",
+    "on": "ಆನ್ ಆಗಿದೆ",
+    "toggle_switch": "ಸ್ವಿಚ್ ಟಾಗಲ್ ಮಾಡಿ",
+    "unknown_state": "ಅಜ್ಞಾತ ಸ್ಥಿತಿ"
+  },
+  "kk": {
+    "light_or_switch": "Жарық немесе қосқыш",
+    "local_switch": "Жергілікті қосқыш",
+    "off": "ӨШІРУЛІ",
+    "on": "ҚОСУЛЫ",
+    "toggle_switch": "Ауыстырғыш",
+    "unknown_state": "Белгісіз күй"
+  },
+  "km": {
+    "light_or_switch": "ពន្លឺឬប្តូរ",
+    "local_switch": "កុងតាក់ក្នុងស្រុក",
+    "off": "បិទ",
+    "on": "បើក",
+    "toggle_switch": "បិទ/បើក",
+    "unknown_state": "រដ្ឋមិនស្គាល់"
+  },
+  "ky": {
+    "light_or_switch": "Жарык же өчүргүч",
+    "local_switch": "Жергиликтүү которуштуруу",
+    "off": "ӨЧҮРҮҮ",
+    "on": "КҮЙҮК",
+    "toggle_switch": "Которуу/күйгүзүү",
+    "unknown_state": "Белгисиз абал"
+  },
+  "ko": {
+    "light_or_switch": "조명이나 스위치",
+    "local_switch": "로컬 스위치",
+    "off": "꺼짐",
+    "on": "켜짐",
+    "toggle_switch": "토글 스위치",
+    "unknown_state": "알 수 없는 상태"
+  },
+  "ku": {
+    "light_or_switch": "Ronahî an veguherîn",
+    "local_switch": "Guhestina herêmî",
+    "off": "JI",
+    "on": "LI",
+    "toggle_switch": "Veguheztin",
+    "unknown_state": "Dewleta nenas"
+  },
+  "la": {
+    "light_or_switch": "Lux seu switch",
+    "local_switch": "Locus switch",
+    "off": "OFF",
+    "on": "ON",
+    "toggle_switch": "Toggle switch",
+    "unknown_state": "Status ignotus"
+  },
+  "lb": {
+    "light_or_switch": "Luucht oder schalt",
+    "local_switch": "Lokal Schalter",
+    "off": "OFF",
+    "on": "OP",
+    "toggle_switch": "Wiesselschalter",
+    "unknown_state": "Onbekannt Staat"
+  },
+  "lo": {
+    "light_or_switch": "ແສງຫຼືສະຫຼັບ",
+    "local_switch": "ສະຫຼັບທ້ອງຖິ່ນ",
+    "off": "ປິດ",
+    "on": "ເປີດ",
+    "toggle_switch": "ສະຫຼັບ",
+    "unknown_state": "ສະຖານະທີ່ບໍ່ຮູ້ຈັກ"
+  },
+  "lt": {
+    "light_or_switch": "Šviesa arba jungiklis",
+    "local_switch": "Vietinis jungiklis",
+    "off": "IŠJUNGTA",
+    "on": "ĮJUNGTA",
+    "toggle_switch": "Perjungimo jungiklis",
+    "unknown_state": "Nežinoma būsena"
+  },
+  "lv": {
+    "light_or_switch": "Gaisma vai slēdzis",
+    "local_switch": "Vietējais slēdzis",
+    "off": "IZSLĒGTS",
+    "on": "IESLĒGTS",
+    "toggle_switch": "Pārslēgšanas slēdzis",
+    "unknown_state": "Nezināms stāvoklis"
+  },
+  "mk": {
+    "light_or_switch": "Светло или прекинувач",
+    "local_switch": "Локален прекинувач",
+    "off": "ИСКЛУЧЕНО",
+    "on": "ВКЛУЧЕНО",
+    "toggle_switch": "Вклучи прекинувач",
+    "unknown_state": "Непозната состојба"
+  },
+  "mg": {
+    "light_or_switch": "Jiro na switch",
+    "local_switch": "Switch eo an-toerana",
+    "off": "NIALA",
+    "on": "ON",
+    "toggle_switch": "Toggle switch",
+    "unknown_state": "Fanjakana tsy fantatra\nSary"
+  },
+  "ms": {
+    "light_or_switch": "Lampu atau suis",
+    "local_switch": "Suis tempatan",
+    "off": "DIMATIKAN",
+    "on": "HIDUP",
+    "toggle_switch": "Togol suis",
+    "unknown_state": "Keadaan tidak diketahui"
+  },
+  "ml": {
+    "light_or_switch": "ലൈറ്റ് അല്ലെങ്കിൽ സ്വിച്ച്",
+    "local_switch": "പ്രാദേശിക സ്വിച്ച്",
+    "off": "ഓഫ്",
+    "on": "ഓൺ",
+    "toggle_switch": "സ്വിച്ച് ടോഗിൾ ചെയ്യുക",
+    "unknown_state": "അജ്ഞാതമായ അവസ്ഥ"
+  },
+  "mt": {
+    "light_or_switch": "Dawl jew swiċċ",
+    "local_switch": "Swiċċ lokali",
+    "off": "OFF",
+    "on": "ON",
+    "toggle_switch": "Toggle switch",
+    "unknown_state": "Stat mhux magħruf"
+  },
+  "mi": {
+    "light_or_switch": "Maama, whakawhiti ranei",
+    "local_switch": "Whakawhiti rohe",
+    "off": "WATE",
+    "on": "ON",
+    "toggle_switch": "Takahuri huri",
+    "unknown_state": "Te ahua kore e mohiotia"
+  },
+  "mr": {
+    "light_or_switch": "प्रकाश किंवा स्विच",
+    "local_switch": "स्थानिक स्विच",
+    "off": "बंद",
+    "on": "चालू",
+    "toggle_switch": "स्विच टॉगल करा",
+    "unknown_state": "अज्ञात राज्य"
+  },
+  "mn": {
+    "light_or_switch": "Гэрэл эсвэл унтраалга",
+    "local_switch": "Орон нутгийн шилжүүлэгч",
+    "off": "OFF",
+    "on": "АСААЛТТАЙ",
+    "toggle_switch": "Шилжүүлэгчийг асаах",
+    "unknown_state": "Үл мэдэгдэх төлөв"
+  },
+  "ne": {
+    "light_or_switch": "लाइट वा स्विच",
+    "local_switch": "स्थानीय स्विच",
+    "off": "बन्द",
+    "on": "ON",
+    "toggle_switch": "स्विच टगल गर्नुहोस्",
+    "unknown_state": "अज्ञात राज्य"
+  },
+  "no": {
+    "light_or_switch": "Lys eller bryter",
+    "local_switch": "Lokal bryter",
+    "off": "AV",
+    "on": "PÅ",
+    "toggle_switch": "Vippebryter",
+    "unknown_state": "Ukjent tilstand"
+  },
+  "or": {
+    "light_or_switch": "ହାଲୁକା କିମ୍ବା ସୁଇଚ୍ |",
+    "local_switch": "ଲୋକାଲ୍ ସୁଇଚ୍ |",
+    "off": "ବନ୍ଦ",
+    "on": "ଅନ୍",
+    "toggle_switch": "ସୁଇଚ୍ ଟୋଗଲ୍ କରନ୍ତୁ |",
+    "unknown_state": "ଅଜ୍ଞାତ ରାଜ୍ୟ |"
+  },
+  "pa": {
+    "light_or_switch": "ਲਾਈਟ ਜਾਂ ਸਵਿੱਚ",
+    "local_switch": "ਸਥਾਨਕ ਸਵਿੱਚ",
+    "off": "ਬੰਦ",
+    "on": "ਚਾਲੂ",
+    "toggle_switch": "ਟੌਗਲ ਸਵਿੱਚ",
+    "unknown_state": "ਅਗਿਆਤ ਰਾਜ"
+  },
+  "fa": {
+    "light_or_switch": "چراغ یا سوئیچ",
+    "local_switch": "سوئیچ محلی",
+    "off": "خاموش",
+    "on": "روشن",
+    "toggle_switch": "سوئیچ را تغییر دهید",
+    "unknown_state": "حالت نامعلوم"
+  },
+  "pl": {
+    "light_or_switch": "Światło lub przełącznik",
+    "local_switch": "Przełącznik lokalny",
+    "off": "WYŁ",
+    "on": "WŁ",
+    "toggle_switch": "Przełącznik",
+    "unknown_state": "Nieznany stan"
+  },
+  "ps": {
+    "light_or_switch": "رڼا یا سویچ",
+    "local_switch": "محلي سویچ",
+    "off": "بند",
+    "on": "پر",
+    "toggle_switch": "سویچ بدل کړئ",
+    "unknown_state": "نامعلوم حالت"
+  },
+  "pt": {
+    "light_or_switch": "Luz ou interruptor",
+    "local_switch": "Troca local",
+    "off": "DESLIGADO",
+    "on": "ATIVADO",
+    "toggle_switch": "Alternar interruptor",
+    "unknown_state": "Estado desconhecido"
+  },
+  "ro": {
+    "light_or_switch": "Lumină sau comutator",
+    "local_switch": "Comutator local",
+    "off": "OFF",
+    "on": "ON",
+    "toggle_switch": "Comutator",
+    "unknown_state": "Stare necunoscută"
+  },
+  "ru": {
+    "light_or_switch": "Свет или переключатель",
+    "local_switch": "Локальный переключатель",
+    "off": "ВЫКЛ.",
+    "on": "ВКЛ.",
+    "toggle_switch": "Тумблер",
+    "unknown_state": "Неизвестное состояние"
+  },
+  "sd": {
+    "light_or_switch": "روشني يا سوئچ",
+    "local_switch": "مقامي سوئچ",
+    "off": "بند",
+    "on": "تي",
+    "toggle_switch": "سوئچ کي ٽوگل ڪريو",
+    "unknown_state": "اڻڄاتل حالت"
+  },
+  "sr": {
+    "light_or_switch": "Светло или прекидач",
+    "local_switch": "Локални прекидач",
+    "off": "ОФФ",
+    "on": "ОН",
+    "toggle_switch": "Прекидач",
+    "unknown_state": "Непознато стање"
+  },
+  "si": {
+    "light_or_switch": "ආලෝකය හෝ ස්විචය",
+    "local_switch": "දේශීය ස්විචය",
+    "off": "අක්රියයි",
+    "on": "ක්‍රියාත්මකයි",
+    "toggle_switch": "ටොගල් ස්විචය",
+    "unknown_state": "නොදන්නා තත්වය"
+  },
+  "sk": {
+    "light_or_switch": "Svetlo alebo vypínač",
+    "local_switch": "Miestny spínač",
+    "off": "VYPNUTÉ",
+    "on": "ON",
+    "toggle_switch": "Prepínač",
+    "unknown_state": "Neznámy stav"
+  },
+  "sl": {
+    "light_or_switch": "Luč ali stikalo",
+    "local_switch": "Lokalno stikalo",
+    "off": "IZKLOP",
+    "on": "VKLOP",
+    "toggle_switch": "Preklopno stikalo",
+    "unknown_state": "Neznano stanje"
+  },
+  "so": {
+    "light_or_switch": "Iftiin ama beddel",
+    "local_switch": "Bedelka deegaanka",
+    "off": "DAMN",
+    "on": "DAAR",
+    "toggle_switch": "Beddel beddelka",
+    "unknown_state": "Dawlad aan la garanayn"
+  },
+  "es": {
+    "light_or_switch": "Luz o interruptor",
+    "local_switch": "conmutador local",
+    "off": "APAGADO",
+    "on": "ENCENDIDO",
+    "toggle_switch": "interruptor de palanca",
+    "unknown_state": "Estado desconocido"
+  },
+  "sw": {
+    "light_or_switch": "Mwanga au kubadili",
+    "local_switch": "Kubadili mtaa",
+    "off": "ZIMWA",
+    "on": "WASHA",
+    "toggle_switch": "Geuza swichi",
+    "unknown_state": "Jimbo lisilojulikana"
+  },
+  "sv": {
+    "light_or_switch": "Ljus eller strömbrytare",
+    "local_switch": "Lokal switch",
+    "off": "AV",
+    "on": "PÅ",
+    "toggle_switch": "Vippströmbrytare",
+    "unknown_state": "Okänt tillstånd"
+  },
+  "ta": {
+    "light_or_switch": "ஒளி அல்லது சுவிட்ச்",
+    "local_switch": "உள்ளூர் சுவிட்ச்",
+    "off": "ஆஃப்",
+    "on": "ஆன்",
+    "toggle_switch": "மாற்று சுவிட்ச்",
+    "unknown_state": "தெரியாத நிலை"
+  },
+  "te": {
+    "light_or_switch": "లైట్ లేదా స్విచ్",
+    "local_switch": "స్థానిక స్విచ్",
+    "off": "ఆఫ్",
+    "on": "ఆన్",
+    "toggle_switch": "స్విచ్ టోగుల్ చేయండి",
+    "unknown_state": "తెలియని స్థితి"
+  },
+  "tg": {
+    "light_or_switch": "Чароғ ё гузариш",
+    "local_switch": "Калиди маҳаллӣ",
+    "off": "ХОМӮШ",
+    "on": "ДАР БОРАИ",
+    "toggle_switch": "Гузариш",
+    "unknown_state": "Ҳолати номаълум"
+  },
+  "th": {
+    "light_or_switch": "ไฟหรือสวิตช์",
+    "local_switch": "สวิตช์ท้องถิ่น",
+    "off": "ปิด",
+    "on": "เปิด",
+    "toggle_switch": "สวิตช์สลับ",
+    "unknown_state": "รัฐที่ไม่รู้จัก"
+  },
+  "tl": {
+    "light_or_switch": "Ilaw o switch",
+    "local_switch": "Lokal na switch",
+    "off": "NAKA-OFF",
+    "on": "NAKA-ON",
+    "toggle_switch": "I-toggle ang switch",
+    "unknown_state": "Hindi kilalang estado"
+  },
+  "tr": {
+    "light_or_switch": "Işık veya anahtar",
+    "local_switch": "Yerel anahtar",
+    "off": "KAPALI",
+    "on": "AÇIK",
+    "toggle_switch": "Geçiş anahtarı",
+    "unknown_state": "Bilinmeyen durum"
+  },
+  "ug": {
+    "light_or_switch": "يېنىك ياكى ئالماشتۇرغۇچ",
+    "local_switch": "يەرلىك ئالماشتۇرغۇچ",
+    "off": "OFF",
+    "on": "ON",
+    "toggle_switch": "ئالماشتۇرغۇچنى ئالماشتۇرۇڭ",
+    "unknown_state": "نامەلۇم دۆلەت"
+  },
+  "uk": {
+    "light_or_switch": "Світло або вимикач",
+    "local_switch": "Місцевий перемикач",
+    "off": "ВИМКНЕНО",
+    "on": "УВІМКНЕНО",
+    "toggle_switch": "Тумблер",
+    "unknown_state": "Невідомий стан"
+  },
+  "ur": {
+    "light_or_switch": "لائٹ یا سوئچ",
+    "local_switch": "مقامی سوئچ",
+    "off": "آف",
+    "on": "آن",
+    "toggle_switch": "ٹوگل سوئچ",
+    "unknown_state": "نامعلوم ریاست"
+  },
+  "uz": {
+    "light_or_switch": "Chiroq yoki kalit",
+    "local_switch": "Mahalliy kalit",
+    "off": "O‘CHIRISH",
+    "on": "ON",
+    "toggle_switch": "Oʻzgartirish tugmasi",
+    "unknown_state": "Noma'lum holat"
+  },
+  "vi": {
+    "light_or_switch": "Ánh sáng hoặc công tắc",
+    "local_switch": "Công tắc cục bộ",
+    "off": "TẮT",
+    "on": "BẬT",
+    "toggle_switch": "Công tắc chuyển đổi",
+    "unknown_state": "Trạng thái không xác định"
+  },
+  "cy": {
+    "light_or_switch": "Golau neu switsh",
+    "local_switch": "Switsh lleol",
+    "off": "ODDI AR",
+    "on": "YMLAEN",
+    "toggle_switch": "Toglo switsh",
+    "unknown_state": "Cyflwr anhysbys"
+  },
+  "yo": {
+    "light_or_switch": "Imọlẹ tabi yipada",
+    "local_switch": "Yipada agbegbe",
+    "off": "PAA",
+    "on": "LORI",
+    "toggle_switch": "Yipada yipada",
+    "unknown_state": "Ipo ti a ko mọ"
+  }
+}

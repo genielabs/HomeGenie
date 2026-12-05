@@ -1,0 +1,34 @@
+<section #root class="ag-pin" tabindex="0" aria-label="Afterglow Circuit pinball arcade">
+  <canvas #screen aria-label="3D pinball playfield"></canvas>
+  <header class="ag-header">
+    <h1>Afterglow <i>Circuit</i></h1>
+    <button #mute type="button" aria-pressed="false">Sound on</button>
+  </header>
+  <aside class="ag-scoreboard" aria-label="Scoreboard">
+    <div class="ag-score"><small>Score</small><output #score>000000</output></div>
+    <div class="ag-stats">
+      <div><small>Ball</small><b #ball>— / 3</b></div>
+      <div><small>Chain</small><b #combo>×1</b></div>
+      <div><small>Record</small><b #best>0</b></div>
+    </div>
+  </aside>
+  <p class="ag-status" #notice role="status"></p>
+  <div class="ag-cover" #cover>
+    <div class="ag-intro">
+      <strong #caption>Afterglow <i>Circuit</i></strong>
+      <button type="button" #start>Start game ▸</button>
+    </div>
+  </div>
+  <div class="ag-controls">
+    <div class="ag-control-group">
+      <button #left type="button" aria-label="Left flipper"><span aria-hidden="true">‹</span> Left</button>
+      <button #nudge type="button">Nudge</button>
+    </div>
+    <div class="ag-control-group">
+      <button #launch class="ag-launch" type="button" aria-label="Hold, then release to launch">
+        <span>Hold · Launch</span><span class="ag-charge" aria-hidden="true"><b #charge></b></span>
+      </button>
+      <button #right type="button" aria-label="Right flipper">Right <span aria-hidden="true">›</span></button>
+    </div>
+  </div>
+</section>

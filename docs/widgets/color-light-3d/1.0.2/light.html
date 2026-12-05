@@ -1,0 +1,36 @@
+<div #root class="light3d-root">
+  <div #stage class="stage">
+    <canvas #canvas class="viewport" aria-label="Interactive 3D bulb" data-light-label="bulb"></canvas>
+  </div>
+  <div #panel class="controls-panel">
+    <div class="top-row">
+      <div class="meta">
+        <div #name class="device-name">Color light</div>
+        <div #status class="device-status">--</div>
+      </div>
+      <button #toggle type="button" class="power-btn" aria-pressed="false" aria-label="Toggle power" data-light-label="power">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v10"></path>
+          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+        </svg>
+      </button>
+    </div>
+    <div #sliderRow class="slider-row" hidden>
+      <svg class="sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <input #brightness class="brightness-slider" type="range" min="0" max="100" step="1" value="0" aria-label="Brightness" data-light-label="brightness">
+      <span #brightnessVal class="brightness-val">--</span>
+    </div>
+    <div #colorRow class="color-row" hidden>
+      <button type="button" class="swatch" data-hsb="0.09,0.42,1" style="--swatch:#ffddb3" title="Warm white" aria-label="Warm white" data-light-label="warm_white"></button>
+      <button type="button" class="swatch" data-hsb="0.58,0.10,1" style="--swatch:#eaf3ff" title="Cool white" aria-label="Cool white" data-light-label="cool_white"></button>
+      <button type="button" class="swatch" data-hsb="0.07,0.88,1" style="--swatch:#ff7b1f" title="Amber" aria-label="Amber" data-light-label="amber"></button>
+      <button type="button" class="swatch" data-hsb="0.95,0.78,1" style="--swatch:#ff3870" title="Coral" aria-label="Coral" data-light-label="coral"></button>
+      <button type="button" class="swatch" data-hsb="0.48,0.78,1" style="--swatch:#38ffe8" title="Aqua" aria-label="Aqua" data-light-label="aqua"></button>
+      <button type="button" class="swatch" data-hsb="0.73,0.76,1" style="--swatch:#8547ff" title="Violet" aria-label="Violet" data-light-label="violet"></button>
+    </div>
+  </div>
+  <div #error class="error-toast" role="alert" hidden></div>
+</div>

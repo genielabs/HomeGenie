@@ -1,0 +1,101 @@
+<section #root class="smart-light" aria-label="Smart Light dashboard">
+  <div class="sl-studio">
+    <header class="sl-header">
+      <h1 #title>Smart Light</h1>
+      <span #status class="sl-status" data-state="unavailable" role="img" aria-label="Smart Light unavailable"></span>
+      <button #device_settings class="sl-settings" type="button" aria-label="Settings" title="Settings" hidden>
+        <span aria-hidden="true">⚙</span>
+      </button>
+    </header>
+
+    <div class="sl-mode-row">
+      <nav class="sl-modes" aria-label="Smart Light view">
+        <button #light_tab type="button" aria-pressed="true">Light</button>
+        <button #drawing_tab type="button" aria-pressed="false">Drawing</button>
+      </nav>
+      <button #power class="sl-power" type="button" aria-pressed="false" disabled>Power</button>
+    </div>
+
+    <div #light_view class="sl-main">
+      <figure class="sl-display">
+        <div class="sl-frame">
+          <canvas #preview width="512" height="256" role="img" aria-label="LED preview"></canvas>
+        </div>
+        <figcaption #geometry>LED preview</figcaption>
+      </figure>
+
+      <div class="sl-controls">
+        <label class="sl-level">
+          <span>Brightness</span>
+          <output #level_value aria-hidden="true">—</output>
+          <input #level type="range" min="0" max="100" step="1" value="0" disabled>
+        </label>
+
+        <fieldset class="sl-color">
+          <legend>Color</legend>
+          <div class="sl-palette">
+            <button type="button" data-color="#ffe2b7" style="--swatch:#ffe2b7" aria-label="Warm white" aria-pressed="false" disabled></button>
+            <button type="button" data-color="#ff9884" style="--swatch:#ff9884" aria-label="Coral" aria-pressed="false" disabled></button>
+            <button type="button" data-color="#8ee4d8" style="--swatch:#8ee4d8" aria-label="Mint" aria-pressed="false" disabled></button>
+            <button type="button" data-color="#8dabf6" style="--swatch:#8dabf6" aria-label="Sky blue" aria-pressed="false" disabled></button>
+            <button type="button" data-color="#cba0ed" style="--swatch:#cba0ed" aria-label="Lavender" aria-pressed="false" disabled></button>
+            <label class="sl-custom">
+              <input #color type="color" value="#8ee4d8" aria-label="Custom color" disabled>
+              <span aria-hidden="true">+</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="sl-effect">
+          <span>Effect</span>
+          <select #effect disabled>
+            <option value="">Select an effect</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div #drawing_view class="sl-editor" hidden>
+      <figure class="sl-drawing-board">
+        <canvas #drawing_canvas class="sl-drawing-canvas" width="32" height="16" tabindex="0" aria-label="LED drawing grid"></canvas>
+        <figcaption #drawing_geometry>LED grid</figcaption>
+      </figure>
+
+      <div class="sl-drawing-controls">
+        <fieldset #drawing_presets class="sl-color sl-preset-section" hidden>
+          <legend>Presets</legend>
+          <div class="sl-presets"></div>
+        </fieldset>
+
+        <fieldset class="sl-color">
+          <legend>Palette</legend>
+          <div class="sl-palette sl-drawing-palette">
+            <button type="button" class="sl-light-swatch" data-drawing-color="light" aria-label="Current light color"
+                    title="Pixels painted with this color follow the light" aria-pressed="false" disabled>
+              <span aria-hidden="true">&#x1f4a1;&#xfe0e;</span>
+            </button>
+            <button type="button" data-drawing-color="#ffd756" style="--swatch:#ffd756" aria-label="Yellow" aria-pressed="true"></button>
+            <button type="button" data-drawing-color="#ff5964" style="--swatch:#ff5964" aria-label="Red" aria-pressed="false"></button>
+            <button type="button" data-drawing-color="#75ed87" style="--swatch:#75ed87" aria-label="Green" aria-pressed="false"></button>
+            <button type="button" data-drawing-color="#63e6e2" style="--swatch:#63e6e2" aria-label="Cyan" aria-pressed="false"></button>
+            <button type="button" data-drawing-color="#718fff" style="--swatch:#718fff" aria-label="Blue" aria-pressed="false"></button>
+            <button type="button" data-drawing-color="#d492f8" style="--swatch:#d492f8" aria-label="Purple" aria-pressed="false"></button>
+            <button type="button" data-drawing-color="#ffffff" style="--swatch:#ffffff" aria-label="White" aria-pressed="false"></button>
+            <button type="button" data-drawing-color="#ff9b54" style="--swatch:#ff9b54" aria-label="Orange" aria-pressed="false"></button>
+            <label class="sl-custom">
+              <input #drawing_color type="color" value="#ffd756" aria-label="Custom drawing color">
+              <span aria-hidden="true">+</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="sl-drawing-actions">
+          <button #drawing_eraser class="sl-tool" type="button" aria-pressed="false">Eraser</button>
+          <button #drawing_undo class="sl-tool" type="button" disabled>Undo</button>
+          <button #drawing_send class="sl-drawing-send" type="button" disabled>Send to Mini</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p #feedback class="sl-feedback" role="status" aria-live="polite"></p>
+</section>

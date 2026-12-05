@@ -1,0 +1,27 @@
+<article class="board" #board>
+  <header><h2 data-label="title">Home board</h2><span #demo hidden data-label="demo">Demo</span></header>
+  <section class="sheet" #sheet>
+    <button class="magnet" type="button" #pin data-act="pin" aria-label="Pin">★</button>
+    <div class="paper-copy"><p class="date" #date></p><h3 #text></h3><p class="repeat" #repeat></p></div>
+    <div class="sheet-actions">
+      <button class="done" type="button" #done data-act="done" data-label="done">Mark done</button>
+      <div class="arrows" #arrows hidden>
+        <button type="button" #prev data-act="prev" aria-label="Previous reminder">←</button>
+        <button type="button" #next data-act="next" aria-label="Next reminder">→</button>
+      </div>
+    </div>
+  </section>
+  <section class="list" #list hidden></section>
+  <form #editor hidden>
+    <label><span data-label="note">Reminder</span><input #note required maxlength="200" autocomplete="off"></label>
+    <div class="pair"><label><span data-label="due">Due date</span><input #due type="date" required></label>
+    <label><span data-label="interval">Repeat after (days)</span><input #interval type="number" min="1" max="3650" step="1" inputmode="numeric" placeholder="—"></label></div>
+    <div class="form-actions"><button type="button" #remove data-act="delete" data-label="remove" hidden>Delete</button><button type="button" data-act="back" data-label="cancel">Cancel</button><button type="submit" class="primary" data-label="save">Save</button></div>
+  </form>
+  <footer #bar>
+    <button type="button" #listButton data-act="list"></button>
+    <span class="position" #position aria-live="polite" hidden></span>
+    <button class="add" type="button" data-act="add">＋ <span data-label="add">Add</span></button>
+  </footer>
+  <span class="sr" role="status" #notice></span>
+</article>

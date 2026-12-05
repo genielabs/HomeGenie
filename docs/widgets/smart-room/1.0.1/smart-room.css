@@ -1,0 +1,17 @@
+@import 'assets/styles/widget-ui.css';
+:host { display:block; min-width:0; }
+.room { box-sizing:border-box; width:100%; padding:16px; color:inherit; font:inherit; }
+h2,h3,dl,dd { margin:0; }
+h2 { font-size:1.15rem; padding-inline-end:36px; margin-bottom:12px; }
+.lights,dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.lights button,.climate { border-radius:12px; border:1px solid currentColor; border-color:color-mix(in srgb,currentColor 22%,transparent); background:rgba(127,127,127,.1); }
+.lights button { display:grid; height:auto; justify-items:start; justify-content:stretch; gap:4px; padding:10px 12px; color:inherit; font:inherit; text-align:start; cursor:pointer; }
+.lights button:disabled { opacity:.65; cursor:default; }
+.lights .on { background:#eebd5426; }
+.lights .on .material-symbols-outlined { color:#cb9420; }
+strong,h3 { max-width:100%; overflow-wrap:anywhere; }
+small,dt { font-size:.8rem; }
+.climate { padding:10px 12px; margin-top:8px; }
+h3 { font-size:.94rem; margin-bottom:8px; }
+dd { font-size:1.1rem; font-weight:600; }
+[role=status]:empty { display:none; }

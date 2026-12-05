@@ -1,0 +1,821 @@
+{
+  "en": {
+    "correct": "Correct!",
+    "game_over": "Game Over!",
+    "play": "Play",
+    "press_play_to_start": "Press Play to Start",
+    "score": "Score:",
+    "watch_the_sequence": "Watch the sequence...",
+    "your_turn": "Your turn!"
+  },
+  "af": {
+    "correct": "Korrek!",
+    "game_over": "Spel verby!",
+    "play": "Speel",
+    "press_play_to_start": "Druk Speel om te begin",
+    "score": "Speletjie telling:",
+    "watch_the_sequence": "Kyk na die volgorde...",
+    "your_turn": "Jou beurt!"
+  },
+  "sq": {
+    "correct": "E sakte!",
+    "game_over": "Loja mbaroi!",
+    "play": "Luaj",
+    "press_play_to_start": "Shtypni Luaj për të filluar",
+    "score": "Rezultati i lojës:",
+    "watch_the_sequence": "Shikoni sekuencën...",
+    "your_turn": "Radha juaj!"
+  },
+  "am": {
+    "correct": "ትክክል!",
+    "game_over": "አበቃለት!",
+    "play": "ይጫወቱ",
+    "press_play_to_start": "ለመጀመር ተጫወትን ይጫኑ",
+    "score": "የጨዋታ ነጥብ፡-",
+    "watch_the_sequence": "ተከታታዩን ይመልከቱ...",
+    "your_turn": "የእርስዎ ተራ!"
+  },
+  "ar": {
+    "correct": "صحيح!",
+    "game_over": "انتهت اللعبة!",
+    "play": "يلعب",
+    "press_play_to_start": "اضغط على تشغيل للبدء",
+    "score": "نتيجة اللعبة:",
+    "watch_the_sequence": "شاهد التسلسل...",
+    "your_turn": "دورك!"
+  },
+  "hy": {
+    "correct": "Ճիշտ!",
+    "game_over": "Խաղն ավարտվեց:",
+    "play": "Խաղալ",
+    "press_play_to_start": "Սկսելու համար սեղմեք Play",
+    "score": "Խաղի հաշիվը.",
+    "watch_the_sequence": "Դիտեք հաջորդականությունը...",
+    "your_turn": "Ձեր հերթն է:"
+  },
+  "az": {
+    "correct": "Düzgün!",
+    "game_over": "Oyun Bitdi!",
+    "play": "Oyna",
+    "press_play_to_start": "Başlamaq üçün Play düyməsini basın",
+    "score": "Oyun hesabı:",
+    "watch_the_sequence": "Ardıcıllığa baxın...",
+    "your_turn": "Sizin növbəniz!"
+  },
+  "eu": {
+    "correct": "Zuzena!",
+    "game_over": "Game Over!",
+    "play": "Jolastu",
+    "press_play_to_start": "Sakatu Erreproduzitu hasteko",
+    "score": "Jokoaren puntuazioa:",
+    "watch_the_sequence": "Ikusi sekuentzia...",
+    "your_turn": "Zure txanda!"
+  },
+  "be": {
+    "correct": "Правільна!",
+    "game_over": "Гульня скончана!",
+    "play": "гуляць",
+    "press_play_to_start": "Каб пачаць, націсніце \"Прайграць\".",
+    "score": "Лік гульні:",
+    "watch_the_sequence": "Глядзіце паслядоўнасць...",
+    "your_turn": "Ваша чарга!"
+  },
+  "bn": {
+    "correct": "সঠিক!",
+    "game_over": "খেলা শেষ!",
+    "play": "খেলা",
+    "press_play_to_start": "শুরু করতে প্লে টিপুন",
+    "score": "খেলার স্কোর:",
+    "watch_the_sequence": "ধারাবাহিক দেখুন...",
+    "your_turn": "তোমার পালা!"
+  },
+  "bs": {
+    "correct": "Tačno!",
+    "game_over": "Game Over!",
+    "play": "Igraj",
+    "press_play_to_start": "Pritisnite Play za početak",
+    "score": "Rezultat utakmice:",
+    "watch_the_sequence": "Pogledajte sekvencu...",
+    "your_turn": "Tvoj red!"
+  },
+  "bg": {
+    "correct": "Правилно!",
+    "game_over": "Game Over!",
+    "play": "Играйте",
+    "press_play_to_start": "Натиснете Възпроизвеждане, за да започнете",
+    "score": "Резултат от играта:",
+    "watch_the_sequence": "Гледайте последователността...",
+    "your_turn": "Твой ред!"
+  },
+  "my": {
+    "correct": "မှန်တယ်!",
+    "game_over": "ပြီးသွားပါပြီ!",
+    "play": "ကစားပါ။",
+    "press_play_to_start": "စတင်ရန် Play ကိုနှိပ်ပါ။",
+    "score": "ဂိမ်းရမှတ်-",
+    "watch_the_sequence": "စီးရီးကိုကြည့်ပါ...",
+    "your_turn": "မင်းအလှည့်။"
+  },
+  "ca": {
+    "correct": "Correcte!",
+    "game_over": "Joc acabat!",
+    "play": "Jugar",
+    "press_play_to_start": "Premeu Reproduir per començar",
+    "score": "Resultat del joc:",
+    "watch_the_sequence": "Mireu la seqüència...",
+    "your_turn": "El teu torn!"
+  },
+  "ny": {
+    "correct": "Zolondola!",
+    "game_over": "Masewera atha!",
+    "play": "Sewerani",
+    "press_play_to_start": "Dinani Play kuti Muyambe",
+    "score": "Zigoli zamasewera:",
+    "watch_the_sequence": "Onani kutsatizanaku...",
+    "your_turn": "Nthawi yanu!"
+  },
+  "zh-cn": {
+    "correct": "正确的！",
+    "game_over": "游戏结束！",
+    "play": "玩",
+    "press_play_to_start": "按播放开始",
+    "score": "游戏成绩：",
+    "watch_the_sequence": "看顺序...",
+    "your_turn": "轮到你了！"
+  },
+  "zh-tw": {
+    "correct": "正確的！",
+    "game_over": "遊戲結束！",
+    "play": "玩",
+    "press_play_to_start": "按播放開始",
+    "score": "遊戲成績：",
+    "watch_the_sequence": "看順序...",
+    "your_turn": "輪到你了！"
+  },
+  "hr": {
+    "correct": "Točno!",
+    "game_over": "igra gotova!",
+    "play": "Igrati",
+    "press_play_to_start": "Pritisnite Reproduciraj za početak",
+    "score": "Rezultat igre:",
+    "watch_the_sequence": "Pogledajte sekvencu...",
+    "your_turn": "tvoj red!"
+  },
+  "cs": {
+    "correct": "Opravit!",
+    "game_over": "Konec hry!",
+    "play": "Hrát",
+    "press_play_to_start": "Stisknutím tlačítka Přehrát spustíte",
+    "score": "skóre hry:",
+    "watch_the_sequence": "Sledujte sekvenci...",
+    "your_turn": "Jste na řadě!"
+  },
+  "da": {
+    "correct": "Korrekt!",
+    "game_over": "Spil slut!",
+    "play": "Spil",
+    "press_play_to_start": "Tryk på Afspil for at starte",
+    "score": "Spilresultat:",
+    "watch_the_sequence": "Se sekvensen...",
+    "your_turn": "Din tur!"
+  },
+  "nl": {
+    "correct": "Juist!",
+    "game_over": "Spel voorbij!",
+    "play": "Toneelstuk",
+    "press_play_to_start": "Druk op Afspelen om te beginnen",
+    "score": "Spelscore:",
+    "watch_the_sequence": "Bekijk de reeks...",
+    "your_turn": "Jouw beurt!"
+  },
+  "et": {
+    "correct": "Õige!",
+    "game_over": "Mäng läbi!",
+    "play": "Mängi",
+    "press_play_to_start": "Alustamiseks vajutage Esita",
+    "score": "Mängu tulemus:",
+    "watch_the_sequence": "Vaata järjestust...",
+    "your_turn": "Sinu kord!"
+  },
+  "fi": {
+    "correct": "Korjata!",
+    "game_over": "Peli ohi!",
+    "play": "Pelata",
+    "press_play_to_start": "Aloita painamalla Toista",
+    "score": "Pelin tulos:",
+    "watch_the_sequence": "Katso sarja...",
+    "your_turn": "Sinun vuorosi!"
+  },
+  "fr": {
+    "correct": "Correct!",
+    "game_over": "Jeu terminé!",
+    "play": "Jouer",
+    "press_play_to_start": "Appuyez sur Play pour commencer",
+    "score": "Score du jeu :",
+    "watch_the_sequence": "Regardez la séquence...",
+    "your_turn": "À votre tour !"
+  },
+  "gl": {
+    "correct": "Correcto!",
+    "game_over": "Game Over!",
+    "play": "Xogar",
+    "press_play_to_start": "Preme Reproducir para comezar",
+    "score": "Puntuación do xogo:",
+    "watch_the_sequence": "Mira a secuencia...",
+    "your_turn": "A túa quenda!"
+  },
+  "ka": {
+    "correct": "სწორია!",
+    "game_over": "თამაში დასრულდა!",
+    "play": "ითამაშეთ",
+    "press_play_to_start": "დასაწყებად დააჭირეთ Play",
+    "score": "თამაშის ქულა:",
+    "watch_the_sequence": "უყურეთ თანმიმდევრობას...",
+    "your_turn": "შენი ჯერია!"
+  },
+  "de": {
+    "correct": "Richtig!",
+    "game_over": "Spiel vorbei!",
+    "play": "Spielen",
+    "press_play_to_start": "Drücken Sie „Play“, um zu starten",
+    "score": "Spielstand:",
+    "watch_the_sequence": "Sehen Sie sich die Sequenz an...",
+    "your_turn": "Du bist dran!"
+  },
+  "el": {
+    "correct": "Σωστός!",
+    "game_over": "Το παιχνίδι τελείωσε!",
+    "play": "Παιχνίδι",
+    "press_play_to_start": "Πατήστε Αναπαραγωγή για έναρξη",
+    "score": "Η βαθμολογία του παιχνιδιού:",
+    "watch_the_sequence": "Δείτε τη σειρά...",
+    "your_turn": "Σειρά σου!"
+  },
+  "gu": {
+    "correct": "સાચું!",
+    "game_over": "રમત સમાપ્ત!",
+    "play": "રમો",
+    "press_play_to_start": "શરૂ કરવા માટે પ્લે દબાવો",
+    "score": "રમતનો સ્કોર:",
+    "watch_the_sequence": "જુઓ ક્રમ...",
+    "your_turn": "તમારો વારો!"
+  },
+  "ht": {
+    "correct": "Kòrèk!",
+    "game_over": "Jwèt fini!",
+    "play": "Jwe",
+    "press_play_to_start": "Peze Jwe pou kòmanse",
+    "score": "Nòt jwèt:",
+    "watch_the_sequence": "Gade sekans lan...",
+    "your_turn": "Ou vire!"
+  },
+  "ha": {
+    "correct": "Daidai!",
+    "game_over": "Wasan Karshe!",
+    "play": "Wasa",
+    "press_play_to_start": "Danna Kunna don Fara",
+    "score": "Sakamakon wasa:",
+    "watch_the_sequence": "Kalli jerin...",
+    "your_turn": "Juyin ku!"
+  },
+  "he": {
+    "correct": "נָכוֹן!",
+    "game_over": "המשחק נגמר!",
+    "play": "לְשַׂחֵק",
+    "press_play_to_start": "לחץ על הפעל כדי להתחיל",
+    "score": "ציון המשחק:",
+    "watch_the_sequence": "צפו ברצף...",
+    "your_turn": "תורך!"
+  },
+  "hi": {
+    "correct": "सही!",
+    "game_over": "खेल खत्म!",
+    "play": "खेल",
+    "press_play_to_start": "प्रारंभ करने के लिए प्ले दबाएँ",
+    "score": "गेम स्कोर:",
+    "watch_the_sequence": "अनुक्रम देखें...",
+    "your_turn": "आपकी बारी!"
+  },
+  "hu": {
+    "correct": "Helyes!",
+    "game_over": "Játék vége!",
+    "play": "Játék",
+    "press_play_to_start": "Nyomja meg a Play gombot az indításhoz",
+    "score": "A játék eredménye:",
+    "watch_the_sequence": "Nézd meg a sorozatot...",
+    "your_turn": "Ön a sor!"
+  },
+  "id": {
+    "correct": "Benar!",
+    "game_over": "Permainan Berakhir!",
+    "play": "Bermain",
+    "press_play_to_start": "Tekan Putar untuk Memulai",
+    "score": "Skor permainan:",
+    "watch_the_sequence": "Simak urutannya...",
+    "your_turn": "Giliranmu!"
+  },
+  "ga": {
+    "correct": "Ceart!",
+    "game_over": "Cluiche Thar!",
+    "play": "Imirt",
+    "press_play_to_start": "Brúigh Seinn chun Tosaigh",
+    "score": "Scór cluiche:",
+    "watch_the_sequence": "Féach ar an tsraith...",
+    "your_turn": "Do sheal!"
+  },
+  "ig": {
+    "correct": "ziri ezi!",
+    "game_over": "Ngwụcha egwuregwu!",
+    "play": "Gwuo",
+    "press_play_to_start": "Pịa Play ka ịmalite",
+    "score": "Akara egwuregwu:",
+    "watch_the_sequence": "Lelee usoro...",
+    "your_turn": "Oge gị!"
+  },
+  "is": {
+    "correct": "Rétt!",
+    "game_over": "Leik lokið!",
+    "play": "Spila",
+    "press_play_to_start": "Ýttu á Spila til að byrja",
+    "score": "Staða leiks:",
+    "watch_the_sequence": "Horfðu á röðina...",
+    "your_turn": "Þín röð!"
+  },
+  "it": {
+    "correct": "Corretto!",
+    "game_over": "Partita finita!",
+    "play": "Gioca",
+    "press_play_to_start": "Premi Gioca per iniziare",
+    "score": "Punteggio:",
+    "watch_the_sequence": "Guarda la sequenza...",
+    "your_turn": "È il tuo turno!"
+  },
+  "ja": {
+    "correct": "正しい！",
+    "game_over": "ゲームオーバー！",
+    "play": "遊ぶ",
+    "press_play_to_start": "再生を押して開始します",
+    "score": "ゲームスコア:",
+    "watch_the_sequence": "シーケンスを見てください...",
+    "your_turn": "あなたの番です！"
+  },
+  "kn": {
+    "correct": "ಸರಿ!",
+    "game_over": "ಆಟ ಮುಗಿದಿದೆ!",
+    "play": "ಪ್ಲೇ ಮಾಡಿ",
+    "press_play_to_start": "ಪ್ರಾರಂಭಿಸಲು ಪ್ಲೇ ಒತ್ತಿರಿ",
+    "score": "ಆಟದ ಸ್ಕೋರ್:",
+    "watch_the_sequence": "ಅನುಕ್ರಮವನ್ನು ವೀಕ್ಷಿಸಿ...",
+    "your_turn": "ನಿಮ್ಮ ಸರದಿ!"
+  },
+  "kk": {
+    "correct": "Дұрыс!",
+    "game_over": "Ойын аяқталды!",
+    "play": "Ойнау",
+    "press_play_to_start": "Бастау үшін Ойнату түймесін басыңыз",
+    "score": "Ойын нәтижесі:",
+    "watch_the_sequence": "Кезеңді қараңыз...",
+    "your_turn": "Сіздің кезегіңіз!"
+  },
+  "km": {
+    "correct": "ត្រឹមត្រូវ!",
+    "game_over": "ហ្គេមចប់ហើយ!",
+    "play": "លេង",
+    "press_play_to_start": "ចុច Play ដើម្បីចាប់ផ្តើម",
+    "score": "ពិន្ទុហ្គេម៖",
+    "watch_the_sequence": "មើល​លំដាប់...",
+    "your_turn": "វេនរបស់អ្នក!"
+  },
+  "ky": {
+    "correct": "Туура!",
+    "game_over": "Ойун соңу!",
+    "play": "Play",
+    "press_play_to_start": "Баштоо үчүн Play баскычын басыңыз",
+    "score": "Оюн эсеби:",
+    "watch_the_sequence": "Ырааттуулукту көрүңүз...",
+    "your_turn": "Сиздин кезегиңиз!"
+  },
+  "ko": {
+    "correct": "옳은!",
+    "game_over": "게임 오버!",
+    "play": "놀다",
+    "press_play_to_start": "재생을 눌러 시작하세요",
+    "score": "게임 점수:",
+    "watch_the_sequence": "순서를 지켜보세요...",
+    "your_turn": "당신 차례입니다!"
+  },
+  "ku": {
+    "correct": "Serrast!",
+    "game_over": "Leyîz xilas!",
+    "play": "Bazî",
+    "press_play_to_start": "Ji bo Destpêkê Play bitikîne",
+    "score": "Encama lîstikê:",
+    "watch_the_sequence": "Li rêzê temaşe bikin...",
+    "your_turn": "Dora te!"
+  },
+  "la": {
+    "correct": "Recte!",
+    "game_over": "Ludus Plus!",
+    "play": "Play",
+    "press_play_to_start": "Press Play incipere",
+    "score": "Ludus score:",
+    "watch_the_sequence": "Videte seriem...",
+    "your_turn": "Tuam vicem!"
+  },
+  "lb": {
+    "correct": "Richteg!",
+    "game_over": "D'Spill asss eriwwer!",
+    "play": "Spillen",
+    "press_play_to_start": "Press Play fir Start",
+    "score": "Spill Score:",
+    "watch_the_sequence": "Kuckt d'Sequenz ...",
+    "your_turn": "Ären Tour!"
+  },
+  "lo": {
+    "correct": "ຖືກຕ້ອງ!",
+    "game_over": "ເກມຈົບ!",
+    "play": "ຫຼິ້ນ",
+    "press_play_to_start": "ກົດ Play ເພື່ອເລີ່ມຕົ້ນ",
+    "score": "ຄະແນນເກມ:",
+    "watch_the_sequence": "ສັງເກດເບິ່ງລໍາດັບ ...",
+    "your_turn": "ຮອດແລ້ວ!"
+  },
+  "lt": {
+    "correct": "Teisingai!",
+    "game_over": "Žaidimas baigtas!",
+    "play": "Žaisti",
+    "press_play_to_start": "Norėdami pradėti, paspauskite Play",
+    "score": "Žaidimo rezultatas:",
+    "watch_the_sequence": "Stebėkite seką...",
+    "your_turn": "Jūsų eilė!"
+  },
+  "lv": {
+    "correct": "Pareizi!",
+    "game_over": "Spēle beigusies!",
+    "play": "Spēlēt",
+    "press_play_to_start": "Nospiediet Atskaņot, lai sāktu",
+    "score": "Spēles rezultāts:",
+    "watch_the_sequence": "Skaties secību...",
+    "your_turn": "Tava kārta!"
+  },
+  "mk": {
+    "correct": "Точно!",
+    "game_over": "Играта заврши!",
+    "play": "Играј",
+    "press_play_to_start": "Притиснете Play за да започнете",
+    "score": "Резултат на играта:",
+    "watch_the_sequence": "Погледнете ја низата...",
+    "your_turn": "Твојот ред!"
+  },
+  "mg": {
+    "correct": "marina!",
+    "game_over": "Tapitra ny lalao!",
+    "play": "Play",
+    "press_play_to_start": "Tsindrio ny Play raha hanomboka",
+    "score": "naoty lalao:",
+    "watch_the_sequence": "Jereo ny filaharan'ny...",
+    "your_turn": "Ny anjaranao!"
+  },
+  "ms": {
+    "correct": "Betul!",
+    "game_over": "Permainan Tamat!",
+    "play": "Main",
+    "press_play_to_start": "Tekan Main untuk Mula",
+    "score": "Markah permainan:",
+    "watch_the_sequence": "Tonton urutannya...",
+    "your_turn": "Giliran awak!"
+  },
+  "ml": {
+    "correct": "ശരിയാണ്!",
+    "game_over": "കളി കഴിഞ്ഞു!",
+    "play": "കളിക്കുക",
+    "press_play_to_start": "ആരംഭിക്കാൻ പ്ലേ അമർത്തുക",
+    "score": "ഗെയിം സ്കോർ:",
+    "watch_the_sequence": "ക്രമം കാണുക...",
+    "your_turn": "നിങ്ങളുടെ ഊഴം!"
+  },
+  "mt": {
+    "correct": "Ikkoreġi!",
+    "game_over": "Game Over!",
+    "play": "Play",
+    "press_play_to_start": "Agħfas Play biex tibda",
+    "score": "Punteġġ tal-logħba:",
+    "watch_the_sequence": "Ara s-sekwenza...",
+    "your_turn": "Imissek!"
+  },
+  "mi": {
+    "correct": "Tika!",
+    "game_over": "Kua Mutu te Keemu!",
+    "play": "Te purei",
+    "press_play_to_start": "Patohia te Purei kia timata",
+    "score": "kaute kēmu:",
+    "watch_the_sequence": "Tirohia te raupapa...",
+    "your_turn": "Tō huri!"
+  },
+  "mr": {
+    "correct": "बरोबर!",
+    "game_over": "खेळ संपला!",
+    "play": "खेळा",
+    "press_play_to_start": "सुरू करण्यासाठी प्ले दाबा",
+    "score": "गेम स्कोअर:",
+    "watch_the_sequence": "क्रम पहा...",
+    "your_turn": "तुमची पाळी!"
+  },
+  "mn": {
+    "correct": "Зөв!",
+    "game_over": "Тоглоом дууслаа!",
+    "play": "Тоглох",
+    "press_play_to_start": "Эхлүүлэхийн тулд Play товчийг дарна уу",
+    "score": "Тоглоомын оноо:",
+    "watch_the_sequence": "Дарааллыг үзээрэй...",
+    "your_turn": "Таны ээлж!"
+  },
+  "ne": {
+    "correct": "सहि हो!",
+    "game_over": "खेल सकियो!",
+    "play": "खेल्नुहोस्",
+    "press_play_to_start": "सुरु गर्न प्ले थिच्नुहोस्",
+    "score": "खेल स्कोर:",
+    "watch_the_sequence": "हेर्नुहोस सिलसिला...",
+    "your_turn": "तपाईको पालो!"
+  },
+  "no": {
+    "correct": "Korrekt!",
+    "game_over": "Spill over!",
+    "play": "Spille",
+    "press_play_to_start": "Trykk på Play for å starte",
+    "score": "Spillresultat:",
+    "watch_the_sequence": "Se sekvensen...",
+    "your_turn": "Din tur!"
+  },
+  "or": {
+    "correct": "ସଠିକ୍!",
+    "game_over": "ଖେଳ ସମାପ୍ତ!",
+    "play": "ଖେଳନ୍ତୁ |",
+    "press_play_to_start": "ଆରମ୍ଭ କରିବାକୁ ପ୍ଲେ ଦବାନ୍ତୁ |",
+    "score": "ଖେଳ ସ୍କୋର:",
+    "watch_the_sequence": "କ୍ରମ ଦେଖନ୍ତୁ ...",
+    "your_turn": "ତୁମର ପାଳି!"
+  },
+  "pa": {
+    "correct": "ਸਹੀ!",
+    "game_over": "ਖੇਲ ਖਤਮ!",
+    "play": "ਖੇਡੋ",
+    "press_play_to_start": "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਪਲੇ ਦਬਾਓ",
+    "score": "ਗੇਮ ਸਕੋਰ:",
+    "watch_the_sequence": "ਸਿਲਸਿਲਾ ਦੇਖੋ...",
+    "your_turn": "ਤੁਹਾਡੀ ਵਾਰੀ!"
+  },
+  "fa": {
+    "correct": "درسته!",
+    "game_over": "بازی تمام شد!",
+    "play": "بازی کنید",
+    "press_play_to_start": "برای شروع، Play را فشار دهید",
+    "score": "امتیاز بازی:",
+    "watch_the_sequence": "دنباله رو ببینید...",
+    "your_turn": "نوبت شماست!"
+  },
+  "pl": {
+    "correct": "Prawidłowy!",
+    "game_over": "Koniec gry!",
+    "play": "Grać",
+    "press_play_to_start": "Naciśnij przycisk Odtwórz, aby rozpocząć",
+    "score": "Wynik gry:",
+    "watch_the_sequence": "Obejrzyj sekwencję...",
+    "your_turn": "Twoja kolej!"
+  },
+  "ps": {
+    "correct": "سمه ده!",
+    "game_over": "د لوبې پای!",
+    "play": "لوبه وکړئ",
+    "press_play_to_start": "د پیل کولو لپاره پلی فشار ورکړئ",
+    "score": "د لوبې نمرې:",
+    "watch_the_sequence": "لړۍ وګورئ ...",
+    "your_turn": "ستاسو وار!"
+  },
+  "pt": {
+    "correct": "Correto!",
+    "game_over": "Game Over!",
+    "play": "Jogar",
+    "press_play_to_start": "Pressione Play para começar",
+    "score": "Pontuação do jogo:",
+    "watch_the_sequence": "Assista a sequência...",
+    "your_turn": "Sua vez!"
+  },
+  "ro": {
+    "correct": "Corecta!",
+    "game_over": "Joc încheiat!",
+    "play": "Juca",
+    "press_play_to_start": "Apăsați pe Play pentru a începe",
+    "score": "Scorul jocului:",
+    "watch_the_sequence": "Urmărește secvența...",
+    "your_turn": "Rândul tău!"
+  },
+  "ru": {
+    "correct": "Правильный!",
+    "game_over": "Игра закончена!",
+    "play": "Играть",
+    "press_play_to_start": "Нажмите «Воспроизвести», чтобы начать",
+    "score": "Счет игры:",
+    "watch_the_sequence": "Посмотрите последовательность...",
+    "your_turn": "Ваша очередь!"
+  },
+  "sd": {
+    "correct": "صحيح!",
+    "game_over": "راند ختم!",
+    "play": "راند",
+    "press_play_to_start": "شروع ڪرڻ لاءِ راند کي دٻايو",
+    "score": "راند جو نمبر:",
+    "watch_the_sequence": "سلسلو ڏسو...",
+    "your_turn": "توهان جو موڙ!"
+  },
+  "sr": {
+    "correct": "Тачно!",
+    "game_over": "Гаме Овер!",
+    "play": "Играј",
+    "press_play_to_start": "Притисните Плаи за почетак",
+    "score": "Резултат игре:",
+    "watch_the_sequence": "Погледајте редослед...",
+    "your_turn": "Твој ред!"
+  },
+  "si": {
+    "correct": "නිවැරදියි!",
+    "game_over": "වැඩේ ඉවරයි!",
+    "play": "සෙල්ලම් කරන්න",
+    "press_play_to_start": "ආරම්භ කිරීමට Play ඔබන්න",
+    "score": "ක්‍රීඩා ලකුණු:",
+    "watch_the_sequence": "අනුපිළිවෙල නරඹන්න...",
+    "your_turn": "ඔබේ වාරය!"
+  },
+  "sk": {
+    "correct": "Správne!",
+    "game_over": "Koniec hry!",
+    "play": "Hrať",
+    "press_play_to_start": "Stlačením tlačidla Play spustite",
+    "score": "Skóre hry:",
+    "watch_the_sequence": "Sledujte sekvenciu...",
+    "your_turn": "Si na rade!"
+  },
+  "sl": {
+    "correct": "Pravilno!",
+    "game_over": "Konec igre!",
+    "play": "Igraj",
+    "press_play_to_start": "Za začetek pritisnite Predvajaj",
+    "score": "Rezultat igre:",
+    "watch_the_sequence": "Poglej zaporedje...",
+    "your_turn": "Ti si na vrsti!"
+  },
+  "so": {
+    "correct": "Sax!",
+    "game_over": "Ciyaartu way dhamaatay!",
+    "play": "Ciyaar",
+    "press_play_to_start": "Riix Play si aad u bilowdo",
+    "score": "Dhibcaha ciyaarta:",
+    "watch_the_sequence": "Daawo taxanaha...",
+    "your_turn": "Markaaga!"
+  },
+  "es": {
+    "correct": "¡Correcto!",
+    "game_over": "¡Juego terminado!",
+    "play": "Jugar",
+    "press_play_to_start": "Presiona Reproducir para comenzar",
+    "score": "Puntuación del juego:",
+    "watch_the_sequence": "Mira la secuencia...",
+    "your_turn": "¡Tu turno!"
+  },
+  "sw": {
+    "correct": "Sahihi!",
+    "game_over": "Mchezo Umekwisha!",
+    "play": "Cheza",
+    "press_play_to_start": "Bonyeza Cheza ili Kuanza",
+    "score": "Alama ya mchezo:",
+    "watch_the_sequence": "Tazama mlolongo...",
+    "your_turn": "Zamu yako!"
+  },
+  "sv": {
+    "correct": "Rätta!",
+    "game_over": "Game över!",
+    "play": "Spela",
+    "press_play_to_start": "Tryck på Play för att starta",
+    "score": "Spelresultat:",
+    "watch_the_sequence": "Se sekvensen...",
+    "your_turn": "Din tur!"
+  },
+  "ta": {
+    "correct": "சரி!",
+    "game_over": "விளையாட்டு முடிந்தது!",
+    "play": "விளையாடு",
+    "press_play_to_start": "தொடங்குவதற்கு Play ஐ அழுத்தவும்",
+    "score": "விளையாட்டு மதிப்பெண்:",
+    "watch_the_sequence": "வரிசையை பாருங்கள்...",
+    "your_turn": "உங்கள் முறை!"
+  },
+  "te": {
+    "correct": "కరెక్ట్!",
+    "game_over": "గేమ్ ముగిసింది!",
+    "play": "ఆడండి",
+    "press_play_to_start": "ప్రారంభించడానికి Play నొక్కండి",
+    "score": "గేమ్ స్కోర్:",
+    "watch_the_sequence": "సీక్వెన్స్ చూడండి...",
+    "your_turn": "మీ వంతు!"
+  },
+  "tg": {
+    "correct": "Дуруст!",
+    "game_over": "Бозӣ тамом шуд!",
+    "play": "Бозӣ",
+    "press_play_to_start": "Барои оғоз кардани бозӣ пахш кунед",
+    "score": "Ҳисоби бозӣ:",
+    "watch_the_sequence": "Наворро тамошо кунед...",
+    "your_turn": "Навбати шумо!"
+  },
+  "th": {
+    "correct": "ถูกต้อง!",
+    "game_over": "จบเกม!",
+    "play": "เล่น",
+    "press_play_to_start": "กดเล่นเพื่อเริ่ม",
+    "score": "คะแนนเกม:",
+    "watch_the_sequence": "ชมลำดับ...",
+    "your_turn": "ตาของคุณ!"
+  },
+  "tl": {
+    "correct": "Tama!",
+    "game_over": "Tapos na ang Game!",
+    "play": "Maglaro",
+    "press_play_to_start": "Pindutin ang Play para Magsimula",
+    "score": "Iskor ng laro:",
+    "watch_the_sequence": "Panoorin ang pagkakasunod-sunod...",
+    "your_turn": "Ang iyong turn!"
+  },
+  "tr": {
+    "correct": "Doğru!",
+    "game_over": "Oyun bitti!",
+    "play": "Oynamak",
+    "press_play_to_start": "Başlamak için Oynat'a basın",
+    "score": "Oyun puanı:",
+    "watch_the_sequence": "Sırayı izleyin...",
+    "your_turn": "Sıra sende!"
+  },
+  "ug": {
+    "correct": "توغرا!",
+    "game_over": "ئويۇن ئاخىرلاشتى!",
+    "play": "ئويناش",
+    "press_play_to_start": "باشلاش ئۈچۈن Play نى بېسىڭ",
+    "score": "ئويۇن نومۇرى:",
+    "watch_the_sequence": "تەرتىپنى كۆرۈڭ ...",
+    "your_turn": "نۆۋىتىڭىز!"
+  },
+  "uk": {
+    "correct": "Правильно!",
+    "game_over": "Гра закінчена!",
+    "play": "грати",
+    "press_play_to_start": "Натисніть «Відтворити», щоб почати",
+    "score": "Рахунок гри:",
+    "watch_the_sequence": "Дивіться послідовність...",
+    "your_turn": "Ваша черга!"
+  },
+  "ur": {
+    "correct": "درست!",
+    "game_over": "کھیل ختم!",
+    "play": "کھیلیں",
+    "press_play_to_start": "شروع کرنے کے لیے پلے دبائیں۔",
+    "score": "گیم سکور:",
+    "watch_the_sequence": "سلسلہ دیکھیں...",
+    "your_turn": "آپ کی باری!"
+  },
+  "uz": {
+    "correct": "To'g'ri!",
+    "game_over": "O'yin tugadi!",
+    "play": "O'ynang",
+    "press_play_to_start": "Boshlash uchun Play tugmasini bosing",
+    "score": "O'yin natijasi:",
+    "watch_the_sequence": "Ketma-ketlikni tomosha qiling...",
+    "your_turn": "Sizning navbatingiz!"
+  },
+  "vi": {
+    "correct": "Chính xác!",
+    "game_over": "Trò chơi kết thúc!",
+    "play": "Chơi",
+    "press_play_to_start": "Nhấn Play để bắt đầu",
+    "score": "Điểm trò chơi:",
+    "watch_the_sequence": "Hãy xem trình tự...",
+    "your_turn": "Đến lượt bạn!"
+  },
+  "cy": {
+    "correct": "Cywir!",
+    "game_over": "Gêm Drosodd!",
+    "play": "Chwarae",
+    "press_play_to_start": "Pwyswch Chwarae i Ddechrau",
+    "score": "Sgôr gêm:",
+    "watch_the_sequence": "Gwyliwch y dilyniant...",
+    "your_turn": "Eich tro chi!"
+  },
+  "yo": {
+    "correct": "Atunse!",
+    "game_over": "Ere Pari!",
+    "play": "Ṣiṣẹ",
+    "press_play_to_start": "Tẹ Ṣiṣẹ lati Bẹrẹ",
+    "score": "Idiwon ere:",
+    "watch_the_sequence": "Wo lẹsẹsẹ...",
+    "your_turn": "Akoko rẹ!"
+  }
+}

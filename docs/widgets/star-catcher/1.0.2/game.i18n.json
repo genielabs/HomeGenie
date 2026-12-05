@@ -1,0 +1,730 @@
+{
+  "en": {
+    "click_to_start": "Click to start",
+    "game_over": "GAME OVER",
+    "record": "Record:",
+    "tap_to_play_again": "Tap to play again",
+    "tilt_steering": "Tilt steering",
+    "tilt": "◎ Tilt"
+  },
+  "af": {
+    "click_to_start": "Klik om te begin",
+    "game_over": "SPEL VERBY",
+    "record": "Hoë telling:",
+    "tap_to_play_again": "Tik om weer te speel",
+    "tilt_steering": "Kantelstuur",
+    "tilt": "◎ Kantel"
+  },
+  "sq": {
+    "click_to_start": "Klikoni për të filluar",
+    "game_over": "LOJA MBAROI",
+    "record": "Rezultati i lartë:",
+    "tap_to_play_again": "Prekni për të luajtur sërish",
+    "tilt_steering": "Timoni me anim",
+    "tilt": "◎ Anim"
+  },
+  "am": {
+    "click_to_start": "ለመጀመር ጠቅ ያድርጉ",
+    "game_over": "አበቃለት",
+    "record": "ከፍተኛ ነጥብ፡",
+    "tap_to_play_again": "እንደገና ለመጫወት መታ ያድርጉ",
+    "tilt_steering": "መሪውን ያዘንብሉት",
+    "tilt": "◎ ማዘንበል"
+  },
+  "ar": {
+    "click_to_start": "انقر للبدء",
+    "game_over": "انتهت اللعبة",
+    "record": "درجة عالية:",
+    "tap_to_play_again": "انقر للعب مرة أخرى",
+    "tilt_steering": "إمالة التوجيه",
+    "tilt": "◎ الميل"
+  },
+  "hy": {
+    "click_to_start": "Սեղմեք սկսելու համար",
+    "game_over": "ԽԱՂԸ ՎԵՐՋ",
+    "record": "Բարձր գնահատական.",
+    "tap_to_play_again": "Հպեք՝ նորից խաղալու համար",
+    "tilt_steering": "Թեք ղեկ",
+    "tilt": "◎ Թեքվել"
+  },
+  "az": {
+    "click_to_start": "Başlamaq üçün klikləyin",
+    "game_over": "OYUN BİTDİ",
+    "record": "Yüksək xal:",
+    "tap_to_play_again": "Yenidən oynamaq üçün toxunun",
+    "tilt_steering": "Sükanı əymək",
+    "tilt": "◎ əymək"
+  },
+  "eu": {
+    "click_to_start": "Egin klik hasteko",
+    "game_over": "JOKOA BUKATU",
+    "record": "Puntuazio altua:",
+    "tap_to_play_again": "Sakatu berriro jolasteko",
+    "tilt_steering": "Okertze-direkzioa",
+    "tilt": "◎ Okertu"
+  },
+  "be": {
+    "click_to_start": "Націсніце, каб пачаць",
+    "game_over": "ГУЛЬНЯ ЗАВЕРШЭНА",
+    "record": "Высокі бал:",
+    "tap_to_play_again": "Націсніце, каб гуляць зноў",
+    "tilt_steering": "Нахіл руля",
+    "tilt": "◎ Нахіл"
+  },
+  "bn": {
+    "click_to_start": "শুরু করতে ক্লিক করুন",
+    "game_over": "খেলা শেষ",
+    "record": "উচ্চ স্কোর:",
+    "tap_to_play_again": "আবার খেলতে ট্যাপ করুন",
+    "tilt_steering": "টিল্ট স্টিয়ারিং",
+    "tilt": "◎ কাত"
+  },
+  "bs": {
+    "click_to_start": "Kliknite za početak",
+    "game_over": "GAME GOT",
+    "record": "visoka ocjena:",
+    "tap_to_play_again": "Dodirnite da ponovo igrate",
+    "tilt_steering": "Nagibno upravljanje",
+    "tilt": "◎ Nagib"
+  },
+  "bg": {
+    "click_to_start": "Кликнете, за да започнете",
+    "game_over": "ИГРАТА СВЪРШИ",
+    "record": "Висок резултат:",
+    "tap_to_play_again": "Докоснете, за да играете отново",
+    "tilt_steering": "Наклонено управление",
+    "tilt": "◎ Накланяне"
+  },
+  "my": {
+    "click_to_start": "စတင်ရန် နှိပ်ပါ။",
+    "game_over": "ပြီးသွားပါပြီ",
+    "record": "မြင့်မားသောရမှတ်",
+    "tap_to_play_again": "ပြန်ကစားရန် တို့ပါ။",
+    "tilt_steering": "စတီယာရင် စောင်းပါ။",
+    "tilt": "◎ စောင်းခြင်း။"
+  },
+  "ca": {
+    "click_to_start": "Feu clic per començar",
+    "game_over": "JOC ACABAT",
+    "record": "Puntuació alta:",
+    "tap_to_play_again": "Toca per tornar a jugar",
+    "tilt_steering": "Direcció basculant",
+    "tilt": "◎ Inclinació"
+  },
+  "ny": {
+    "click_to_start": "Dinani kuti muyambe",
+    "game_over": "MASEWERA ATHA",
+    "record": "Magoli apamwamba:",
+    "tap_to_play_again": "Dinani kuti musewerenso",
+    "tilt_steering": "Chiwongolero chopendekeka",
+    "tilt": "◎ Kupendekeka"
+  },
+  "zh-cn": {
+    "click_to_start": "点击开始",
+    "game_over": "游戏结束",
+    "record": "高分：",
+    "tap_to_play_again": "点击即可再次播放",
+    "tilt_steering": "倾斜转向",
+    "tilt": "◎ 倾斜"
+  },
+  "zh-tw": {
+    "click_to_start": "點擊開始",
+    "game_over": "遊戲結束",
+    "record": "高分：",
+    "tap_to_play_again": "點擊即可再次播放",
+    "tilt_steering": "傾斜轉向",
+    "tilt": "◎ 傾斜"
+  },
+  "hr": {
+    "click_to_start": "Kliknite za početak",
+    "game_over": "IGRA GOTOVA",
+    "record": "Visoka ocjena:",
+    "tap_to_play_again": "Dodirnite za ponovnu reprodukciju",
+    "tilt_steering": "Nagibno upravljanje",
+    "tilt": "◎ Nagib"
+  },
+  "cs": {
+    "click_to_start": "Začněte kliknutím",
+    "game_over": "KONEC HRY",
+    "record": "Nejvyšší skóre:",
+    "tap_to_play_again": "Klepnutím přehrajete znovu",
+    "tilt_steering": "Naklápěcí řízení",
+    "tilt": "◎ Nakloňte"
+  },
+  "da": {
+    "click_to_start": "Klik for at starte",
+    "game_over": "SPILLET SLUT",
+    "record": "Høj score:",
+    "tap_to_play_again": "Tryk for at spille igen",
+    "tilt_steering": "Tilt styring",
+    "tilt": "◎ Vip"
+  },
+  "nl": {
+    "click_to_start": "Klik om te beginnen",
+    "game_over": "SPEL VOORBIJ",
+    "record": "Hoge score:",
+    "tap_to_play_again": "Tik om opnieuw te spelen",
+    "tilt_steering": "Kantelbesturing",
+    "tilt": "◎ Kantelen"
+  },
+  "et": {
+    "click_to_start": "Alustamiseks klõpsake",
+    "game_over": "MÄNG LÕPPENUD",
+    "record": "Kõrge skoor:",
+    "tap_to_play_again": "Puudutage uuesti esitamiseks",
+    "tilt_steering": "Kaldjuhtimine",
+    "tilt": "◎ Kallutage"
+  },
+  "fi": {
+    "click_to_start": "Aloita napsauttamalla",
+    "game_over": "PELI PÄÄTTYNYT",
+    "record": "Korkea pistemäärä:",
+    "tap_to_play_again": "Toista uudelleen napauttamalla",
+    "tilt_steering": "Kallistuva ohjaus",
+    "tilt": "◎ Kallistus"
+  },
+  "fr": {
+    "click_to_start": "Cliquez pour commencer",
+    "game_over": "JEU FINI",
+    "record": "Record :",
+    "tap_to_play_again": "Appuyez pour rejouer",
+    "tilt_steering": "Direction inclinable",
+    "tilt": "◎ Inclinaison"
+  },
+  "gl": {
+    "click_to_start": "Fai clic para comezar",
+    "game_over": "O XOGO ACABADO",
+    "record": "Puntuación alta:",
+    "tap_to_play_again": "Toca para xogar de novo",
+    "tilt_steering": "Dirección inclinada",
+    "tilt": "◎ Inclinación"
+  },
+  "ka": {
+    "click_to_start": "დააწკაპუნეთ დასაწყებად",
+    "game_over": "თამაში დასრულდა",
+    "record": "მაღალი ქულა:",
+    "tap_to_play_again": "შეეხეთ ხელახლა სათამაშოდ",
+    "tilt_steering": "დახრილი საჭე",
+    "tilt": "◎ დახრილობა"
+  },
+  "de": {
+    "click_to_start": "Klicken Sie zum Starten",
+    "game_over": "SPIEL ENDE",
+    "record": "Rekord:",
+    "tap_to_play_again": "Tippen Sie, um erneut abzuspielen",
+    "tilt_steering": "Neigungslenkung",
+    "tilt": "◎ Neigung"
+  },
+  "el": {
+    "click_to_start": "Κάντε κλικ για να ξεκινήσετε",
+    "game_over": "ΤΕΛΟΣ ΤΟ ΠΑΙΧΝΙΔΙ",
+    "record": "Υψηλή βαθμολογία:",
+    "tap_to_play_again": "Πατήστε για να παίξετε ξανά",
+    "tilt_steering": "Ανακλινόμενο τιμόνι",
+    "tilt": "◎ Κλίση"
+  },
+  "gu": {
+    "click_to_start": "શરૂ કરવા માટે ક્લિક કરો",
+    "game_over": "ગેમ ઓવર",
+    "record": "ઉચ્ચ સ્કોર:",
+    "tap_to_play_again": "ફરીથી રમવા માટે ટૅપ કરો",
+    "tilt_steering": "ટિલ્ટ સ્ટીયરિંગ",
+    "tilt": "◎ ઝુકાવ"
+  },
+  "ht": {
+    "click_to_start": "Klike pou kòmanse",
+    "game_over": "Jwèt fini",
+    "record": "Nòt segondè:",
+    "tap_to_play_again": "Tape pou jwe ankò",
+    "tilt_steering": "Panche volan",
+    "tilt": "◎ Panche"
+  },
+  "ha": {
+    "click_to_start": "Danna don farawa",
+    "game_over": "WASA KARSHE",
+    "record": "Babban maki:",
+    "tap_to_play_again": "Matsa don sake kunnawa",
+    "tilt_steering": "karkatar da tuƙi",
+    "tilt": "◎ karkata"
+  },
+  "he": {
+    "click_to_start": "לחץ כדי להתחיל",
+    "game_over": "המשחק נגמר",
+    "record": "ציון גבוה:",
+    "tap_to_play_again": "הקש כדי לשחק שוב",
+    "tilt_steering": "היגוי הטיה",
+    "tilt": "◎ הטיה"
+  },
+  "hi": {
+    "click_to_start": "शुरू करने के लिए क्लिक करें",
+    "game_over": "खेल ख़त्म",
+    "record": "उच्च स्कोर:",
+    "tap_to_play_again": "दोबारा खेलने के लिए टैप करें",
+    "tilt_steering": "स्टीयरिंग झुकाएँ",
+    "tilt": "◎ झुकाव"
+  },
+  "hu": {
+    "click_to_start": "Kattintson az indításhoz",
+    "game_over": "A JÁTÉK VÉGE",
+    "record": "Magas pontszám:",
+    "tap_to_play_again": "Koppintson a lejátszáshoz",
+    "tilt_steering": "Dönthető kormányzás",
+    "tilt": "◎ Döntés"
+  },
+  "id": {
+    "click_to_start": "Klik untuk memulai",
+    "game_over": "PERMAINAN BERAKHIR",
+    "record": "Skor tinggi:",
+    "tap_to_play_again": "Ketuk untuk memutar lagi",
+    "tilt_steering": "Kemudi miring",
+    "tilt": "◎ Miringkan"
+  },
+  "ga": {
+    "click_to_start": "Cliceáil chun tosú",
+    "game_over": "CLUICHE THAR",
+    "record": "Scór ard:",
+    "tap_to_play_again": "Tapáil chun imirt arís",
+    "tilt_steering": "Stiúradh tilt",
+    "tilt": "◎ Tilt"
+  },
+  "ig": {
+    "click_to_start": "Pịa ka ịmalite",
+    "game_over": "NGWỤCHA EGWUREGWU",
+    "record": "Akara dị elu:",
+    "tap_to_play_again": "Pịa ka ịkpọọ ọzọ",
+    "tilt_steering": "Tụgharịa steering",
+    "tilt": "◎ Tụgharịa"
+  },
+  "is": {
+    "click_to_start": "Smelltu til að byrja",
+    "game_over": "LEIK LOKIÐ",
+    "record": "Há einkunn:",
+    "tap_to_play_again": "Pikkaðu til að spila aftur",
+    "tilt_steering": "Hallastýri",
+    "tilt": "◎ Halla"
+  },
+  "it": {
+    "click_to_start": "Fare clic per iniziare",
+    "game_over": "PARTITA FINITA",
+    "record": "Record:",
+    "tap_to_play_again": "Tocca per giocare di nuovo",
+    "tilt_steering": "Guida con l’inclinazione",
+    "tilt": "◎ Inclina"
+  },
+  "ja": {
+    "click_to_start": "クリックして開始",
+    "game_over": "ゲームオーバー",
+    "record": "ハイスコ​​ア:",
+    "tap_to_play_again": "もう一度プレイするにはタップしてください",
+    "tilt_steering": "チルトステアリング",
+    "tilt": "◎チルト"
+  },
+  "kn": {
+    "click_to_start": "ಪ್ರಾರಂಭಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
+    "game_over": "ಆಟ ಮುಗಿದಿದೆ",
+    "record": "ಹೆಚ್ಚಿನ ಸ್ಕೋರ್:",
+    "tap_to_play_again": "ಮತ್ತೆ ಆಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+    "tilt_steering": "ಟಿಲ್ಟ್ ಸ್ಟೀರಿಂಗ್",
+    "tilt": "◎ ಟಿಲ್ಟ್"
+  },
+  "kk": {
+    "click_to_start": "Бастау үшін басыңыз",
+    "game_over": "ОЙЫН АЯТТЫ",
+    "record": "Жоғары ұпай:",
+    "tap_to_play_again": "Қайта ойнату үшін түртіңіз",
+    "tilt_steering": "Көлбеу руль",
+    "tilt": "◎ Еңкейту"
+  },
+  "km": {
+    "click_to_start": "ចុចដើម្បីចាប់ផ្តើម",
+    "game_over": "ហ្គេមចប់",
+    "record": "ពិន្ទុខ្ពស់៖",
+    "tap_to_play_again": "ប៉ះដើម្បីលេងម្តងទៀត",
+    "tilt_steering": "បង្វិលចង្កូត",
+    "tilt": "◎ លំអៀង"
+  },
+  "ky": {
+    "click_to_start": "Баштоо үчүн басыңыз",
+    "game_over": "ОЙУН СОҢУ",
+    "record": "Жогорку упай:",
+    "tap_to_play_again": "Кайра ойнотуу үчүн таптаңыз",
+    "tilt_steering": "Жантайтуу руль",
+    "tilt": "◎ Эңкейүү"
+  },
+  "ko": {
+    "click_to_start": "시작하려면 클릭하세요",
+    "game_over": "게임 종료",
+    "record": "높은 점수:",
+    "tap_to_play_again": "다시 재생하려면 탭하세요.",
+    "tilt_steering": "틸트 스티어링",
+    "tilt": "◎ 틸트"
+  },
+  "ku": {
+    "click_to_start": "Ji bo destpêkirinê bikirtînin",
+    "game_over": "LEYÎZ XILAS",
+    "record": "Pûanên bilind:",
+    "tap_to_play_again": "Bikirtînin da ku dîsa bilîzin",
+    "tilt_steering": "Rêvebiriya tilt",
+    "tilt": "◎ Tilt"
+  },
+  "la": {
+    "click_to_start": "Click incipere",
+    "game_over": "VENATIO",
+    "record": "Princeps score:",
+    "tap_to_play_again": "ICTUS ludere iterum",
+    "tilt_steering": "hastiludio gubernandi",
+    "tilt": "hastiludio"
+  },
+  "lb": {
+    "click_to_start": "Klickt fir unzefänken",
+    "game_over": "D'SPILL ASSS ERIWWER",
+    "record": "Héich Score:",
+    "tap_to_play_again": "Tippen fir erëm ze spillen",
+    "tilt_steering": "Schréiegt Steierung",
+    "tilt": "◎ Kipp"
+  },
+  "lo": {
+    "click_to_start": "ຄລິກເພື່ອເລີ່ມຕົ້ນ",
+    "game_over": "ເກມຈົບແລ້ວ",
+    "record": "ຄະແນນສູງ:",
+    "tap_to_play_again": "ແຕະເພື່ອຫຼິ້ນອີກຄັ້ງ",
+    "tilt_steering": "ພວງມາໄລອຽງ",
+    "tilt": "◎ ອຽງ"
+  },
+  "lt": {
+    "click_to_start": "Spustelėkite norėdami pradėti",
+    "game_over": "ŽAIDIMAS BAIGTA",
+    "record": "Aukštas rezultatas:",
+    "tap_to_play_again": "Bakstelėkite, kad paleistumėte dar kartą",
+    "tilt_steering": "Pasviręs vairavimas",
+    "tilt": "◎ Pakreipkite"
+  },
+  "lv": {
+    "click_to_start": "Noklikšķiniet, lai sāktu",
+    "game_over": "SPĒLE BEIGĀS",
+    "record": "Augstākais rezultāts:",
+    "tap_to_play_again": "Pieskarieties, lai atskaņotu vēlreiz",
+    "tilt_steering": "Stūre ar slīpumu",
+    "tilt": "◎ Noliekt"
+  },
+  "mk": {
+    "click_to_start": "Кликнете за да започнете",
+    "game_over": "ИГРАТА ЗАВРШИ",
+    "record": "Висок резултат:",
+    "tap_to_play_again": "Допрете за повторно да играте",
+    "tilt_steering": "Навалување на воланот",
+    "tilt": "◎ Навалување"
+  },
+  "mg": {
+    "click_to_start": "Tsindrio raha hanomboka",
+    "game_over": "TAPITRA NY LALAO",
+    "record": "naoty ambony:",
+    "tap_to_play_again": "Tsindrio raha hilalao indray",
+    "tilt_steering": "Mitongilana familiana",
+    "tilt": "◎ Mitongilana"
+  },
+  "ms": {
+    "click_to_start": "Klik untuk bermula",
+    "game_over": "PERMAINAN TAMAT",
+    "record": "Skor tinggi:",
+    "tap_to_play_again": "Ketik untuk bermain semula",
+    "tilt_steering": "Kemudi condong",
+    "tilt": "◎ Condongkan"
+  },
+  "ml": {
+    "click_to_start": "ആരംഭിക്കാൻ ക്ലിക്ക് ചെയ്യുക",
+    "game_over": "കളി കഴിഞ്ഞു",
+    "record": "ഉയർന്ന സ്കോർ:",
+    "tap_to_play_again": "വീണ്ടും കളിക്കാൻ ടാപ്പ് ചെയ്യുക",
+    "tilt_steering": "ടിൽറ്റ് സ്റ്റിയറിംഗ്",
+    "tilt": "◎ ടിൽറ്റ്"
+  },
+  "mt": {
+    "click_to_start": "Ikklikkja biex tibda",
+    "game_over": "GAME OVER",
+    "record": "Punteġġ għoli:",
+    "tap_to_play_again": "Tektek biex terġa' tilgħab",
+    "tilt_steering": "Mejjel istering",
+    "tilt": "◎ Mejjel"
+  },
+  "mi": {
+    "click_to_start": "Pāwhiri ki te tīmata",
+    "game_over": "KORERO KORERO",
+    "record": "kaute teitei:",
+    "tap_to_play_again": "Patohia ki te purei ano",
+    "tilt_steering": "Whakatairanga te urungi",
+    "tilt": "◎ Tītaha"
+  },
+  "mr": {
+    "click_to_start": "सुरू करण्यासाठी क्लिक करा",
+    "game_over": "खेळ संपला",
+    "record": "उच्च स्कोअर:",
+    "tap_to_play_again": "पुन्हा खेळण्यासाठी टॅप करा",
+    "tilt_steering": "टिल्ट स्टीयरिंग",
+    "tilt": "◎ झुका"
+  },
+  "mn": {
+    "click_to_start": "Эхлүүлэхийн тулд товшино уу",
+    "game_over": "ТОГЛООМ ДУУСЛАА",
+    "record": "Өндөр оноо:",
+    "tap_to_play_again": "Дахин тоглуулахын тулд товшино уу",
+    "tilt_steering": "Налуу жолоодлого",
+    "tilt": "◎ Налуу"
+  },
+  "ne": {
+    "click_to_start": "सुरु गर्न क्लिक गर्नुहोस्",
+    "game_over": "खेल सकियो",
+    "record": "उच्च स्कोर:",
+    "tap_to_play_again": "फेरि खेल्न ट्याप गर्नुहोस्",
+    "tilt_steering": "टिल्ट स्टीयरिङ",
+    "tilt": "◎ झुकाव"
+  },
+  "no": {
+    "click_to_start": "Klikk for å starte",
+    "game_over": "SPILLET OVER",
+    "record": "Høy score:",
+    "tap_to_play_again": "Trykk for å spille igjen",
+    "tilt_steering": "Tiltstyring",
+    "tilt": "◎ Tilt"
+  },
+  "or": {
+    "click_to_start": "ଆରମ୍ଭ କରିବାକୁ କ୍ଲିକ୍ କରନ୍ତୁ |",
+    "game_over": "ଖେଳ ଉପରେ",
+    "record": "ଉଚ୍ଚ ସ୍କୋର:",
+    "tap_to_play_again": "ପୁନର୍ବାର ଖେଳିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ |",
+    "tilt_steering": "ଟିଲ୍ଟ ଷ୍ଟିଅରିଂ |",
+    "tilt": "◎ ଟିଲ୍ଟ |"
+  },
+  "pa": {
+    "click_to_start": "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ",
+    "game_over": "ਖੇਲ ਖਤਮ",
+    "record": "ਉੱਚ ਸਕੋਰ:",
+    "tap_to_play_again": "ਦੁਬਾਰਾ ਖੇਡਣ ਲਈ ਟੈਪ ਕਰੋ",
+    "tilt_steering": "ਸਟੀਅਰਿੰਗ ਨੂੰ ਝੁਕਾਓ",
+    "tilt": "◎ ਝੁਕਾਓ"
+  },
+  "fa": {
+    "click_to_start": "برای شروع کلیک کنید",
+    "game_over": "بازی تمام شد",
+    "record": "امتیاز بالا:",
+    "tap_to_play_again": "برای پخش دوباره ضربه بزنید",
+    "tilt_steering": "فرمان کج",
+    "tilt": "◎ شیب"
+  },
+  "pl": {
+    "click_to_start": "Kliknij, aby rozpocząć",
+    "game_over": "KONIEC GRY",
+    "record": "Wysoki wynik:",
+    "tap_to_play_again": "Kliknij, aby zagrać ponownie",
+    "tilt_steering": "Sterowanie pochyleniem",
+    "tilt": "◎ Przechyl"
+  },
+  "ps": {
+    "click_to_start": "د پیل کولو لپاره کلیک وکړئ",
+    "game_over": "د لوبې پای",
+    "record": "لوړې نمرې:",
+    "tap_to_play_again": "د بیا لوبې کولو لپاره ټایپ کړئ",
+    "tilt_steering": "ټيټ سټرينګ",
+    "tilt": "◎ ټيټ"
+  },
+  "pt": {
+    "click_to_start": "Clique para começar",
+    "game_over": "FIM DO JOGO",
+    "record": "Pontuação alta:",
+    "tap_to_play_again": "Toque para jogar novamente",
+    "tilt_steering": "Direção inclinada",
+    "tilt": "◎ Inclinação"
+  },
+  "ro": {
+    "click_to_start": "Faceți clic pentru a începe",
+    "game_over": "JOCUL TERMINAT",
+    "record": "Scor mare:",
+    "tap_to_play_again": "Atingeți pentru a juca din nou",
+    "tilt_steering": "Direcție înclinată",
+    "tilt": "◎ Înclinare"
+  },
+  "ru": {
+    "click_to_start": "Нажмите, чтобы начать",
+    "game_over": "ИГРА ЗАКОНЧЕНА",
+    "record": "Высокий балл:",
+    "tap_to_play_again": "Нажмите, чтобы сыграть еще раз",
+    "tilt_steering": "Наклон рулевого управления",
+    "tilt": "◎ Наклон"
+  },
+  "sd": {
+    "click_to_start": "شروع ڪرڻ لاءِ ڪلڪ ڪريو",
+    "game_over": "راند ختم",
+    "record": "اعلي نمبر:",
+    "tap_to_play_again": "ٻيهر کيڏڻ لاءِ ٽيپ ڪريو",
+    "tilt_steering": "ٽيل اسٽيئرنگ",
+    "tilt": "◎ جھڪو"
+  },
+  "sr": {
+    "click_to_start": "Кликните за почетак",
+    "game_over": "ГАМЕ ВЕР",
+    "record": "Висока оцена:",
+    "tap_to_play_again": "Додирните да поново играте",
+    "tilt_steering": "Нагибно управљање",
+    "tilt": "◎ Нагиб"
+  },
+  "si": {
+    "click_to_start": "ආරම්භ කිරීමට ක්ලික් කරන්න",
+    "game_over": "වැඩේ ඉවරයි",
+    "record": "ඉහළ ලකුණු:",
+    "tap_to_play_again": "නැවත ක්‍රීඩා කිරීමට තට්ටු කරන්න",
+    "tilt_steering": "ඇලවීමේ සුක්කානම",
+    "tilt": "◎ ඇලවීම"
+  },
+  "sk": {
+    "click_to_start": "Začnite kliknutím",
+    "game_over": "KONIEC HRY",
+    "record": "Najvyššie skóre:",
+    "tap_to_play_again": "Klepnutím prehráte znova",
+    "tilt_steering": "Riadenie sklonu",
+    "tilt": "◎ Naklonenie"
+  },
+  "sl": {
+    "click_to_start": "Kliknite za začetek",
+    "game_over": "IGRE KONEC",
+    "record": "Visok rezultat:",
+    "tap_to_play_again": "Tapnite za ponovno igranje",
+    "tilt_steering": "Nagibno krmiljenje",
+    "tilt": "◎ Nagib"
+  },
+  "so": {
+    "click_to_start": "Guji si aad u bilowdo",
+    "game_over": "CIYAARTA DHAMAATAY",
+    "record": "Dhibcaha sare:",
+    "tap_to_play_again": "Taabo si aad mar kale u ciyaarto",
+    "tilt_steering": "leexo isteerinka",
+    "tilt": "◎ Jiijiso"
+  },
+  "es": {
+    "click_to_start": "Haga clic para comenzar",
+    "game_over": "JUEGO TERMINADO",
+    "record": "Récord:",
+    "tap_to_play_again": "Toca para jugar de nuevo",
+    "tilt_steering": "dirección inclinable",
+    "tilt": "◎ Inclinación"
+  },
+  "sw": {
+    "click_to_start": "Bofya ili kuanza",
+    "game_over": "MCHEZO UMEKWISHA",
+    "record": "Alama ya juu:",
+    "tap_to_play_again": "Gusa ili ucheze tena",
+    "tilt_steering": "Uendeshaji wa Tilt",
+    "tilt": "◎ Tilt"
+  },
+  "sv": {
+    "click_to_start": "Klicka för att starta",
+    "game_over": "SPELET SLUT",
+    "record": "Hög poäng:",
+    "tap_to_play_again": "Tryck för att spela igen",
+    "tilt_steering": "Tiltstyrning",
+    "tilt": "◎ Luta"
+  },
+  "ta": {
+    "click_to_start": "தொடங்க கிளிக் செய்யவும்",
+    "game_over": "விளையாட்டு முடிந்தது",
+    "record": "அதிக மதிப்பெண்:",
+    "tap_to_play_again": "மீண்டும் விளையாட தட்டவும்",
+    "tilt_steering": "டில்ட் ஸ்டீயரிங்",
+    "tilt": "◎ சாய்வு"
+  },
+  "te": {
+    "click_to_start": "ప్రారంభించడానికి క్లిక్ చేయండి",
+    "game_over": "ఆట ముగిసింది",
+    "record": "అధిక స్కోరు:",
+    "tap_to_play_again": "మళ్లీ ప్లే చేయడానికి నొక్కండి",
+    "tilt_steering": "టిల్ట్ స్టీరింగ్",
+    "tilt": "◎ టిల్ట్"
+  },
+  "tg": {
+    "click_to_start": "Барои оғоз кардан клик кунед",
+    "game_over": "БОЗӢ ТАМОМ ШУД",
+    "record": "Холи баланд:",
+    "tap_to_play_again": "Барои дубора бозӣ кардан клик кунед",
+    "tilt_steering": "Рули чархзанӣ",
+    "tilt": "◎ Хам кардан"
+  },
+  "th": {
+    "click_to_start": "คลิกเพื่อเริ่มต้น",
+    "game_over": "จบเกม",
+    "record": "คะแนนสูง:",
+    "tap_to_play_again": "แตะเพื่อเล่นอีกครั้ง",
+    "tilt_steering": "พวงมาลัยเอียง",
+    "tilt": "○ เอียง"
+  },
+  "tl": {
+    "click_to_start": "I-click upang magsimula",
+    "game_over": "TAPOS NA ANG LARO",
+    "record": "Mataas na marka:",
+    "tap_to_play_again": "I-tap para maglaro muli",
+    "tilt_steering": "Ikiling ang pagpipiloto",
+    "tilt": "◎ Ikiling"
+  },
+  "tr": {
+    "click_to_start": "Başlamak için tıklayın",
+    "game_over": "OYUN BİTTİ",
+    "record": "Yüksek puan:",
+    "tap_to_play_again": "Tekrar oynamak için dokunun",
+    "tilt_steering": "Eğimli direksiyon",
+    "tilt": "◎ Eğim"
+  },
+  "ug": {
+    "click_to_start": "باشلاش ئۈچۈن چېكىڭ",
+    "game_over": "GAME OVER",
+    "record": "يۇقىرى نومۇر:",
+    "tap_to_play_again": "قايتا ئويناش ئۈچۈن چېكىڭ",
+    "tilt_steering": "يانتۇ رول",
+    "tilt": "◎ Tilt"
+  },
+  "uk": {
+    "click_to_start": "Натисніть, щоб почати",
+    "game_over": "ГРА ЗАВЕРШЕНА",
+    "record": "Високий бал:",
+    "tap_to_play_again": "Натисніть, щоб відтворити знову",
+    "tilt_steering": "Нахил керма",
+    "tilt": "◎ Нахил"
+  },
+  "ur": {
+    "click_to_start": "شروع کرنے کے لیے کلک کریں۔",
+    "game_over": "گیم اوور",
+    "record": "اعلی سکور:",
+    "tap_to_play_again": "دوبارہ کھیلنے کے لیے تھپتھپائیں۔",
+    "tilt_steering": "جھکاؤ اسٹیئرنگ",
+    "tilt": "◎ جھکاؤ"
+  },
+  "uz": {
+    "click_to_start": "Boshlash uchun bosing",
+    "game_over": "OʻYIN TUGADI",
+    "record": "Yuqori ball:",
+    "tap_to_play_again": "Qayta oʻynash uchun bosing",
+    "tilt_steering": "Rulda egilish",
+    "tilt": "◎ Egish"
+  },
+  "vi": {
+    "click_to_start": "Bấm để bắt đầu",
+    "game_over": "TRÒ CHƠI KẾT THÚC",
+    "record": "Điểm cao:",
+    "tap_to_play_again": "Nhấn để chơi lại",
+    "tilt_steering": "Tay lái nghiêng",
+    "tilt": "◎ Nghiêng"
+  },
+  "cy": {
+    "click_to_start": "Cliciwch i ddechrau",
+    "game_over": "GÊM DROSODD",
+    "record": "Sgôr uchel:",
+    "tap_to_play_again": "Tapiwch i chwarae eto",
+    "tilt_steering": "Llyw tilt",
+    "tilt": "◎ Tilt"
+  },
+  "yo": {
+    "click_to_start": "Tẹ lati bẹrẹ",
+    "game_over": "GAME LORI",
+    "record": "Dimegilio giga:",
+    "tap_to_play_again": "Fọwọ ba lati mu ṣiṣẹ lẹẹkansi",
+    "tilt_steering": "Titẹ idari",
+    "tilt": "◎ Titẹ"
+  }
+}

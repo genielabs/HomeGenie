@@ -1,0 +1,19 @@
+<article class="room" #room>
+  <div class="stage">
+    <div class="scene">
+      <img #backdrop class="backdrop" alt="">
+      <div #glass class="condensation" aria-hidden="true"></div>
+      <button #cat class="cat" type="button" aria-label="Wake the kitten">
+        <img #asleep alt="" draggable="false"><img #awake alt="" draggable="false">
+      </button>
+    </div>
+  </div>
+  <header>
+    <h2 #title>Room climate</h2>
+    <span #source></span>
+  </header>
+  <dl>
+    <div><dt #temperatureLabel>Temperature</dt><dd><strong #temperature>—</strong><small #temperatureUnit></small></dd></div>
+    <div><dt #humidityLabel>Humidity</dt><dd><strong #humidity>—</strong><small #humidityUnit></small></dd></div>
+  </dl>
+</article>
