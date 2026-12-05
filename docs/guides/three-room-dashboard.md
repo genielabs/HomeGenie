@@ -12,7 +12,9 @@ Install **Isometric Room** from the Widgets Repository and choose **Create dashb
 
 On Vulkan, the separate `three-room-demo` client preset contains **Stanza 3D**, preconfigured with simulated Light 2, Multi Sensor and Light 2 power. Select this preset from Preferences to try the prototype. Existing presets were not replaced. The preset is a local test fixture, not a bundled installation default. Without an explicit selection, the widget uses compatible defaults from the demo. The setup wizard installs the `homegenie-themes` package, which enables the program gear. Isometric Room (652) is selected by default when available. Its **Disable animations** option applies to all dashboards that use that program.
 
-Click the standing lamp or the light button to switch the associated device. State changes come from module events, not from assuming the command succeeded. A missing confirmation produces a bounded warning without automatically resending the command. Missing readings remain unavailable instead of becoming zero.
+Drag the scene horizontally to rotate the room. Zoom with the mouse wheel or pinch with two fingers. On a touchscreen, swipe outside the scene to scroll the dashboard.
+
+Tap or click the standing lamp or the light button to switch the associated device. State changes come from module events, not from assuming the command succeeded. A missing confirmation produces a bounded warning without automatically resending the command. Missing readings remain unavailable instead of becoming zero.
 
 The motion button pauses/resumes the floating/rotating marker above the sideboard, plant-leaf sway and gentle window-light variation. Motion amplitudes were increased after the initial version proved too faint to recognize. Reduced-motion preferences start it paused. Temperature and power use the client's formatting/unit preferences. Labels are available in English, Italian and French.
 
@@ -31,11 +33,11 @@ These limits reduce unnecessary work; they are not a measured guarantee of GPU c
 Run from the HomeGenie repository:
 
 ```sh
-node --check docs/widgets/isometric-room/1.0.0/isometric-room.js
+node --check docs/widgets/isometric-room/1.0.1/isometric-room.js
 node --test tests/widgets/isometric-room.test.cjs
 ```
 
-The 12 focused tests cover missing/zero values, reactive state, confirmed/failed/timed-out commands, stale responses, visibility and reduced-motion behavior, and resource cleanup. They use a host/renderer harness; they do not replace a real WebGL interaction test.
+The focused tests cover touch rotation and zoom, missing/zero values, reactive state, confirmed/failed/timed-out commands, stale responses, visibility and reduced-motion behavior, and resource cleanup. They use a host/renderer harness; they do not replace a real WebGL interaction test.
 
 Initial Vulkan browser verification confirmed the room, named bindings, reactive changes following a simulated API command, reload persistence and narrow-screen layout. Pointer automation cannot click inside the widget's closed shadow root; the motion button was exercised through normal keyboard navigation. Maintainer acceptance remains to check the light button and lamp hit target, motion control, scrolling, hidden-tab resume and perceived performance on the intended devices.
 

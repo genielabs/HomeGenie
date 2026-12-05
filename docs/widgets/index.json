@@ -418,7 +418,7 @@
     },
     {
       "id": "water-tank",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Water Tank",
       "description": {
         "en": "See the fill level of a water tank using a water-level sensor.",
@@ -426,7 +426,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "water-tank/1.0.0/",
+      "base": "water-tank/1.0.1/",
       "path": "water-tank",
       "preview": "preview.png",
       "files": [
@@ -439,7 +439,7 @@
     },
     {
       "id": "isometric-room",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Isometric Room",
       "description": {
         "en": "Explore a 3D room with an interactive lamp, LED matrix, climate readings and power history.",
@@ -447,7 +447,7 @@
       },
       "category": "home",
       "dashboard": true,
-      "base": "isometric-room/1.0.0/",
+      "base": "isometric-room/1.0.1/",
       "path": "isometric-room",
       "preview": "preview.png",
       "files": [
@@ -484,27 +484,6 @@
         "power.i18n.json",
         "power.js",
         "power.module.js"
-      ]
-    },
-    {
-      "id": "cyber-glider-3d",
-      "version": "1.0.0",
-      "name": "Cyber Glider 3D",
-      "description": {
-        "en": "Pilot a glider through a neon tunnel. Collect blue prisms and dodge the red barriers.",
-        "it": "Pilota una navetta in un tunnel al neon. Raccogli i prismi azzurri e schiva le barriere rosse."
-      },
-      "category": "games",
-      "dashboard": true,
-      "base": "cyber-glider-3d/1.0.0/",
-      "path": "cyber-glider-3d",
-      "preview": "preview.png",
-      "files": [
-        "cyber-glider-3d.css",
-        "cyber-glider-3d.html",
-        "cyber-glider-3d.i18n.json",
-        "cyber-glider-3d.js",
-        "cyber-glider-3d.module.js"
       ]
     }
   ]

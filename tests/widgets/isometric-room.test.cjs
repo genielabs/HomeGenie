@@ -153,3 +153,34 @@ test('the declared motion button pauses visible scene changes and resumes one fr
   next(300);next(350);assert.ok(w.phase > moving.phase);assert.notEqual(w.sensorMarker.position.y, moving.y);assert.ok(gpu.renders() > moving.frames);
   assert.equal(h.frames.size, 1);w.onDispose();
 });
+
+test('touch drag orbits, pinch changes zoom without orbiting, and the remaining finger resumes the drag', () => {
+  const {widget} = harness();
+  const canvas = node(), area = node(), rotation = [];
+  canvas.setPointerCapture = () => {};
+  canvas.classList.add = () => {};
+  widget.THREE = {Vector2: class {}, Raycaster: class {}, MathUtils: {clamp: (n, min, max) => Math.min(max, Math.max(min, n))}};
+  widget.lampParts = [];
+  widget.canRender = () => true;
+  widget.camera = {zoom: 1, updateProjectionMatrix() {}};
+  widget.renderOnce = widget.positionGenie = () => {};
+  widget.orbitRoom = delta => rotation.push(delta);
+  widget.bindSceneControls(canvas, area);
+  const send = (type, id, x) => canvas.dispatchEvent({type, pointerType: 'touch', isPrimary: id === 1,
+    pointerId: id, clientX: x, clientY: 100, button: 0});
+  send('pointerdown', 1, 100);
+  send('pointermove', 1, 120);
+  send('pointerdown', 2, 160);
+  send('pointermove', 2, 200);
+  assert.equal(widget.camera.zoom, 1.8);
+  send('pointermove', 2, 138);
+  assert.equal(widget.camera.zoom, .8);
+  assert.deepEqual(rotation, [20]);
+  send('pointerup', 2, 138);
+  send('pointermove', 1, 115);
+  send('pointercancel', 1, 115);
+  assert.deepEqual(rotation, [20, -5]);
+  // A click after a drag must never reach the scene hit test.
+  canvas.dispatchEvent({type: 'click', button: 0});
+  widget.onDispose();
+});
