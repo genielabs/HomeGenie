@@ -175,7 +175,7 @@
     },
     {
       "id": "daylight",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Daylight",
       "description": {
         "en": "Explore the hours until sunset or sunrise in three scenes: a brass solar theatre, a pixel-art waterfront and a cut-paper coastal village.",
@@ -183,7 +183,7 @@
       },
       "category": "information",
       "dashboard": false,
-      "base": "daylight/1.0.0/",
+      "base": "daylight/1.0.1/",
       "path": "daylight",
       "preview": "preview.png",
       "files": [
