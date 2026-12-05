@@ -1,0 +1,7 @@
+{
+  "en":{"bellLight":"Light for the chimes","title":"Midnight in the square","tryIt":"Try midnight","end":"End preview","clock":"Show countdown","back":"Return to the square","sound":"Square audio","happy":"Happy New Year!","days":"d"},
+  "it":{"bellLight":"Luce per i rintocchi","title":"Mezzanotte in piazza","tryIt":"Prova la mezzanotte","end":"Termina anteprima","clock":"Mostra il conto alla rovescia","back":"Torna in piazza","sound":"Audio della piazza","happy":"Buon anno!","days":"g"},
+  "fr":{"bellLight":"Lumière pour les douze coups","title":"Minuit sur la place","tryIt":"Simuler minuit","end":"Quitter l’aperçu","clock":"Afficher le compte à rebours","back":"Revenir sur la place","sound":"Son de la place","happy":"Bonne année !","days":"j"},
+  "de":{"bellLight":"Licht zum Glockenschlag","title":"Mitternacht auf dem Marktplatz","tryIt":"Mitternacht erleben","end":"Vorschau beenden","clock":"Countdown anzeigen","back":"Zurück zum Marktplatz","sound":"Ton auf dem Marktplatz","happy":"Frohes neues Jahr!","days":"T"},
+  "es":{"bellLight":"Luz para las campanadas","title":"Medianoche en la plaza","tryIt":"Simular medianoche","end":"Cerrar la vista previa","clock":"Ver la cuenta atrás","back":"Volver a la plaza","sound":"Sonido de la plaza","happy":"¡Feliz Año Nuevo!","days":"d"}
+}

@@ -177,6 +177,27 @@
       ]
     },
     {
+      "id": "new-year-square",
+      "version": "1.0.0",
+      "name": "Midnight in the Square",
+      "description": {
+        "en": "Welcome the new year in a pixel-art Italian square with a ten-second countdown, twelve bell chimes and fireworks. Link a light to flash with each chime, or try midnight at any time.",
+        "it": "Aspetta il nuovo anno in una piazzetta in pixel art con dieci secondi di conto alla rovescia, dodici rintocchi e fuochi d’artificio. Puoi far lampeggiare una luce a ogni rintocco e provare la mezzanotte quando vuoi."
+      },
+      "category": "seasonal",
+      "dashboard": false,
+      "base": "new-year-square/1.0.0/",
+      "path": "new-year-square",
+      "preview": "preview.png",
+      "files": [
+        "new-year-square.html",
+        "new-year-square.js",
+        "new-year-square.css",
+        "new-year-square.module.js",
+        "new-year-square.i18n.json"
+      ]
+    },
+    {
       "id": "neon-breaker",
       "version": "1.0.2",
       "name": "Neon Breaker",
