@@ -1,0 +1,912 @@
+{
+  "en": {
+    "not_configured": "Not configured",
+    "light": "Light",
+    "on": "On",
+    "off": "Off",
+    "toggle_hint": "{name}, {state}. Press to toggle.",
+    "start_failed": "Unable to start the 3D view",
+    "control_failed": "Could not control the light",
+    "command_failed": "Command failed"
+  },
+  "it": {
+    "not_configured": "Non configurato",
+    "light": "Luce",
+    "on": "Accesa",
+    "off": "Spenta",
+    "toggle_hint": "{name}, {state}. Premere per attivare/disattivare.",
+    "start_failed": "Impossibile avviare la visualizzazione 3D",
+    "control_failed": "Impossibile controllare la luce",
+    "command_failed": "Comando non riuscito"
+  },
+  "af": {
+    "not_configured": "Nie opgestel nie",
+    "light": "Lig",
+    "on": "Aan",
+    "off": "Af",
+    "toggle_hint": "{name}, {state}. Druk om te wissel.",
+    "start_failed": "Kan nie die 3D-aansig begin nie",
+    "control_failed": "Kon nie die lig beheer nie",
+    "command_failed": "Opdrag het misluk"
+  },
+  "sq": {
+    "not_configured": "Nuk është konfiguruar",
+    "light": "Drita",
+    "on": "Aktiv",
+    "off": "Joaktiv",
+    "toggle_hint": "{name}, {state}. Shtypni për ta ndërruar.",
+    "start_failed": "Pamja 3D nuk mund të niset",
+    "control_failed": "Drita nuk mund të kontrollohej",
+    "command_failed": "Komanda dështoi"
+  },
+  "am": {
+    "not_configured": "አልተዋቀረም።",
+    "light": "ብርሃን",
+    "on": "በርቷል",
+    "off": "ጠፍቷል",
+    "toggle_hint": "{name}፣ {state}. ለመቀየር ይጫኑ።",
+    "start_failed": "የ3-ል እይታን መጀመር አልተቻለም",
+    "control_failed": "መብራቱን መቆጣጠር አልተቻለም",
+    "command_failed": "ትእዛዝ አልተሳካም።"
+  },
+  "ar": {
+    "not_configured": "لم يتم تكوينه",
+    "light": "ضوء",
+    "on": "على",
+    "off": "إيقاف",
+    "toggle_hint": "{name}، {state}. اضغط للتبديل.",
+    "start_failed": "غير قادر على بدء العرض ثلاثي الأبعاد",
+    "control_failed": "لا يمكن السيطرة على الضوء",
+    "command_failed": "فشل الأمر"
+  },
+  "hy": {
+    "not_configured": "Կազմաձևված չէ",
+    "light": "Լույս",
+    "on": "Միացված է",
+    "off": "Անջատված",
+    "toggle_hint": "{name}, {state}: Սեղմեք՝ փոխարկելու համար:",
+    "start_failed": "Հնարավոր չէ սկսել 3D տեսքը",
+    "control_failed": "Չհաջողվեց կառավարել լույսը",
+    "command_failed": "Հրամանը ձախողվեց"
+  },
+  "az": {
+    "not_configured": "Konfiqurasiya olunmayıb",
+    "light": "İşıq",
+    "on": "Aktiv",
+    "off": "Söndür",
+    "toggle_hint": "{name}, {state}. Dəyişdirmək üçün basın.",
+    "start_failed": "3D görünüşünü başlamaq mümkün deyil",
+    "control_failed": "İşığa nəzarət edə bilmədi",
+    "command_failed": "Komanda uğursuz oldu"
+  },
+  "eu": {
+    "not_configured": "Ez dago konfiguratuta",
+    "light": "Argia",
+    "on": "On",
+    "off": "Desaktibatuta",
+    "toggle_hint": "{name}, {state}. Sakatu txandakatzeko.",
+    "start_failed": "Ezin da 3D ikuspegia hasi",
+    "control_failed": "Ezin izan da argia kontrolatu",
+    "command_failed": "Aginduak huts egin du"
+  },
+  "be": {
+    "not_configured": "Не наладжана",
+    "light": "Святло",
+    "on": "Укл",
+    "off": "Выкл",
+    "toggle_hint": "{name}, {state}. Націсніце для пераключэння.",
+    "start_failed": "Немагчыма запусціць 3D-прагляд",
+    "control_failed": "Немагчыма кіраваць святлом",
+    "command_failed": "Збой каманды"
+  },
+  "bn": {
+    "not_configured": "কনফিগার করা হয়নি",
+    "light": "আলো",
+    "on": "চালু",
+    "off": "বন্ধ",
+    "toggle_hint": "{name}, {state}। টগল করতে টিপুন।",
+    "start_failed": "3D ভিউ শুরু করতে অক্ষম৷",
+    "control_failed": "আলো নিয়ন্ত্রণ করতে পারেনি",
+    "command_failed": "কমান্ড ব্যর্থ হয়েছে"
+  },
+  "bs": {
+    "not_configured": "Nije konfigurisano",
+    "light": "Light",
+    "on": "On",
+    "off": "Isključeno",
+    "toggle_hint": "{name}, {state}. Pritisnite za prebacivanje.",
+    "start_failed": "Nije moguće pokrenuti 3D prikaz",
+    "control_failed": "Nije bilo moguće kontrolisati svjetlo",
+    "command_failed": "Naredba nije uspjela"
+  },
+  "bg": {
+    "not_configured": "Не е конфигуриран",
+    "light": "светлина",
+    "on": "включено",
+    "off": "Изкл",
+    "toggle_hint": "{name}, {state}. Натиснете за превключване.",
+    "start_failed": "Не може да се стартира 3D изглед",
+    "control_failed": "Не можах да контролирам светлината",
+    "command_failed": "Командата е неуспешна"
+  },
+  "my": {
+    "not_configured": "ပြုပြင်မထားပါ။",
+    "light": "အလင်း",
+    "on": "ဂရန်",
+    "off": "ပိတ်သည်။",
+    "toggle_hint": "{name}၊ {state}။ ပြောင်းရန် နှိပ်ပါ။",
+    "start_failed": "3D မြင်ကွင်းကို စတင်၍မရပါ။",
+    "control_failed": "အလင်းရောင်ကို မထိန်းနိုင်",
+    "command_failed": "အမိန့်မအောင်မြင်ပါ။"
+  },
+  "ca": {
+    "not_configured": "No configurat",
+    "light": "Llum",
+    "on": "Encès",
+    "off": "Apagat",
+    "toggle_hint": "{name}, {state}. Premeu per alternar.",
+    "start_failed": "No es pot iniciar la vista 3D",
+    "control_failed": "No s'ha pogut controlar la llum",
+    "command_failed": "L'ordre ha fallat"
+  },
+  "ny": {
+    "not_configured": "Sizinakonzedwe",
+    "light": "Kuwala",
+    "on": "Pa",
+    "off": "Kuzimitsa",
+    "toggle_hint": "{name}, {state}. Dinani kuti musinthe.",
+    "start_failed": "Takanika kuyambitsa mawonekedwe a 3D",
+    "control_failed": "Sizinathe kuwongolera kuwala",
+    "command_failed": "Lamulo lalephera"
+  },
+  "zh-cn": {
+    "not_configured": "未配置",
+    "light": "光",
+    "on": "开",
+    "off": "关闭",
+    "toggle_hint": "{name}、{state}。按下可切换。",
+    "start_failed": "无法启动 3D 视图",
+    "control_failed": "无法控制光线",
+    "command_failed": "命令失败"
+  },
+  "zh-tw": {
+    "not_configured": "未配置",
+    "light": "光",
+    "on": "開",
+    "off": "關閉",
+    "toggle_hint": "{name}、{state}。按下可切換。",
+    "start_failed": "無法啟動 3D 視圖",
+    "control_failed": "無法控制光線",
+    "command_failed": "命令失敗"
+  },
+  "hr": {
+    "not_configured": "Nije konfigurirano",
+    "light": "svjetlo",
+    "on": "Uključeno",
+    "off": "Isključeno",
+    "toggle_hint": "{name}, {state}. Pritisnite za prebacivanje.",
+    "start_failed": "Nije moguće pokrenuti 3D prikaz",
+    "control_failed": "Nije moguće kontrolirati svjetlo",
+    "command_failed": "Naredba nije uspjela"
+  },
+  "cs": {
+    "not_configured": "Není nakonfigurováno",
+    "light": "Světlo",
+    "on": "Zapnuto",
+    "off": "Vypnuto",
+    "toggle_hint": "{name}, {state}. Stisknutím přepnete.",
+    "start_failed": "Nelze spustit 3D zobrazení",
+    "control_failed": "Světlo nebylo možné ovládat",
+    "command_failed": "Příkaz selhal"
+  },
+  "da": {
+    "not_configured": "Ikke konfigureret",
+    "light": "Lys",
+    "on": "På",
+    "off": "Fra",
+    "toggle_hint": "{name}, {state}. Tryk for at skifte.",
+    "start_failed": "Kan ikke starte 3D-visningen",
+    "control_failed": "Kunne ikke styre lyset",
+    "command_failed": "Kommandoen mislykkedes"
+  },
+  "nl": {
+    "not_configured": "Niet geconfigureerd",
+    "light": "Licht",
+    "on": "Aan",
+    "off": "Uit",
+    "toggle_hint": "{name}, {state}. Druk om te schakelen.",
+    "start_failed": "Kan de 3D-weergave niet starten",
+    "control_failed": "Kon het licht niet beheersen",
+    "command_failed": "Commando mislukt"
+  },
+  "et": {
+    "not_configured": "Pole konfigureeritud",
+    "light": "Valgus",
+    "on": "Sees",
+    "off": "Väljas",
+    "toggle_hint": "{name}, {state}. Vajutage ümberlülitamiseks.",
+    "start_failed": "3D-vaadet ei saa käivitada",
+    "control_failed": "Valgust ei saanud juhtida",
+    "command_failed": "Käsk ebaõnnestus"
+  },
+  "fi": {
+    "not_configured": "Ei määritetty",
+    "light": "Kevyt",
+    "on": "Päällä",
+    "off": "Pois päältä",
+    "toggle_hint": "{name}, {state}. Paina vaihtaaksesi.",
+    "start_failed": "3D-näkymää ei voi käynnistää",
+    "control_failed": "Valoa ei voinut hallita",
+    "command_failed": "Komento epäonnistui"
+  },
+  "fr": {
+    "not_configured": "Non configuré",
+    "light": "Lumière",
+    "on": "Allumée",
+    "off": "Éteinte",
+    "toggle_hint": "{name}, {state}. Appuyez pour basculer.",
+    "start_failed": "Impossible de démarrer la vue 3D",
+    "control_failed": "Impossible de contrôler la lumière",
+    "command_failed": "Échec de la commande"
+  },
+  "gl": {
+    "not_configured": "Non configurado",
+    "light": "Luz",
+    "on": "Activado",
+    "off": "Desactivado",
+    "toggle_hint": "{name}, {state}. Preme para alternar.",
+    "start_failed": "Non se puido iniciar a vista 3D",
+    "control_failed": "Non se puido controlar a luz",
+    "command_failed": "O comando fallou"
+  },
+  "ka": {
+    "not_configured": "არ არის კონფიგურირებული",
+    "light": "სინათლე",
+    "on": "ჩართულია",
+    "off": "გამორთულია",
+    "toggle_hint": "{name}, {state}. დააჭირეთ გადასართავად.",
+    "start_failed": "3D ხედის დაწყება შეუძლებელია",
+    "control_failed": "შუქის კონტროლი ვერ მოხერხდა",
+    "command_failed": "ბრძანება ვერ მოხერხდა"
+  },
+  "de": {
+    "not_configured": "Nicht eingerichtet",
+    "light": "Licht",
+    "on": "Ein",
+    "off": "Aus",
+    "toggle_hint": "{name}, {state}. Zum Umschalten drücken.",
+    "start_failed": "Die 3D-Ansicht kann nicht gestartet werden",
+    "control_failed": "Konnte das Licht nicht steuern",
+    "command_failed": "Befehl fehlgeschlagen"
+  },
+  "el": {
+    "not_configured": "Δεν έχει ρυθμιστεί",
+    "light": "Φως",
+    "on": "Ενεργό",
+    "off": "Απενεργοποίηση",
+    "toggle_hint": "{name}, {state}. Πατήστε για εναλλαγή.",
+    "start_failed": "Δεν είναι δυνατή η έναρξη της τρισδιάστατης προβολής",
+    "control_failed": "Δεν ήταν δυνατός ο έλεγχος του φωτός",
+    "command_failed": "Η εντολή απέτυχε"
+  },
+  "gu": {
+    "not_configured": "ગોઠવેલ નથી",
+    "light": "પ્રકાશ",
+    "on": "ચાલુ",
+    "off": "બંધ",
+    "toggle_hint": "{name}, {state}. ટૉગલ કરવા માટે દબાવો.",
+    "start_failed": "3D દૃશ્ય શરૂ કરવામાં અસમર્થ",
+    "control_failed": "પ્રકાશને નિયંત્રિત કરી શક્યો નહીં",
+    "command_failed": "આદેશ નિષ્ફળ ગયો"
+  },
+  "ht": {
+    "not_configured": "Pa configuré",
+    "light": "Limyè",
+    "on": "Sou",
+    "off": "Off",
+    "toggle_hint": "{name}, {state}. Peze pou activer.",
+    "start_failed": "Pa kapab kòmanse gade 3D la",
+    "control_failed": "Pa t 'kapab kontwole limyè a",
+    "command_failed": "Kòmandman echwe"
+  },
+  "ha": {
+    "not_configured": "Ba a saita shi ba\nSaukewa:",
+    "light": "Haske\nSaukewa:",
+    "on": "Kunna\nSaukewa:",
+    "off": "Kashe\nSaukewa:",
+    "toggle_hint": "{name}, {state}. Latsa don kunnawa.",
+    "start_failed": "An kasa fara kallon 3D",
+    "control_failed": "An kasa sarrafa hasken",
+    "command_failed": "Umurnin ya kasa"
+  },
+  "he": {
+    "not_configured": "לא מוגדר",
+    "light": "אור",
+    "on": "פועל",
+    "off": "כבוי",
+    "toggle_hint": "{name}, {state}. לחץ כדי לעבור.",
+    "start_failed": "לא ניתן להפעיל את תצוגת התלת-ממד",
+    "control_failed": "לא יכול היה לשלוט באור",
+    "command_failed": "הפקודה נכשלה"
+  },
+  "hi": {
+    "not_configured": "कॉन्फ़िगर नहीं किया गया",
+    "light": "रोशनी",
+    "on": "पर",
+    "off": "बंद",
+    "toggle_hint": "{name}, {state}. टॉगल करने के लिए दबाएँ।",
+    "start_failed": "3D दृश्य प्रारंभ करने में असमर्थ",
+    "control_failed": "प्रकाश को नियंत्रित नहीं कर सका",
+    "command_failed": "आदेश विफल रहा"
+  },
+  "hu": {
+    "not_configured": "Nincs konfigurálva",
+    "light": "Fény",
+    "on": "Be",
+    "off": "Ki",
+    "toggle_hint": "{name}, {state}. Nyomja meg a váltáshoz.",
+    "start_failed": "Nem lehet elindítani a 3D nézetet",
+    "control_failed": "Nem lehetett szabályozni a fényt",
+    "command_failed": "A parancs nem sikerült"
+  },
+  "id": {
+    "not_configured": "Tidak dikonfigurasi",
+    "light": "Ringan",
+    "on": "Aktif",
+    "off": "Mati",
+    "toggle_hint": "{name}, {state}. Tekan untuk beralih.",
+    "start_failed": "Tidak dapat memulai tampilan 3D",
+    "control_failed": "Tidak dapat mengontrol cahaya",
+    "command_failed": "Perintah gagal"
+  },
+  "ga": {
+    "not_configured": "Gan a bheith cumraithe",
+    "light": "Solas",
+    "on": "Ar",
+    "off": "as",
+    "toggle_hint": "{name}, {state}. Brúigh chun scoránaigh.",
+    "start_failed": "Ní féidir an t-amharc 3D a thosú",
+    "control_failed": "Níorbh fhéidir an solas a rialú",
+    "command_failed": "Theip ar an ordú"
+  },
+  "ig": {
+    "not_configured": "Ahazighị ya",
+    "light": "Ìhè",
+    "on": "Gbanye",
+    "off": "Gbanyụọ",
+    "toggle_hint": "{name}, {state}. Pịa ka ịgbanwee.",
+    "start_failed": "Enweghị ike ịmalite nlele 3D",
+    "control_failed": "Enweghị ike ịchịkwa ọkụ",
+    "command_failed": "Iwu dara"
+  },
+  "is": {
+    "not_configured": "Ekki stillt",
+    "light": "Ljós",
+    "on": "Á",
+    "off": "Slökkt",
+    "toggle_hint": "{name}, {state}. Ýttu á til að skipta.",
+    "start_failed": "Ekki er hægt að ræsa þrívíddarsýn",
+    "control_failed": "Gat ekki stjórnað ljósinu",
+    "command_failed": "Skipun mistókst"
+  },
+  "ja": {
+    "not_configured": "未設定",
+    "light": "ライト",
+    "on": "オン",
+    "off": "オフ",
+    "toggle_hint": "{name}、{state}。押して切り替えます。",
+    "start_failed": "3D ビューを開始できません",
+    "control_failed": "光を制御できなかった",
+    "command_failed": "コマンドが失敗しました"
+  },
+  "kn": {
+    "not_configured": "ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿಲ್ಲ",
+    "light": "ಬೆಳಕು",
+    "on": "ಆನ್",
+    "off": "ಆಫ್",
+    "toggle_hint": "{name}, {state}. ಟಾಗಲ್ ಮಾಡಲು ಒತ್ತಿರಿ.",
+    "start_failed": "3D ವೀಕ್ಷಣೆಯನ್ನು ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ",
+    "control_failed": "ಬೆಳಕನ್ನು ನಿಯಂತ್ರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+    "command_failed": "ಆಜ್ಞೆಯು ವಿಫಲವಾಗಿದೆ"
+  },
+  "kk": {
+    "not_configured": "Конфигурацияланбаған",
+    "light": "Жарық",
+    "on": "Қосулы",
+    "off": "Өшірулі",
+    "toggle_hint": "{name}, {state}. Ауыстыру үшін басыңыз.",
+    "start_failed": "3D көрінісін бастау мүмкін емес",
+    "control_failed": "Жарықты басқара алмады",
+    "command_failed": "Команда орындалмады"
+  },
+  "km": {
+    "not_configured": "មិនបានកំណត់រចនាសម្ព័ន្ធ",
+    "light": "ពន្លឺ",
+    "on": "បើក",
+    "off": "បិទ",
+    "toggle_hint": "{name}, {state}. ចុចដើម្បីបិទ/បើក។",
+    "start_failed": "មិនអាចចាប់ផ្តើមទិដ្ឋភាព 3D បានទេ។",
+    "control_failed": "មិនអាចគ្រប់គ្រងពន្លឺបានទេ។",
+    "command_failed": "ពាក្យបញ្ជាបានបរាជ័យ"
+  },
+  "ky": {
+    "not_configured": "Конфигурацияланган эмес",
+    "light": "Жарык",
+    "on": "Күйүк",
+    "off": "Өчүк",
+    "toggle_hint": "{name}, {state}. Которуу үчүн басыңыз.",
+    "start_failed": "3D көрүнүшүн баштоо мүмкүн эмес",
+    "control_failed": "Жарыкты башкара алган жок",
+    "command_failed": "Буйрук ишке ашкан жок"
+  },
+  "ko": {
+    "not_configured": "구성되지 않음",
+    "light": "빛",
+    "on": "켜짐",
+    "off": "끄기",
+    "toggle_hint": "{name}, {state}. 전환하려면 누르세요.",
+    "start_failed": "3D 보기를 시작할 수 없습니다",
+    "control_failed": "빛을 조절하지 못했어요",
+    "command_failed": "명령이 실패했습니다."
+  },
+  "ku": {
+    "not_configured": "Ne mîheng kirin",
+    "light": "Light",
+    "on": "Li ser",
+    "off": "Off",
+    "toggle_hint": "{name}, {state}. Ji bo guheztinê bitikîne.",
+    "start_failed": "Nikare dîmena 3D dest pê bike",
+    "control_failed": "Nekarî ronahiyê kontrol bike",
+    "command_failed": "Ferman têk çû"
+  },
+  "la": {
+    "not_configured": "Non configurati",
+    "light": "lux",
+    "on": "On",
+    "off": "Off",
+    "toggle_hint": "{name}, {state}. Press toggle.",
+    "start_failed": "'Non ut satus a 3D visum",
+    "control_failed": "Non potuit moderari lucem",
+    "command_failed": "Imperium defuit"
+  },
+  "lb": {
+    "not_configured": "Net konfiguréiert",
+    "light": "Liicht",
+    "on": "Op",
+    "off": "Off",
+    "toggle_hint": "{name}, {state}. Dréckt fir ze wiesselen.",
+    "start_failed": "Kann d'3D Vue net starten",
+    "control_failed": "Konnt d'Luucht net kontrolléieren",
+    "command_failed": "Kommando gescheitert"
+  },
+  "lo": {
+    "not_configured": "ບໍ່ໄດ້ຕັ້ງຄ່າ",
+    "light": "ແສງສະຫວ່າງ",
+    "on": "ສຸດ",
+    "off": "ປິດ",
+    "toggle_hint": "{name}, {state}. ກົດເພື່ອສະຫຼັບ.",
+    "start_failed": "ບໍ່ສາມາດເລີ່ມການເບິ່ງ 3 ມິຕິໄດ້",
+    "control_failed": "ບໍ່ສາມາດຄວບຄຸມແສງໄດ້",
+    "command_failed": "ຄໍາສັ່ງລົ້ມເຫລວ"
+  },
+  "lt": {
+    "not_configured": "Nesukonfigūruotas",
+    "light": "Šviesa",
+    "on": "Įjungta",
+    "off": "Išjungta",
+    "toggle_hint": "{name}, {state}. Paspauskite, kad perjungtumėte.",
+    "start_failed": "Nepavyko paleisti 3D vaizdo",
+    "control_failed": "Negalėjo valdyti šviesos",
+    "command_failed": "Komanda nepavyko"
+  },
+  "lv": {
+    "not_configured": "Nav konfigurēts",
+    "light": "Gaisma",
+    "on": "Ieslēgts",
+    "off": "Izslēgts",
+    "toggle_hint": "{name}, {state}. Nospiediet, lai pārslēgtu.",
+    "start_failed": "Nevar palaist 3D skatu",
+    "control_failed": "Nevarēja kontrolēt gaismu",
+    "command_failed": "Komanda neizdevās"
+  },
+  "mk": {
+    "not_configured": "Не е конфигуриран",
+    "light": "Светлина",
+    "on": "Вклучено",
+    "off": "Исклучено",
+    "toggle_hint": "{name}, {state}. Притиснете за да префрлите.",
+    "start_failed": "Не може да се стартува 3D приказот",
+    "control_failed": "Не можев да го контролирам светлото",
+    "command_failed": "Командата не успеа"
+  },
+  "mg": {
+    "not_configured": "Tsy voarindra\nSary",
+    "light": "Fahazavana\nSary",
+    "on": "On\nSary",
+    "off": "Miala\nSary",
+    "toggle_hint": "{name}, {state}. Tsindrio raha hivadika.",
+    "start_failed": "Tsy afaka manomboka ny fijery 3D",
+    "control_failed": "Tsy nahafehy ny hazavana",
+    "command_failed": "Tsy nahomby ny baiko"
+  },
+  "ms": {
+    "not_configured": "Tidak dikonfigurasikan",
+    "light": "Cahaya",
+    "on": "hidup",
+    "off": "Mati",
+    "toggle_hint": "{name}, {state}. Tekan untuk menogol.",
+    "start_failed": "Tidak dapat memulakan paparan 3D",
+    "control_failed": "Tidak dapat mengawal cahaya",
+    "command_failed": "Perintah gagal"
+  },
+  "ml": {
+    "not_configured": "ക്രമീകരിച്ചിട്ടില്ല",
+    "light": "വെളിച്ചം",
+    "on": "ഓൺ",
+    "off": "ഓഫ്",
+    "toggle_hint": "{name}, {state}. ടോഗിൾ ചെയ്യാൻ അമർത്തുക.",
+    "start_failed": "3D കാഴ്‌ച ആരംഭിക്കാനായില്ല",
+    "control_failed": "വെളിച്ചം നിയന്ത്രിക്കാനായില്ല",
+    "command_failed": "കമാൻഡ് പരാജയപ്പെട്ടു"
+  },
+  "mt": {
+    "not_configured": "Mhux ikkonfigurat",
+    "light": "Dawl",
+    "on": "Fuq",
+    "off": "Mitfi",
+    "toggle_hint": "{name}, {state}. Agħfas biex taqleb.",
+    "start_failed": "Ma tistax tibda l-veduta 3D",
+    "control_failed": "Ma setgħetx tikkontrolla d-dawl",
+    "command_failed": "Il-kmand falla"
+  },
+  "mi": {
+    "not_configured": "Kaore i whirihora",
+    "light": "Maama",
+    "on": "Kei runga",
+    "off": "Wehe",
+    "toggle_hint": "{name}, {state}. Pēhia ki te takahuri.",
+    "start_failed": "Kāore e taea te tīmata te tirohanga 3D",
+    "control_failed": "Kaore i taea te whakahaere i te rama",
+    "command_failed": "I rahua te whakahau"
+  },
+  "mr": {
+    "not_configured": "कॉन्फिगर केलेले नाही",
+    "light": "प्रकाश",
+    "on": "चालू",
+    "off": "बंद",
+    "toggle_hint": "{name}, {state}. टॉगल करण्यासाठी दाबा.",
+    "start_failed": "3D दृश्य सुरू करण्यात अक्षम",
+    "control_failed": "प्रकाशावर नियंत्रण ठेवता आले नाही",
+    "command_failed": "आदेश अयशस्वी"
+  },
+  "mn": {
+    "not_configured": "Тохируулаагүй байна",
+    "light": "Гэрэл",
+    "on": "Асаалттай",
+    "off": "Унтраах",
+    "toggle_hint": "{name}, {state}. Сэлгэхийн тулд дарна уу.",
+    "start_failed": "3D харагдацыг эхлүүлэх боломжгүй байна",
+    "control_failed": "Гэрлийг удирдаж чадсангүй",
+    "command_failed": "Тушаал амжилтгүй боллоо"
+  },
+  "ne": {
+    "not_configured": "कन्फिगर गरिएको छैन",
+    "light": "उज्यालो",
+    "on": "अन",
+    "off": "बन्द",
+    "toggle_hint": "{name}, {state}। टगल गर्न थिच्नुहोस्।",
+    "start_failed": "3D दृश्य सुरु गर्न असमर्थ",
+    "control_failed": "बत्ती नियन्त्रण गर्न सकिएन",
+    "command_failed": "आदेश असफल भयो"
+  },
+  "no": {
+    "not_configured": "Ikke konfigurert",
+    "light": "Lys",
+    "on": "På",
+    "off": "Av",
+    "toggle_hint": "{name}, {state}. Trykk for å veksle.",
+    "start_failed": "Kan ikke starte 3D-visningen",
+    "control_failed": "Kunne ikke kontrollere lyset",
+    "command_failed": "Kommandoen mislyktes"
+  },
+  "or": {
+    "not_configured": "ବିନ୍ୟାସିତ ନୁହେଁ |",
+    "light": "ଆଲୋକ",
+    "on": "ଅନ୍",
+    "off": "ବନ୍ଦ",
+    "toggle_hint": "{name}, {state} ଟୋଗଲ୍ କରିବାକୁ ଦବାନ୍ତୁ |",
+    "start_failed": "3D ଦୃଶ୍ୟ ଆରମ୍ଭ କରିବାକୁ ଅସମର୍ଥ |",
+    "control_failed": "ଆଲୋକକୁ ନିୟନ୍ତ୍ରଣ କରିପାରିଲା ନାହିଁ |",
+    "command_failed": "ନିର୍ଦ୍ଦେଶ ବିଫଳ ହେଲା |"
+  },
+  "pa": {
+    "not_configured": "ਕੌਂਫਿਗਰ ਨਹੀਂ ਕੀਤਾ ਗਿਆ",
+    "light": "ਚਾਨਣ",
+    "on": "'ਤੇ",
+    "off": "ਬੰਦ",
+    "toggle_hint": "{name}, {state}. ਟੌਗਲ ਕਰਨ ਲਈ ਦਬਾਓ।",
+    "start_failed": "3D ਦ੍ਰਿਸ਼ ਸ਼ੁਰੂ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ",
+    "control_failed": "ਰੋਸ਼ਨੀ ਨੂੰ ਕੰਟਰੋਲ ਨਹੀਂ ਕਰ ਸਕਿਆ",
+    "command_failed": "ਕਮਾਂਡ ਫੇਲ੍ਹ ਹੋਈ"
+  },
+  "fa": {
+    "not_configured": "پیکربندی نشده است",
+    "light": "نور",
+    "on": "روشن",
+    "off": "خاموش",
+    "toggle_hint": "{name}، {state}. برای جابجایی فشار دهید.",
+    "start_failed": "امکان شروع نمای سه بعدی وجود ندارد",
+    "control_failed": "نمی توان نور را کنترل کرد",
+    "command_failed": "فرمان ناموفق بود"
+  },
+  "pl": {
+    "not_configured": "Nie skonfigurowano",
+    "light": "Światło",
+    "on": "Włączone",
+    "off": "Wyłączone",
+    "toggle_hint": "{name}, {state}. Naciśnij, aby przełączyć.",
+    "start_failed": "Nie można uruchomić widoku 3D",
+    "control_failed": "Nie można było kontrolować światła",
+    "command_failed": "Polecenie nie powiodło się"
+  },
+  "ps": {
+    "not_configured": "نه ترتیب شوی",
+    "light": "رڼا",
+    "on": "پر",
+    "off": "بند",
+    "toggle_hint": "{name}، {state}. د بدلولو لپاره فشار ورکړئ.",
+    "start_failed": "د 3D لید پیل کولو توان نلري",
+    "control_failed": "د رڼا کنټرول نه شو کولی",
+    "command_failed": "کمانډ ناکام شو"
+  },
+  "pt": {
+    "not_configured": "Não configurado",
+    "light": "Luz",
+    "on": "Ligado",
+    "off": "Desligado",
+    "toggle_hint": "{name}, {state}. Pressione para alternar.",
+    "start_failed": "Não é possível iniciar a visualização 3D",
+    "control_failed": "Não foi possível controlar a luz",
+    "command_failed": "Falha no comando"
+  },
+  "ro": {
+    "not_configured": "Neconfigurat",
+    "light": "Lumină",
+    "on": "Pornit",
+    "off": "Oprit",
+    "toggle_hint": "{name}, {state}. Apăsați pentru a comuta.",
+    "start_failed": "Nu se poate porni vizualizarea 3D",
+    "control_failed": "Nu am putut controla lumina",
+    "command_failed": "Comanda a eșuat"
+  },
+  "ru": {
+    "not_configured": "Не настроено",
+    "light": "Свет",
+    "on": "Вкл.",
+    "off": "Выкл.",
+    "toggle_hint": "{name}, {state}. Нажмите для переключения.",
+    "start_failed": "Невозможно запустить 3D-просмотр.",
+    "control_failed": "Не удалось контролировать свет",
+    "command_failed": "Команда не выполнена"
+  },
+  "sd": {
+    "not_configured": "ترتيب ڏنل ناهي",
+    "light": "روشني",
+    "on": "تي",
+    "off": "بند",
+    "toggle_hint": "{name}، {state}. ٽوگل ڪرڻ لاءِ دٻايو.",
+    "start_failed": "3D ڏيک شروع ڪرڻ کان قاصر",
+    "control_failed": "روشنيءَ تي ضابطو نه رکي سگهيو",
+    "command_failed": "حڪم ناڪام ٿيو"
+  },
+  "sr": {
+    "not_configured": "Није конфигурисано",
+    "light": "Светлост",
+    "on": "Он",
+    "off": "Офф",
+    "toggle_hint": "{name}, {state}. Притисните за пребацивање.",
+    "start_failed": "Није могуће покренути 3Д приказ",
+    "control_failed": "Нисам могао да контролишем светло",
+    "command_failed": "Команда није успела"
+  },
+  "si": {
+    "not_configured": "වින්‍යාස කර නැත",
+    "light": "ආලෝකය",
+    "on": "ක්‍රියාත්මකයි",
+    "off": "අක්රියයි",
+    "toggle_hint": "{name}, {state}. ටොගල් කිරීමට ඔබන්න.",
+    "start_failed": "3D දසුන ආරම්භ කළ නොහැක",
+    "control_failed": "ආලෝකය පාලනය කිරීමට නොහැකි විය",
+    "command_failed": "විධානය අසාර්ථක විය"
+  },
+  "sk": {
+    "not_configured": "Nie je nakonfigurované",
+    "light": "Svetlo",
+    "on": "Zapnuté",
+    "off": "Vypnuté",
+    "toggle_hint": "{name}, {state}. Stlačením prepnete.",
+    "start_failed": "Nie je možné spustiť 3D zobrazenie",
+    "control_failed": "Nedalo sa ovládať svetlo",
+    "command_failed": "Príkaz zlyhal"
+  },
+  "sl": {
+    "not_configured": "Ni nastavljeno",
+    "light": "Svetloba",
+    "on": "Vklopljeno",
+    "off": "Izključeno",
+    "toggle_hint": "{name}, {state}. Pritisnite za preklop.",
+    "start_failed": "Pogleda 3D ni mogoče zagnati",
+    "control_failed": "Luči ni bilo mogoče nadzorovati",
+    "command_failed": "Ukaz ni uspel"
+  },
+  "so": {
+    "not_configured": "Aan habaysan",
+    "light": "Iftiin",
+    "on": "Daar",
+    "off": "Demin",
+    "toggle_hint": "{name}, {state}. Riix si aad u leexiso.",
+    "start_failed": "Aan awoodin inuu bilaabo muuqaalka 3D",
+    "control_failed": "Ma xakameyn karin iftiinka",
+    "command_failed": "Taliska ayaa fashilmay"
+  },
+  "es": {
+    "not_configured": "Sin configurar",
+    "light": "Luz",
+    "on": "Encendida",
+    "off": "Apagada",
+    "toggle_hint": "{name}, {state}. Presione para alternar.",
+    "start_failed": "No se puede iniciar la vista 3D",
+    "control_failed": "No se pudo controlar la luz",
+    "command_failed": "Error al enviar la orden"
+  },
+  "sw": {
+    "not_configured": "Haijasanidiwa",
+    "light": "Mwanga",
+    "on": "Washa",
+    "off": "Imezimwa",
+    "toggle_hint": "{name}, {state}. Bonyeza ili kugeuza.",
+    "start_failed": "Imeshindwa kuanza mwonekano wa 3D",
+    "control_failed": "Haikuweza kudhibiti mwanga",
+    "command_failed": "Amri imeshindwa"
+  },
+  "sv": {
+    "not_configured": "Ej konfigurerad",
+    "light": "Ljus",
+    "on": "På",
+    "off": "Av",
+    "toggle_hint": "{name}, {state}. Tryck för att växla.",
+    "start_failed": "Det gick inte att starta 3D-vyn",
+    "control_failed": "Kunde inte styra ljuset",
+    "command_failed": "Kommandot misslyckades"
+  },
+  "ta": {
+    "not_configured": "கட்டமைக்கப்படவில்லை",
+    "light": "ஒளி",
+    "on": "அன்று",
+    "off": "ஆஃப்",
+    "toggle_hint": "{name}, {state}. மாற்ற அழுத்தவும்.",
+    "start_failed": "3D காட்சியைத் தொடங்க முடியவில்லை",
+    "control_failed": "வெளிச்சத்தைக் கட்டுப்படுத்த முடியவில்லை",
+    "command_failed": "கட்டளை தோல்வியடைந்தது"
+  },
+  "te": {
+    "not_configured": "కాన్ఫిగర్ చేయబడలేదు",
+    "light": "కాంతి",
+    "on": "ఆన్",
+    "off": "ఆఫ్",
+    "toggle_hint": "{name}, {state}. టోగుల్ చేయడానికి నొక్కండి.",
+    "start_failed": "3D వీక్షణను ప్రారంభించడం సాధ్యం కాలేదు",
+    "control_failed": "కాంతిని నియంత్రించలేకపోయింది",
+    "command_failed": "ఆదేశం విఫలమైంది"
+  },
+  "tg": {
+    "not_configured": "Конфигуратсия нашудааст",
+    "light": "Нур",
+    "on": "Дар",
+    "off": "Хомӯш",
+    "toggle_hint": "{name}, {state}. Барои иваз кардан пахш кунед.",
+    "start_failed": "Намоиши 3D-ро оғоз кардан ғайриимкон аст",
+    "control_failed": "Нурро идора карда натавонист",
+    "command_failed": "Фармон ноком шуд"
+  },
+  "th": {
+    "not_configured": "ไม่ได้กำหนดค่า",
+    "light": "เบา",
+    "on": "เปิด",
+    "off": "ปิด",
+    "toggle_hint": "{name}, {state} กดเพื่อสลับ",
+    "start_failed": "ไม่สามารถเริ่มมุมมอง 3 มิติได้",
+    "control_failed": "ไม่สามารถควบคุมแสงได้",
+    "command_failed": "คำสั่งล้มเหลว"
+  },
+  "tl": {
+    "not_configured": "Hindi naka-configure",
+    "light": "Liwanag",
+    "on": "Naka-on",
+    "off": "Naka-off",
+    "toggle_hint": "{name}, {state}. Pindutin upang i-toggle.",
+    "start_failed": "Hindi masimulan ang 3D view",
+    "control_failed": "Hindi makontrol ang liwanag",
+    "command_failed": "Nabigo ang utos"
+  },
+  "tr": {
+    "not_configured": "Yapılandırılmadı",
+    "light": "Işık",
+    "on": "Açık",
+    "off": "Kapalı",
+    "toggle_hint": "{name}, {state}. Geçiş yapmak için basın.",
+    "start_failed": "3D görünüm başlatılamıyor",
+    "control_failed": "Işığı kontrol edemedim",
+    "command_failed": "Komut başarısız oldu"
+  },
+  "ug": {
+    "not_configured": "سەپلەنمىگەن",
+    "light": "نۇر",
+    "on": "On",
+    "off": "Off",
+    "toggle_hint": "{name} ، {state}.",
+    "start_failed": "3D كۆرۈنۈشنى قوزغىتالمىدى",
+    "control_failed": "نۇرنى كونترول قىلالمىدى",
+    "command_failed": "بۇيرۇق مەغلۇپ بولدى"
+  },
+  "uk": {
+    "not_configured": "Не налаштовано",
+    "light": "світло",
+    "on": "Увімкнено",
+    "off": "Вимкнено",
+    "toggle_hint": "{name}, {state}. Натисніть для перемикання.",
+    "start_failed": "Неможливо запустити 3D-перегляд",
+    "control_failed": "Не вдалося контролювати світло",
+    "command_failed": "Помилка команди"
+  },
+  "ur": {
+    "not_configured": "کنفیگر نہیں ہے۔",
+    "light": "روشنی",
+    "on": "پر",
+    "off": "آف",
+    "toggle_hint": "{name}, {state}۔ ٹوگل کرنے کے لیے دبائیں۔",
+    "start_failed": "3D منظر شروع کرنے سے قاصر",
+    "control_failed": "روشنی پر قابو نہ رکھ سکا",
+    "command_failed": "کمانڈ ناکام ہوگئی"
+  },
+  "uz": {
+    "not_configured": "Sozlanmagan",
+    "light": "Nur",
+    "on": "Yoniq",
+    "off": "Oʻchirilgan",
+    "toggle_hint": "{name}, {state}. Oʻzgartirish uchun bosing.",
+    "start_failed": "3D ko‘rinishini ishga tushirib bo‘lmadi",
+    "control_failed": "Chiroqni boshqara olmadi",
+    "command_failed": "Buyruq bajarilmadi"
+  },
+  "vi": {
+    "not_configured": "Chưa được định cấu hình",
+    "light": "Ánh sáng",
+    "on": "Bật",
+    "off": "Tắt",
+    "toggle_hint": "{name}, {state}. Nhấn để chuyển đổi.",
+    "start_failed": "Không thể bắt đầu chế độ xem 3D",
+    "control_failed": "Không thể điều khiển ánh sáng",
+    "command_failed": "Lệnh không thành công"
+  },
+  "cy": {
+    "not_configured": "Heb ei ffurfweddu",
+    "light": "Ysgafn",
+    "on": "Ar",
+    "off": "I ffwrdd",
+    "toggle_hint": "{name}, {state}. Pwyswch i toglo.",
+    "start_failed": "Methu cychwyn y golwg 3D",
+    "control_failed": "Methu rheoli'r golau",
+    "command_failed": "Methodd y gorchymyn"
+  },
+  "yo": {
+    "not_configured": "Ko tunto",
+    "light": "Imọlẹ",
+    "on": "Lori",
+    "off": "Paa",
+    "toggle_hint": "{name}, {state}. Tẹ lati yipada.",
+    "start_failed": "Ko le bẹrẹ wiwo 3D",
+    "control_failed": "Ko le sakoso ina",
+    "command_failed": "Aṣẹ kuna"
+  }
+}
