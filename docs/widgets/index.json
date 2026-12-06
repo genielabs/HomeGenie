@@ -2901,7 +2901,7 @@
     },
     {
       "id": "water-tank",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "name": "Water Tank",
       "description": {
         "en": "See the fill level of a water tank using a water-level sensor.",
@@ -2998,7 +2998,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "water-tank/1.0.4/",
+      "base": "water-tank/1.0.5/",
       "path": "water-tank",
       "preview": "preview.png",
       "files": [
