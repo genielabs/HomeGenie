@@ -1907,7 +1907,7 @@
     },
     {
       "id": "space-invaders-3d",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "name": "Space Invaders 3D",
       "description": {
         "en": "Defend the grid in a 3D arcade shooter with touch and tilt.",
@@ -2004,7 +2004,7 @@
       },
       "category": "games",
       "dashboard": true,
-      "base": "space-invaders-3d/1.0.4/",
+      "base": "space-invaders-3d/1.0.5/",
       "path": "game",
       "preview": "preview.png",
       "files": [
