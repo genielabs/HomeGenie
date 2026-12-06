@@ -49,6 +49,21 @@ test('typed daily solar events support a Mini that only returns the starting day
     assert.equal(w.settings.boundModules,undefined);
 });
 
+test('local Panel waits for a city without querying the scheduler', () => {
+    const w = widget(() => { throw Error('Unexpected request'); });
+    w.localPanel = true;
+    w.loadTimes(now);
+    assert.equal(w.events.length, 0);
+    assert.equal(w.sceneAt(now).demo, true);
+    w.city = {name: 'Rome', lat: 41.9028, lon: 12.4964, zone: 'Europe/Rome'};
+    w.loadTimes(now);
+    assert.equal(w.sceneAt(now).day, true);
+    assert.ok(!w.sceneAt(now).demo);
+    w.city = null;
+    w.loadTimes(now);
+    assert.equal(w.sceneAt(now).demo, true);
+});
+
 test('missing location and interrupted requests show demo and recover', () => {
     let mode = 'empty';
     const w = widget((start, kind) => {
