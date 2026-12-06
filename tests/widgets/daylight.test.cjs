@@ -63,3 +63,55 @@ test('missing location and interrupted requests show demo and recover', () => {
         assert.equal(!!w.sceneAt(now).demo,mode !== 'live');
     }
 });
+
+test('choosing a city calculates solar times offline and uses its time zone', () => {
+    const w=widget(() => { throw Error('Unexpected scheduler request'); });
+    const date=Date.parse('2026-12-05T12:00:00Z');
+    for (const [lat,lon,rise,set] of [[41.9028,12.4964,'06:21','15:39'],[38.81,16.56,'05:56','15:31']]) {
+        w.city={lat,lon,zone:'Europe/Rome'};
+        w.loadTimes(date);
+        const state=w.sceneAt(date);
+        assert.equal(state.day,true);
+        const reference=time=>Date.parse('2026-12-05T'+time+':00.000Z');
+        assert.ok(Math.abs(state.target.t-reference(set))<=120000);
+        assert.ok(w.events.some(e=>e.rise && Math.abs(e.t-reference(rise))<=120000));
+    }
+    w.city={lat:78.22,lon:15.65,zone:'Arctic/Longyearbyen'};
+    w.loadTimes(date);
+    assert.equal(w.sceneAt(date).day,false);
+    assert.ok(!w.sceneAt(date).demo);
+});
+
+test('city picker queries the connector, ignores obsolete responses and keeps the selected coordinates', () => {
+    const buttons=[];
+    const results={replaceChildren(){buttons.length=0;},appendChild(b){buttons.push(b);},get childElementCount(){return buttons.length;}};
+    const message={};
+    const C=vm.runInNewContext(fs.readFileSync(path.join(catalog,'daylight.js'),'utf8')+'\nDaylight',
+        {ControllerInstance:class {},document:{createElement:()=>({})}});
+    const w=new C();
+    w.el=name=>name==='cityResults'?results:message;
+    w.labels.notFound='No results';
+    w.labels.searchError='Search unavailable';
+    const calls=[];
+    w.apiCall=path=>({subscribe(observer){calls.push({path,observer});return {unsubscribe(){}};}});
+    w.chooseCity=city=>{w.city=city;};
+    w.cityGeneration=0;
+    w.searchCities('São Paulo',++w.cityGeneration);
+    w.searchCities('Squillace',++w.cityGeneration);
+    assert.ok(calls[0].path.endsWith('/Location.Search/S%C3%A3o%20Paulo'));
+    const row={description:'Squillace Lido, Calabria, IT',weatherQuery:'Squillace Lido, IT',
+        latitude:38.77781,longitude:16.57007,timeZoneId:'Europe/Rome'};
+    calls[1].observer.next({response:[row]});
+    calls[0].observer.next({response:[]});
+    assert.equal(buttons.length,1);
+    buttons[0].onclick();
+    assert.equal(w.city.zone,row.timeZoneId);
+    assert.equal(w.city.lat,row.latitude);
+    assert.equal(w.city.lon,row.longitude);
+    assert.equal(w.cityLabel(w.city),row.description);
+    assert.equal(w.cityLabel({name:'Squillace Lido',country:'IT',area:'Calabria'}),'Squillace Lido · Calabria · IT');
+    calls[1].observer.next({response:[]});
+    assert.equal(message.textContent,'No results');
+    calls[1].observer.next({response:[{...row,timeZoneId:undefined}]});
+    assert.equal(message.textContent,'Search unavailable');
+});

@@ -154,7 +154,7 @@ namespace HomeGenie.Service
         {
             string[] fields = Encoding.UTF8.GetString(data).Split('\t');
             return new City(fields[0], double.Parse(fields[1], CultureInfo.InvariantCulture),
-                double.Parse(fields[2], CultureInfo.InvariantCulture), fields[3], fields[4]);
+                double.Parse(fields[2], CultureInfo.InvariantCulture), fields[3], fields[4], fields[5]);
         }
 
         private static string Normalize(string value)
@@ -179,7 +179,7 @@ namespace HomeGenie.Service
             return result.ToString();
         }
 
-        internal sealed record City(string Name, double Latitude, double Longitude, string Country, string Region)
+        internal sealed record City(string Name, double Latitude, double Longitude, string Country, string Region, string TimeZoneId)
         {
             internal string Description => string.IsNullOrEmpty(Region) ? $"{Name}, {Country}" : $"{Name}, {Region}, {Country}";
             internal string WeatherQuery => Country == "US" ? Description : $"{Name}, {Country}";

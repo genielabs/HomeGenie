@@ -40,7 +40,7 @@ def main():
                 country, admin1 = fields[8], fields[10]
                 region = admin1 if country == "US" else regions.get(f"{country}.{admin1}", "")
                 cities.append((int(fields[14] or 0), city_id,
-                               (name, ascii_name, lat, lng, country, region)))
+                               (name, ascii_name, lat, lng, country, region, fields[17])))
 
     city_ids = {city_id for _, city_id, _ in cities}
     aliases = {}

@@ -56,6 +56,7 @@ namespace HomeGenie.Tests
 
             Assert.Multiple(() =>
             {
+                Assert.That((string)suggestion["timeZoneId"], Is.EqualTo("Europe/Rome"));
                 Assert.That((string)suggestion["weatherQuery"], Is.EqualTo("Rome, IT"));
                 Assert.That((double)position["lat"], Is.EqualTo((double)suggestion["latitude"]));
                 Assert.That((double)position["lng"], Is.EqualTo((double)suggestion["longitude"]));

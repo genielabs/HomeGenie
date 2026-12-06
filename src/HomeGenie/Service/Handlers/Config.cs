@@ -268,6 +268,7 @@ namespace HomeGenie.Service.Handlers
                     {
                         description = city.Description,
                         weatherQuery = city.WeatherQuery,
+                        timeZoneId = city.TimeZoneId,
                         latitude = city.Latitude,
                         longitude = city.Longitude
                     }).ToArray();
