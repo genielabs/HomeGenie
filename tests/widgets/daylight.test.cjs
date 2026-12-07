@@ -9,8 +9,11 @@ const catalog = process.env.DAYLIGHT_PACKAGE || (() => {
     const entry = JSON.parse(fs.readFileSync(path.join(root, 'index.json'))).widgets.find(w => w.id === 'daylight');
     return path.join(root, entry.base);
 })();
-const Controller = vm.runInNewContext(fs.readFileSync(path.join(catalog, 'daylight.js'), 'utf8') + '\nDaylight',
-    {ControllerInstance: class {}});
+function controller(window = {}) {
+    return vm.runInNewContext(fs.readFileSync(path.join(catalog, 'daylight.js'), 'utf8') + '\nDaylight',
+        {ControllerInstance: class {}, window});
+}
+const Controller = controller();
 const now = new Date(2026, 11, 5, 15).getTime();
 
 function widget(reply) {
@@ -47,6 +50,30 @@ test('typed daily solar events support a Mini that only returns the starting day
     assert.equal(w.sceneAt(now).diff,-1);
     assert.equal(w.sceneAt(now + 6*w.hour).target.rise,true);
     assert.equal(w.settings.boundModules,undefined);
+});
+
+test('YoT ignores a saved city and uses the server scheduler, Panel retains the city picker', () => {
+    const html = fs.readFileSync(path.join(catalog, 'daylight.html'), 'utf8');
+    assert.match(html, /<div #citySettings hidden>/);
+    const daylightCity = JSON.stringify({name:'Rome', lat:41.9028, lon:12.4964, zone:'Europe/Rome'});
+    const options = {configuration:{widgetPreferences:{daylightCity}}};
+    let calls = 0;
+    const yot = widget(() => { calls++; return []; });
+    yot.optionsForInstance = options;
+    yot.setupCity();
+    assert.equal(yot.city, undefined);
+    yot.loadTimes(now);
+    assert.ok(calls > 0);
+
+    const Panel = controller({HomeGenieModule:{}});
+    const panel = new Panel();
+    const fields = {citySettings:{hidden:true}, citySearch:{}, clearCity:{}};
+    panel.el = name => fields[name];
+    panel.listen = () => {};
+    panel.optionsForInstance = options;
+    panel.setupCity();
+    assert.equal(fields.citySettings.hidden, false);
+    assert.equal(panel.city.name, 'Rome');
 });
 
 test('local Panel waits for a city without querying the scheduler', () => {
