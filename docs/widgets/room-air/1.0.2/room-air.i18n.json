@@ -1,0 +1,639 @@
+{
+  "en": {
+    "title": "Room climate",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "wake": "Wake the kitten",
+    "demo": "Demo"
+  },
+  "it": {
+    "title": "Aria di casa",
+    "temperature": "Temperatura",
+    "humidity": "Umidità",
+    "wake": "Sveglia il gattino",
+    "demo": "Demo"
+  },
+  "es": {
+    "title": "Clima en casa",
+    "temperature": "Temperatura",
+    "humidity": "Humedad",
+    "wake": "Despertar al gatito",
+    "demo": "Demo"
+  },
+  "fr": {
+    "title": "Air intérieur",
+    "temperature": "Température",
+    "humidity": "Humidité",
+    "wake": "Réveiller le chaton",
+    "demo": "Démo"
+  },
+  "de": {
+    "title": "Raumklima",
+    "temperature": "Temperatur",
+    "humidity": "Luftfeuchte",
+    "wake": "Kätzchen wecken",
+    "demo": "Demo"
+  },
+  "af": {
+    "title": "Kamer klimaat",
+    "temperature": "Temperatuur",
+    "humidity": "Humiditeit",
+    "wake": "Maak die katjie wakker",
+    "demo": "Demo"
+  },
+  "sq": {
+    "title": "Klima e dhomës",
+    "temperature": "Temperatura",
+    "humidity": "Lagështia",
+    "wake": "Zgjojeni kotelen",
+    "demo": "Demonstrim"
+  },
+  "am": {
+    "title": "የክፍል አየር ሁኔታ",
+    "temperature": "የሙቀት መጠን",
+    "humidity": "እርጥበት",
+    "wake": "ድመቷን ቀስቅሱት",
+    "demo": "ማሳያ"
+  },
+  "ar": {
+    "title": "مناخ الغرفة",
+    "temperature": "درجة الحرارة",
+    "humidity": "الرطوبة",
+    "wake": "أيقظ القطة",
+    "demo": "عرض تجريبي"
+  },
+  "hy": {
+    "title": "Սենյակի կլիմա",
+    "temperature": "Ջերմաստիճանը",
+    "humidity": "Խոնավություն",
+    "wake": "Արթնացրեք ձագին",
+    "demo": "Ցուցադրություն"
+  },
+  "az": {
+    "title": "Otaq iqlimi",
+    "temperature": "Temperatur",
+    "humidity": "Rütubət",
+    "wake": "Pişiyi oyat",
+    "demo": "Nümayiş"
+  },
+  "eu": {
+    "title": "Gelako klima",
+    "temperature": "Tenperatura",
+    "humidity": "Hezetasuna",
+    "wake": "Esnatu katua",
+    "demo": "Erakustaldia"
+  },
+  "be": {
+    "title": "Пакаёвы клімат",
+    "temperature": "тэмпература",
+    "humidity": "Вільготнасць",
+    "wake": "Пабудзі кацяня",
+    "demo": "Дэма"
+  },
+  "bn": {
+    "title": "ঘরের জলবায়ু",
+    "temperature": "তাপমাত্রা",
+    "humidity": "আর্দ্রতা",
+    "wake": "বিড়ালছানা জাগা",
+    "demo": "ডেমো"
+  },
+  "bs": {
+    "title": "Klima u prostoriji",
+    "temperature": "Temperatura",
+    "humidity": "Vlažnost",
+    "wake": "Probudi mače",
+    "demo": "Demo"
+  },
+  "bg": {
+    "title": "Стаен климат",
+    "temperature": "температура",
+    "humidity": "Влажност",
+    "wake": "Събуди котето",
+    "demo": "Демо"
+  },
+  "my": {
+    "title": "အခန်းရာသီဥတု",
+    "temperature": "အပူချိန်",
+    "humidity": "စိုထိုင်းဆ",
+    "wake": "ကြောင်ကိုနှိုးပါ။",
+    "demo": "သရုပ်ပြ"
+  },
+  "ca": {
+    "title": "Clima de l'habitació",
+    "temperature": "Temperatura",
+    "humidity": "Humitat",
+    "wake": "Desperta el gatet",
+    "demo": "Demostració"
+  },
+  "ny": {
+    "title": "Chipinda nyengo",
+    "temperature": "Kutentha",
+    "humidity": "Chinyezi",
+    "wake": "Dzutsani mphaka",
+    "demo": "Chitsanzo"
+  },
+  "zh-cn": {
+    "title": "室内气候",
+    "temperature": "温度",
+    "humidity": "湿度",
+    "wake": "叫醒小猫",
+    "demo": "演示"
+  },
+  "zh-tw": {
+    "title": "室內氣候",
+    "temperature": "溫度",
+    "humidity": "濕度",
+    "wake": "叫醒小貓",
+    "demo": "示範"
+  },
+  "hr": {
+    "title": "Sobna klima",
+    "temperature": "Temperatura",
+    "humidity": "Vlažnost",
+    "wake": "Probudi mačića",
+    "demo": "Demo"
+  },
+  "cs": {
+    "title": "Klima v místnosti",
+    "temperature": "Teplota",
+    "humidity": "Vlhkost",
+    "wake": "Probuďte kotě",
+    "demo": "Ukázka"
+  },
+  "da": {
+    "title": "Værelsesklima",
+    "temperature": "Temperatur",
+    "humidity": "Fugtighed",
+    "wake": "Væk killingen",
+    "demo": "Demo"
+  },
+  "nl": {
+    "title": "Kamerklimaat",
+    "temperature": "Temperatuur",
+    "humidity": "Vochtigheid",
+    "wake": "Maak het katje wakker",
+    "demo": "Demo"
+  },
+  "et": {
+    "title": "Ruumi kliima",
+    "temperature": "Temperatuur",
+    "humidity": "Niiskus",
+    "wake": "Äratage kassipoeg",
+    "demo": "Demo"
+  },
+  "fi": {
+    "title": "Huoneen ilmasto",
+    "temperature": "Lämpötila",
+    "humidity": "Kosteus",
+    "wake": "Herätä kissanpentu",
+    "demo": "Demo"
+  },
+  "gl": {
+    "title": "Clima da habitación",
+    "temperature": "Temperatura",
+    "humidity": "Humidade",
+    "wake": "Desperta o gatiño",
+    "demo": "Demostración"
+  },
+  "ka": {
+    "title": "ოთახის კლიმატი",
+    "temperature": "ტემპერატურა",
+    "humidity": "ტენიანობა",
+    "wake": "გააღვიძე კნუტი",
+    "demo": "დემო"
+  },
+  "el": {
+    "title": "Κλίμα δωματίου",
+    "temperature": "Θερμοκρασία",
+    "humidity": "Υγρασία",
+    "wake": "Ξύπνα το γατάκι",
+    "demo": "Επίδειξη"
+  },
+  "gu": {
+    "title": "રૂમની આબોહવા",
+    "temperature": "તાપમાન",
+    "humidity": "ભેજ",
+    "wake": "બિલાડીના બચ્ચાને જગાડો",
+    "demo": "ડેમો"
+  },
+  "ht": {
+    "title": "Klima chanm",
+    "temperature": "Tanperati",
+    "humidity": "Imidite",
+    "wake": "Reveye chat la",
+    "demo": "Demonstrasyon"
+  },
+  "ha": {
+    "title": "Yanayin dakin",
+    "temperature": "Zazzabi\nSaukewa:",
+    "humidity": "Danshi\nSaukewa:",
+    "wake": "Tada kyanwa",
+    "demo": "Gwaji"
+  },
+  "he": {
+    "title": "אקלים בחדר",
+    "temperature": "טמפרטורה",
+    "humidity": "לחות",
+    "wake": "תעיר את החתלתול",
+    "demo": "הדגמה"
+  },
+  "hi": {
+    "title": "कमरे की जलवायु",
+    "temperature": "तापमान",
+    "humidity": "आर्द्रता",
+    "wake": "बिल्ली के बच्चे को जगाओ",
+    "demo": "डेमो"
+  },
+  "hu": {
+    "title": "Szobaklíma",
+    "temperature": "Hőmérséklet",
+    "humidity": "Páratartalom",
+    "wake": "Ébreszd fel a cicát",
+    "demo": "Bemutató"
+  },
+  "id": {
+    "title": "Iklim ruangan",
+    "temperature": "Suhu",
+    "humidity": "Kelembaban",
+    "wake": "Bangunkan anak kucing itu",
+    "demo": "Demo"
+  },
+  "ga": {
+    "title": "Aeráid an tseomra",
+    "temperature": "Teocht",
+    "humidity": "Taiseachas",
+    "wake": "Múscail an piscín",
+    "demo": "Taispeántas"
+  },
+  "ig": {
+    "title": "Ihu igwe ime ụlọ",
+    "temperature": "Okpomọkụ",
+    "humidity": "iru mmiri",
+    "wake": "kpọte nwa ewu",
+    "demo": "Ngosi"
+  },
+  "is": {
+    "title": "Herbergi loftslag",
+    "temperature": "Hitastig",
+    "humidity": "Raki",
+    "wake": "Vekja kettlinginn",
+    "demo": "Sýnidæmi"
+  },
+  "ja": {
+    "title": "部屋の気候",
+    "temperature": "温度",
+    "humidity": "湿度",
+    "wake": "子猫を起こしてください",
+    "demo": "デモ"
+  },
+  "kn": {
+    "title": "ಕೋಣೆಯ ವಾತಾವರಣ",
+    "temperature": "ತಾಪಮಾನ",
+    "humidity": "ಆರ್ದ್ರತೆ",
+    "wake": "ಕಿಟನ್ ಎದ್ದೇಳಿ",
+    "demo": "ಡೆಮೊ"
+  },
+  "kk": {
+    "title": "Бөлменің климаты",
+    "temperature": "Температура",
+    "humidity": "Ылғалдылық",
+    "wake": "Котенканы оятыңыз",
+    "demo": "Демонстрация"
+  },
+  "km": {
+    "title": "អាកាសធាតុបន្ទប់",
+    "temperature": "សីតុណ្ហភាព",
+    "humidity": "សំណើម",
+    "wake": "ដាស់កូនឆ្មា",
+    "demo": "សាកល្បង"
+  },
+  "ky": {
+    "title": "Бөлмөнүн климаты",
+    "temperature": "Температура",
+    "humidity": "Нымдуулук",
+    "wake": "Котенканы ойгот",
+    "demo": "Демо"
+  },
+  "ko": {
+    "title": "실내 기후",
+    "temperature": "온도",
+    "humidity": "습도",
+    "wake": "새끼 고양이를 깨워라",
+    "demo": "데모"
+  },
+  "ku": {
+    "title": "Avhewa odeyê",
+    "temperature": "Germahiya",
+    "humidity": "Humidity",
+    "wake": "Keçikê şiyar bike",
+    "demo": "Demo"
+  },
+  "la": {
+    "title": "Locus climate",
+    "temperature": "Temperature",
+    "humidity": "Umor",
+    "wake": "Expergiscimini CATULUS",
+    "demo": "Demonstratio"
+  },
+  "lb": {
+    "title": "Raum Klima",
+    "temperature": "Temperatur",
+    "humidity": "Fiichtegkeet",
+    "wake": "Erwächt de Kitten",
+    "demo": "Demo"
+  },
+  "lo": {
+    "title": "ສະພາບອາກາດໃນຫ້ອງ",
+    "temperature": "ອຸນຫະພູມ",
+    "humidity": "ຄວາມຊຸ່ມຊື່ນ",
+    "wake": "ປຸກລູກແມວ",
+    "demo": "ສາທິດ"
+  },
+  "lt": {
+    "title": "Kambario klimatas",
+    "temperature": "Temperatūra",
+    "humidity": "Drėgmė",
+    "wake": "Pažadink kačiuką",
+    "demo": "Demonstracija"
+  },
+  "lv": {
+    "title": "Telpas klimats",
+    "temperature": "Temperatūra",
+    "humidity": "Mitrums",
+    "wake": "Pamodiniet kaķēnu",
+    "demo": "Demonstrācija"
+  },
+  "mk": {
+    "title": "Клима на собата",
+    "temperature": "Температура",
+    "humidity": "Влажност",
+    "wake": "Разбуди го мачето",
+    "demo": "Демо"
+  },
+  "mg": {
+    "title": "Toetran'ny efitra",
+    "temperature": "Temperature\nSary",
+    "humidity": "Hamandoana\nSary",
+    "wake": "Fohazy ny saka",
+    "demo": "Fampisehoana"
+  },
+  "ms": {
+    "title": "Iklim bilik",
+    "temperature": "Suhu",
+    "humidity": "Kelembapan",
+    "wake": "Bangunkan anak kucing",
+    "demo": "Demo"
+  },
+  "ml": {
+    "title": "മുറിയിലെ കാലാവസ്ഥ",
+    "temperature": "താപനില",
+    "humidity": "ഈർപ്പം",
+    "wake": "പൂച്ചക്കുട്ടിയെ ഉണർത്തുക",
+    "demo": "ഡെമോ"
+  },
+  "mt": {
+    "title": "Klima tal-kamra",
+    "temperature": "Temperatura",
+    "humidity": "Umdità",
+    "wake": "Qiegħed il-qtates",
+    "demo": "Dimostrazzjoni"
+  },
+  "mi": {
+    "title": "Te rangi o te ruma",
+    "temperature": "Te pāmahana",
+    "humidity": "Te haumākū",
+    "wake": "Whakaarahia te punua",
+    "demo": "Whakaaturanga"
+  },
+  "mr": {
+    "title": "खोलीतील हवामान",
+    "temperature": "तापमान",
+    "humidity": "आर्द्रता",
+    "wake": "मांजरीचे पिल्लू जागे करा",
+    "demo": "डेमो"
+  },
+  "mn": {
+    "title": "Өрөөний уур амьсгал",
+    "temperature": "Температур",
+    "humidity": "Чийгшил",
+    "wake": "Муурын зулзагыг сэрээх",
+    "demo": "Жишээ"
+  },
+  "ne": {
+    "title": "कोठाको हावापानी",
+    "temperature": "तापक्रम",
+    "humidity": "आर्द्रता",
+    "wake": "बिरालाको बच्चालाई जगाउनुहोस्",
+    "demo": "डेमो"
+  },
+  "no": {
+    "title": "Romklima",
+    "temperature": "Temperatur",
+    "humidity": "Fuktighet",
+    "wake": "Vekk kattungen",
+    "demo": "Demo"
+  },
+  "or": {
+    "title": "କୋଠରୀ ଜଳବାୟୁ |",
+    "temperature": "ତାପମାତ୍ରା",
+    "humidity": "ଆର୍ଦ୍ରତା",
+    "wake": "ବିଲେଇକୁ ଜାଗ୍ରତ କର |",
+    "demo": "ଡେମୋ"
+  },
+  "pa": {
+    "title": "ਕਮਰੇ ਦਾ ਮਾਹੌਲ",
+    "temperature": "ਤਾਪਮਾਨ",
+    "humidity": "ਨਮੀ",
+    "wake": "ਬਿੱਲੀ ਦੇ ਬੱਚੇ ਨੂੰ ਜਗਾਓ",
+    "demo": "ਡੈਮੋ"
+  },
+  "fa": {
+    "title": "آب و هوای اتاق",
+    "temperature": "دما",
+    "humidity": "رطوبت",
+    "wake": "بچه گربه را بیدار کن",
+    "demo": "نمایش آزمایشی"
+  },
+  "pl": {
+    "title": "Klimat pokoju",
+    "temperature": "Temperatura",
+    "humidity": "Wilgotność",
+    "wake": "Obudź kotka",
+    "demo": "Demo"
+  },
+  "ps": {
+    "title": "د کوټې اقلیم",
+    "temperature": "د حرارت درجه",
+    "humidity": "رطوبت",
+    "wake": "پیشو ویښ کړه",
+    "demo": "ازمایښتي ننداره"
+  },
+  "pt": {
+    "title": "Clima do quarto",
+    "temperature": "Temperatura",
+    "humidity": "Umidade",
+    "wake": "Acorde o gatinho",
+    "demo": "Demonstração"
+  },
+  "ro": {
+    "title": "Clima camerei",
+    "temperature": "Temperatura",
+    "humidity": "Umiditate",
+    "wake": "Treziți pisoiul",
+    "demo": "Demonstrație"
+  },
+  "ru": {
+    "title": "Климат в помещении",
+    "temperature": "Температура",
+    "humidity": "Влажность",
+    "wake": "Разбуди котенка",
+    "demo": "Демо"
+  },
+  "sd": {
+    "title": "ڪمري جي موسم",
+    "temperature": "گرمي پد",
+    "humidity": "نمي",
+    "wake": "ٻلي کي جاڳايو",
+    "demo": "آزمائشي ڏيک"
+  },
+  "sr": {
+    "title": "Клима у просторији",
+    "temperature": "Температура",
+    "humidity": "Влажност",
+    "wake": "Пробуди маче",
+    "demo": "Демо"
+  },
+  "si": {
+    "title": "කාමර දේශගුණය",
+    "temperature": "උෂ්ණත්වය",
+    "humidity": "ආර්ද්රතාවය",
+    "wake": "පූස් පැටියා අවදි කරන්න",
+    "demo": "ආදර්ශනය"
+  },
+  "sk": {
+    "title": "Klíma v miestnosti",
+    "temperature": "Teplota",
+    "humidity": "Vlhkosť",
+    "wake": "Zobuďte mačiatko",
+    "demo": "Ukážka"
+  },
+  "sl": {
+    "title": "Sobna klima",
+    "temperature": "Temperatura",
+    "humidity": "Vlažnost",
+    "wake": "Zbudi mucka",
+    "demo": "Predstavitev"
+  },
+  "so": {
+    "title": "Cimilada qolka",
+    "temperature": "Heerkulka",
+    "humidity": "Qoyaanka",
+    "wake": "Kitten ka kac",
+    "demo": "Tijaabo"
+  },
+  "sw": {
+    "title": "Hali ya hewa ya chumba",
+    "temperature": "Halijoto",
+    "humidity": "Unyevu",
+    "wake": "Mwamshe paka",
+    "demo": "Onyesho la majaribio"
+  },
+  "sv": {
+    "title": "Rumsklimat",
+    "temperature": "Temperatur",
+    "humidity": "Fuktighet",
+    "wake": "Väck kattungen",
+    "demo": "Demo"
+  },
+  "ta": {
+    "title": "அறை காலநிலை",
+    "temperature": "வெப்பநிலை",
+    "humidity": "ஈரப்பதம்",
+    "wake": "பூனைக்குட்டியை எழுப்பு",
+    "demo": "செயல்விளக்கம்"
+  },
+  "te": {
+    "title": "గది వాతావరణం",
+    "temperature": "ఉష్ణోగ్రత",
+    "humidity": "తేమ",
+    "wake": "పిల్లిని మేల్కొలపండి",
+    "demo": "డెమో"
+  },
+  "tg": {
+    "title": "Иқлими ҳуҷра",
+    "temperature": "Ҳарорат",
+    "humidity": "Намӣ",
+    "wake": "Гурбачаро бедор кунед",
+    "demo": "Намоиш"
+  },
+  "th": {
+    "title": "สภาพห้อง",
+    "temperature": "อุณหภูมิ",
+    "humidity": "ความชื้น",
+    "wake": "ปลุกลูกแมว",
+    "demo": "สาธิต"
+  },
+  "tl": {
+    "title": "Klima ng silid",
+    "temperature": "Temperatura",
+    "humidity": "Halumigmig",
+    "wake": "Gisingin ang kuting",
+    "demo": "Demo"
+  },
+  "tr": {
+    "title": "Oda iklimi",
+    "temperature": "Sıcaklık",
+    "humidity": "Nem",
+    "wake": "Yavru kediyi uyandır",
+    "demo": "Demo"
+  },
+  "ug": {
+    "title": "ئۆي ھاۋاسى",
+    "temperature": "تېمپېراتۇرا",
+    "humidity": "نەملىك",
+    "wake": "مۈشۈكنى ئويغىتىڭ",
+    "demo": "ئۈلگە"
+  },
+  "uk": {
+    "title": "Кімнатний клімат",
+    "temperature": "температура",
+    "humidity": "Вологість",
+    "wake": "Розбуди кошеня",
+    "demo": "Демо"
+  },
+  "ur": {
+    "title": "کمرے کی آب و ہوا",
+    "temperature": "درجہ حرارت",
+    "humidity": "نمی",
+    "wake": "بلی کے بچے کو جگائیں۔",
+    "demo": "ڈیمو"
+  },
+  "uz": {
+    "title": "Xonadagi iqlim",
+    "temperature": "Harorat",
+    "humidity": "Namlik",
+    "wake": "Mushukchani uyg'oting",
+    "demo": "Namoyish"
+  },
+  "vi": {
+    "title": "Khí hậu phòng",
+    "temperature": "Nhiệt độ",
+    "humidity": "Độ ẩm",
+    "wake": "Đánh thức mèo con",
+    "demo": "Bản demo"
+  },
+  "cy": {
+    "title": "Hinsawdd ystafell",
+    "temperature": "Tymheredd",
+    "humidity": "Lleithder",
+    "wake": "Deffro'r gath fach",
+    "demo": "Arddangosiad"
+  },
+  "yo": {
+    "title": "afefe yara",
+    "temperature": "Iwọn otutu",
+    "humidity": "Ọriniinitutu",
+    "wake": "Ji ọmọ ologbo naa",
+    "demo": "Àfihàn"
+  }
+}

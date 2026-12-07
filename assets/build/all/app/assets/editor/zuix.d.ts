@@ -410,6 +410,8 @@ declare class ControllerInstance extends ContextController {
    */
   getBoundModule(name: string): Module | undefined;
   getBoundDashboard(role: string): string | undefined;
+  /** Opens the standard picker with a #RRGGBB value. Resolves to a hex color or null on cancel. */
+  pickColor(color?: string): Promise<string | null>;
   openDashboard(name: string): Promise<boolean>;
   runProgram(program: Module): ReturnType<ControllerInstance['apiCall']>;
   /**

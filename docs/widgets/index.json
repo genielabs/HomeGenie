@@ -1455,7 +1455,7 @@
     },
     {
       "id": "room-air",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Room Climate",
       "description": {
         "en": "See room temperature and humidity in a miniature living room. A kitten curls up in the cold and stretches out in the warmth. Tap to wake it.",
@@ -1552,7 +1552,7 @@
       },
       "category": "information",
       "dashboard": false,
-      "base": "room-air/1.0.1/",
+      "base": "room-air/1.0.2/",
       "path": "room-air",
       "preview": "preview.png",
       "files": [
@@ -2240,7 +2240,7 @@
     },
     {
       "id": "toggle-switch-3d",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "name": "3D Toggle Switch",
       "description": {
         "en": "A 3D lever to control a light. Press and hold before dragging to rotate. Includes an interactive preview.",
@@ -2337,7 +2337,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "toggle-switch-3d/1.1.0/",
+      "base": "toggle-switch-3d/1.1.1/",
       "path": "toggle",
       "preview": "preview.png",
       "files": [
@@ -2460,7 +2460,7 @@
     },
     {
       "id": "color-light-3d",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "name": "3D Color Light",
       "description": {
         "en": "Tap the dial to switch the light on or off. Drag to adjust brightness. Tap a color to select it and tap it again to edit it.",
@@ -2557,7 +2557,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "color-light-3d/1.1.0/",
+      "base": "color-light-3d/1.1.1/",
       "path": "light",
       "preview": "preview.png",
       "files": [

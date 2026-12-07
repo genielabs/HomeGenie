@@ -1,0 +1,17 @@
+<div #root class="switch3d-root">
+  <div class="switch3d-header">
+    <span #title class="switch3d-title">Color light</span>
+  </div>
+  <div class="stage">
+    <div class="unit">
+      <div class="plate">
+      <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
+      <button #dial class="dial" type="button"><span class="ticks"></span><span class="arc"></span><span class="metal"><svg viewBox="0 0 24 24"><path d="M12 2v9M6.9 5.4a9 9 0 1 0 10.2 0"/></svg></span><span class="notch"></span><output></output></button>
+      <div #presetRow class="keys"><button type="button" class="key"></button><button type="button" class="key"></button><button type="button" class="key"></button></div>
+      <input #picker type="color" tabindex="-1" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+
+  <div #errorBox class="switch3d-error" role="alert" hidden></div>
+</div>
