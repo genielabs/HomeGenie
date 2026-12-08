@@ -1,0 +1,35 @@
+<main class="console">
+  <section class="panel-grid" aria-label="Control panel" data-label-aria="control_panel">
+    <article class="tile">
+      <h2 data-label-text="light_control">LIGHT CONTROL</h2><p class="device" #light_name></p>
+      <div class="switch-pair"><button #off_button type="button" data-label-text="off">OFF</button><button #on_button type="button" data-label-text="on">ON</button></div>
+      <p class="readout small" #light_status></p><span class="screw" aria-hidden="true"></span>
+    </article>
+    <article class="tile knob-tile">
+      <h2 data-label-text="brightness">BRIGHTNESS</h2>
+      <div class="dial" #dial><div class="dial-face"><span class="needle" #needle></span><strong #brightness></strong></div></div>
+      <label class="range-label" data-label-text="adjust_brightness">Adjust brightness<input #level_input type="range" min="0" max="100" step="1" aria-label="Main light brightness" data-label-aria="main_light_brightness"></label>
+    </article>
+    <article class="tile">
+      <h2 data-label-text="energy_status">ENERGY STATUS</h2><p class="device" #power_name></p>
+      <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="readout" #power_value></p><p class="detail" #lights_count></p><span class="screw" aria-hidden="true"></span>
+    </article>
+    <article class="tile">
+      <h2 data-label-text="thermal_monitor">THERMAL MONITOR</h2><p class="device" #climate_name></p>
+      <div class="lcd"><strong #temperature></strong><div class="ticks" aria-hidden="true"></div></div>
+      <p class="detail" data-label-text="sensor_temperature">Sensor temperature</p><span class="screw" aria-hidden="true"></span>
+    </article>
+    <article class="tile lever-tile">
+      <h2 data-label-text="switch">SWITCH</h2><p class="device" #aux_name></p>
+      <button class="lever" #aux_button type="button" aria-label="Switch the second light" data-label-aria="switch_the_second_light"><span class="lever-cap"></span><span class="lever-body"><i #aux_led></i></span></button>
+      <p class="readout small" #aux_status></p>
+    </article>
+    <article class="tile">
+      <h2 data-label-text="ambient_humidity">AMBIENT HUMIDITY</h2><p class="device" #humidity_name></p>
+      <div class="humidity-bars" #humidity_bars aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="readout" #humidity></p><p class="detail" data-label-text="relative_scale_0_100">Relative scale 0–100%</p>
+    </article>
+  </section>
+  <div class="snackbar" popover="manual" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>

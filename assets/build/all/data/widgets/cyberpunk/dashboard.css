@@ -220,3 +220,25 @@
   .forecast { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .building-lights { transition: none; } }
+
+/* Two columns on short landscape tablets. Allow scrolling for larger text. */
+@media (min-width: 890px) and (max-height: 740px) and (orientation: landscape) {
+  .district { padding: 12px; gap: 10px; }
+  .mast { padding-bottom: 7px; }
+  .brand-mark { width: 30px; height: 30px; font-size: 18px; }
+  .district-layout { gap: 10px; flex: 1 0 0; min-height: 515px; grid-template-rows: minmax(0, 1fr); }
+  .modules { gap: 10px; grid-template-rows: minmax(min-content, 1.42fr) minmax(min-content, 1fr); }
+  .city-column { gap: 10px; }
+  .city-panel { min-height: 320px; }
+  .city-content { padding: 20px 24px; gap: 12px; }
+  .city-title h1 { font-size: min(7cqw, 10vh); margin-bottom: 9px; }
+  .city-title p { line-height: 1.32; }
+  .time-block time { font-size: min(4.5cqw, 7vh); }
+  .weather-panel { padding: 9px 14px 10px; }
+  .weather-heading { margin-bottom: 3px; }
+  .weather-body { gap: 6px; }
+  .weather-now { gap: 5px; }
+  .weather-now > img { width: 36px; height: 36px; }
+  .forecast > li { padding-inline: 4px; gap: 3px; }
+  .weather-details { margin-top: 5px; padding-top: 5px; }
+}

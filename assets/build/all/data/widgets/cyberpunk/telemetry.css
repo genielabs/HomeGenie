@@ -35,3 +35,11 @@
 .trace svg { display: block; flex: 1 1 0; width: 100%; min-height: 44px; }
 .trace polyline { filter: drop-shadow(0 0 3px #ffa5d590); }
 .trace svg[hidden] { display: none; }
+
+@media (min-width: 890px) and (max-height: 740px) and (orientation: landscape) {
+  .panel { padding: 10px 12px; }
+  .panel-heading { margin-bottom: 6px; gap: 7px; }
+  .panel-heading p { margin-top: 1px; }
+  .metric { padding: 4px 7px; }
+  .trace svg { min-height: 34px; }
+}

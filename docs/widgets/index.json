@@ -3149,7 +3149,7 @@
     },
     {
       "id": "industrial-console",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Industrial Console",
       "description": {
         "en": "Dim the lights and monitor power, temperature and humidity on an industrial control panel.",
@@ -3246,7 +3246,7 @@
       },
       "category": "home",
       "dashboard": true,
-      "base": "industrial-console/1.0.0/",
+      "base": "industrial-console/1.0.1/",
       "path": "dashboard",
       "preview": "preview.png",
       "files": [
