@@ -2,6 +2,8 @@
 
 These are programming rules, not a response schema or deployment authorization. Follow the active provider's response contract and the user's requested task.
 
+Programs may run on resource-constrained systems such as Raspberry Pi. Keep CPU and memory use low. For silent updates, assign a string to `Program.Parameter("name").Value` or `m.Parameter("name").Value` on a module helper. Use `Emit` when listeners need an event. Avoid redundant or high-frequency events unless the task requires them.
+
 ## Setup, Main and Context
 
 The scheduler evaluates Setup repeatedly. Put one-time configuration (`Program.AddOption`, `Program.AddFeature`, `Program.UseWidget`) inside `Program.Setup(() => { ... });`. Put execution conditions outside that callback.
@@ -47,7 +49,7 @@ Modules.OfDeviceType("Light,Dimmer").Each(m => {
 Program.Emit("Overview.LightsOn", lightsOn);
 ```
 
-For a live widget, update and emit real values periodically or on events. Fixed sample values are demonstration data, not live readings. History points must represent actual samples with timestamps; do not pad a chart with invented past readings or append the same sample on unrelated parameter events.
+For a live widget, publish real values on change or at a suitable sampling interval. Fixed sample values are demonstration data, not live readings. History points must represent actual samples with timestamps; do not pad a chart with invented past readings or append the same sample on unrelated parameter events.
 
 ## Data, configuration and communication
 

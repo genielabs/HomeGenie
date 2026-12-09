@@ -1,8 +1,31 @@
 # Roadmap
 
-Updated 2026-12-08. This roadmap covers HomeGenie Server, YoT and HomeGenie Panel. Commit references below belong to the named project. See the [server changelog](../CHANGELOG.md).
+Updated 2026-12-09. This roadmap covers HomeGenie Server, YoT and HomeGenie Panel. Commit references below belong to the named project. See the [server changelog](../CHANGELOG.md).
 
 This is the active task list. Detailed stage-by-stage decisions, earlier API names, test counts and acceptance evidence are preserved in [implementation history](roadmap-history.md); they do not override this status. Completed work is not reopened merely because an earlier checkpoint still says pending.
+
+## AI Genie and the Master Control Program (2026-12-09)
+
+Keep AI Genie's knowledge and behavior consistent across HomeGenie Server, standalone Panel and interchangeable models. The Master Control Program (MCP) coordinates the ongoing work of automations and AI Genie. Programs can keep observing and acting while the model is idle and ask it to reason again when needed. The following stages describe the direction. Start with shared knowledge and verify each stage before expanding the runtime.
+
+### 1. Shared rules and knowledge base
+
+- [ ] Inventory Server skills, provider templates, compact Lailama instructions, Panel's Java prompts and its widget environment guide. Separate common behavior, reference material, environment-specific APIs and model transport. Preserve user-edited prompts and existing chat behavior.
+- [ ] Establish one versioned source for shared rules, a topic index and small Markdown references. Start from the [existing Server skills](../assets/build/all/data/ai/skills/). Prototype a pinned, reproducible snapshot bundled with Panel, with a manifest, compatibility information and content hashes. Both products must be buildable and able to read their bundled knowledge independently.
+- [ ] Define how both hosts select the same core rules and relevant topics using available capabilities, target runtime and context budget. Keep device state, permissions, conversation history and personal knowledge outside the distributed bundle. Let adapters handle model-specific formatting. A reference never grants permission to run an action.
+- [ ] Pilot one shared topic using the existing widget guides without changing the widget or dashboard UI. Compare the selected rules and references on Server, Lailama and standalone Panel. Check a small context window, missing topics, custom prompts and a provider change. Verify that each host describes only its available APIs. Expand to automation and the API catalog after review.
+
+### 2. Minimal tools and reusable capabilities
+
+- [ ] Explore three operations for looking up knowledge, reading permitted context and invoking authorized actions. Extend existing context requests to retrieve individual reference topics on demand. Reuse the [shared Genie engine](guides/shared-genie-engine.md) and host APIs.
+- [ ] Let AI Genie create, verify, describe and rediscover tools implemented as HG automation programs with registered APIs. Track purpose, inputs, outputs, provenance and lifecycle independently of numeric program IDs. Support inspection, reuse, revision, disabling and removal under the user's permissions.
+
+### 3. Event-driven MCP and continuity
+
+- [ ] Build on the program manager, scheduler, events and [background requests](guides/ai-background-requests.md). Allow a program to request reasoning with a goal, current evidence and a return path. Resume the task from confirmed results. Avoid continuous inference and handle duplicate triggers, recursion, budgets, cancellation, restarts and unavailable providers.
+- [ ] Keep reference knowledge, installation-specific experience and reusable procedures distinct. Preserve goals, relevant decisions and verified tools across model changes. Keep personal data scoped to the installation and under user control.
+- [ ] Let AI Genie choose how to present results from the capabilities available, including generated interfaces or an optional avatar. Keep any particular persona or visual design out of the mandatory prompt.
+- [ ] Demonstrate the full cycle with a long-running automation that handles ordinary events locally, calls AI Genie for an unfamiliar case and reuses a verified solution on recurrence without another model call.
 
 ## HomeGenie Server and YoT — December update
 
@@ -54,6 +77,7 @@ This is the active task list. Detailed stage-by-stage decisions, earlier API nam
 - [x] Publish Panel 2.0.12 (360) on Google Play with the updated Store listing. The maintainer confirmed availability on 2026-12-08. The release includes the new launcher icon, expanded localization, translated switch controls and circular module previews (`7109f218`).
 - [x] Import and export AI Genie chats as JSON. Default to dashboards for new games unless the user requests a widget. The maintainer verified tilt controls in chat previews and game continuity across screen rotation on the emulator.
 - [x] Suspend HomeGenie connections after 60 seconds in the background. Defer WebSocket retries until the app returns to the foreground. The maintainer verified timeout cancellation, suspension and reconnection on the emulator.
+- [ ] Offer **Lailama** as a generation provider alongside the existing providers in Preferences > AI Genie. Let the user select a configured HomeGenie Server connection with Lailama enabled and route generation requests through that connector.
 - [ ] Refresh the built-in **DLNA browser and player** in Panel using **HomeFlix** in HomeGenie Server as the reference. Show cover art and metadata while browsing the media library, and let users choose between local playback and a DLNA renderer.
 - [ ] Review obsolete Panel screens, navigation paths, resources and unused code after the 2.0 redesign. Verify upgrades preserve access to saved data.
 - [ ] In HomeGenie Panel, add **Remote Access** (working title) after **Preferences** in the Home screen's **Manage** section. Rework the existing **MQTT Network** screen so users can find and manage access to their home devices over the internet.

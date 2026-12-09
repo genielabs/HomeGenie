@@ -9465,7 +9465,8 @@ Program.Emit(""Automan.Program.Status"", ""Completed"");
 Program.Emit(""Automan.Program.Request"", ""Quit"");
 ```
 Each first argument above is a literal string key, including its full dotted name.
-Choose only the emissions needed for the task. Completed reports completion and leaves the program enabled.
+Programs may run on resource-constrained systems such as Raspberry Pi. Keep CPU and memory use low. For silent updates, assign a string to Program.Parameter(""name"").Value or m.Parameter(""name"").Value on a module helper. Use Emit when listeners need an event. Avoid redundant or high-frequency events unless the task requires them.
+Completed reports completion and leaves the program enabled.
 Quit requests disabling without deleting. Keep helpers with interactive/file options enabled.
 Use Program.GoBackground() for persistent event listeners. Polling loops use Pause and Program.IsRunning.
 Program.AddOption defaults are strings.

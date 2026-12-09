@@ -1514,6 +1514,19 @@ namespace HomeGenie.Service.Handlers
                 catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
                 break;
 
+            case "Widgets.PreviewInfo":
+            case "Widgets.SavePreview":
+                try
+                {
+                    var input = JObject.Parse(request.RequestText ?? "");
+                    string component = (string)input["component"];
+                    request.ResponseData = migCommand.Command == "Widgets.SavePreview"
+                        ? WidgetPreview.Save(widgetBasePath, component, (string)input["webp"], (string)input["revision"])
+                        : WidgetPreview.Info(widgetBasePath, component);
+                }
+                catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                break;
+
             case "Widgets.BoundModules":
                 try
                 {
