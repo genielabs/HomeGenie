@@ -1,8 +1,14 @@
 # Roadmap
 
-Consolidated status: 2026-11-18. HomeGenie v2.0.41 includes resumable feature setup, guided FFmpeg installation for VisionCore NVR, and AI Genie configuration in the wizard. The dashboard, widget, and preset work shipped in 2.0.36 was verified on a clean Vulkan installation, a Vulkan update, and the production Raspberry Pi. See the [changelog](../CHANGELOG.md).
+Updated 2026-12-08. This roadmap covers HomeGenie Server, YoT and HomeGenie Panel. Commit references below belong to the named project. See the [server changelog](../CHANGELOG.md).
 
 This is the active task list. Detailed stage-by-stage decisions, earlier API names, test counts and acceptance evidence are preserved in [implementation history](roadmap-history.md); they do not override this status. Completed work is not reopened merely because an earlier checkpoint still says pending.
+
+## HomeGenie Server and YoT — December update
+
+- [x] HomeGenie 2.0.48 includes the YoT dashboard layout fixes, native color picker, persistent widget preferences and offline city search with time zones (Server `439e951b`).
+- [x] Browse and install widgets from the YoT dashboard editor, configure module bindings and create full-screen dashboards. Preserve Energy Monitor row breaks when reloading a dashboard (YoT `81b3bf64`, `9626f5a2`).
+- [x] Update the Widgets Repository after 2.0.48. Daylight 1.0.7 uses server solar schedules in YoT. Industrial Console 1.0.1 counts bound lights when the meter lacks a light count. Cyberpunk and Industrial Console now fit shorter landscape tablet screens (Server `cdcb953e`, `a9f1b75f`).
 
 ## ZigBee remote controls
 
@@ -20,7 +26,7 @@ This is the active task list. Detailed stage-by-stage decisions, earlier API nam
 
 ## Standard dashboard layout (YoT)
 
-- [ ] Fix vertical jitter when a scrolled dashboard reflows. The standard layout measures available height from the container's viewport-relative top, rewrites its height, and schedules another layout after 100 ms if the height changed. Trace this near the overflow threshold, including scrollbar width changes and the 200 ms widget transform transition. Verify that tall dashboards retain the visible scroll anchor and short dashboards settle immediately at the vertical center in both window and docked scrolling layouts.
+- [x] Fix vertical jitter when a scrolled dashboard reflows. YoT removed redundant delayed layout passes, preserved vertical centering in standard and docked layouts, and added layout regression tests (`f5349d73`). Included in HomeGenie 2.0.48.
 
 ## Isometric Room dashboard
 
@@ -33,36 +39,53 @@ This is the active task list. Detailed stage-by-stage decisions, earlier API nam
 
 - [x] Ship Isometric Room, Neon District, Serra, and Radio Casa with related reusable widgets. A clean Vulkan install confirmed the theme selection workflow and Cyberpunk weather configuration. On the upgraded Raspberry Pi, the maintainer installed `homegenie-themes` manually and confirmed its programs work. The setup wizard installs this package on new installations for the Neon District and Isometric Room theme programs (651 and 652).
 
-- [ ] Distribute widgets and their assets directly in packages. Track installed files and ownership so uninstall can remove the package's unused files while preserving shared assets and user changes.
+### Portable widgets and automation packages (2026-12-08)
 
-- [ ] Export widget folders as ZIP archives from the folder row in YoT. Include nested widgets and shared assets, preserving their paths relative to the widget root. Reuse widget import for folder archives and legacy single-widget ZIPs, and surface conflicts before overwriting existing files.
+- [x] **Phase 1 — Widget archives.** YoT exports the selected files with a user-selected entry component and optional editorial metadata in the ZIP only. Import legacy and versioned archives as local files, skip identical content and require confirmation for replacements. Keep the Widgets Repository workflow separate. See [archive format](widget-archives.md).
+- [ ] **Phase 2 — Server packages.** Extend `PackageData` and `package.json` with optional widget files. Keep the installed version, file paths and SHA-256 checksums of the actual installed bytes in the local package record, independent of the incoming manifest. Skip identical files. On first install ask before replacing unrelated files. On upgrade replace unchanged managed files automatically and ask before overwriting local edits or conflicting files. Preserve modified and shared files on removal. Test upgrade, partial selection, cancellation, rollback and uninstall with `homegenie-themes` (Neon District and Isometric Room). Keep existing packages compatible. No global widget registry.
 
-- [ ] Fix the Security widget preview in the HomeGenie Panel Widgets Library before the Panel 2.0.0 release.
-- [ ] At the end of the Panel 2.0.0 update, review the codebase and remove obsolete screens, navigation paths, resources and other unused code. Verify that existing installations can still upgrade and access their saved data.
+- [ ] **Phase 3 — Automation dependencies.** Support required and optional programs bundled as HGX, installed locally or available from a repository. Resolve by repository, package and logical program ID. Prefer stable API contracts for services and named module bindings for instance properties and events. Resolve local PIDs for options and actions, prompt on ambiguous instances and test occupied IDs, clones, missing dependencies and upgrades. Review dependencies before installation, require explicit consent for code and keep new programs disabled until activation.
+- [ ] **Phase 4 — Scheduling and distribution.** Resolve schedule references through the same local bindings, avoid name collisions and require explicit activation. Share the manifest model with Panel, distinguish offline features from those requiring an authorized server connection, and generate the Widgets Repository index from manifests. Include previews, translations, compatibility, license and release information. Validate upgrades, rollback and removal across clients.
+
+## HomeGenie Panel
+
+- [x] Refresh the Security preview in the Widgets Library and include two offline demo cameras in Panel 2.0.0 (`a66ab8a5`).
+- [x] Add visual dashboard editing, offline creation, library templates and virtual devices in Panel 2.0.11 (`0e13969b`).
+- [x] Publish Panel 2.0.12 (360) on Google Play with the updated Store listing. The maintainer confirmed availability on 2026-12-08. The release includes the new launcher icon, expanded localization, translated switch controls and circular module previews (`7109f218`).
+- [x] Import and export AI Genie chats as JSON. Default to dashboards for new games unless the user requests a widget. The maintainer verified tilt controls in chat previews and game continuity across screen rotation on the emulator.
+- [x] Suspend HomeGenie connections after 60 seconds in the background. Defer WebSocket retries until the app returns to the foreground. The maintainer verified timeout cancellation, suspension and reconnection on the emulator.
+- [ ] Refresh the built-in **DLNA browser and player** in Panel using **HomeFlix** in HomeGenie Server as the reference. Show cover art and metadata while browsing the media library, and let users choose between local playback and a DLNA renderer.
+- [ ] Review obsolete Panel screens, navigation paths, resources and unused code after the 2.0 redesign. Verify upgrades preserve access to saved data.
 - [ ] In HomeGenie Panel, add **Remote Access** (working title) after **Preferences** in the Home screen's **Manage** section. Rework the existing **MQTT Network** screen so users can find and manage access to their home devices over the internet.
-- [x] **Priority for HomeGenie Panel.** Fix intermittent scroll interruptions in custom dashboards. A swipe can stop mid-gesture and scrolling resumes on the next swipe. Verify that a continuous swipe scrolls smoothly as the collapsible header and WebView hand off scrolling in both directions. Confirmed working by the maintainer on 2026-12-08.
-- [ ] **Priority for HomeGenie Panel.** Keep the screen awake during active games, including motion-only games such as Tilt Maze. Respect the global screen timeout preference when a game is paused, finished, closed or sent to the background. Verify in the Widgets Library and in a dashboard on a physical phone with Keep screen on disabled, beyond the configured screen timeout. Implemented in Panel 2.0.12 (360). Physical device check pending.
-- [ ] Support opening and editing HomeGenie program options from custom dashboards in HomeGenie Panel. Verify that the weather settings button in Cyberpunk (Neon District) opens the weather program options and saves changes.
+- [x] Fix interrupted scrolling in custom dashboards as the collapsible header and WebView hand off gestures. The maintainer confirmed smooth scrolling on 2026-12-08.
+- [x] Apply the screen preference to Home, dashboards and library playback. Keep the display awake during active games and while AI Genie generates a reply in the foreground. Restore the user's preference when the activity ends. Panel 2.0.12 includes both changes. The generation override was tested with simulated lifecycle events.
+- [ ] Verify Tilt Maze on a physical phone with Keep screen on disabled. Play using motion alone beyond the screen timeout in both the library and a dashboard. Check pause, game over, exit and background behavior.
+- [x] Open and edit HomeGenie program options from custom dashboard widgets in Panel (`440c4f19`).
+- [ ] In Panel, open the Cyberpunk (Neon District) weather settings, save a change and reopen the options to confirm it persisted.
 
 ## One-time scheduling
 
 - [x] Run one-time events on the server, including when the chat is closed. Honor the saved local year during execution and occurrence lookup, remove events when their scripts finish, and flag missed events for manual removal.
 - [x] Let AI Genies schedule program runs and group matching On, Off and Toggle commands into one event with bound modules. Save a localized action description and confirm the scheduled time. Manage module associations in the Scheduler and in the module scheduling dialog.
 - [x] Maintainer verified delayed device actions on Vulkan before and after updating the Genie programs.
-- [ ] Add the compatible one-time scheduling API to HomeGenie Mini. Verify device-local execution, cancellation and removal after execution.
-- [ ] Add a quick schedule submenu in HomeGenie Panel for lights and switches. Offer Turn on or Turn off after 5, 10, 15 minutes and other common delays on connections that support one-time scheduling.
+- [x] HomeGenie Mini 1.2.70 supports persistent one-time schedules and guards against duplicate execution after restart (Mini `9a021f5`).
+- [ ] Verify local execution, cancellation and removal after execution on Mini hardware.
+- [x] Add quick scheduling for lights and switches in Panel, including On and Off after 5, 10 or 15 minutes. Panel enables these shortcuts for HomeGenie Server 2.0.39+ and Mini 1.2.70+ (Panel `440c4f19`, `26b97dca`).
 
 ## Product dashboards
 
-- [ ] **HomeGenie Robot Car.** Build an FPV dashboard that embeds the existing `specialized/fpv-control` widget as a custom element. Let the user select the motion controller and camera independently through named module bindings. Start with the live JPEG feed and gamepad driving on Vulkan. Show when the feed stops updating, and verify disconnect and tab-switch behavior before testing on the car. Keep arm and gripper controls optional.
+- [x] Publish Mini Robot Car in the Widgets Repository with a live camera view, touch and gamepad driving, arm and gripper controls. The catalog now serves 1.0.1 (Server `09e74243`, `dcbd3f90`).
+- [ ] Verify separate camera and motion controller bindings, live JPEG video, gamepad driving, frozen-feed indication, disconnects and tab switching on Vulkan, then on the car.
 - [ ] **Robot Car 3D view.** Evaluate the original Blender files for GLB export once the FPV dashboard works. Use Three.js for the optional secondary view and animate separate wheels, steering, arm and gripper where available. Distinguish commanded positions from measured positions when the firmware supplies feedback.
-- [ ] **HomeGenie Smart Light.** Finish the product dashboard with selectable Smart Light modules, controls for power, brightness, color and effects, and a visual preview for a strip or matrix. Reuse existing LED widgets and device APIs where they fit. Evaluate the auxiliary C2 LED as an optional control when the selected device exposes it. Verify on Vulkan and on a real Smart Light before bundling it.
+- [x] Publish Mini Smart Light with light controls, matrix presets, a pixel editor and a preview based on the bound device. The catalog now serves 1.0.1 (Server `76a62429`, `dcbd3f90`).
+- [ ] Verify power, brightness, color, effects and strip or matrix previews on Vulkan and a physical Smart Light before bundling. Evaluate optional control of the auxiliary C2 LED where available.
 - [x] **Smart Light settings.** The dashboard opens YoT’s standard settings dialog for the bound module. YoT builds numeric and checkbox controls from `Widget.OptionField.*` metadata, applies the declared field limits and saves through the module’s standard options command. The widget uses the module’s LED settings to size its preview and drawing grid.
 
 ## HTTP request bodies in MIG and HomeGenie
 
 - [ ] Preserve the incoming HTTP `Content-Type` and any declared charset as internal metadata on `MigInterfaceCommand`. Keep the original request body bytes available to existing API handlers.
-- [ ] Normalize forwarded payloads in one place in `MQTT Network` (program `77`). Decode textual request bodies with the appropriate charset and preserve binary payload behavior. Replace the individual conversions for `Modules.UpdateInfo` and `Script.Run` after verifying plain text, JSON and binary forwarding. Verify on Vulkan that the program update reaches existing Mini connection clones.
+- [x] Preserve UTF-8 script text when MQTT Network forwards `Script.Run` (Server `76a62429`).
+- [ ] Normalize forwarded payloads in MQTT Network (program 77) using the declared charset for text while preserving binary bodies. Test plain text, JSON and binary forwarding before replacing the separate conversions for `Modules.UpdateInfo` and `Script.Run`. Verify updates reach existing Mini connection clones on Vulkan.
 
 ## Client preset synchronization (2026-11-06)
 
@@ -161,8 +184,9 @@ Use protections scoped to each operation, reusing the package containment guard 
 - [x] Add saved-widget status and Update / Save As / Edit actions in YoT, backed by server history metadata through Chat History Service 577 1.0.8. Sources and request telemetry are preserved; UI metadata stays out of model context. Implementation checkpoints passed 14 focused frontend cases and 32 backend history cases.
 - [x] Complete live saved-widget acceptance: the maintainer confirmed the saved state survives history reload and use from another browser, with Edit, Update and Save As tested (2026-10-24). Persistence remains in server-side history metadata.
 - [x] Generate optional scripting API references from Doxygen and improve essential automation guidance. Maintainer confirmed the Gemini light-counting example, including a repeat with program context disabled. Keep detailed topic loading explicit; automatic retrieval and a complete device-operation catalog are not implemented.
-- [x] Implement `Notifications.Unregister` in HomeGenie Panel notifications 580 1.0.1; document the endpoint separately from future notification registration UI and Mini delivery.
-- [ ] Implement explicit per-device notification registration in Android ("Receive notifications from this device") for HomeGenie Server and Mini. Mini JavaScript notification sending remains design work; no live acceptance is claimed for the new unregister endpoint.
+- [x] Implement `Notifications.Unregister` in HomeGenie Panel notifications 580 1.0.1. Server automation programs and schedules can send Panel notifications (Server `4d55d717`).
+- [x] Offer opt-in notification registration during Panel connection setup and manage it per connection for Server and Mini (Panel `440c4f19`). Mini 1.2.70 exposes `Program.NotifyPanel` to scripts (Mini `9a021f5`).
+- [ ] Verify the Server unregister endpoint live and confirm that the removed registration no longer receives notifications.
 - [x] Implement explicit archive verification/extraction labels and responsive 360 px minimum width in YoT's release-update dialog. The maintainer confirmed live acceptance on 2026-10-24; Raspberry Pi restart-monitoring acceptance is also recorded separately.
 - [x] Complete the Update all confirmation layout with aligned address / program name / current version / target version columns. The maintainer confirmed the visual refinements and live acceptance on 2026-10-24.
 - [ ] Complete final frontend resource/cache, package version/checksum, full-suite and release-build checks against the actual commit candidate. The maintainer is handling these checks; no new full-suite result or release is asserted here.

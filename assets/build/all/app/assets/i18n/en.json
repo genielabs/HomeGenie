@@ -719,5 +719,19 @@
   "widget_frameless": "Frameless",
   "repository_create_dashboard": "Create dashboard",
   "repository_dashboard_created": "Dashboard created",
-  "repository_go_to_dashboard": "Go to dashboard"
+  "repository_go_to_dashboard": "Go to dashboard",
+  "archive_export_folder": "Export folder as ZIP",
+  "archive_author": "Author",
+  "archive_category": "Category",
+  "archive_overwrite": "These files will be overwritten",
+  "archive_replace": "Replace files",
+  "archive_entry_point": "Main component",
+  "archive_review_again": "Check the ZIP and review the files again.",
+  "archive_contents": "Contents",
+  "archive_temporary": "This selection applies only to this ZIP. Check dependencies before excluding files.",
+  "archive_identical": "Identical files skipped",
+  "archive_image_error": "Could not load the preview.",
+  "archive_incomplete": "Select the HTML, CSS and JS files of at least one widget.",
+  "archive_no_preview": "The selected preview image is excluded from this ZIP.",
+  "archive_update": "Update HomeGenie Server to use this ZIP format."
 }

@@ -720,5 +720,19 @@
   "widget_frameless": "Senza cornice",
   "repository_create_dashboard": "Crea dashboard",
   "repository_dashboard_created": "Dashboard creata",
-  "repository_go_to_dashboard": "Vai alla dashboard"
+  "repository_go_to_dashboard": "Vai alla dashboard",
+  "archive_export_folder": "Esporta cartella in ZIP",
+  "archive_author": "Autore",
+  "archive_category": "Categoria",
+  "archive_overwrite": "Questi file verranno sovrascritti",
+  "archive_replace": "Sostituisci file",
+  "archive_entry_point": "Componente principale",
+  "archive_review_again": "Controlla lo ZIP e verifica di nuovo i file.",
+  "archive_contents": "Contenuto",
+  "archive_temporary": "La selezione vale solo per questo ZIP. Verifica le dipendenze prima di escludere file.",
+  "archive_identical": "File identici ignorati",
+  "archive_image_error": "Impossibile caricare l’anteprima.",
+  "archive_incomplete": "Seleziona i file HTML, CSS e JS di almeno un widget.",
+  "archive_no_preview": "L’immagine di anteprima scelta è esclusa da questo ZIP.",
+  "archive_update": "Aggiorna HomeGenie Server per usare questo formato ZIP."
 }

@@ -1055,72 +1055,14 @@ namespace HomeGenie.Service
 
         public bool WidgetImport(string archiveFile, string importPath)
         {
-            const string widgetInfoFile = "widget.info";
-            List<string> extractedFiles = Utility.UncompressZip(
-                archiveFile, importPath);
-
-            string infoPath = PackagePathGuard.Contained(
-                importPath, widgetInfoFile);
-
-            if (!File.Exists(infoPath))
-                return false;
-
-            var filesToCopy = new List<string>();
-            var archiveFiles = new HashSet<string>(extractedFiles, StringComparer.Ordinal);
-
-            foreach (string file in extractedFiles)
+            Directory.CreateDirectory(importPath);
+            var workspace = PackagePathGuard.CreateWorkspace(importPath);
+            try
             {
-                if (string.IsNullOrEmpty(Path.GetDirectoryName(file)))
-                {
-                    // Root-level exports contain the widget beside widget.info.
-                    // Only copy recognized files belonging to a complete widget.
-                    string extension = new[] { ".i18n.json", ".module.js", ".html", ".css", ".js" }
-                        .FirstOrDefault(ext => file.EndsWith(ext, StringComparison.Ordinal));
-                    if (extension == null || file.StartsWith('.'))
-                        continue;
-                    string widget = file[..^extension.Length];
-                    if (!archiveFiles.Contains(widget + ".html") || !archiveFiles.Contains(widget + ".css") ||
-                        !archiveFiles.Contains(widget + ".js"))
-                        continue;
-                }
-
-                // Validate every source and destination before the first copy.
-                string source = PackagePathGuard.Contained(importPath, file);
-                PackagePathGuard.Contained(widgetBasePath, file);
-                if (file.EndsWith(".i18n.json", StringComparison.Ordinal))
-                {
-                    if (new FileInfo(source).Length > WidgetCatalog.TranslationCatalogMaxBytes)
-                        return false;
-                    string rawCatalog = File.ReadAllText(source);
-                    string catalog = WidgetCatalog.EscapeTranslationCatalogMarkup(rawCatalog);
-                    if (!WidgetCatalog.IsTranslationCatalog(catalog))
-                        return false;
-                    if (catalog != rawCatalog)
-                        File.WriteAllText(source, catalog);
-                }
-                filesToCopy.Add(file);
+                return WidgetArchive.Import(widgetBasePath, archiveFile, workspace, false).installed;
             }
-
-            foreach (string file in filesToCopy)
-            {
-                string sourcePath = PackagePathGuard.Contained(
-                    importPath, file);
-
-                string destinationPath = PackagePathGuard.Contained(
-                    widgetBasePath, file);
-
-                Directory.CreateDirectory(
-                    Path.GetDirectoryName(destinationPath));
-
-                // Recheck after creating destination directories.
-                sourcePath = PackagePathGuard.Contained(importPath, file);
-                destinationPath = PackagePathGuard.Contained(
-                    widgetBasePath, file);
-
-                File.Copy(sourcePath, destinationPath, true);
-            }
-
-            return true;
+            catch (InvalidDataException) { return false; }
+            finally { PackagePathGuard.RemoveWorkspace(importPath, workspace); }
         }
 
         public ProgramBlock ProgramImport(int newPid, string archiveName, string groupName)

@@ -1694,48 +1694,44 @@ namespace HomeGenie.Service.Handlers
                     request.ResponseData = new ResponseStatus(status);
                 }
                 break;
+            case "Widgets.ArchiveInfo":
+                try
+                {
+                    var input = JObject.Parse(request.RequestText ?? "");
+                    request.ResponseData = WidgetArchive.Info(widgetBasePath, (string)input["target"],
+                        (bool?)input["folder"] == true);
+                }
+                catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                break;
+
+            case "Widgets.ExportSelection":
+            case "Widgets.ExportFolder":
             case "Widgets.Export":
                 {
-                    string widgetId = migCommand.GetOption(0);
-                    string[] extensions = { "html", "css", "js", "module.js", "i18n.json" };
-
-                    // Validate all sources before creating temporary files.
-                    foreach (string extension in extensions)
-                    {
-                        GetWidgetFilePath(widgetId, extension);
-                    }
-
                     string workspace = PackagePathGuard.CreateWorkspace(tempFolderPath);
                     try
                     {
-                        string widgetBundle = PackagePathGuard.Contained(
-                            workspace, "widget.zip");
-
-                        foreach (string extension in extensions)
+                        string widgetId;
+                        string[] selected = null;
+                        JObject metadata = null;
+                        bool folder = migCommand.Command == "Widgets.ExportFolder";
+                        if (migCommand.Command == "Widgets.ExportSelection")
                         {
-                            string sourcePath = GetWidgetFilePath(widgetId, extension);
-
-                            if ((extension is "module.js" or "i18n.json") && !File.Exists(sourcePath))
-                                continue;
-
-                            // ZIP entry names use logical "/" separators.
-                            Utility.AddFileToZip(
-                                widgetBundle,
-                                sourcePath,
-                                widgetId + "." + extension);
+                            var input = JObject.Parse(request.RequestText ?? "");
+                            widgetId = (string)input["target"];
+                            folder = (bool?)input["folder"] == true;
+                            if (input["files"] is not JArray files || files.Any(f => f.Type != JTokenType.String))
+                                throw new InvalidDataException("Invalid widget selection.");
+                            selected = files.Values<string>().ToArray();
+                            metadata = input["metadata"] as JObject ?? throw new InvalidDataException("Missing entry point.");
                         }
-
-                        // Preserve the existing archive format without modifying
-                        // widget.info in the original widget directory.
-                        string infoFilePath = PackagePathGuard.Contained(
-                            workspace, "widget.info");
-
-                        File.WriteAllText(infoFilePath, "{}\n");
-                        Utility.AddFileToZip(
-                            widgetBundle,
-                            infoFilePath,
-                            "widget.info");
-
+                        else
+                        {
+                            widgetId = migCommand.GetOption(0);
+                            if (folder) metadata = new JObject { ["path"] = migCommand.GetOption(1) };
+                        }
+                        string widgetBundle = PackagePathGuard.Contained(workspace, "widget.zip");
+                        WidgetArchive.Export(widgetBasePath, widgetId, folder, widgetBundle, selected, metadata);
                         byte[] bundleData = File.ReadAllBytes(widgetBundle);
                         var httpContext = request.Context.Data as HttpListenerContext;
 
@@ -1751,6 +1747,10 @@ namespace HomeGenie.Service.Handlers
                         httpContext.Response.OutputStream.Write(
                             bundleData, 0, bundleData.Length);
                     }
+                    catch (Exception e) when (e is InvalidDataException or Newtonsoft.Json.JsonException)
+                    {
+                        request.ResponseData = new ResponseStatus(Status.Error, e.Message);
+                    }
                     finally
                     {
                         PackagePathGuard.RemoveWorkspace(tempFolderPath, workspace);
@@ -1758,6 +1758,8 @@ namespace HomeGenie.Service.Handlers
                 }
                 break;
 
+            case "Widgets.ImportPreview":
+            case "Widgets.ImportConfirm":
             case "Widgets.Import":
                 {
                     string workspace = PackagePathGuard.CreateWorkspace(tempFolderPath);
@@ -1771,12 +1773,21 @@ namespace HomeGenie.Service.Handlers
 
                         WebServiceUtility.SaveFile(request.RequestData, archiveFile);
 
-                        bool success = homegenie.PackageManager.WidgetImport(
-                            archiveFile, importPath);
-
-                        request.ResponseData = new ResponseStatus(
-                            success ? Status.Ok : Status.Error);
+                        if (migCommand.Command == "Widgets.Import")
+                        {
+                            bool success = homegenie.PackageManager.WidgetImport(archiveFile, importPath);
+                            request.ResponseData = new ResponseStatus(success ? Status.Ok : Status.Error);
+                        }
+                        else
+                        {
+                            bool preview = migCommand.Command == "Widgets.ImportPreview";
+                            var reviewToken = preview ? null : migCommand.GetOption(0);
+                            if (!preview && string.IsNullOrEmpty(reviewToken))
+                                throw new InvalidDataException("Missing import confirmation.");
+                            request.ResponseData = WidgetArchive.Import(widgetBasePath, archiveFile, importPath, preview, reviewToken);
+                        }
                     }
+                    catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
                     finally
                     {
                         PackagePathGuard.RemoveWorkspace(tempFolderPath, workspace);
