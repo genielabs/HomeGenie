@@ -1,8 +1,15 @@
 # Roadmap
 
-Updated 2026-12-09. This roadmap covers HomeGenie Server, YoT and HomeGenie Panel. Commit references below belong to the named project. See the [server changelog](../CHANGELOG.md).
+Updated 2026-12-12. This roadmap covers HomeGenie Server, YoT and HomeGenie Panel. Commit references below belong to the named project. See the [server changelog](../CHANGELOG.md).
 
 This is the active task list. Detailed stage-by-stage decisions, earlier API names, test counts and acceptance evidence are preserved in [implementation history](roadmap-history.md); they do not override this status. Completed work is not reopened merely because an earlier checkpoint still says pending.
+
+## HomeGenie 2.0.51 — launcher delivery through updates
+
+- [x] Publish the 2.0.49 bridge and verify the actual update from 2.0.48. Publish 2.0.50 with the new portable launchers and verify the update on Raspberry Pi (maintainer, 2026-12-12).
+- [x] Install and refresh the portable launcher, platform helpers and bundled README on the first server start after an update. Use a fixed file list for Windows, Linux and macOS. Leave desktop shortcuts and service registration under user control.
+- [x] Test first-time installation and subsequent replacement with simulated release archives for all three platforms. Verify the 2.0.50 to 2.0.51 upgrade on Windows x64 Vulkan with a local ZIP and the tray launcher running. Confirm the launcher and README hashes and a successful start from the new launcher.
+- [ ] Verify the same upgrade on native Linux and macOS installations, including executable permissions and startup from the updated launchers.
 
 ## AI Genie and the Master Control Program (2026-12-09)
 

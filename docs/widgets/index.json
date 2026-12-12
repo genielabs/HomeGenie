@@ -1796,7 +1796,7 @@
     },
     {
       "id": "star-catcher",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "name": "Star Catcher",
       "description": {
         "en": "Catch golden stars with a wicker basket under a moonlit sky. Play with touch, mouse or arrow keys.",
@@ -1893,7 +1893,7 @@
       },
       "category": "games",
       "dashboard": true,
-      "base": "star-catcher/1.1.0/",
+      "base": "star-catcher/1.1.1/",
       "path": "game",
       "preview": "preview.png",
       "files": [
@@ -2239,7 +2239,7 @@
     },
     {
       "id": "toggle-switch-3d",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "name": "3D Toggle Switch",
       "description": {
         "en": "A 3D lever to control a light. Press and hold before dragging to rotate. Includes an interactive preview.",
@@ -2336,7 +2336,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "toggle-switch-3d/1.1.1/",
+      "base": "toggle-switch-3d/1.1.2/",
       "path": "toggle",
       "preview": "preview.png",
       "files": [
@@ -2349,7 +2349,7 @@
     },
     {
       "id": "rocker-switch-3d",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "name": "3D Rocker Switch",
       "description": {
         "en": "A 3D wall rocker for a light or switch. Tap to toggle, or press and hold before dragging to rotate.",
@@ -2446,7 +2446,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "rocker-switch-3d/1.1.0/",
+      "base": "rocker-switch-3d/1.1.1/",
       "path": "rocker",
       "preview": "preview.png",
       "files": [
@@ -2459,7 +2459,7 @@
     },
     {
       "id": "rotary-dimmer",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Rotary Dimmer",
       "description": {
         "en": "Adjust the brightness of a bound light with a rotary dial.",
@@ -2467,7 +2467,7 @@
       },
       "category": "home",
       "dashboard": false,
-      "base": "rotary-dimmer/1.0.0/",
+      "base": "rotary-dimmer/1.0.1/",
       "path": "dimmer",
       "preview": "preview.png",
       "files": [

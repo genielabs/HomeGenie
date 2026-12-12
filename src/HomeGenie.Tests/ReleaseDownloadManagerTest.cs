@@ -154,6 +154,69 @@ public class ReleaseDownloadManagerTest
         manager.Start(release);Assert.That(Done().State,Is.EqualTo("ready"));File.AppendAllText(Path.Combine(folder,"_update/files/homegenie/release_info.xml"),"tampered");
         Assert.Throws<InvalidDataException>(()=>manager.Install(()=>throw new Exception("Installer must not run")));
     }
+    [TestCase("win-x64", "HomeGenie.exe")]
+    [TestCase("linux-arm", "launcher/desktop-launch.sh")]
+    [TestCase("osx-arm64", "HomeGenie.app/Contents/MacOS/HomeGenie")]
+    public void PortableLauncherFollowsInstalledReleases(string runtime, string launcher)
+    {
+        string server = Directory.CreateDirectory(Path.Combine(folder, "homegenie")).FullName;
+        string target = Path.Combine(folder, launcher);
+        Environment.CurrentDirectory = server;
+        manager.Stop();
+        manager = new ReleaseDownloadManager(Path.Combine(server, "_update"), new HttpClient(handler));
+        release.Runtime = runtime;
+        foreach (string version in new[] { "2.0.51", "2.0.52" })
+        {
+            using var output = new MemoryStream();
+            using (var archive = new ZipArchive(output, ZipArchiveMode.Create, true))
+            {
+                void Add(string name, string text)
+                {
+                    using var writer = new StreamWriter(archive.CreateEntry(name).Open());
+                    writer.Write(text);
+                }
+                Add("homegenie/release_info.xml", $"<ReleaseInfo><Version>{version}</Version><Runtime>{runtime}</Runtime></ReleaseInfo>");
+                Add("homegenie/server.bin", version);
+                Add(launcher, version);
+                Add("README.txt", version);
+                Add("additional.txt", "ignored");
+            }
+            var bundle = output.ToArray();
+            release.Version = "v" + version;
+            release.AssetSize = bundle.Length;
+            release.AssetDigest = "sha256:" + Convert.ToHexString(SHA256.HashData(bundle));
+            handler.Respond = request => Response(bundle);
+            manager.Start(release);
+            Assert.That(Done().State, Is.EqualTo("ready"));
+            PostUpdateCheck.Run(server, TestContext.WriteLine);
+            Assert.That(File.Exists(target) ? File.ReadAllText(target) : null,
+                Is.EqualTo(version == "2.0.51" ? null : "2.0.51"));
+            Assert.That(manager.Install(() => new UpdateChecker(null).InstallFiles()), Is.Not.EqualTo(UpdateChecker.InstallStatus.Error));
+
+            string staged = Path.Combine(server, "_update/files", launcher);
+            File.WriteAllText(staged, "changed");
+            PostUpdateCheck.Run(server, TestContext.WriteLine);
+            Assert.That(File.Exists(target) ? File.ReadAllText(target) : null,
+                Is.EqualTo(version == "2.0.51" ? null : "2.0.51"));
+            File.WriteAllText(staged, version);
+            if (version == "2.0.52" && OperatingSystem.IsWindows() && launcher == "HomeGenie.exe")
+            {
+                using var locked = File.Open(target, FileMode.Open, FileAccess.Read, FileShare.Read);
+                PostUpdateCheck.Run(server, TestContext.WriteLine);
+                Assert.That(File.ReadAllText(target), Is.EqualTo("2.0.51"));
+            }
+            PostUpdateCheck.Run(server, TestContext.WriteLine);
+            Assert.That(File.ReadAllText(target), Is.EqualTo(version));
+            Assert.That(File.ReadAllText("../README.txt"), Is.EqualTo(version));
+            Assert.That(File.Exists("../additional.txt"), Is.False);
+            if (!OperatingSystem.IsWindows() && runtime != "win-x64")
+                Assert.That(File.GetUnixFileMode(target).HasFlag(UnixFileMode.UserExecute), Is.True);
+            File.WriteAllText("../README.txt", "local");
+            PostUpdateCheck.Run(server, TestContext.WriteLine);
+            Assert.That(File.ReadAllText("../README.txt"), Is.EqualTo("local"));
+        }
+    }
+
     [Test] public void VerifiedDownloadCanRunRealReleaseInstallerAndScheduleRequiredPrograms()
     {
         File.WriteAllText("groups.xml","user groups sentinel");manager.Start(release);Assert.That(Done().State,Is.EqualTo("ready"));

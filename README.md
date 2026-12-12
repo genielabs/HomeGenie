@@ -128,6 +128,9 @@ Keep the extracted folder together, including `homegenie` and its launchers.
 
 *   **Windows:** Double-click `HomeGenie.exe`. The notification-area menu opens
     the UI and provides restart, logs, and stop-and-exit controls.
+    If SmartScreen shows **Windows protected your PC**, select **More info**.
+    Choose **Run anyway** only after confirming the app is `HomeGenie.exe` and
+    the ZIP came from [official HomeGenie releases](https://github.com/genielabs/HomeGenie/releases).
 *   **macOS:** Open `HomeGenie.app`. The menu-bar icon provides UI, start, stop,
     restart, logs, and quit controls. The app is currently unsigned; macOS may
     require approval in Privacy & Security. Keep it beside `homegenie/` and `launcher/`.

@@ -50,6 +50,12 @@ namespace HomeGenie
 
         private static async Task Main(string[] args)
         {
+            if (OperatingSystem.IsWindows() && args is [PortableLauncherUpdate.WaitOption, var pid] && int.TryParse(pid, out int id))
+            {
+                PortableLauncherUpdate.Finish(id);
+                return;
+            }
+
             using (Mutex mutex = new Mutex(false, @"Global\" + AppGuid))
             {
                 if (!mutex.WaitOne(0, false))

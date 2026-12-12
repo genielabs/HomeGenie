@@ -15,6 +15,7 @@ public static class PostUpdateCheck
 
     public static void Run(string baseDirectory, Action<string> log)
     {
+        PortableLauncherUpdate.Run(baseDirectory, log);
         try
         {
             string root = Path.GetFullPath(baseDirectory);

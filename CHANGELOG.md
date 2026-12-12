@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+## 2.0.51
+
+### Portable updates
+
+- Install missing launchers and update existing ones on the first server start after an upgrade. Include the Windows tray launcher, Linux startup and desktop/service helpers, the macOS menu bar app and the bundled README when present. This takes effect when upgrading to 2.0.51.
+- Keep the Windows tray running during the update. If Windows locks the launcher, finish replacing it when the tray exits. The next launch uses the new executable.
+- Explain the Windows SmartScreen prompt in the installation instructions and the portable Windows README.
+
+### Setup and dashboards
+
+- Load the current web interface after a fresh installation and prevent stale browser settings from overriding the initial dashboard preset. Fix the default theme and card appearance.
+- Keep the toolbar hidden during setup, remove the duplicate loading indicator and clear setup notifications on completion.
+- Remove the UTF-8 byte order mark from seven translation files.
+
+### Widget repository
+
+- Fix the Rotary Dimmer preview, center the control and support small, medium and large sizes.
+- Leave room below the Star Catcher basket for touch controls. Allow the page to scroll over the 3D rocker and toggle switches without zooming.
+
+## Earlier changes
+
 - Add Radio Casa, a vintage receiver dashboard with an analog power meter, a live one-hour trace, climate dials and three configurable light presets.
 
 - Add Serra, an illustrated botanical dashboard with configurable climate and light modules. Live illuminance shapes the sky, and the greenhouse lamp follows confirmed light events.

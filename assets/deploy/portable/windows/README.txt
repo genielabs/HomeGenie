@@ -4,7 +4,10 @@ HomeGenie for Windows
 GETTING STARTED
 Extract the entire ZIP into a writable folder, then double-click HomeGenie.exe.
 It starts the server and opens the HomeGenie interface in your browser.
-An administrator permission prompt may appear when launching it.
+If SmartScreen shows "Windows protected your PC", select "More info".
+Choose "Run anyway" only if the app is HomeGenie.exe and you downloaded the
+ZIP from https://github.com/genielabs/HomeGenie/releases.
+Windows may separately ask for administrator permission.
 
 FILES AND FOLDERS
 HomeGenie.exe  The desktop launcher, with an icon in the notification area.

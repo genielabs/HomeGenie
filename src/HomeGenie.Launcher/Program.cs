@@ -229,7 +229,12 @@ internal sealed class LauncherApplication : ApplicationContext
         if (address == null) return;
         try
         {
-            showBrowser(address);
+            // A previous YoT worker may still control localhost after a fresh extraction.
+            // Fetch the entry page from this installation. Hashed bundles remain cacheable.
+            var index = Path.Combine(directory, "app", "index.html");
+            showBrowser(File.Exists(index)
+                ? new Uri(address, $"app/index.html?ngsw-bypass={File.GetLastWriteTimeUtc(index).Ticks}")
+                : address);
             openWhenReady = false;
         }
         catch (Exception ex) { Report(ex.Message); }
