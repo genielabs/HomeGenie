@@ -46,7 +46,7 @@ jobs:
       - name: Verify Z-Wave catalogs in release bundles
         shell: bash
         run: |
-          for bundle in ./src/HomeGenie/bin/Release/artifacts/homegenie_*.zip; do
+          for bundle in ./src/HomeGenie/bin/Release/artifacts/homegenie-*.zip; do
             echo "Checking Z-Wave catalogs in $bundle"
             unzip -tq "$bundle" homegenie/data/mig/zwave/p1db.xml
             unzip -p "$bundle" homegenie/data/mig/zwave/p1db_custom.xml | cmp "$RUNNER_TEMP/catalog.xml" -
@@ -63,15 +63,15 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: |
-            ./src/HomeGenie/bin/Release/artifacts/homegenie_${{ env.VERSION_NUMBER }}_linux-arm.zip
-            ./src/HomeGenie/bin/Release/artifacts/homegenie_${{ env.VERSION_NUMBER }}_linux-arm64.zip
-            ./src/HomeGenie/bin/Release/artifacts/homegenie_${{ env.VERSION_NUMBER }}_osx-x64.zip
-            ./src/HomeGenie/bin/Release/artifacts/homegenie_${{ env.VERSION_NUMBER }}_linux-x64.zip
-            ./src/HomeGenie/bin/Release/artifacts/homegenie_${{ env.VERSION_NUMBER }}_win-x64.zip
-            ./src/HomeGenie/bin/Release/artifacts/homegenie_${{ env.VERSION_NUMBER }}_linux-x64-cuda12.zip
-            ./src/HomeGenie/bin/Release/artifacts/homegenie_${{ env.VERSION_NUMBER }}_linux-x64-vulkan.zip
-            ./src/HomeGenie/bin/Release/artifacts/homegenie_${{ env.VERSION_NUMBER }}_win-x64-cuda12.zip
-            ./src/HomeGenie/bin/Release/artifacts/homegenie_${{ env.VERSION_NUMBER }}_win-x64-vulkan.zip
+            ./src/HomeGenie/bin/Release/artifacts/homegenie-${{ env.VERSION_NUMBER }}_linux-arm.zip
+            ./src/HomeGenie/bin/Release/artifacts/homegenie-${{ env.VERSION_NUMBER }}_linux-arm64.zip
+            ./src/HomeGenie/bin/Release/artifacts/homegenie-${{ env.VERSION_NUMBER }}_osx-x64.zip
+            ./src/HomeGenie/bin/Release/artifacts/homegenie-${{ env.VERSION_NUMBER }}_linux-x64.zip
+            ./src/HomeGenie/bin/Release/artifacts/homegenie-${{ env.VERSION_NUMBER }}_win-x64.zip
+            ./src/HomeGenie/bin/Release/artifacts/homegenie-${{ env.VERSION_NUMBER }}_linux-x64-cuda12.zip
+            ./src/HomeGenie/bin/Release/artifacts/homegenie-${{ env.VERSION_NUMBER }}_linux-x64-vulkan.zip
+            ./src/HomeGenie/bin/Release/artifacts/homegenie-${{ env.VERSION_NUMBER }}_win-x64-cuda12.zip
+            ./src/HomeGenie/bin/Release/artifacts/homegenie-${{ env.VERSION_NUMBER }}_win-x64-vulkan.zip
             ./src/HomeGenie/bin/Release/artifacts/homegenie_api.tgz
           body_path: release_message.txt
           generate_release_notes: true

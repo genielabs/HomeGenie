@@ -59,6 +59,19 @@ The entire setup is portable and lightweight: just **download the ZIP, extract, 
 
 [Full Features and Image Gallery](./docs/images/2.0/README.md)
 
+## 🧩 Ready-to-use Widgets & Dashboards
+
+Build your interface with widgets and dashboards from the **Widgets Repository**,
+available in HomeGenie and HomeGenie Panel.
+
+![Ready-to-use widgets and dashboards: Industrial Console, Daylight, Mini Smart Light and Star Catcher](docs/images/readme-files/ready-to-use.webp)
+
+Open **Custom Widgets → Repository** to browse and install components, then connect
+compatible widgets to your devices.
+
+**Make it yours. Create widgets and dashboards with AI Genie.** Customize widgets
+with the built-in editor, or share your creations as portable ZIP archives.
+
 ##  Documentation
 
 For detailed guides, API references, and tutorials, visit the official documentation website:  
@@ -90,7 +103,7 @@ Download the `.zip` archive corresponding to your operating system, architecture
 |             | x64          | `linux-x64-vulkan` | **Generic GPUs**             | LLM via **Vulkan**, **Vision via CPU** (No DirectML on Linux). |
 |             | ARM64        | `linux-arm64`      | Raspberry Pi 3, 4, 5, Zero 2 | Optimized for 64-bit ARM SoCs (CPU-based).                     |
 |             | ARM          | `linux-arm`        | Raspberry Pi 2               | Legacy 32-bit ARM support.                                     |
-| **macOS**   | x64 / ARM    | `osx-x64`          | Intel & Apple Silicon        | **Metal** support for Apple M1/M2/M3 acceleration.             |
+| **macOS**   | x64          | `osx-x64`          | Intel Macs                   | x64 build; does not provide native Apple Silicon support.      |
 
 ### 2. Which one should I choose?
 
@@ -98,8 +111,8 @@ Download the `.zip` archive corresponding to your operating system, architecture
     and Computer Vision. (Requires up-to-date NVIDIA Drivers).
 *   **🎮 AMD / Intel / Windows Users:** Use the **`vulkan`** variant to leverage your GPU for AI
     tasks. It's the best choice for non-NVIDIA hardware on Windows (via DirectX 12).
-*   **🍎 macOS Users:** The **`osx-x64`** build supports **Apple Silicon (Metal)** and Intel
-    natively for maximum speed on Mac devices.
+*   **🍎 macOS Users:** The **`osx-x64`** build targets Intel Macs. It is not a native
+    Apple Silicon build.
 *   **☁️ Server / Older PCs:** If you don't have a dedicated GPU or are running a headless
     server, the **standard versions** (without suffixes) are the most stable and lightweight.
 *   **🍓 Raspberry Pi / ARM:** Choose **`linux-arm64`** (for Pi 4/5 64-bit) or **`linux-arm`**
