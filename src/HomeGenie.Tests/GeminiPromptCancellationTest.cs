@@ -22,13 +22,13 @@ namespace HomeGenie.Tests;
         var gemini=Node("homegenie-ml-ai","933");var service=Node("homegenie-base","583");
         var syntax=CSharpSyntaxTree.ParseText("class P{void Run(){"+(string)gemini.Element("ScriptSource")+"}}");
         Assert.That(syntax.GetDiagnostics().Where(d=>d.Severity==DiagnosticSeverity.Error),Is.Empty);
-        string code="using System;using System.Linq;using System.Threading;using System.Collections.Generic;using Newtonsoft.Json.Linq;"+Class(gemini,"GeminiPromptLifetime")+Class(service,"AiGenieService");
+        string code="using System;using System.Linq;using System.Threading;using System.Collections.Generic;using Newtonsoft.Json.Linq;"+Class(service,"AiGeniePromptLifetime")+Class(service,"AiGenieService");
         var paths=((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Where(p=>Path.GetDirectoryName(p)==Path.GetDirectoryName(typeof(object).Assembly.Location))
             .Append(typeof(JObject).Assembly.Location).Distinct();
         var c=CSharpCompilation.Create("PromptLifetime"+Id(),new[]{CSharpSyntaxTree.ParseText(code)},paths.Select(p=>MetadataReference.CreateFromFile(p)),new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         using var output=new MemoryStream();var result=c.Emit(output);Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));assembly=Assembly.Load(output.ToArray());
     }
-    object New()=>Activator.CreateInstance(assembly.GetType("GeminiPromptLifetime"));
+    object New()=>Activator.CreateInstance(assembly.GetType("AiGeniePromptLifetime"));
     (bool ok,object lease,string state) Begin(object life,string id) {var args=new object[]{id,null,null};bool ok=(bool)life.GetType().GetMethod("TryBegin").Invoke(life,args);return(ok,args[1],(string)args[2]);}
     string State(object life,string id,bool cancel=false)=>JObject.FromObject(life.GetType().GetMethod("Status").Invoke(life,new object[]{id,cancel})).Value<string>("state");
     CancellationToken Token(object lease)=>(CancellationToken)lease.GetType().GetProperty("Token").GetValue(lease);

@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Erakutsi helburuen diagnostikoa txatean",
+      "ConfigureOptions.DisablePromptCacheWrites": "Desgaitu prompten cachean idaztea",
       "Title": "Gemini Genie",
       "Description": "Erabili Google Gemini AI gailuak kontrolatzeko, automatizazio-programak sortzeko eta widget-ak eraikitzeko HomeGenie-n. Aukeratu txat-menutik partekatzeko gaitasunak eta sistemaren testuingurua.\nSartu baliozko API gako bat funtzio hau gaitzeko. Lortu API gakoa hemen: https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Google Gemini AI-ren API gakoa",

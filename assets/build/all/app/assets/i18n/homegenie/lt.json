@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Rodyti tikslų diagnostiką pokalbyje",
+      "ConfigureOptions.DisablePromptCacheWrites": "Išjungti įrašymą į užklausų podėlį",
       "Title": "Gemini Genie",
       "Description": "Naudokite „Google Gemini AI“, kad valdytumėte įrenginius, kurtumėte automatizavimo programas ir valdiklius sistemoje „HomeGenie“. Pokalbių meniu pasirinkite funkcijas ir sistemos kontekstą, kuriais norite bendrinti.\nĮveskite galiojantį API raktą, kad įjungtumėte šią funkciją. Gaukite API raktą adresu https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "„Google Gemini AI“ API raktas",

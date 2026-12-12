@@ -1,0 +1,27 @@
+<div class="sc-stage" #stage>
+  <canvas class="sc-canvas" #canvas></canvas>
+
+  <div class="sc-hud">
+    <div class="sc-pill sc-score-pill" aria-live="polite">
+      <svg class="sc-star-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#ffd84d" stroke="#f59e0b" stroke-width="1.2" d="M12 2.4l2.9 6.1 6.7.9-4.9 4.7 1.2 6.6L12 17.5 6.1 20.7l1.2-6.6-4.9-4.7 6.7-.9z"/>
+      </svg>
+      <span class="sc-score-val" #score>0</span>
+      <span class="sc-best-wrap"><span #bestLabel>Best</span> <strong #best>0</strong></span>
+    </div>
+
+    <div class="sc-hud-right">
+      <div class="sc-pill sc-lives" #lives aria-label="Lives remaining"></div>
+      <button type="button" class="sc-icon-btn" #soundBtn aria-label="Turn sound off" title="Turn sound off"></button>
+    </div>
+  </div>
+
+  <div class="sc-overlay" #overlay>
+    <div class="sc-card">
+      <div class="sc-badge" aria-hidden="true">★</div>
+      <h2 class="sc-title" #overlayTitle>Star Catcher</h2>
+      <p class="sc-subtitle" #overlaySubtitle>Drag or move the basket to catch falling golden stars. Use touch, mouse or arrow keys. You have three lives!</p>
+      <button type="button" class="sc-btn" #startBtn>Play</button>
+    </div>
+  </div>
+</div>

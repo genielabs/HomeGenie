@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Célok diagnosztikájának megjelenítése a csevegésben",
+      "ConfigureOptions.DisablePromptCacheWrites": "A promptok gyorsítótárába írás letiltása",
       "Title": "Gemini Genie",
       "Description": "Használja a Google Gemini AI-t eszközök vezérlésére, automatizálási programok létrehozására és widgetek építésére a HomeGenie-ben. Válassza ki a megosztani kívánt funkciókat és rendszerkontextust a csevegés menüjében.\nA funkció engedélyezéséhez adjon meg egy érvényes API-kulcsot. Szerezzen API-kulcsot itt: https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API-kulcs",

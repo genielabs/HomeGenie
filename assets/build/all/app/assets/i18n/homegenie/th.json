@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "แสดงข้อมูลวินิจฉัยเป้าหมายในแชต",
+      "ConfigureOptions.DisablePromptCacheWrites": "ปิดการเขียนลงแคชพรอมต์",
       "Title": "Gemini Genie",
       "Description": "ใช้ Google Gemini AI เพื่อควบคุมอุปกรณ์ สร้างโปรแกรมอัตโนมัติ และสร้างวิดเจ็ตใน HomeGenie เลือกความสามารถและบริบทของระบบที่จะแชร์ได้จากเมนูแชท\nป้อนคีย์ API ที่ถูกต้องเพื่อเปิดใช้งานฟีเจอร์นี้ รับคีย์ API ได้ที่ https://aistudio.google.com/app/apikey",
       "ConfigureOptions.ApiKey": "คีย์ API ของ Google Gemini AI",

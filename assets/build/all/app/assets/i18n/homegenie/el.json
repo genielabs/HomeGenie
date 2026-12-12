@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Εμφάνιση διαγνωστικών στοιχείων για τους στόχους στη συνομιλία",
+      "ConfigureOptions.DisablePromptCacheWrites": "Απενεργοποίηση εγγραφής στην κρυφή μνήμη προτροπών",
       "Title": "Gemini Genie",
       "Description": "Χρησιμοποιήστε το Google Gemini AI για να ελέγχετε συσκευές, να δημιουργείτε προγράμματα αυτοματισμού και να φτιάχνετε widgets στο HomeGenie. Επιλέξτε τις δυνατότητες και το περιβάλλον συστήματος για κοινή χρήση από το μενού συνομιλίας.\nΕισαγάγετε ένα έγκυρο κλειδί API για να ενεργοποιήσετε αυτή τη λειτουργία. Αποκτήστε κλειδί API στο https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Κλειδί API Google Gemini AI",

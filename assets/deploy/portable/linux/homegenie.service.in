@@ -1,0 +1,19 @@
+[Unit]
+Description=HomeGenie Automation Server
+After=network.target
+
+[Service]
+Type=notify
+User=@USER@
+WorkingDirectory=@SERVER@
+ExecStart=@EXECUTABLE@
+Restart=on-failure
+RestartSec=2s
+KillSignal=SIGTERM
+TimeoutStartSec=180s
+TimeoutStopSec=90s
+# Allow the configured HTTP port (including port 80) without running as root.
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

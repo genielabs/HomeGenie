@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "채팅에 목표 진단 정보 표시",
+      "ConfigureOptions.DisablePromptCacheWrites": "프롬프트 캐시 쓰기 비활성화",
       "Title": "Gemini Genie",
       "Description": "Google Gemini AI를 사용하여 HomeGenie에서 기기를 제어하고 자동화 프로그램을 생성하며 위젯을 빌드하세요. 채팅 메뉴에서 공유할 기능과 시스템 컨텍스트를 선택할 수 있습니다.\n이 기능을 활성화하려면 유효한 API 키를 입력하세요. API 키는 https://aistudio.google.com/app/apikey 에서 발급받을 수 있습니다.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API 키",

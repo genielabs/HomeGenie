@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Զրույցում ցուցադրել նպատակների ախտորոշման տվյալները",
+      "ConfigureOptions.DisablePromptCacheWrites": "Անջատել հուշումների քեշում գրանցումը",
       "Title": "Gemini Genie",
       "Description": "Օգտագործեք Google Gemini AI-ը սարքերը կառավարելու, ավտոմատացման ծրագրեր ստեղծելու և HomeGenie-ում վիջեթներ կառուցելու համար: Զրույցի ընտրացանկից ընտրեք համօգտագործվող հնարավորությունները և համակարգի համատեքստը:\nԱյս գործառույթն ակտիվացնելու համար մուտքագրեք վավեր API բանալի: Ստացեք API բանալի https://aistudio.google.com/app/apikey հասցեով:",
       "ConfigureOptions.ApiKey": "Google Gemini AI-ի API բանալի",

@@ -1,0 +1,222 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.sc-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #070b1e;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sc-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.sc-canvas:active {
+  cursor: grabbing;
+}
+
+.sc-hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sc-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(8, 14, 34, 0.56);
+  border: 1px solid rgba(255, 240, 185, 0.22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #f8fafc;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.sc-star-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 216, 77, 0.7));
+}
+
+.sc-score-val {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff6cf;
+  min-width: 18px;
+}
+
+.sc-best-wrap {
+  font-size: 11px;
+  color: rgba(219, 230, 255, 0.78);
+  padding-left: 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.sc-best-wrap strong {
+  color: #fde68a;
+  font-weight: 600;
+}
+
+.sc-lives {
+  gap: 4px;
+  padding: 5px 9px;
+}
+
+.sc-heart {
+  width: 16px;
+  height: 16px;
+  display: block;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.sc-heart.is-lost {
+  opacity: 0.28;
+  transform: scale(0.84);
+}
+
+.sc-icon-btn {
+  pointer-events: auto;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 240, 185, 0.22);
+  background: rgba(8, 14, 34, 0.56);
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.sc-icon-btn:hover {
+  background: rgba(24, 36, 74, 0.78);
+}
+
+.sc-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.sc-icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sc-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: radial-gradient(circle at center, rgba(10, 16, 40, 0.34), rgba(5, 8, 22, 0.68));
+  z-index: 3;
+  transition: opacity 0.25s ease;
+}
+
+.sc-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sc-card {
+  width: 100%;
+  max-width: 270px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  text-align: center;
+  background: rgba(11, 18, 43, 0.78);
+  border: 1px solid rgba(255, 226, 130, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color: #f8fafc;
+}
+
+.sc-badge {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  color: #fff6c2;
+  background: radial-gradient(circle, rgba(255, 216, 77, 0.34), rgba(245, 158, 11, 0.1));
+  border: 1px solid rgba(255, 216, 77, 0.45);
+  text-shadow: 0 0 12px rgba(255, 216, 77, 0.9);
+}
+
+.sc-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fff7d6;
+}
+
+.sc-subtitle {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(226, 232, 240, 0.88);
+}
+
+.sc-btn {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 26px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1c1304;
+  background: linear-gradient(135deg, #fff1a8 0%, #ffd24c 48%, #f59e0b 100%);
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.42);
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.18s ease;
+}
+
+.sc-btn:hover {
+  filter: brightness(1.06);
+}
+
+.sc-btn:active {
+  transform: scale(0.96);
+}

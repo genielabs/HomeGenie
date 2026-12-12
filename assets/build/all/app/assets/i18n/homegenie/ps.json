@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "په خبرو اترو کې د موخو د ستونزو د تشخیص معلومات وښایئ",
+      "ConfigureOptions.DisablePromptCacheWrites": "د پرامپټونو په لنډمهاله حافظه کې لیکل بند کړئ",
       "Title": "Gemini Genie",
       "Description": "په HomeGenie کې د وسیلو کنټرولولو، د اتومات پروګرامونو جوړولو، او ویجټونو جوړولو لپاره د Google Gemini AI څخه کار واخلئ. د چټ مینو څخه د شریکولو لپاره وړتیاوې او د سیسټم شرایط وټاکئ.\nد دې فیچر د فعالولو لپاره یو باوري API کیلي دننه کړئ. له https://aistudio.google.com/app/apikey څخه د API کیلي ترلاسه کړئ.",
       "ConfigureOptions.ApiKey": "د Google Gemini AI API کیلي",

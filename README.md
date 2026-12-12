@@ -111,23 +111,22 @@ After downloading, unzip the archive to your preferred location.
 
 ### 🚀 Starting HomeGenie
 
-Inside the extracted folder, you will find the `homegenie` directory
-containing the application binaries, along with a handy startup script
-specifically tailored for your operating system.
+Keep the extracted folder together, including `homegenie` and its launchers.
 
-Simply run the startup script to launch the server:
-
-*   **Windows:** Double-click `start.bat`
-*   **macOS:** Double-click `start.command`
-*   **Linux / Raspberry Pi:** Run `./start.sh` from the terminal
-    (or double-click if your file manager supports executing shell scripts).
-
-To gracefully stop the application, press `CTRL + C` in the terminal window.
+*   **Windows:** Double-click `HomeGenie.exe`. The notification-area menu opens
+    the UI and provides restart, logs, and stop-and-exit controls.
+*   **macOS:** Open `HomeGenie.app`. The menu-bar icon provides UI, start, stop,
+    restart, logs, and quit controls. The app is currently unsigned; macOS may
+    require approval in Privacy & Security. Keep it beside `homegenie/` and `launcher/`.
+*   **Linux desktop:** Run `./install-desktop.sh` once to add HomeGenie to your
+    application menu, then open it from there.
+*   **Terminal:** Run `./start.sh` on Linux or `./start.command` on macOS.
+    Ctrl+C stops the server gracefully. Pass `--no-browser` for headless operation.
 
 ### 🎨 Desktop App Experience (PWA)
 
 By default, HomeGenie now launches as a desktop-style Progressive Web App (PWA).
-The startup scripts (`start.bat`, `start.sh`, etc.) are pre-configured to pass
+The Unix startup scripts (`start.sh` and `start.command`) are configured to pass
 the `--start-browser` argument to the `HomeGenie` executable, opening the UI in
 a dedicated, app-like window for a seamless experience.
 
@@ -135,8 +134,11 @@ a dedicated, app-like window for a seamless experience.
 script again will not start a second server. Instead, it will conveniently open a
 new app window connected directly to your existing session.
 
-For a traditional server-only or headless experience, simply edit the startup script
-and remove the `--start-browser` flag from the execution command.
+For a traditional server-only or headless experience, pass `--no-browser` to the
+Unix startup script or install the Linux systemd service below.
+
+See [portable launchers](assets/deploy/portable/README.md) for platform behavior,
+logs, installation paths, and removal instructions.
 
 ### 🛡️ Secure Your Installation
 
@@ -162,45 +164,23 @@ or installed as a system service for continuous, unattended operation.
 
 #### Linux (systemd)
 
-1.  (Recommended) Create a dedicated user for the service and move the application files:
-    ```shell
-    # Create a new system user named 'homegenie' with its home directory
-    sudo useradd -r -m -s /bin/false homegenie
-    
-    # Copy the application files into the new home directory
-    # Assumes you are in the directory where you extracted the zip
-    sudo cp -ar ./homegenie/* /home/homegenie/
-    
-    # Ensure the ownership of all files is correct
-    sudo chown -R homegenie:homegenie /home/homegenie
-    ```
+Stop any terminal/desktop instance, then run these commands from the extracted
+folder in its permanent location:
 
-2.  Create a service definition file at `/etc/systemd/system/homegenie.service`:
-    ```ini
-    [Unit]
-    Description=HomeGenie Automation Server
-    After=network.target
-    
-    [Service]
-    Type=notify
-    User=homegenie
-    Group=homegenie
-    WorkingDirectory=/home/homegenie/
-    ExecStart=/home/homegenie/HomeGenie
-    Restart=on-failure
-    RestartSec=15s
-    
-    [Install]
-    WantedBy=multi-user.target
-    ```
+```shell
+sudo ./install-service.sh "$USER"
+systemctl status homegenie.service
+```
 
-3.  Reload the systemd daemon, then start and enable the service:
-    ```shell
-    sudo systemctl daemon-reload
-    sudo systemctl start homegenie.service
-    sudo systemctl enable homegenie.service
-    ```
-    You can check the service status with `sudo systemctl status homegenie.service`.
+The installer enables automatic startup and runs HomeGenie as the specified
+non-root user, with permission to bind port 80. The account must have write access
+to the `homegenie` directory and the required hardware permissions. A dedicated
+service account can be supplied instead of `$USER` after preparing its ownership
+and permissions. Existing services pointing to another directory are preserved.
+
+Use `sudo systemctl restart homegenie.service` to restart,
+`sudo systemctl stop homegenie.service` to stop, and
+`journalctl -u homegenie.service -f` to inspect the log.
 
 #### Windows
 

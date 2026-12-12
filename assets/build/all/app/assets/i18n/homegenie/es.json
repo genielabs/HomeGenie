@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Mostrar el diagnóstico de los objetivos en el chat",
+      "ConfigureOptions.DisablePromptCacheWrites": "Desactivar la escritura en la caché de prompts",
       "Title": "Gemini Genie",
       "Description": "Usa Google Gemini AI para controlar dispositivos, crear programas de automatización y crear widgets en HomeGenie. Elige las capacidades y el contexto del sistema para compartir desde el menú de chat.\nIngresa una clave de API válida para habilitar esta función. Obtén una clave de API en https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Clave de API de Google Gemini AI",

@@ -2,35 +2,35 @@ wallpapers:
 
   - background:
       file: 01.jpg
-      title: Blue
-      copyright:
+      title: Midnight Glass
+      copyright: OpenAI ImageGen
     card:
-      color: "#000a4d"
-      opacity: 70
-      blur: 60
+      color: "#4d89ea"
+      opacity: 15
+      blur: 50
 
   - background:
       file: 02.jpg
-      title: Multicolor
-      copyright: Gemini AI - Nano Banana
+      title: Quiet Iridescence
+      copyright: OpenAI ImageGen
     card:
-      color: "#2b2b2b"
-      opacity: 70
+      color: "#b56bff"
+      opacity: 20
       blur: 50
 
   - background:
       file: 03.jpg
-      title: Green
-      copyright: Gemini AI - Nano Banana
+      title: Forest Shade
+      copyright: OpenAI ImageGen
     card:
-      color: "#00a80b"
+      color: "#01b3df"
       opacity: 15
       blur: 60
 
   - background:
       file: 04.jpg
-      title: Multicolor
-      copyright: Gemini AI - Nano Banana
+      title: Tidal Stone
+      copyright: OpenAI ImageGen
     card:
       color: "#71fedb"
       opacity: 10
@@ -50,8 +50,8 @@ wallpapers:
       title: Fjord Blue
       copyright: OpenAI ImageGen
     card:
-      color: "#162d42"
-      opacity: 78
+      color: "#0d375e"
+      opacity: 55
       blur: 40
 
   - background:
@@ -60,8 +60,8 @@ wallpapers:
       title: Midnight Inlet
       copyright: OpenAI ImageGen
     card:
-      color: "#377a90"
-      opacity: 30
+      color: "#6dd9fd"
+      opacity: 15
       blur: 50
 
   - background:
@@ -70,6 +70,6 @@ wallpapers:
       title: Plum Slate
       copyright: OpenAI ImageGen
     card:
-      color: "#603e60"
-      opacity: 40
-      blur: 50
+      color: "#e79de7"
+      opacity: 10
+      blur: 40

@@ -17,6 +17,7 @@ namespace HomeGenie.Tests;
 public class AiGenieGoalsTest {
     Assembly assembly;object goals;string folder,conversation,taskId;JObject job;int creates,runs,generations,saves;bool stopOnGenerate,clearOnGenerate,failSave;Queue<string> replies;Action changeOnGenerate;JArray lastMessages;int failSaveAt=2;Dictionary<string,JObject> installedPrograms, originals;Dictionary<string,string> deploymentTargets;int deployments,recoveries;bool unknownDeployment;
     JObject stepDiagnostics;
+    Action<Action<JObject>> simulateToolSteps;
     Dictionary<string,JObject> runners;
     bool goalDeploymentsSettled;
     int runnerCompilations;
@@ -43,8 +44,10 @@ public class AiGenieGoalsTest {
                 .DescendantNodes().OfType<ClassDeclarationSyntax>().Single(type=>type.Identifier.Text.EndsWith("GenerationProvider",StringComparison.Ordinal)));
         var code="using System;using System.IO;using System.Linq;using System.Net;using System.Text;using System.Threading;using System.Collections.Generic;using Newtonsoft.Json;using Newtonsoft.Json.Linq;"+Context("577")+goal+programActions+string.Join("\n",deploymentState)+string.Join("\n",cloudAdapters)+@"
 public static class WidgetContextRequest{public static void Validate(JObject request){}}
+public static class AiGenieInteractiveChat{
+    public static JObject PrepareAuthoring(JObject scope,string template,string folder,Func<string,object,object> call){call(""test-template"",template);return new JObject{[""systemPrompt""]=template};}
+}
 public static class AiGenieContext{
-    public static JObject Prepare(JObject scope,string template,string folder,Func<string,object,object> call){call(""test-template"",template);return new JObject{[""systemPrompt""]=""ACTUALLY SUPPLIED CONTEXT: {}""};}
     public static JObject Lookup(JObject scope,string folder,Func<string,object,object> call)=>(JObject)call(""test-lookup"",scope[""resources""]);}
 public static class AiGenieCoordinator{public static JObject Message(string role,string text)=>new JObject{[""role""]=role,[""parts""]=new JArray(new JObject{[""text""]=text})};}
 public static class AiGeniePreparation{public static JObject Normalize(JObject input,Func<string,object,object> call)=>input;}
@@ -56,7 +59,6 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         using var output=new MemoryStream();var result=compiled.Emit(output);Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));assembly=Assembly.Load(output.ToArray());
     }
     object Invoke(string type,string method,params object[] args)=>assembly.GetType(type).GetMethod(method).Invoke(type=="AiGenieGoals"?goals:null,args);
-    const string SaveWidgetContract = "version=1, action=\"save_widget\", name, widget, title, message, and folder for the first save of a new set.";
     string provider; string lastSystemPrompt; Queue<JObject> diagnosticReplies; JArray firstLocalMessages, secondLocalMessages;
     JObject HistoryCall(string command,JObject input)=>JObject.FromObject(Invoke("ConversationTasks","Handle",folder,provider,command,input));
     JObject TaskRecord()=> (JObject)HistoryCall("Task.Get",Identity())["message"]["metadata"]["agenticTask"];
@@ -68,7 +70,7 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         assembly.GetType("HistoryStore").GetProperty("Stores").SetValue(null,Activator.CreateInstance(assembly.GetType("HistoryStore").GetProperty("Stores").PropertyType));
         goals=Activator.CreateInstance(assembly.GetType("AiGenieGoals"));conversation=(string)HistoryCall("Conversation.Get",new JObject())["conversationId"];taskId=Guid.NewGuid().ToString("N");
         creates=runs=generations=saves=0;stopOnGenerate=clearOnGenerate=failSave=false;job=null;replies=new Queue<string>();changeOnGenerate=null;lastMessages=null;failSaveAt=2;
-        stepDiagnostics=null;
+        stepDiagnostics=null; simulateToolSteps=null;
         runners=new();goalDeploymentsSettled=true;
         runnerCompilations=0;runnerCompilerResponse="[]";
         savedGoalCapabilities=null;
@@ -114,54 +116,37 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         if(route=="test-profile"){Assert.That((string)((JObject)value)["profileKey"],Is.EqualTo("profile-one"));return null;}
         if(route=="test-template"){
             usedTemplates.Add((string)value);
-            if(provider=="940")Assert.That(value,Is.EqualTo("#use-kb homegenie-core/references/widget-authoring.md"));
             return null;
         }
         if(route=="test-lookup") {
             Assert.That(((JObject)value).ToString(Formatting.None),Is.EqualTo("{\"parameterIds\":[\"Test.Media/4/Image.Current\"]}"));
             return JObject.Parse("{'moduleParameters':[{'present':true,'value':'/api/Test.Media/4/Read'}]}");
         }
+        if(route=="AI.Genies/"+ProviderName+"/Attachments.Describe")return new{kinds=new[]{"image"}};
         if(route=="Test.Media/4/Read")return sourceImage;
         if(route=="HomeAutomation.HomeGenie/Automation/Programs.Implements/^@AI:/regex")
             return new[]{new{Program=new{Address=int.Parse(provider),IsEnabled=true},ImplementedInterface=new{ApiUrl="AI.Genies/"+ProviderName}}};
-        if(route.EndsWith("/Goals.Describe")) {
-            Assert.That(route,Is.EqualTo("AI.Genies/"+ProviderName+"/Goals.Describe"));
-            return new{version=1,widgets=true,automation=provider!="940",dashboard=provider!="940"};
-        }
         if(route.Contains("Modules.Get") && savedGoalCapabilities!=null)
             return new{Properties=new[]{new{Name="AI.Chat.Capabilities",Value=savedGoalCapabilities.ToString()}}};
-        if(route.Contains("Modules.Get"))return provider=="940"
-            ? new {Properties=new object[]{new{Name="Status.Init",Value="Ready"},new{Name="LLM.Id",Value="model.gguf"}}}
-            : new {Properties=Array.Empty<object>()};
-        if(route=="AI.Genies/Lailama/Provider.Text.Generate"){
-            var request=(IDictionary<string,object>)value;
-            Assert.That((string)request["systemPrompt"],Does.Contain("CURRENT OBJECTIVE PROTOCOL").And.Contain(SaveWidgetContract));
-            lastSystemPrompt=(string)request["systemPrompt"];
-            lastMessages=(JArray)((JArray)request["messages"]).DeepClone();
-            firstLocalMessages??=lastMessages;
-            if(generations==1)secondLocalMessages=lastMessages;
-            generations++;
-            if(stopOnGenerate){
-                HistoryCall("Task.Cancel",Identity());
-                Assert.That(((CancellationToken)request["cancellationToken"]).WaitHandle.WaitOne(TimeSpan.FromSeconds(3)),Is.True);
-                return new {version=1,requestId=request["requestId"],state="cancelled",text=""};
-            }
-            if(diagnosticReplies.Count>0) {
-                var result=diagnosticReplies.Dequeue();
-                result["version"]=1;result["requestId"]=(string)request["requestId"];
-                return result;
-            }
-            return new {version=1,requestId=request["requestId"],state="completed",text=replies.Dequeue()};
-        }
-        if(route.EndsWith("/Generate")){
+        if(route.Contains("Modules.Get"))return new {Properties=Array.Empty<object>()};
+        if(route=="System.Utility/AiGenie/Generate"){
             var request=(IDictionary<string,object>)value;
             lastSystemPrompt=(string)request["systemPrompt"];
             Assert.That(request["purpose"],Is.EqualTo("widget-goal"));
             Assert.That(request["owner"],Is.EqualTo(provider));
             Assert.That(request["provider"],Is.EqualTo(ProviderName));
-            Assert.That(JObject.FromObject(request["output"])["maxOutputTokens"],Is.Null);
-            generations++;lastMessages=(JArray)((JArray)request["messages"]).DeepClone();changeOnGenerate?.Invoke();
-            if(stopOnGenerate)HistoryCall("Task.Cancel",Identity());
+            Assert.That(request.ContainsKey("output"),Is.False);
+            lastMessages=(JArray)((JArray)request["messages"]).DeepClone();
+            firstLocalMessages??=lastMessages;
+            if(generations==1)secondLocalMessages=lastMessages;
+            generations++;changeOnGenerate?.Invoke();
+            simulateToolSteps?.Invoke((Action<JObject>)request["notifyTool"]);
+            if(stopOnGenerate) {
+                HistoryCall("Task.Cancel",Identity());
+                Assert.That(((CancellationToken)request["cancellationToken"]).WaitHandle.WaitOne(TimeSpan.FromSeconds(3)),Is.True);
+                return new {state="cancelled"};
+            }
+            if(diagnosticReplies.Count>0)return diagnosticReplies.Dequeue();
             if(clearOnGenerate)Invoke("HistoryStore","Replace",folder,"933",Activator.CreateInstance(typeof(List<>).MakeGenericType(assembly.GetType("ChatMessage"))),false);
             return new{state="completed",text=replies.Dequeue(),diagnostics=stepDiagnostics};
         }
@@ -322,6 +307,37 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
     }
 
     [Test]
+    public void ObjectiveKeepsUploadedImageWithTheUserRequestAndSendsItWithTheText() {
+        string originalFolder=folder;
+        try {
+            folder=Path.Combine(originalFolder,"history");Directory.CreateDirectory(folder);
+            using var image=new SixLabors.ImageSharp.Image<SixLabors.ImageSharp.PixelFormats.Rgb24>(2,2);
+            using var bytes=new MemoryStream();image.Save(bytes,new SixLabors.ImageSharp.Formats.Png.PngEncoder());
+            string data=Convert.ToBase64String(bytes.ToArray());
+            var history=Invoke("HistoryStore","GetStore",folder,provider);
+            var upload=(JObject)Invoke("ChatFiles","Handle",folder,provider,"Upload",
+                new JObject{["data"]=data,["name"]="board.png"},history);
+            var imageRef=new JObject{["id"]=upload["attachment"]["id"],["name"]="board.png"};
+            var request=StartRequest();
+            ((JObject)request["input"])["request"]["attachments"]=new JArray(imageRef);
+            Assert.That(generations,Is.Zero);
+            Invoke("AiGenieGoals","Start",request,new Func<string,object,object>(Call));
+            Invoke("AiGenieGoals","Start",request,new Func<string,object,object>(Call));
+            Assert.That(creates,Is.EqualTo(1));
+            var rows=(JArray)HistoryCall("Conversation.Get",new JObject())["messages"];
+            var submission=rows.Single(row=>(string)row["role"]=="user");
+            Assert.That((string)submission["parts"][1]["attachment"]["name"],Is.EqualTo("board.png"));
+            Assert.That(submission.ToString()+job.ToString(),Does.Not.Contain(data));
+            replies.Enqueue(Complete);Run();
+            var objective=lastMessages.Single(row=>row["parts"]?.First?["text"]?.ToString()=="Create a counter widget");
+            Assert.That((string)objective["parts"][1]["attachment"]["id"],Is.EqualTo((string)imageRef["id"]));
+            var resolved=(JObject)Invoke("ChatFiles","Handle",folder,provider,"Resolve",
+                new JObject{["messages"]=new JArray(objective.DeepClone())},history);
+            Assert.That((string)resolved["messages"][0]["parts"][1]["attachment"]["data"],Is.EqualTo(data));
+        } finally {folder=originalFolder;}
+    }
+
+    [Test]
     public void ReadOnlyGoalVerifiesGenericApiPropertyWithoutAuthoringGuides()
     {
         using var image=new SixLabors.ImageSharp.Image<SixLabors.ImageSharp.PixelFormats.Rgb24>(2,2);
@@ -338,12 +354,44 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"),TaskRecord().ToString());
         Assert.That(generations,Is.EqualTo(4));
-        Assert.That(usedTemplates,Is.All.EqualTo("#use-skill homegenie-core\r\nCustom style"));
+        Assert.That(usedTemplates.All(s=>s.StartsWith("#use-skill homegenie-core\r\nCustom style",StringComparison.Ordinal)),Is.True);
         Assert.That(lastMessages.ToString(),Does.Contain("Read the current value of the shared module property").And.Contain("image/jpeg"));
     }
 
+    [TestCase(true)]
+    [TestCase(false)]
+    public void SavedWidgetKeepsKnowledgeReceiptsAcrossRetriesInPersistedHistory(bool diagnostics) {
+        Start();
+        if(diagnostics)stepDiagnostics=new JObject{["provider"]="Gemini",["finishReason"]="STOP"};
+        simulateToolSteps=notify=>{
+            if(generations==1) {
+                notify(JObject.Parse("{name:'search_knowledge',state:'running'}"));
+                notify(JObject.Parse("{name:'search_knowledge',state:'completed'}"));
+                notify(JObject.Parse("{name:'search_knowledge',query:'board layout',state:'running'}"));
+                notify(JObject.Parse("{name:'search_knowledge',query:'board layout',state:'completed',outcome:'no_match'}"));
+            } else if(generations==2) {
+                notify(JObject.Parse("{name:'search_knowledge',query:'widgets.games',state:'running'}"));
+                notify(JObject.Parse("{name:'search_knowledge',query:'widgets.games',state:'completed'}"));
+            }
+        };
+        replies.Enqueue("{}"); // Validation retry within the same goal operation.
+        replies.Enqueue(Action("save_widget"));
+        replies.Enqueue(Complete);
+        Run();
+        var history=JObject.Parse(File.ReadAllText(Path.Combine(folder,"history_"+provider+".json")));
+        var task=(JObject)history["messages"].Select(m=>m["metadata"]?["agenticTask"]).Single(t=>t!=null);
+        Assert.That((string)task["state"],Is.EqualTo("completed"));
+        var operations=(JArray)task["operations"];
+        var details=(string)operations[0]["details"];
+        Assert.That(details,Does.Contain("Saved: ").And.Contain("(topic index) (completed)").And.Contain("board layout (no_match)").And.Contain("widgets.games (completed)"));
+        Assert.That(details.IndexOf("board layout",StringComparison.Ordinal),Is.LessThan(details.IndexOf("widgets.games",StringComparison.Ordinal)));
+        Assert.That(details.Split("search_knowledge").Length-1,Is.EqualTo(3));
+        Assert.That(details.Contains("finish STOP"),Is.EqualTo(diagnostics));
+        Assert.That((string)operations.Last["details"],Does.Not.Contain("search_knowledge"));
+    }
+
     [Test]
-    public void MixedGoalLoadsOnlyTheRequestedAuthoringGuide()
+    public void LegacyGuideSyntaxIsRejectedAndTheGoalCanRecover()
     {
         Start();
         replies.Enqueue("""{"version":1,"action":"read_context","title":"Get guide","message":"","guides":["widgets"]}""");
@@ -352,7 +400,8 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"),TaskRecord().ToString());
         Assert.That(usedTemplates[0],Does.Not.Contain("/references/"));
-        Assert.That(usedTemplates[1],Does.Contain("/references/widgets.md").And.Not.Contain("/references/automation.md"));
+        Assert.That(usedTemplates[1],Is.EqualTo(usedTemplates[0]));
+        Assert.That(lastMessages.ToString(),Does.Contain("HOST ERROR"));
     }
 
     [Test]
@@ -545,28 +594,25 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         }
         var request=StartRequest();
         request["providerId"]=provider;
-        request["modelId"]="model.gguf";
+        ((JObject)request["input"])["goalTypes"]=new JArray("widgets");
         if(parent!=null)((JObject)request["input"])["parentTaskId"]=parent;
         Invoke("AiGenieGoals","Start",request,new Func<string,object,object>(Call));
     }
 
     [TestCase(false)]
     [TestCase(true)]
-    public void EditableObjectiveGuidanceIsSharedAndPrecedesTheProtocol(bool local) {
+    public void CustomWidgetPreferencesRemainAvailableForAllProviders(bool local) {
         const string guidance = "Prefer a compact, readable layout.";
         if (local) StartLailama(); else Start();
         File.WriteAllText(Path.Combine(folder,"widget_objective_prompt.md"),guidance);
-        if (!local)
-            replies.Enqueue("""{"version":1,"action":"read_context","title":"Get guide","message":"","guides":["widgets"]}""");
+        replies.Enqueue("""{"version":1,"action":"read_context","title":"Get guide","message":"","guides":["widgets"]}""");
         replies.Enqueue(Action("save_widget"));
         replies.Enqueue(Complete);
         Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
-        Assert.That(lastSystemPrompt,Does.Contain(guidance).And.Contain(SaveWidgetContract));
-        Assert.That(lastSystemPrompt,Does.Contain("name=\"room-status\", folder=\"room-tools\"")
-            .And.Contain("name=\"room_status\", folder=\"room_tools\"").And.Contain("#status_text"));
-        Assert.That(lastSystemPrompt.IndexOf(guidance,StringComparison.Ordinal),
-            Is.LessThan(lastSystemPrompt.IndexOf("CURRENT OBJECTIVE PROTOCOL",StringComparison.Ordinal)));
+        Assert.That(lastSystemPrompt,Does.Contain(guidance).And.Contain("#use-topic goals.widget"));
+        Assert.That(lastSystemPrompt,Does.Not.Contain("/references/"));
+
     }
 
     [Test] public void LocalGoalCreatesOneWidgetAndRevisesItInPlace(){
@@ -577,11 +623,11 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         var original=TaskRecord();
         Assert.That((string)original["state"],Is.EqualTo("completed"));
         var widgetId=(string)original["artifacts"][0]["id"];
-        Assert.That(lastMessages.Select(message=>(string)message["role"]),Is.EqualTo(new[]{"user","user"}));
+        Assert.That(lastMessages.Select(message=>(string)message["role"]),Is.EqualTo(new[]{"user","model","user"}));
         Assert.That((string)lastMessages[0]["parts"][0]["text"],Is.EqualTo("Create a counter widget"));
         Assert.That((string)lastMessages.Last["parts"][0]["text"],Does.Contain("HOST RESULT: saved widget "+widgetId)
             .And.Contain("/widgets/"+widgetId+".module.js").And.Contain(widgetId.Replace('/','-')));
-        Assert.That(lastMessages.ToString(),Does.Not.Contain("class Counter {}"));
+        Assert.That((string)lastMessages[1]["parts"][0]["text"],Does.Contain("save_widget"));
         var parent=taskId;
         taskId=Guid.NewGuid().ToString("N");
         firstLocalMessages=null;
@@ -592,7 +638,7 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
         Assert.That((string)TaskRecord()["artifacts"][0]["id"],Is.EqualTo(widgetId));
         Assert.That(firstLocalMessages.ToString(),Does.Contain("HOST-SUPPLIED EXISTING WIDGET SOURCES").And.Contain("<div>Counter</div>"));
-        Assert.That(lastMessages.ToString(),Does.Not.Contain("HOST-SUPPLIED EXISTING WIDGET SOURCES").And.Not.Contain("class Counter {}"));
+        Assert.That(lastMessages.ToString(),Does.Contain("HOST-SUPPLIED EXISTING WIDGET SOURCES").And.Contain("HOST RESULT: saved widget "+widgetId));
     }
 
     [Test] public void LocalGoalKeepsRejectedOutputAndContextLimitInTheSameFailedStep(){
@@ -610,9 +656,9 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         Assert.That((string)step["state"],Is.EqualTo("failed"));
         Assert.That((string)step["details"],Does.Contain("save_widget.name must start with a lowercase letter (a-z)").And.Contain("Replace underscores with hyphens").And.Contain(rejected)
             .And.Contain("3800").And.Contain("4700").And.Contain("Generated 700 tokens"));
-        Assert.That(lastMessages.Count,Is.EqualTo(2));
+        Assert.That(lastMessages.Count,Is.EqualTo(3));
         Assert.That(lastMessages.ToString(),Does.Contain("Replace underscores with hyphens")
-            .And.Not.Contain("Generated 700 tokens").And.Not.Contain("class Counter {}"));
+            .And.Not.Contain("Generated 700 tokens"));
         Assert.That(saves,Is.Zero);
     }
 
@@ -634,7 +680,7 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
             .And.Contain("Unexpected token at line 2").And.Contain("export default"));
     }
 
-    [Test] public void LocalGoalKeepsOnlyTheLatestCorrectionAndTheConfirmedSave(){
+    [Test] public void GoalKeepsConfirmedSavesAndValidationFeedback(){
         StartLailama();
         replies.Enqueue(Action("save_widget"));
         replies.Enqueue(Action("save_widget","invalid_name"));
@@ -643,20 +689,9 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
         Assert.That(generations,Is.EqualTo(4));
-        Assert.That(saves,Is.EqualTo(3));
-        Assert.That(lastMessages.Count,Is.EqualTo(2));
-        Assert.That((string)lastMessages.Last["parts"][0]["text"],Does.Contain("HOST RESULT: saved widget "+Prefix()+"/counter")
-            .And.Contain("Reuse the saved widget name").And.Not.Contain("Replace underscores with hyphens"));
-    }
-
-    [Test] public void LocalGoalCannotSaveASecondWidget(){
-        StartLailama();
-        replies.Enqueue(Action("save_widget"));
-        for(int i=0;i<3;i++)replies.Enqueue(Action("save_widget","second"));
-        Run();
-        Assert.That((string)TaskRecord()["state"],Is.EqualTo("failed"));
-        Assert.That(saves,Is.EqualTo(3));
-        Assert.That(((JArray)TaskRecord()["artifacts"]).Count,Is.EqualTo(1));
+        Assert.That(saves,Is.EqualTo(6));
+        Assert.That(lastMessages.ToString(),Does.Contain("Replace underscores with hyphens").And.Contain("HOST RESULT: saved widget "+Prefix()+"/second"));
+        Assert.That(((JArray)TaskRecord()["artifacts"]).Count,Is.EqualTo(2));
     }
 
     [Test] public void LocalStopCancelsNativeGenerationWithoutSaving(){
@@ -883,19 +918,25 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         replies.Enqueue(Action("save_widget"));replies.Enqueue(ProgramAction());replies.Enqueue(Complete);Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
         Assert.That(deployments,Is.EqualTo(1));Assert.That(saves,Is.Zero);
-        Assert.That(lastSystemPrompt,Does.Contain("Widget creation is disabled").And.Not.Contain(SaveWidgetContract));
+        Assert.That(lastSystemPrompt,Does.Contain("#use-topic goals.program").And.Not.Contain("#use-topic goals.widget"));
     }
     [Test] public void WidgetOnlyCannotApplyDashboardOrSaveProgramsEvenWithAClientTarget() {
         StartSelected(new JArray("widgets"),dashboardTarget:true);
         replies.Enqueue(Action("save_widget"));replies.Enqueue(ProgramAction());replies.Enqueue(ApplyDashboard);replies.Enqueue(Complete);Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
         Assert.That(saves,Is.EqualTo(3));Assert.That(deployments,Is.Zero);
-        Assert.That(lastSystemPrompt,Does.Contain("do not apply dashboards").And.Contain("save_program is forbidden"));
+        Assert.That(lastSystemPrompt,Does.Contain("#use-topic goals.widget").And.Not.Contain("#use-topic goals.dashboard").And.Not.Contain("#use-topic goals.program"));
     }
-    [Test] public void DashboardSelectionIncludesWidgetsAndCanCombineWithAutomation() {
+    [TestCase("933")][TestCase("934")][TestCase("935")][TestCase("936")][TestCase("937")][TestCase("940")]
+    public void DashboardSelectionIncludesWidgetsAndCanCombineWithAutomation(string id) {
+        provider=id;
+        conversation=(string)HistoryCall("Conversation.Get",new JObject())["conversationId"];
         StartSelected(new JArray("dashboard","automation"),dashboardTarget:true);
+        replies.Enqueue("""{"name":"search_knowledge","arguments":{"query":"widgets.composition"}}""");
         replies.Enqueue(ProgramAction());replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard);replies.Enqueue(Complete);Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
+        Assert.That(lastMessages.ToString(),Does.Contain("HOST ERROR").And.Not.Contain("TOOL RESULT"));
+        Assert.That(lastSystemPrompt,Does.Contain("#use-topic goals.dashboard"));
         Assert.That(TaskRecord()["artifacts"].Select(item=>(string)item["kind"]),Is.EqualTo(new[]{"program","widget","dashboard"}));
     }
     [Test] public void GeminiCloneUsesItsOwnHistoryAndRegisteredGenerationRoute() {
@@ -915,11 +956,11 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         Assert.Throws<TargetInvocationException>(()=>Invoke("AiGenieGoals","Start",request,new Func<string,object,object>(Call)));
         Assert.That(creates,Is.Zero);
     }
-    [Test] public void ChatCapabilitiesAndProviderSupportLimitExplicitSelections() {
+    [Test] public void ChatCapabilitiesLimitExplicitSelections() {
         savedGoalCapabilities=new JObject{["automation"]=false};
         Assert.Throws<TargetInvocationException>(()=>StartSelected(new JArray("automation")));
         provider="940";
-        savedGoalCapabilities=null;
+        savedGoalCapabilities=new JObject{["widgets"]=false};
         Assert.Throws<TargetInvocationException>(()=>StartSelected(new JArray("dashboard"),dashboardTarget:true));
         Assert.That(creates,Is.Zero);
     }

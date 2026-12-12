@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "ଚାଟ୍‌ରେ ଲକ୍ଷ୍ୟଗୁଡ଼ିକର ନିଦାନ ସୂଚନା ଦେଖାନ୍ତୁ",
+      "ConfigureOptions.DisablePromptCacheWrites": "ପ୍ରମ୍ପ୍ଟ କ୍ୟାଶ୍‌ରେ ଲେଖିବା ବନ୍ଦ କରନ୍ତୁ",
       "Title": "Gemini Genie",
       "Description": "HomeGenie ରେ ଡିଭାଇସ୍ ନିୟନ୍ତ୍ରଣ କରିବା, ଅଟୋମେସନ୍ ପ୍ରୋଗ୍ରାମ୍ ତିଆରି କରିବା ଏବଂ ୱିଜେଟ୍ ନିର୍ମାଣ କରିବା ପାଇଁ Google Gemini AI ବ୍ୟବହାର କରନ୍ତୁ। ଚାଟ୍ ମେନୁରୁ ସେୟାର କରିବାକୁ ଥିବା କ୍ଷମତା ଏବଂ ସିଷ୍ଟମ୍ ପ୍ରସଙ୍ଗ ବାଛନ୍ତୁ।\nଏହି ସୁବିଧା ସକ୍ଷମ କରିବାକୁ ଏକ ବୈଧ API କି ପ୍ରବେଶ କରନ୍ତୁ। https://aistudio.google.com/app/apikey ରେ ଏକ API କି ପ୍ରାପ୍ତ କରନ୍ତୁ।",
       "ConfigureOptions.ApiKey": "Google Gemini AI API କି",

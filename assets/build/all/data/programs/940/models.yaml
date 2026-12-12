@@ -5,8 +5,8 @@
 # Memory includes model weights, context cache, native buffers and other applications.
 # Sampling values below follow the official Qwen model cards for the selected mode.
 # DefaultTemperature is emitted to the UI only when switching to a different model.
-# Output/context remain user-selected: official 16K/32K+ output recommendations exceed HG's current 4096 limit.
-# DefaultMaxTokens (64..4096) and DefaultContextSize (1024..32768, step 1024) are optional local choices.
+# Output uses the space remaining in the configured context at each step.
+# DefaultContextSize (1024..32768, step 1024) is optional.
 # RepeatPenalty 1.0 disables HG's former extra 1.2 penalty; Qwen3 generation configs do not request that penalty.
 
 "unsloth/Qwen3-4B-Instruct-2507-UD-Q5_K_XL.gguf":
@@ -27,6 +27,7 @@
   TestNotes: "Fresh parameter reads and device control passed. Reads took 46-48 s; control took 32 s on the test PC. A command emitted with device control disabled was blocked by the backend."
 
 "openbmb/MiniCPM5-2B-Q4_K_M.gguf":
+  ChatFormat: "minicpm5-xml"
   DefaultTemperature: 1.0
   TopP: 0.95
   MinP: 0.0

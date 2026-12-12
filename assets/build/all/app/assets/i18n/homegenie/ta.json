@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "அரட்டையில் இலக்குகளின் சிக்கல் கண்டறிதல் தகவலைக் காட்டு",
+      "ConfigureOptions.DisablePromptCacheWrites": "ப்ராம்ப்ட் தற்காலிகச் சேமிப்பில் எழுதுவதை முடக்கு",
       "Title": "Gemini Genie",
       "Description": "HomeGenie-ல் சாதனங்களைக் கட்டுப்படுத்தவும், தானியங்கு நிரல்களை உருவாக்கவும், விட்ஜெட்களை உருவாக்கவும் Google Gemini AI-ஐப் பயன்படுத்தவும். அரட்டை மெனுவிலிருந்து பகிர வேண்டிய திறன்கள் மற்றும் கணினி சூழலைத் தேர்வுசெய்யவும்.\nஇந்த அம்சத்தை இயக்க சரியான API விசையை உள்ளிடவும். API விசையைப் பெற https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API விசை",

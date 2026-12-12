@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Nuna bayanan binciken matsalolin manufofi a hira",
+      "ConfigureOptions.DisablePromptCacheWrites": "Kashe rubuta umarnin AI a ma’ajiyar wucin gadi",
       "Title": "Gemini Genie",
       "Description": "Yi amfani da Google Gemini AI don sarrafa na'urori, ƙirƙirar shirye-shiryen atomatik, da gina widget a HomeGenie. Zaɓi damammaki da mahallin tsarin da za a raba daga menu na hira.\nShigar da ingantaccen maɓallin API don kunna wannan fasalin. Samu maɓallin API a https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Maɓallin API na Google Gemini AI",

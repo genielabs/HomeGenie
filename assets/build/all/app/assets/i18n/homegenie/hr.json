@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Prikaži dijagnostiku ciljeva u razgovoru",
+      "ConfigureOptions.DisablePromptCacheWrites": "Onemogući zapisivanje upita u predmemoriju",
       "Title": "Gemini Genie",
       "Description": "Upotrijebite Google Gemini AI za upravljanje uređajima, izradu programa automatizacije i stvaranje widgeta u sustavu HomeGenie. Odaberite mogućnosti i kontekst sustava za dijeljenje iz izbornika za chat.\nUnesite valjani API ključ da biste omogućili ovu značajku. Nabavite API ključ na https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API ključ",

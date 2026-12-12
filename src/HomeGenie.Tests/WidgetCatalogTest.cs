@@ -91,7 +91,6 @@ public class WidgetCatalogTest
         var catalogs = dashboards.Select(dashboard => Path.Combine(widgets, dashboard + ".i18n.json"))
             .Concat(dashboards.Select(dashboard => Path.GetDirectoryName(Path.Combine(widgets, dashboard))).Distinct()
                 .SelectMany(folder => Directory.EnumerateFiles(folder, "*.i18n.json")))
-            .Append(Path.Combine(widgets, "assistants", "genie.i18n.json"))
             .Distinct();
 
         foreach (var file in catalogs)

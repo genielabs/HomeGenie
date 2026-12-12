@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Asehoy ao amin’ny resaka ny fampahalalana momba ny fizahana ny olana amin’ny tanjona",
+      "ConfigureOptions.DisablePromptCacheWrites": "Atsaharo ny fanoratana toromarika ao amin’ny fitadidiana vonjimaika",
       "Title": "Gemini Genie",
       "Description": "Mampiasà Google Gemini AI hifehezana fitaovana, hamoronana fandaharana automatique, ary hanamboarana widget ao amin'ny HomeGenie. Safidio avy amin'ny menio resaka ny fahaiza-manao sy ny toe-javatry ny rafitra hozaraina.\nMampidira fanalahidy API manan-kery mba hampiasana ity endri-javatra ity. Mahazoa fanalahidy API ao amin'ny https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Fanalahidy API Google Gemini AI",

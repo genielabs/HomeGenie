@@ -1,6 +1,8 @@
+#use-topic widgets.fundamentals
+
 # SECTION 2: CUSTOM WIDGET DEVELOPMENT (ZUIX.JS FRONTEND)
 
-A widget has an HTML view, scoped CSS and a JavaScript controller. It runs in Shadow DOM. Use local assets and query the widget view instead of using global DOM selectors.
+Widgets run in Shadow DOM.
 
 Write the complete controller as a class declaration, e.g. `class MyWidget extends ControllerInstance { ... }`. The host registers it. End after the closing brace. Do not add `export default`, any other `export`, or static `import` statements. Use dynamic `import()` inside a method if a local library is needed.
 

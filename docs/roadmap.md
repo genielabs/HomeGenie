@@ -10,8 +10,10 @@ Keep AI Genie's knowledge and behavior consistent across HomeGenie Server, stand
 
 ### 1. Shared rules and knowledge base
 
-- [ ] Inventory Server skills, provider templates, compact Lailama instructions, Panel's Java prompts and its widget environment guide. Separate common behavior, reference material, environment-specific APIs and model transport. Preserve user-edited prompts and existing chat behavior.
-- [ ] Establish one versioned source for shared rules, a topic index and small Markdown references. Start from the [existing Server skills](../assets/build/all/data/ai/skills/). Prototype a pinned, reproducible snapshot bundled with Panel, with a manifest, compatibility information and content hashes. Both products must be buildable and able to read their bundled knowledge independently.
+- [x] Inventory Server skills, provider templates, compact Lailama instructions, Panel's Java prompts and its widget environment guide. Separate common behavior, reference material, environment-specific APIs and model transport. Preserve user-edited prompts and existing chat behavior.
+- [x] Establish [ai-genie](https://github.com/genielabs/ai-genie) as the shared source. Bundle the 0.2.0 catalog with Server and integrate topic selection into the [Context Engine](ai-genie-knowledge.md). Test the common core and widget fundamentals with the cloud and compact prompt builders.
+- [ ] Verify live responses with cloud and Lailama models at different context sizes before extending coverage.
+- [ ] Bundle a pinned snapshot with Panel, including the manifest, compatibility information and content hashes. Keep each product buildable offline with its own bundle.
 - [ ] Define how both hosts select the same core rules and relevant topics using available capabilities, target runtime and context budget. Keep device state, permissions, conversation history and personal knowledge outside the distributed bundle. Let adapters handle model-specific formatting. A reference never grants permission to run an action.
 - [ ] Pilot one shared topic using the existing widget guides without changing the widget or dashboard UI. Compare the selected rules and references on Server, Lailama and standalone Panel. Check a small context window, missing topics, custom prompts and a provider change. Verify that each host describes only its available APIs. Expand to automation and the API catalog after review.
 

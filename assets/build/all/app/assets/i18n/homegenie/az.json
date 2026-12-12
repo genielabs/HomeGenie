@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Məqsədlərin diaqnostikasını söhbətdə göstər",
+      "ConfigureOptions.DisablePromptCacheWrites": "Sorğuların keşə yazılmasını söndür",
       "Title": "Gemini Genie",
       "Description": "HomeGenie-də cihazları idarə etmək, avtomatlaşdırma proqramları yaratmaq və vidcetlər qurmaq üçün Google Gemini AI-dən istifadə edin. Çat menyusundan paylaşılacaq imkanları və sistem kontekstini seçin.\nBu funksiyanı aktivləşdirmək üçün etibarlı API açarı daxil edin. API açarını https://aistudio.google.com/app/apikey ünvanından əldə edin.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API açarı",

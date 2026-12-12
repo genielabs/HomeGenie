@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "කතාබහේදී ඉලක්කවල ගැටලු නිර්ණය පිළිබඳ තොරතුරු පෙන්වන්න",
+      "ConfigureOptions.DisablePromptCacheWrites": "ප්‍රොම්ප්ට් හැඹිලියට ලිවීම අක්‍රිය කරන්න",
       "Title": "Gemini Genie",
       "Description": "HomeGenie තුළ උපාංග පාලනය කිරීමට, ස්වයංක්‍රීයකරණ වැඩසටහන් සෑදීමට සහ විජට් තැනීමට Google Gemini AI භාවිතා කරන්න. චැට් මෙනුවෙන් බෙදා ගැනීමට ඇති හැකියාවන් සහ පද්ධති සන්දර්භය තෝරන්න.\nමෙම විශේෂාංගය සක්‍රීය කිරීමට වලංගු API යතුරක් ඇතුළත් කරන්න. https://aistudio.google.com/app/apikey වෙතින් API යතුරක් ලබා ගන්න.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API යතුර",

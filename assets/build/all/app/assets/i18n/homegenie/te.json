@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "చాట్‌లో లక్ష్యాల సమస్య నిర్ధారణ సమాచారాన్ని చూపించండి",
+      "ConfigureOptions.DisablePromptCacheWrites": "ప్రాంప్ట్ క్యాష్‌లో రాయడాన్ని నిలిపివేయండి",
       "Title": "Gemini Genie",
       "Description": "HomeGenie లో పరికరాలను నియంత్రించడానికి, ఆటోమేషన్ ప్రోగ్రామ్‌లను సృష్టించడానికి మరియు విడ్జెట్‌లను రూపొందించడానికి Google Gemini AI ని ఉపయోగించండి. చాట్ మెను నుండి భాగస్వామ్యం చేయడానికి సామర్థ్యాలు మరియు సిస్టమ్ సందర్భాన్ని ఎంచుకోండి.\nఈ ఫీచర్‌ను ప్రారంభించడానికి చెల్లుబాటు అయ్యే API కీని నమోదు చేయండి. API కీని https://aistudio.google.com/app/apikey నుండి పొందండి.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API కీ",

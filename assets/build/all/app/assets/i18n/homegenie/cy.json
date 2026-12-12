@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Dangos gwybodaeth ddiagnostig am amcanion yn y sgwrs",
+      "ConfigureOptions.DisablePromptCacheWrites": "Analluogi ysgrifennu i storfa dros dro yr anogwyr",
       "Title": "Gemini Genie",
       "Description": "Defnyddiwch Google Gemini AI i reoli dyfeisiau, creu rhaglenni awtomeiddio, ac adeiladu teclynnau yn HomeGenie. Dewiswch y galluoedd a'r cyd-destun system i'w rhannu o'r ddewislen sgwrsio.\nRhowch allwedd API ddilys i alluogi'r nodwedd hon. Mynnwch allwedd API yn https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Allwedd API Google Gemini AI",

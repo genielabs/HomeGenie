@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Tampilkan diagnostik tujuan di obrolan",
+      "ConfigureOptions.DisablePromptCacheWrites": "Nonaktifkan penulisan ke cache prompt",
       "Title": "Gemini Genie",
       "Description": "Gunakan Google Gemini AI untuk mengontrol perangkat, membuat program otomatisasi, dan membangun widget di HomeGenie. Pilih kemampuan dan konteks sistem yang ingin dibagikan dari menu obrolan.\nMasukkan kunci API yang valid untuk mengaktifkan fitur ini. Dapatkan kunci API di https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Kunci API Google Gemini AI",

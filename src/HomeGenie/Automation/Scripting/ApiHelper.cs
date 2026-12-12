@@ -122,7 +122,10 @@ namespace HomeGenie.Automation.Scripting
         /// <returns>The API command response.</returns>
         /// <param name="apiCommand">Any MIG/APP API command without the `/api/` prefix.</param>
         /// <param name="data">Data object. (optional)</param>
-        public object Call(string apiCommand, object data = null)
+        public object Call(string apiCommand, object data = null) => Call(apiCommand, data, 10);
+
+        /// <summary>Invokes an API command with an explicit HTTP timeout in seconds.</summary>
+        public object Call(string apiCommand, object data, int timeoutSeconds)
         {
             if (apiCommand.StartsWith("/api/"))
                 apiCommand = apiCommand.Substring(5);
@@ -134,6 +137,7 @@ namespace HomeGenie.Automation.Scripting
                 NetHelper netHelper = new NetHelper(homegenie);
                 netHelper
                     .WebService($"http://localhost:{port}/api/{apiCommand}")
+                    .WithTimeout(timeoutSeconds)
                     .Put(data == null ? "" : data.ToString());
                 var username = homegenie.SystemConfiguration.HomeGenie.Username;
                 var password = homegenie.SystemConfiguration.HomeGenie.Password;

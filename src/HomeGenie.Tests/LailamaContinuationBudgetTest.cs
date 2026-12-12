@@ -12,7 +12,7 @@ using NUnit.Framework;
 namespace HomeGenie.Tests;
 [TestFixture]
 public class LailamaContinuationBudgetTest {
-    Type fixedExecutor, original;
+    Type fixedExecutor;
     [OneTimeSetUp] public void CompileDistributedAdapterWithContinuationHarness() {
         var root=new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
         while(root!=null&&!File.Exists(Path.Combine(root.FullName,"HomeGenie.sln")))root=root.Parent;
@@ -22,43 +22,57 @@ public class LailamaContinuationBudgetTest {
         var constructor=executor.Members.OfType<ConstructorDeclarationSyntax>().Single();
         var preprocess=executor.Members.OfType<MethodDeclarationSyntax>().Single(n=>n.Identifier.Text=="PreprocessInputs");
         var adapter=executor.WithMembers(SyntaxFactory.List<MemberDeclarationSyntax>(new MemberDeclarationSyntax[]{constructor,preprocess})).ToFullString();
-        // Deterministic harness for the 0.27.0 continuation accounting, not native inference.
-        // Source: LLama/LLamaInteractExecutor.cs PreprocessInputs and PostProcess, v0.27.0.
-        // Decode batches are simulated so the observed 2447-input/2048-output failure
-        // can be reproduced without loading model weights or changing test-machine RAM.
+        // Exercise the shipped preprocessing override with LLamaSharp's decoded,
+        // pending and unconsumed token counts, without requiring GGUF weights.
         string harness=@"
-public class LLamaContext {}
+public class LLamaContext { public uint ContextSize = 16384; }
+public class LailamaContextLimitException : InvalidOperationException {}
+public class LailamaTracedExecutor : InteractiveExecutor {
+ public LailamaTracedExecutor(LLamaContext context,string folder,string label):base(context){}
+ protected int BeginStep(int input,int available) { return available; }
+}
 public class InteractiveExecutor {
+ protected LLamaContext Context;
+ protected int _pastTokensCount, _consumedTokensCount;
+ protected System.Collections.Generic.List<int> _embeds=new(), _embed_inps=new();
  public class InferStateArgs {public int RemainedTokens;}
- bool initial;
- public InteractiveExecutor(LLamaContext context) {}
+ public InteractiveExecutor(LLamaContext context) { Context=context ?? new LLamaContext(); }
  protected virtual Task PreprocessInputs(string text,InferStateArgs args,CancellationToken token) {
-  token.ThrowIfCancellationRequested();if(!initial)args.RemainedTokens-=int.Parse(text);return Task.CompletedTask;
+  token.ThrowIfCancellationRequested();
+  int added=int.Parse(text);_embed_inps.AddRange(new int[added]);
+  if(_pastTokensCount>0)args.RemainedTokens-=added;
+  return Task.CompletedTask;
  }
- public int[] Turn(int inputTokens,int maxOutput,bool first,CancellationToken token) {
-  initial=first;var args=new InferStateArgs{RemainedTokens=maxOutput};
-  PreprocessInputs(inputTokens.ToString(),args,token).GetAwaiter().GetResult();
-  int consumed=0;
-  while(consumed<inputTokens) {consumed+=Math.Min(512,inputTokens-consumed);if(args.RemainedTokens<=0&&maxOutput!=-1)return new[]{consumed,0,args.RemainedTokens};}
-  return new[]{consumed,maxOutput==-1?3:args.RemainedTokens,args.RemainedTokens};
+ public int Turn(int decoded,int pending,int consumed,int added,CancellationToken token) {
+  _pastTokensCount=decoded;_embeds.AddRange(new int[pending]);
+  _consumedTokensCount=consumed;_embed_inps.AddRange(new int[consumed]);
+  var args=new InferStateArgs{RemainedTokens=-1};
+  PreprocessInputs(added.ToString(),args,token).GetAwaiter().GetResult();
+  return args.RemainedTokens;
  }
 }";
         var paths=((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Where(p=>Path.GetDirectoryName(p)==Path.GetDirectoryName(typeof(object).Assembly.Location));
         var compilation=CSharpCompilation.Create("ContinuationBudget"+Guid.NewGuid().ToString("N"),new[]{CSharpSyntaxTree.ParseText("using System;using System.Threading;using System.Threading.Tasks;"+harness+adapter)},paths.Select(p=>MetadataReference.CreateFromFile(p)),new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
-        using var stream=new MemoryStream();var result=compilation.Emit(stream);Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));var assembly=Assembly.Load(stream.ToArray());fixedExecutor=assembly.GetType("LailamaInteractiveExecutor");original=assembly.GetType("InteractiveExecutor");
+        using var stream=new MemoryStream();var result=compilation.Emit(stream);Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));var assembly=Assembly.Load(stream.ToArray());fixedExecutor=assembly.GetType("LailamaInteractiveExecutor");
     }
-    int[] Turn(Type type,int input,int output,bool first=false,CancellationToken token=default) {
-        var executor=Activator.CreateInstance(type,new object[]{null});return (int[])type.GetMethod("Turn").Invoke(executor,new object[]{input,output,first,token});
+    int Turn(int decoded,int pending,int consumed,int added,CancellationToken token=default) {
+        var executor=Activator.CreateInstance(fixedExecutor,new object[]{null,"",""});
+        return (int)fixedExecutor.GetMethod("Turn").Invoke(executor,new object[]{decoded,pending,consumed,added,token});
     }
-    [Test] public void ObservedLargeReferenceInputIsFullyConsumedAndRetainsOutputLimit() {
-        var broken=Turn(original,2447,2048);Assert.That(broken[0],Is.EqualTo(512));Assert.That(broken[1],Is.Zero);
-        var corrected=Turn(fixedExecutor,2447,2048);Assert.That(corrected[0],Is.EqualTo(2447));Assert.That(corrected[1],Is.EqualTo(2048));
+    [TestCase(0,0,0,2212,14172)]
+    [TestCase(3000,1,2447,2447,10936)]
+    [TestCase(16380,1,15000,2,1)]
+    public void BudgetUsesActualRemainingWindow(int decoded,int pending,int consumed,int added,int expected) {
+        Assert.That(Turn(decoded,pending,consumed,added),Is.EqualTo(expected));
     }
-    [TestCase(10,64)] [TestCase(2048,2048)] [TestCase(8192,64)]
-    public void ContinuationInputDoesNotReduceOrExpandOutputBudget(int input,int output) {var r=Turn(fixedExecutor,input,output);Assert.That(r[0],Is.EqualTo(input));Assert.That(r[1],Is.EqualTo(output));}
-    [Test] public void InitialPromptBudgetIsUnchanged() {Assert.That(Turn(fixedExecutor,2447,2048,true),Is.EqualTo(Turn(original,2447,2048,true)));}
-    [Test] public void UnlimitedOutputSentinelIsPreserved() {Assert.That(Turn(fixedExecutor,2447,-1)[2],Is.EqualTo(-1));}
+    [TestCase(16384)][TestCase(16385)]
+    public void FullContextStopsBeforeSampling(int input) {
+        var ex=Assert.Throws<TargetInvocationException>(()=>Turn(0,0,0,input));
+        Assert.That(ex.InnerException.GetType().Name,Is.EqualTo("LailamaContextLimitException"));
+    }
     [Test] public void CancelledPreprocessingStillStopsBeforeAnyGeneration() {
-        using var c=new CancellationTokenSource();c.Cancel();var ex=Assert.Throws<TargetInvocationException>(()=>Turn(fixedExecutor,2447,2048,token:c.Token));Assert.That(ex.InnerException,Is.InstanceOf<OperationCanceledException>());
+        using var c=new CancellationTokenSource();c.Cancel();
+        var ex=Assert.Throws<TargetInvocationException>(()=>Turn(0,0,0,10,c.Token));
+        Assert.That(ex.InnerException,Is.InstanceOf<OperationCanceledException>());
     }
 }

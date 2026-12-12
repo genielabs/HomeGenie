@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "چیٹ میں مقاصد کی تشخیصی معلومات دکھائیں",
+      "ConfigureOptions.DisablePromptCacheWrites": "پرامپٹ کیش میں لکھنا بند کریں",
       "Title": "Gemini Genie",
       "Description": "HomeGenie میں آلات کو کنٹرول کرنے، آٹومیشن پروگرامز بنانے اور وجیٹس تیار کرنے کے لیے Google Gemini AI استعمال کریں۔ چیٹ مینو سے شیئر کرنے کے لیے صلاحیتوں اور سسٹم کے سیاق و سباق کا انتخاب کریں۔\nاس فیچر کو فعال کرنے کے لیے ایک درست API کلید درج کریں۔ https://aistudio.google.com/app/apikey سے API کلید حاصل کریں۔",
       "ConfigureOptions.ApiKey": "Google Gemini AI API کلید",

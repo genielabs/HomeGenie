@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "הצגת נתוני אבחון של יעדים בצ׳אט",
+      "ConfigureOptions.DisablePromptCacheWrites": "השבתת הכתיבה למטמון ההנחיות",
       "Title": "Gemini Genie",
       "Description": "השתמש ב-Google Gemini AI כדי לשלוט במכשירים, ליצור תוכניות אוטומציה ולבנות ווידג'טים ב-HomeGenie. בחר את היכולות ואת הקשר המערכת לשיתוף מתוך תפריט הצ'אט.\nהזן מפתח API חוקי כדי להפעיל תכונה זו. קבל מפתח API בכתובת https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "מפתח API של Google Gemini AI",

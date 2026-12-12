@@ -1,0 +1,4 @@
+#!/bin/bash
+MACOS="$(cd "$(dirname "$0")" && pwd -P)"
+ROOT="$(cd "$MACOS/../../.." && pwd -P)"
+exec /usr/bin/osascript -l JavaScript "$MACOS/../Resources/launcher.js" "$ROOT"

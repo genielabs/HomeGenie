@@ -1,0 +1,192 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.plate {
+  --plate-size: 160px;
+  --knob-angle: -135deg;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--plate-size);
+  height: var(--plate-size);
+  transform: translate(-50%, -50%);
+  border-radius: 26%;
+  background: linear-gradient(180deg, #fffdf6 0%, #f8efdf 52%, #eae0cc 100%);
+  border: max(1px, calc(var(--plate-size) * 0.005)) solid rgba(196, 182, 158, 0.48);
+  box-shadow:
+    0 calc(var(--plate-size) * 0.032) calc(var(--plate-size) * 0.072) rgba(78, 62, 40, 0.16),
+    0 calc(var(--plate-size) * 0.009) calc(var(--plate-size) * 0.024) rgba(78, 62, 40, 0.10),
+    inset 0 calc(var(--plate-size) * 0.01) calc(var(--plate-size) * 0.015) rgba(255, 255, 255, 0.96),
+    inset 0 calc(var(--plate-size) * -0.014) calc(var(--plate-size) * 0.028) rgba(176, 158, 130, 0.28);
+  box-sizing: border-box;
+  transition: filter 160ms ease, opacity 160ms ease;
+}
+
+.plate.disabled {
+  opacity: 0.72;
+  filter: saturate(0.45);
+}
+
+.dial {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+  outline: none;
+}
+
+.plate.dragging .dial {
+  cursor: grabbing;
+}
+
+.plate.disabled .dial {
+  cursor: not-allowed;
+}
+
+.dial:focus-visible {
+  box-shadow: 0 0 0 max(2px, calc(var(--plate-size) * 0.015)) rgba(255, 138, 0, 0.45);
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dot {
+  position: absolute;
+  width: 3.6%;
+  height: 3.6%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 60% 65%, #ddd3bf 0%, #c6baa3 70%, #b3a68f 100%);
+  box-shadow:
+    inset 0 max(1px, calc(var(--plate-size) * 0.004)) max(1px, calc(var(--plate-size) * 0.008)) rgba(92, 79, 59, 0.44),
+    0 max(1px, calc(var(--plate-size) * 0.004)) max(1px, calc(var(--plate-size) * 0.004)) rgba(255, 255, 255, 0.72);
+  transition: background 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.dot.active {
+  background: radial-gradient(circle at 38% 35%, #ffe394 0%, #ff9d1c 46%, #f07200 84%, #d65b00 100%);
+  box-shadow:
+    0 0 calc(var(--plate-size) * 0.03) calc(var(--plate-size) * 0.01) rgba(255, 140, 0, 0.56),
+    0 0 calc(var(--plate-size) * 0.06) calc(var(--plate-size) * 0.015) rgba(255, 148, 20, 0.28),
+    inset 0 calc(var(--plate-size) * -0.004) calc(var(--plate-size) * 0.005) rgba(180, 65, 0, 0.45);
+}
+
+.knob-bevel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fbf6ec 0%, #ece3d1 46%, #cfc2ab 100%);
+  box-shadow:
+    0 calc(var(--plate-size) * 0.048) calc(var(--plate-size) * 0.088) rgba(82, 63, 38, 0.28),
+    0 calc(var(--plate-size) * 0.02) calc(var(--plate-size) * 0.035) rgba(82, 63, 38, 0.20),
+    0 calc(var(--plate-size) * 0.005) calc(var(--plate-size) * 0.01) rgba(82, 63, 38, 0.14),
+    inset 0 calc(var(--plate-size) * 0.01) calc(var(--plate-size) * 0.012) rgba(255, 255, 255, 0.92),
+    inset 0 calc(var(--plate-size) * -0.01) calc(var(--plate-size) * 0.02) rgba(135, 118, 92, 0.36);
+  pointer-events: none;
+}
+
+.knob-cap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 85%;
+  height: 85%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fffefb 0%, #f9f3e7 52%, #ece3d1 100%);
+  box-shadow:
+    inset 0 calc(var(--plate-size) * 0.01) calc(var(--plate-size) * 0.02) rgba(255, 255, 255, 0.94),
+    inset 0 calc(var(--plate-size) * -0.01) calc(var(--plate-size) * 0.025) rgba(168, 152, 125, 0.28),
+    0 calc(var(--plate-size) * 0.005) calc(var(--plate-size) * 0.01) rgba(145, 128, 102, 0.22);
+}
+
+.knob-rotor {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: rotate(var(--knob-angle));
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.plate.dragging .knob-rotor {
+  transition: none;
+}
+
+.indicator {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 11%;
+  height: 27.5%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d8cab3 0%, #c1b197 100%);
+  box-shadow:
+    inset 0 max(1px, calc(var(--plate-size) * 0.005)) max(1px, calc(var(--plate-size) * 0.01)) rgba(100, 86, 65, 0.45),
+    0 max(1px, calc(var(--plate-size) * 0.004)) max(1px, calc(var(--plate-size) * 0.005)) rgba(255, 255, 255, 0.72);
+  transition: background 160ms ease, box-shadow 160ms ease;
+}
+
+.indicator.lit {
+  background: linear-gradient(180deg, #ffbd3d 0%, #ff8b08 55%, #e66a00 100%);
+  box-shadow:
+    0 0 calc(var(--plate-size) * 0.048) calc(var(--plate-size) * 0.01) rgba(255, 136, 0, 0.52),
+    0 0 calc(var(--plate-size) * 0.02) calc(var(--plate-size) * 0.005) rgba(255, 150, 20, 0.45),
+    inset 0 calc(var(--plate-size) * 0.005) calc(var(--plate-size) * 0.01) rgba(255, 232, 175, 0.65),
+    inset 0 calc(var(--plate-size) * -0.005) calc(var(--plate-size) * 0.01) rgba(175, 70, 0, 0.55);
+}
+
+.readout {
+  position: absolute;
+  left: 50%;
+  bottom: 5.5%;
+  transform: translateX(-50%);
+  font-size: max(9px, calc(var(--plate-size) * 0.068));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(124, 108, 84, 0.85);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 140ms ease;
+}
+
+.plate.dragging .readout {
+  color: #cc6b00;
+}

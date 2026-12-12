@@ -114,8 +114,7 @@ public static class ConfigurationProbe {
    };
    var result=(JArray)LailamaConfigurationActions.Execute(response,"request",caps,true,dispatch);
    var replay=(JArray)LailamaConfigurationActions.Execute(response,"request",caps,true,dispatch);
-   string reply=LailamaConfigurationActions.VerifiedReply(response,result);
-   return new JObject{["result"]=result[0],["replay"]=replay[0],["calls"]=api.Calls,["reply"]=reply,["reads"]=api.Reads};
+   return new JObject{["result"]=result[0],["replay"]=replay[0],["calls"]=api.Calls,["reads"]=api.Reads};
   } finally {Directory.Delete(folder,true);}
  }
  public static void Validate(string type,bool sensitive,bool active,string value) {
@@ -140,7 +139,7 @@ public static class ConfigurationProbe {
     public void InvalidValuesCannotWrite(string value) {var r=Run(value:value);Assert.That((bool)r["result"]["Success"],Is.False);Assert.That((int)r["calls"],Is.Zero);}
     [Test] public void ConcurrentChangeBeforeWriteFailsWithoutSideEffects() {var r=Run("stale");Assert.That((string)r["result"]["State"],Is.EqualTo("failed"));Assert.That((int)r["calls"],Is.Zero);}
     [TestCase("throw")] [TestCase("null")] [TestCase("mismatch")]
-    public void UncertainWritesNeverAdvertiseSuccessOrRepeat(string mode) {var r=Run(mode);Assert.That((string)r["result"]["State"],Is.EqualTo("unknown"));Assert.That((int)r["calls"],Is.EqualTo(1));Assert.That((string)r["reply"],Does.StartWith("Configuration was not confirmed."));}
+    public void UncertainWritesNeverAdvertiseSuccessOrRepeat(string mode) {var r=Run(mode);Assert.That((string)r["result"]["State"],Is.EqualTo("unknown"));Assert.That((int)r["calls"],Is.EqualTo(1));Assert.That((bool)r["result"]["Success"],Is.False);}
     [TestCase("password",false,true,"60")] [TestCase("text",false,true,"60")] [TestCase("slider:30:3600:30",true,true,"60")] [TestCase("slider:30:3600:30",false,false,"60")]
     public void UnsupportedSensitiveAndInactiveSettingsAreRejected(string type,bool sensitive,bool active,string value) {
       Assert.Throws<TargetInvocationException>(()=>probe.GetMethod("Validate").Invoke(null,new object[]{type,sensitive,active,value}));

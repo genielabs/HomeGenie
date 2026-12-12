@@ -33,6 +33,7 @@ jobs:
 
       - name: Build release
         run: |
+          python tests/test_portable_launchers.py
           dotnet test ./src/HomeGenie.Tests/HomeGenie.Tests.csproj --framework net10.0 -m:1
           cat ./src/HomeGenie/release_info.xml
           ./assets/deploy/linux/build-all.sh

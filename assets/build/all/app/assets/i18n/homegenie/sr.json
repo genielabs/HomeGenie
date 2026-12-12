@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Прикажи дијагностику циљева у чету",
+      "ConfigureOptions.DisablePromptCacheWrites": "Онемогући уписивање упита у кеш",
       "Title": "Gemini Genie",
       "Description": "Користите Google Gemini AI за управљање уређајима, креирање програма аутоматизације и израду виџета у HomeGenie. Изаберите могућности и системски контекст за дељење из менија за ћаскање.\nУнесите важећи API кључ да бисте омогућили ову функцију. Преузмите API кључ на https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API кључ",

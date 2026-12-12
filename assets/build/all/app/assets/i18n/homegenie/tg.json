@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Маълумоти ташхисии ҳадафҳоро дар чат нишон диҳед",
+      "ConfigureOptions.DisablePromptCacheWrites": "Сабти дархостҳоро дар кеш ғайрифаъол кунед",
       "Title": "Gemini Genie",
       "Description": "Google Gemini AI-ро барои идоракунии дастгоҳҳо, сохтани барномаҳои автоматикунонӣ ва виҷетҳо дар HomeGenie истифода баред. Имкониятҳо ва контексти системаро барои мубодила аз менюи чат интихоб кунед.\nБарои фаъол кардани ин хусусият калиди дурусти API-ро ворид кунед. Калиди API-ро дар https://aistudio.google.com/app/apikey дастрас кунед.",
       "ConfigureOptions.ApiKey": "Калиди API-и Google Gemini AI",

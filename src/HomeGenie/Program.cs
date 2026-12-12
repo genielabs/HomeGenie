@@ -81,6 +81,8 @@ namespace HomeGenie
                     StartBrowser = true;
                 }
 
+                using var launcherControl = WindowsLauncherControl.Listen(Quit);
+
                 AppDomain.CurrentDomain.UnhandledException += UnhandledExceptionTrapper;
                 AppDomain.CurrentDomain.ProcessExit += OnProcessExit;
 

@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "在聊天中显示目标诊断信息",
+      "ConfigureOptions.DisablePromptCacheWrites": "禁用提示词缓存写入",
       "Title": "Gemini Genie",
       "Description": "使用 Google Gemini AI 在 HomeGenie 中控制设备、创建自动化程序并构建小组件。从聊天菜单中选择要共享的功能和系统上下文。\n输入有效的 API 密钥以启用此功能。前往 https://aistudio.google.com/app/apikey 获取 API 密钥。",
       "ConfigureOptions.ApiKey": "Google Gemini AI API 密钥",

@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "チャットに目標の診断情報を表示",
+      "ConfigureOptions.DisablePromptCacheWrites": "プロンプトキャッシュへの書き込みを無効にする",
       "Title": "Gemini Genie",
       "Description": "Google Gemini AI を使用して、HomeGenie 内のデバイスの制御、自動化プログラムの作成、ウィジェットの構築を行います。チャットメニューから共有する機能とシステムコンテキストを選択してください。\nこの機能を有効にするには、有効な API キーを入力してください。API キーの取得先: https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API キー",

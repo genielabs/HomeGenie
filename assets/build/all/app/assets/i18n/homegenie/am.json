@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "የግብ ምርመራ መረጃን በውይይት ውስጥ አሳይ",
+      "ConfigureOptions.DisablePromptCacheWrites": "ወደ ፕሮምፕት መሸጎጫ መጻፍን አሰናክል",
       "Title": "Gemini Genie",
       "Description": "በHomeGenie ውስጥ መሣሪያዎችን ለመቆጣጠር፣ የአውቶሜሽን ፕሮግራሞችን ለመፍጠር እና መግብሮችን ለመገንባት Google Gemini AIን ይጠቀሙ። ከውይይት ምናሌው ውስጥ የሚያጋሯቸውን ችሎታዎች እና የስርዓት አውድ ይምረጡ።\nይህን ባህሪ ለማንቃት ትክክለኛ የኤፒአይ ቁልፍ ያስገቡ። የኤፒአይ ቁልፍ በ https://aistudio.google.com/app/apikey ያግኙ።",
       "ConfigureOptions.ApiKey": "የGoogle Gemini AI ኤፒአይ ቁልፍ",

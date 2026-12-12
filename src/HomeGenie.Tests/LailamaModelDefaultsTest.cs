@@ -56,9 +56,9 @@ public class LailamaModelDefaultsTest {
     [Test] public void NewSelectionAppliesOnlyDeclaredDefaultsWithInvariantNumbers() {
         var culture=CultureInfo.CurrentCulture;
         try {CultureInfo.CurrentCulture=new CultureInfo("it-IT");var values=Select(Model(.7,2048,8192));
-            Assert.That(values,Has.Count.EqualTo(3));
+            Assert.That(values,Has.Count.EqualTo(2));
             Assert.That(values["ConfigureOptions.ModelTemperature"],Is.EqualTo("0.7"));
-            Assert.That(values["ConfigureOptions.MaxTokens"],Is.EqualTo("2048"));
+            Assert.That(values.ContainsKey("ConfigureOptions.MaxTokens"),Is.False);
             Assert.That(values["ConfigureOptions.ContextSize"],Is.EqualTo("8192"));
         } finally {CultureInfo.CurrentCulture=culture;}
     }
@@ -68,7 +68,7 @@ public class LailamaModelDefaultsTest {
     }
     [Test] public void AbsentFieldsPreserveUserOptions() {Assert.That(Select(Model()),Is.Empty);}
     [TestCase(-1d,null,null)][TestCase(3d,null,null)][TestCase(double.NaN,null,null)]
-    [TestCase(null,32,null)][TestCase(null,32768,null)][TestCase(null,null,512u)][TestCase(null,null,8193u)]
+    [TestCase(null,null,512u)][TestCase(null,null,8193u)]
     public void InvalidDefaultsFailBeforeAnyEmission(double? temperature,int? tokens,uint? context) {
         var ex=Assert.Throws<TargetInvocationException>(()=>Select(Model(temperature,tokens,context)));
         Assert.That(ex.InnerException,Is.InstanceOf<ArgumentOutOfRangeException>());

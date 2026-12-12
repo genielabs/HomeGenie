@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Mostra el diagnòstic dels objectius al xat",
+      "ConfigureOptions.DisablePromptCacheWrites": "Desactiva l’escriptura a la memòria cau de les indicacions",
       "Title": "Gemini Genie",
       "Description": "Utilitzeu Google Gemini AI per controlar dispositius, crear programes d'automatització i crear ginys a HomeGenie. Trieu les funcionalitats i el context del sistema per compartir des del menú de xat.\nIntroduïu una clau d'API vàlida per habilitar aquesta funció. Obtingueu una clau d'API a https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Clau d'API de Google Gemini AI",

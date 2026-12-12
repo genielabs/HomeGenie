@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Whakaatuhia ngā mōhiohio tātari mō ngā whāinga ki te kōrerorero",
+      "ConfigureOptions.DisablePromptCacheWrites": "Whakawetohia te tuhi tohutohu ki te pūmahara keteroki",
       "Title": "Gemini Genie",
       "Description": "Whakamahia a Google Gemini AI hei whakahaere pūrere, hei hanga hōtaka aunoatanga, ā, hei waihanga widget hoki ki HomeGenie. Kōwhiria ngā āheinga me te horopaki pūnaha hei tuari mai i te tahua kōrerorero.\nWhakaurua tētahi kī API whaimana hei whakahohe i tēnei āhuatanga. Tikina he kī API i https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Kī API Google Gemini AI",

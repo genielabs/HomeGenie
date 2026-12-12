@@ -32,7 +32,7 @@ public class LailamaInferenceOptionsTest
             .Single(n => n.Identifier.Text == "ApplyInferenceOptions").ToFullString();
         string code = "using System;using LLama.Common;using LLama.Sampling;" + """
             public class OptionsProbe {
-                const string OPTION_MODEL_TEMPERATURE="ModelTemperature", OPTION_MAX_TOKENS="MaxTokens";
+                const string OPTION_MODEL_TEMPERATURE="ModelTemperature";
                 public FakeOptions Program = new FakeOptions();
                 public InferenceParams LailamaInferenceParams = new InferenceParams {
                     SamplingPipeline = new DefaultSamplingPipeline { TopP=0.95f, RepeatPenalty=1.2f }
@@ -75,7 +75,7 @@ public class LailamaInferenceOptionsTest
     [TestCase(0.4, 1536)]
     [TestCase(1, 2048)]
     [TestCase(2, 4096)]
-    public void UiValuesReachTheActualSamplerAndOutputBudget(double temperature, int tokens)
+    public void UiTemperatureReachesSamplerAndLegacyOutputSettingIsIgnored(double temperature, int tokens)
     {
         var instance = Create(temperature, tokens);
         var parameters = Parameters(instance);
@@ -84,7 +84,7 @@ public class LailamaInferenceOptionsTest
         Assert.That(parameters.SamplingPipeline, Is.Not.SameAs(sampler));
         var applied = (DefaultSamplingPipeline)parameters.SamplingPipeline;
         Assert.That(applied.Temperature, Is.EqualTo((float)temperature));
-        Assert.That(parameters.MaxTokens, Is.EqualTo(tokens));
+        Assert.That(parameters.MaxTokens, Is.EqualTo(new InferenceParams().MaxTokens));
         Assert.That(applied.TopP, Is.EqualTo(0.95f));
         Assert.That(applied.RepeatPenalty, Is.EqualTo(1.2f));
     }
@@ -122,15 +122,13 @@ public class LailamaInferenceOptionsTest
         Assert.That(sampler.MinP, Is.EqualTo(0));
         Assert.That(sampler.RepeatPenalty, Is.EqualTo(1));
         Assert.That(sampler.PresencePenalty, Is.EqualTo(1.5f));
-        Assert.That(Parameters(instance).MaxTokens, Is.EqualTo(2048));
+        Assert.That(Parameters(instance).MaxTokens, Is.EqualTo(new InferenceParams().MaxTokens));
     }
 
     [TestCase(-0.1, 2048)]
     [TestCase(2.1, 2048)]
     [TestCase(double.NaN, 2048)]
     [TestCase(double.PositiveInfinity, 2048)]
-    [TestCase(1, 63)]
-    [TestCase(1, 4097)]
     public void InvalidValuesFailBeforeChangingTheSampler(double temperature, int tokens)
     {
         var instance = Create(temperature, tokens);

@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Papar diagnostik objektif dalam sembang",
+      "ConfigureOptions.DisablePromptCacheWrites": "Nyahaktifkan penulisan ke cache prom",
       "Title": "Gemini Genie",
       "Description": "Gunakan Google Gemini AI untuk mengawal peranti, mencipta program automasi dan membina widget dalam HomeGenie. Pilih keupayaan dan konteks sistem untuk dikongsi daripada menu sembang.\nMasukkan kunci API yang sah untuk mendayakan ciri ini. Dapatkan kunci API di https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Kunci API Google Gemini AI",

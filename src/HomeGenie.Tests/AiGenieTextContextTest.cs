@@ -27,8 +27,10 @@ public class AiGenieTextContextTest {
         code+="public static class AiGenieTextPrograms{"+instructions+"}";
         var widgetInstructions=tree.DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n=>n.Identifier.Text=="AiGenieTextArtifacts").Members.OfType<FieldDeclarationSyntax>();
         code+="public static class AiGenieTextArtifacts{"+string.Join("\n",widgetInstructions)+"}";
+        foreach (var name in new[] { "GenieCapabilities", "AiGeniePreparation", "AiGenieContext" })
+            code += tree.DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n => n.Identifier.Text == name).ToFullString();
         var paths=((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Where(p=>Path.GetDirectoryName(p)==Path.GetDirectoryName(typeof(object).Assembly.Location)).Append(typeof(JsonConvert).Assembly.Location);
-        var compilation=CSharpCompilation.Create("TextContext"+Guid.NewGuid().ToString("N"),new[]{CSharpSyntaxTree.ParseText("using System;using System.Linq;using System.Collections.Generic;using Newtonsoft.Json.Linq;"+code+tree.DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n=>n.Identifier.Text=="WidgetContextRequest").ToFullString())},paths.Select(p=>MetadataReference.CreateFromFile(p)),new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+        var compilation=CSharpCompilation.Create("TextContext"+Guid.NewGuid().ToString("N"),new[]{CSharpSyntaxTree.ParseText("using System;using System.IO;using System.Text;using System.Linq;using System.Collections.Generic;using System.Security.Cryptography;using Newtonsoft.Json;using Newtonsoft.Json.Linq;"+code+tree.DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n=>n.Identifier.Text=="WidgetContextRequest").ToFullString())},paths.Select(p=>MetadataReference.CreateFromFile(p)),new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         using var stream=new MemoryStream();var result=compilation.Emit(stream);Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));strategy=Assembly.Load(stream.ToArray()).GetType("AiGenieTextContext");
     }
     string Lookup(string resources="{\"moduleIds\":[\"HomeAutomation.PhilipsHue/3\"]}")=>"```context-request\n"+resources+"\n```";

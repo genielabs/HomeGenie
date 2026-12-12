@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Чатта мақсаттардың диагностикасын көрсету",
+      "ConfigureOptions.DisablePromptCacheWrites": "Промпттарды кэшке жазуды өшіру",
       "Title": "Gemini Genie",
       "Description": "HomeGenie ішінде құрылғыларды басқару, автоматтандыру бағдарламаларын жасау және виджеттер құрастыру үшін Google Gemini AI пайдаланыңыз. Чат мәзірінен бөлісетін мүмкіндіктер мен жүйе мәнмәтінін таңдаңыз.\nБұл мүмкіндікті қосу үшін жарамды API кілтін енгізіңіз. API кілтін https://aistudio.google.com/app/apikey сайтынан алыңыз.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API кілті",

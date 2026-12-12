@@ -501,6 +501,7 @@
     },
     "933": {
       "ConfigureOptions.GoalDiagnostics": "Muuji xogta ogaanshaha ciladaha yoolalka ee wada sheekaysiga",
+      "ConfigureOptions.DisablePromptCacheWrites": "Dami ku qorista kaydka ku meel gaarka ah ee tilmaamaha AI",
       "Title": "Gemini Genie",
       "Description": "U isticmaal Google Gemini AI si aad u xakameyso qalabka, u sameyso barnaamijyada otomaatiga, una dhistid widgets-ka HomeGenie. Ka dooro awoodaha iyo macnaha guud ee nidaamka si aad ula wadaagto liiska sheekaysiga.\nGeli furaha API ee saxda ah si aad u shaqaysiiso qaabkan. Ka hel furaha API https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Furaha API ee Google Gemini AI",

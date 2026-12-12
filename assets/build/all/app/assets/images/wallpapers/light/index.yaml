@@ -2,35 +2,35 @@ wallpapers:
 
   - background:
       file: 01.jpg
-      title: Blue
-      copyright: Gemini AI - Nano Banana
+      title: Blue Folds
+      copyright: OpenAI ImageGen
     card:
       color: "#f6f6f6"
-      opacity: 10
-      blur: 50
+      opacity: 50
+      blur: 30
 
   - background:
       file: 02.jpg
-      title: Green
-      copyright: Gemini AI - Nano Banana
+      title: Sage Light
+      copyright: OpenAI ImageGen
     card:
-      color: "#f5fff7"
-      opacity: 80
-      blur: 35
+      color: "#ffffff"
+      opacity: 50
+      blur: 30
 
   - background:
       file: 03.jpg
-      title: Stars
-      copyright: Gemini AI - Nano Banana
+      title: Celestial Mist
+      copyright: OpenAI ImageGen
     card:
-      color: "#ebfbff"
-      opacity: 40
-      blur: 35
+      color: "#ffffff"
+      opacity: 50
+      blur: 30
 
   - background:
       file: 04.jpg
-      title: Pink
-      copyright: Gemini AI - Nano Banana
+      title: Blush Dunes
+      copyright: OpenAI ImageGen
     card:
       color: "#f0f0f0"
       opacity: 65
@@ -42,9 +42,9 @@ wallpapers:
       title: Linen Dunes
       copyright: OpenAI ImageGen
     card:
-      color: "#fffaf1"
-      opacity: 70
-      blur: 35
+      color: "#ffffff"
+      opacity: 60
+      blur: 30
 
   - background:
       folder: common
