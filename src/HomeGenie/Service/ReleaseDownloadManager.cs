@@ -170,10 +170,6 @@ public sealed class ReleaseDownloadManager
             string name=entry.Name.Replace('\\','/');
             if(name.Split('/').Any(p=>p is ".." or ".")||name.Contains(':')||((entry.ExternalFileAttributes>>16)&0xf000)==0xa000)
                 throw new InvalidDataException("Invalid release archive path.");
-            // Bundles include an outer launcher. In-place updates only install homegenie/.
-            string launcher=current.Release.Runtime.StartsWith("win-",StringComparison.Ordinal)?"start.bat":current.Release.Runtime.StartsWith("osx-",StringComparison.Ordinal)?"start.command":"start.sh";
-            if(name==launcher)continue;
-            if(!name.StartsWith("homegenie/",StringComparison.Ordinal))throw new InvalidDataException("Invalid release archive path.");
             string path=Path.GetFullPath(Path.Combine(unpack,name));if(!path.StartsWith(unpack+Path.DirectorySeparatorChar,StringComparison.Ordinal))throw new InvalidDataException("Archive path escapes staging.");
             Directory.CreateDirectory(Path.GetDirectoryName(path));using var input=zip.GetInputStream(entry);using var output=File.Create(path);input.CopyTo(output);
         }

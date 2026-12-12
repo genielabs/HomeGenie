@@ -37,7 +37,7 @@ public class ReleaseDownloadManagerTest
     private HttpResponseMessage Response(byte[] data){var r=new HttpResponseMessage(HttpStatusCode.OK){Content=new ByteArrayContent(data)};r.Headers.ETag=new EntityTagHeaderValue("\"fixture\"");return r;}
     private ReleaseDownloadState Done(){Assert.That(SpinWait.SpinUntil(()=>!manager.Busy,10000),Is.True);return manager.Status();}
     [TestCase("linux-x64","start.sh")] [TestCase("win-x64","start.bat")] [TestCase("osx-x64","start.command")]
-    public void OfficialOuterLauncherIsIgnoredDuringInPlaceUpdate(string runtime,string launcher)
+    public void OuterLauncherIsExtractedIntoStaging(string runtime,string launcher)
     {
         release.Runtime=runtime;
         using var output=new MemoryStream();using(var archive=new ZipArchive(output,ZipArchiveMode.Create,true)){
@@ -46,16 +46,70 @@ public class ReleaseDownloadManagerTest
         }
         var bundle=output.ToArray();release.AssetSize=bundle.Length;release.AssetDigest="sha256:"+Convert.ToHexString(SHA256.HashData(bundle));handler.Respond=request=>Response(bundle);
         manager.Start(release);Assert.That(Done().State,Is.EqualTo("ready"));
-        Assert.That(File.Exists(Path.Combine(folder,"_update/files",launcher)),Is.False);
+        Assert.That(File.ReadAllText(Path.Combine(folder,"_update/files",launcher)),Is.EqualTo("launcher"));
     }
-    [TestCase("unexpected.sh")] [TestCase("../start.sh")] [TestCase("/start.sh")]
-    public void UnexpectedOuterFilesAreRejected(string name)
+    [TestCase("README.txt")] [TestCase("unexpected.sh")] [TestCase("launcher/arbitrary.bin")]
+    public void AdditionalFilesAreExtractedIntoStaging(string name)
     {
         using var output=new MemoryStream();using(var archive=new ZipArchive(output,ZipArchiveMode.Create,true)){
+            using(var info=new StreamWriter(archive.CreateEntry("homegenie/release_info.xml").Open()))info.Write("<ReleaseInfo><Version>9.9.9</Version><Runtime>linux-x64</Runtime></ReleaseInfo>");
             using var writer=new StreamWriter(archive.CreateEntry(name).Open());writer.Write("unexpected");
         }
         var bundle=output.ToArray();release.AssetSize=bundle.Length;release.AssetDigest="sha256:"+Convert.ToHexString(SHA256.HashData(bundle));handler.Respond=request=>Response(bundle);
+        manager.Start(release);Assert.That(Done().State,Is.EqualTo("ready"));
+        Assert.That(Directory.GetFiles(Path.Combine(folder,"_update/files"),"*",SearchOption.AllDirectories)
+            .Select(file=>Path.GetRelativePath(Path.Combine(folder,"_update/files"),file).Replace('\\','/')),
+            Is.EquivalentTo(new[]{"homegenie/release_info.xml",name}));
+        Assert.That(File.ReadAllText(Path.Combine(folder,"_update/files",name)),Is.EqualTo("unexpected"));
+    }
+    [TestCase("../start.sh")] [TestCase("/start.sh")]
+    public void OuterPathsEscapingStagingAreRejected(string name)
+    {
+        using var output=new MemoryStream();using(var archive=new ZipArchive(output,ZipArchiveMode.Create,true)){
+            using(var info=new StreamWriter(archive.CreateEntry("homegenie/release_info.xml").Open()))info.Write("<ReleaseInfo><Version>9.9.9</Version><Runtime>linux-x64</Runtime></ReleaseInfo>");
+            using var writer=new StreamWriter(archive.CreateEntry(name).Open());writer.Write("escape");
+        }
+        var bundle=output.ToArray();release.AssetSize=bundle.Length;release.AssetDigest="sha256:"+Convert.ToHexString(SHA256.HashData(bundle));handler.Respond=request=>Response(bundle);
         manager.Start(release);Assert.That(Done().State,Is.EqualTo("error"));
+        Assert.That(File.Exists(Path.Combine(folder,"_update/start.sh")),Is.False);
+    }
+    [TestCase("linux-x64")] [TestCase("win-x64")] [TestCase("osx-x64")]
+    public void PortableBundleExtractsServerAndAllOuterHelpers(string runtime)
+    {
+        release.Runtime=runtime;
+        string[] helpers=runtime.StartsWith("win-",StringComparison.Ordinal)
+            ?new[]{"HomeGenie.exe","README.txt"}
+            :runtime.StartsWith("osx-",StringComparison.Ordinal)
+                ?new[]{"start.command","README.txt","launcher/run-server.sh","launcher/homegenie.png",
+                    "HomeGenie.app/Contents/Info.plist","HomeGenie.app/Contents/MacOS/HomeGenie",
+                    "HomeGenie.app/Contents/Resources/launcher.js"}
+                :new[]{"start.sh","README.txt","install-desktop.sh","install-service.sh",
+                    "launcher/run-server.sh","launcher/homegenie.png","launcher/desktop-launch.sh","launcher/homegenie.service.in"};
+        using var output=new MemoryStream();using(var archive=new ZipArchive(output,ZipArchiveMode.Create,true)){
+            void Add(string name,string text){using var writer=new StreamWriter(archive.CreateEntry(name).Open());writer.Write(text);}
+            Add("homegenie/release_info.xml",$"<ReleaseInfo><Version>9.9.9</Version><Runtime>{runtime}</Runtime></ReleaseInfo>");
+            Add("homegenie/server.bin","server payload");
+            foreach(string helper in helpers)Add(helper,"outer helper");
+        }
+        var bundle=output.ToArray();release.AssetSize=bundle.Length;release.AssetDigest="sha256:"+Convert.ToHexString(SHA256.HashData(bundle));handler.Respond=request=>Response(bundle);
+        manager.Start(release);Assert.That(Done().State,Is.EqualTo("ready"));
+        Assert.That(File.ReadAllText(Path.Combine(folder,"_update/files/homegenie/server.bin")),Is.EqualTo("server payload"));
+        Assert.That(Directory.GetFiles(Path.Combine(folder,"_update/files"),"*",SearchOption.AllDirectories)
+            .Select(file=>Path.GetRelativePath(Path.Combine(folder,"_update/files"),file).Replace('\\','/')),
+            Is.EquivalentTo(new[]{"homegenie/release_info.xml","homegenie/server.bin"}.Concat(helpers)));
+        foreach(string helper in helpers)
+            Assert.That(File.ReadAllText(Path.Combine(folder,"_update/files",helper)),Is.EqualTo("outer helper"));
+    }
+    [TestCase(null,"linux-x64")] [TestCase("0.0.1","linux-x64")] [TestCase("9.9.9","win-x64")]
+    public void ReleaseFileMustExistAndMatchSelectedRelease(string version,string runtime)
+    {
+        using var output=new MemoryStream();using(var archive=new ZipArchive(output,ZipArchiveMode.Create,true)){
+            if(version!=null){using var info=new StreamWriter(archive.CreateEntry("homegenie/release_info.xml").Open());info.Write($"<ReleaseInfo><Version>{version}</Version><Runtime>{runtime}</Runtime></ReleaseInfo>");}
+            using var writer=new StreamWriter(archive.CreateEntry("README.txt").Open());writer.Write("additional file");
+        }
+        var bundle=output.ToArray();release.AssetSize=bundle.Length;release.AssetDigest="sha256:"+Convert.ToHexString(SHA256.HashData(bundle));handler.Respond=request=>Response(bundle);
+        manager.Start(release);Assert.That(Done().State,Is.EqualTo("error"));
+        Assert.That(Directory.Exists(Path.Combine(folder,"_update/files")),Is.False);
     }
     [Test] public void CompletedArchiveSurvivesReopenWithoutRedownloading()
     {
@@ -147,6 +201,16 @@ public class ReleaseDownloadManagerTest
     [TestCase("linux-arm64","Release","_linux-arm64.zip")]
     public void ReleaseSelectionKeepsBuildEditionSeparateFromRuntime(string runtime,string configuration,string expected)
         =>Assert.That(UpdateChecker.AssetSuffix(runtime,configuration),Is.EqualTo(expected));
+    [TestCase("homegenie_2.0.49_linux-arm64.zip", "linux-arm64", "Release", true)]
+    [TestCase("homegenie-2.0.50_linux-arm64.zip", "linux-arm64", "Release", true)]
+    [TestCase("homegenie-2.0.50_linux-x64-vulkan.zip", "linux-x64", "Vulkan", true)]
+    [TestCase("homegenie_2.0.49_win-x64-cuda12.zip", "win-x64", "Cuda12", true)]
+    [TestCase("homegenie-2.0.50_win-x64-cuda12.zip", "win-x64", "Cuda12", true)]
+    [TestCase("homegenie-2.0.50_linux-x64-vulkan.zip", "linux-x64", "Release", false)]
+    [TestCase("homegenie-2.0.50_linux-arm64.zip", "linux-arm", "Release", false)]
+    [TestCase("other-2.0.50_linux-arm64.zip", "linux-arm64", "Release", false)]
+    public void ReleaseSelectionAcceptsBothPrefixesAndKeepsRuntimeAndEdition(string asset, string runtime, string configuration, bool expected)
+        =>Assert.That(UpdateChecker.MatchesReleaseAsset("https://github.com/genielabs/HomeGenie/releases/download/v2.0.50/"+asset, runtime, configuration), Is.EqualTo(expected));
     [Test] public void TraversalEntryIsRejectedWithoutWritingOutsideStaging()
     {
         using var output=new MemoryStream();using(var archive=new ZipArchive(output,ZipArchiveMode.Create,true)){

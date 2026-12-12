@@ -247,6 +247,12 @@ namespace HomeGenie.Service
                 string.Equals(configuration,"Cuda12",StringComparison.OrdinalIgnoreCase) ? "-cuda12" : "";
             return "_" + runtime + flavor + ".zip";
         }
+        public static bool MatchesReleaseAsset(string url, string runtime, string configuration)
+        {
+            return (url.IndexOf("/homegenie_", StringComparison.Ordinal) > 0 ||
+                    url.IndexOf("/homegenie-", StringComparison.Ordinal) > 0) &&
+                url.EndsWith(AssetSuffix(runtime, configuration), StringComparison.OrdinalIgnoreCase);
+        }
         private static string BuildConfiguration()
         {
 #if USE_VULKAN
@@ -283,7 +289,7 @@ namespace HomeGenie.Service
                         foreach (dynamic relFile in ((JArray)rel.assets))
                         {
                             string relFileName = relFile.browser_download_url.ToString();
-                            if (relFileName.IndexOf("/homegenie_", StringComparison.Ordinal) > 0 && relFileName.EndsWith(AssetSuffix(currentRelease.Runtime, BuildConfiguration()), StringComparison.OrdinalIgnoreCase))
+                            if (MatchesReleaseAsset(relFileName, currentRelease.Runtime, BuildConfiguration()))
                             {
                                 DateTime releaseDate = DateTime.ParseExact(relFile.updated_at.ToString(), "yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
                                 releaseDate = releaseDate.Round(DateTimeExtensions.RoundTo.Minute).ToUniversalTime();

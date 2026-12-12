@@ -120,7 +120,6 @@ archive="$1"; shift
 test "$1" = -r; shift
 for input in "$@"; do test -e "$input"; done
 find "$@" -type f > "$archive"
-cat README.txt >> "$archive"
 ''', encoding='utf-8', newline='\n')
         zip_stub.chmod(0o755)
         # Set PATH inside bash so it uses the host's POSIX path separator.
@@ -135,20 +134,11 @@ bash ./repo/assets/deploy/linux/pack-all.sh
         for runtime in runtimes:
             manifest = (release / 'artifacts' / ('homegenie_test_' + runtime + '.zip')).read_text()
             self.assertIn('homegenie/HomeGenie', manifest)
-            self.assertIn('\nREADME.txt\n', manifest)
-            if runtime.startswith('win-'):
-                self.assertIn('HomeGenie for Windows', manifest)
-                self.assertIn('\nHomeGenie.exe\n', manifest)
-                self.assertNotIn('launcher/', manifest)
-                self.assertNotIn('start.sh', manifest)
-            elif runtime.startswith('linux-'):
-                self.assertIn('HomeGenie for Linux', manifest)
-                self.assertIn('install-service.sh', manifest)
-                self.assertNotIn('HomeGenie.app', manifest)
-            else:
-                self.assertIn('HomeGenie for macOS', manifest)
-                self.assertIn('HomeGenie.app/Contents/Resources/launcher.js', manifest)
-                self.assertNotIn('install-service.sh', manifest)
+            launcher = ('start.bat' if runtime.startswith('win-') else
+                        'start.command' if runtime.startswith('osx-') else 'start.sh')
+            self.assertEqual(set(manifest.splitlines()), {'homegenie/HomeGenie', launcher})
+            self.assertNotIn('launcher/', manifest)
+
 
 
 if __name__ == '__main__':
