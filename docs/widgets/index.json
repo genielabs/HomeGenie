@@ -2588,9 +2588,9 @@
       ]
     },
     {
-      "id": "afterglow-circuit",
-      "version": "1.1.3",
-      "name": "Afterglow Circuit | Neon Pinball",
+      "id": "neon-hyperball-3d",
+      "version": "1.0.0",
+      "name": "Neon Hyperball 3D",
       "description": {
         "en": "A full-screen neon 3D pinball table with flippers, plunger and tilt. Play three balls with touch or keyboard.",
         "af": "'n Volskerm neon 3D-flippertafel met flippers, suier en kantel. Speel drie balle met aanraking of sleutelbord.",
@@ -2686,15 +2686,15 @@
       },
       "category": "games",
       "dashboard": true,
-      "base": "afterglow-circuit/1.1.3/",
-      "path": "afterglow-circuit",
+      "base": "neon-hyperball-3d/1.0.0/",
+      "path": "neon-hyperball-3d",
       "preview": "preview.png",
       "files": [
-        "afterglow-circuit.html",
-        "afterglow-circuit.js",
-        "afterglow-circuit.css",
-        "afterglow-circuit.module.js",
-        "afterglow-circuit.i18n.json",
+        "neon-hyperball-3d.html",
+        "neon-hyperball-3d.js",
+        "neon-hyperball-3d.css",
+        "neon-hyperball-3d.module.js",
+        "neon-hyperball-3d.i18n.json",
         "localize-view.js"
       ]
     },
