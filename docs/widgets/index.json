@@ -2589,7 +2589,7 @@
     },
     {
       "id": "neon-hyperball-3d",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Neon Hyperball 3D",
       "description": {
         "en": "A full-screen neon 3D pinball table with flippers, plunger and tilt. Play three balls with touch or keyboard.",
@@ -2686,7 +2686,7 @@
       },
       "category": "games",
       "dashboard": true,
-      "base": "neon-hyperball-3d/1.0.1/",
+      "base": "neon-hyperball-3d/1.0.2/",
       "path": "neon-hyperball-3d",
       "preview": "preview.png",
       "files": [
@@ -2700,7 +2700,7 @@
     },
     {
       "id": "solar-marble",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Solar Marble",
       "description": {
         "en": "Roll the marble to the portal before time runs out.",
@@ -2797,7 +2797,7 @@
       },
       "category": "games",
       "dashboard": true,
-      "base": "solar-marble/1.0.0/",
+      "base": "solar-marble/1.0.1/",
       "path": "solar-marble",
       "preview": "preview.png",
       "files": [
@@ -2811,7 +2811,7 @@
     },
     {
       "id": "pole-racing-2",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "name": "Pole Racing 2",
       "description": {
         "en": "Practice any of the four circuits or enter a three-lap championship from Capo Vela to Cava del Merlo. Finish in the top five to unlock the next circuit and save your progress.",
@@ -2908,7 +2908,7 @@
       },
       "category": "games",
       "dashboard": true,
-      "base": "pole-racing-2/1.1.2/",
+      "base": "pole-racing-2/1.1.3/",
       "path": "pole-racing-2",
       "preview": "preview.png",
       "files": [

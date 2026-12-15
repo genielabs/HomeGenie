@@ -1,0 +1,116 @@
+<div #root class="pb-root">
+  <header class="pb-hud">
+    <div class="pb-hud-group pb-scores">
+      <div class="pb-stat pb-stat-main">
+        <span class="pb-label">Score</span>
+        <span #score class="pb-value pb-glow-cyan">0</span>
+      </div>
+      <div class="pb-stat">
+        <span class="pb-label">Record</span>
+        <span #highScore class="pb-value pb-glow-gold">0</span>
+      </div>
+      <div class="pb-stat pb-stat-compact">
+        <span class="pb-label">Ball</span>
+        <div #balls class="pb-balls" aria-label="Ball"></div>
+      </div>
+      <div class="pb-stat pb-stat-compact">
+        <span class="pb-label">×</span>
+        <span #mult class="pb-mult-pill">1x</span>
+      </div>
+    </div>
+
+    <div class="pb-hud-group pb-hyper-wrap">
+      <div class="pb-hyper-head">
+        <span class="pb-label">HYPER MULTIBALL</span>
+        <span #hyperLabel class="pb-hyper-pct">0%</span>
+      </div>
+      <div class="pb-hyper-track">
+        <div #hyperFill class="pb-hyper-fill"></div>
+      </div>
+    </div>
+
+    <div class="pb-hud-group pb-actions">
+      <button #btnCam type="button" class="pb-icon-btn" title="CAMERA">
+        <span class="material-symbols-outlined" aria-hidden="true">videocam</span>
+      </button>
+      <button #btnSound type="button" class="pb-icon-btn" title="Sound effects">
+        <span #soundIcon class="material-symbols-outlined" aria-hidden="true">volume_up</span>
+      </button>
+      <button #btnPause type="button" class="pb-icon-btn" title="Pause or resume">
+        <span #pauseIcon class="material-symbols-outlined" aria-hidden="true">pause</span>
+      </button>
+      <button #btnReset type="button" class="pb-icon-btn" title="Play Again">
+        <span class="material-symbols-outlined" aria-hidden="true">replay</span>
+      </button>
+    </div>
+  </header>
+
+  <main #stage class="pb-stage">
+    <div #callout class="pb-callout" aria-live="polite"></div>
+
+    <div #plungerMeter class="pb-plunger-meter" aria-hidden="true">
+      <span class="pb-pm-label">Power</span>
+      <div class="pb-pm-track">
+        <div #plungerFill class="pb-pm-fill"></div>
+      </div>
+    </div>
+
+    <div #overlay class="pb-overlay">
+      <div class="pb-card">
+        <div #overlayBadge class="pb-badge">ARCADE 3D</div>
+        <h1 #overlayTitle class="pb-title">NEON HYPERBALL</h1>
+        <p #overlaySub class="pb-sub">Hit the targets and light up N-E-O to trigger Multiball!</p>
+        <div #overlayStats class="pb-final-stats pb-hidden">
+          <div class="pb-fstat">
+            <span>Score</span>
+            <strong #statScore>0</strong>
+          </div>
+          <div class="pb-fstat">
+            <span>Record</span>
+            <strong #statBest>0</strong>
+          </div>
+          <div class="pb-fstat">
+            <span>Best ×</span>
+            <strong #statMult>1x</strong>
+          </div>
+        </div>
+        <div #errorBox class="pb-error pb-hidden"></div>
+        <button #btnPlay type="button" class="pb-play-btn">
+          <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+          <span #btnPlayText>Play</span>
+        </button>
+        <div class="pb-hints">
+          <span><b>A / ←</b> Left flipper</span>
+          <span><b>␣ / ↓</b> Launch</span>
+          <span><b>W / ↑</b> Nudge</span>
+          <span><b>D / →</b> Right flipper</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pb-controls">
+    <button #btnLeft type="button" class="pb-ctrl pb-ctrl-flip pb-ctrl-left">
+      <span class="material-symbols-outlined" aria-hidden="true">keyboard_arrow_left</span>
+      <span class="pb-ctrl-text">Left</span>
+      <kbd class="pb-kbd">A</kbd>
+    </button>
+
+    <div class="pb-ctrl-mid">
+      <button #btnNudge type="button" class="pb-ctrl pb-ctrl-nudge" title="Nudge">
+        <span class="material-symbols-outlined" aria-hidden="true">vibration</span>
+        <span class="pb-ctrl-mini">Nudge</span>
+      </button>
+      <button #btnLaunch type="button" class="pb-ctrl pb-ctrl-launch" title="Hold, then release to launch">
+        <span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span>
+        <span class="pb-ctrl-mini">Launch</span>
+      </button>
+    </div>
+
+    <button #btnRight type="button" class="pb-ctrl pb-ctrl-flip pb-ctrl-right">
+      <kbd class="pb-kbd">D</kbd>
+      <span class="pb-ctrl-text">Right</span>
+      <span class="material-symbols-outlined" aria-hidden="true">keyboard_arrow_right</span>
+    </button>
+  </footer>
+</div>
