@@ -50,6 +50,49 @@ public class AiGenieContextTest {
     [Test] public void DeviceDataIsIncludedOnlyWithDevicesSelected() {
         var input=Request();input["context"]["devices"]=true;var data=Data(Prepare(input));Assert.That((string)data["devices"],Is.EqualTo("devices"));Assert.That(data["programSources"],Is.Null);
     }
+    [Test] public void ModuleDescriptionOnlyListsPublicMetadata() {
+        var input=Request();
+        input["context"]["devices"]=true;
+        input["resources"]=JObject.Parse("{'moduleIds':['Test.Media/4']}");
+        var data=Prepare(input,(route,_)=>JObject.Parse(@"{
+            'Domain':'Test.Media','Address':'4','Properties':[
+              {'Name':'ConfigureOptions.City'},{'Name':'条件.説明','Value':'PRIVATE'},
+              {'Name':'User.Choice','FieldType':'checkbox','Value':'PRIVATE'},
+              {'Name':'VideoInput.Password','FieldType':'password'}]
+        }"),lookupOnly:true);
+        Assert.That(data.ToString(),Does.Contain("条件.説明").And.Contain("User.Choice").And.Not.Contain("VideoInput.Password").And.Not.Contain("ConfigureOptions.").And.Not.Contain("PRIVATE"));
+    }
+    [TestCase(false)]
+    [TestCase(true)]
+    public void ReadValuesOnlyOnceAndKeepTimestampsAsText(bool parsed) {
+        var input=Request();
+        input["context"]["devices"]=true;
+        input["resources"]=JObject.Parse("{moduleIds:['Test.Media/4'],parameterIds:['Test.Media/4/Conditions.Time','Test.Media/4/Conditions.Summary']}");
+        string module=@"{Domain:'Test.Media',Address:'4',Stores:['PRIVATE'],Properties:[
+            {Name:'Conditions.Time',Value:'2026-12-15T12:34:56Z'},
+            {Name:'Conditions.Summary',Value:'Clear'},
+            {Name:'Other',Value:'PRIVATE'}]}";
+        int calls=0;
+        var data=Prepare(input,(route,_)=>{ calls++;return parsed?(object)JObject.Parse(module):module; },lookupOnly:true);
+        Assert.That(calls,Is.EqualTo(1));
+        Assert.That(data.ToString(),Does.Not.Contain("PRIVATE"));
+        Assert.That(data["moduleParameters"][0]["value"].Type,Is.EqualTo(JTokenType.String));
+        Assert.That((string)data["moduleParameters"][0]["value"],Is.EqualTo("2026-12-15T12:34:56Z"));
+        Assert.That((string)data["moduleParameters"][1]["value"],Is.EqualTo("Clear"));
+    }
+
+    [TestCase("ConfigureOptions.City","text")]
+    [TestCase("Custom.Choice","Password:masked")]
+    public void TargetedReadsRejectPrivateValues(string key,string type) {
+        var input=Request();
+        input["context"]["devices"]=true;
+        input["resources"]=new JObject { ["parameterIds"]=new JArray("Test.Media/4/"+key) };
+        var module=new JObject { ["Domain"]="Test.Media",["Address"]="4",["Properties"]=new JArray(
+            new JObject { ["Name"]=key,["FieldType"]=type,["Value"]="PRIVATE" }) };
+        var ex=Assert.Throws<TargetInvocationException>(()=>Prepare(input,(route,_)=>module,lookupOnly:true));
+        Assert.That(ex.InnerException.Message,Does.Contain("unavailable").And.Not.Contain("PRIVATE"));
+    }
+
     [Test] public void TargetedParameterLookupDoesNotReadOrReturnEnabledInventories() {
         var input=Request();
         input["context"]["devices"]=true;
@@ -58,10 +101,11 @@ public class AiGenieContextTest {
         input["resources"]=JObject.Parse("{'parameterIds':['Test.Media/4/Image.Current']}");
         string before=input.ToString();
         var data=Prepare(input,(route,_)=>{
-            Assert.That(route,Is.EqualTo("HomeAutomation.HomeGenie/Config/Modules.ParameterGet/Test.Media/4/Image.Current/Context"));
-            return JObject.Parse("{'version':1,'domain':'Test.Media','address':'4','key':'Image.Current','present':true,'value':'/api/Test.Media/4/Read'}");
+            Assert.That(route,Is.EqualTo("HomeAutomation.HomeGenie/Config/Modules.Get/Test.Media/4"));
+            return JObject.Parse("{'Domain':'Test.Media','Address':'4','Properties':[{'Name':'Image.Current','Value':'/api/Test.Media/4/Read','UpdateTime':'2026-12-15T12:34:56Z'}]}");
         },lookupOnly:true);
         Assert.That(data.Properties().Select(p=>p.Name),Is.EqualTo(new[]{"moduleParameters"}));
+        Assert.That(data["moduleParameters"][0]["updateTime"].Value<DateTime>().ToUniversalTime(),Is.EqualTo(new DateTime(2026,12,15,12,34,56,DateTimeKind.Utc)));
         Assert.That((string)data["moduleParameters"][0]["value"],Is.EqualTo("/api/Test.Media/4/Read"));
         Assert.That(input.ToString(),Is.EqualTo(before));
     }

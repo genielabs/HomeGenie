@@ -40,7 +40,7 @@ Program.Run();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-zwave</PackageId>
-      <PackageVersion>1.0.0</PackageVersion>
+      <PackageVersion>1.0.1</PackageVersion>
       <Id>level-poll</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -82,7 +82,7 @@ Program.Run();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-zwave</PackageId>
-      <PackageVersion>1.0.0</PackageVersion>
+      <PackageVersion>1.0.1</PackageVersion>
       <Id>meter-watt-poll</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -246,7 +246,7 @@ Program.GoBackground();</ScriptSource>
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-zwave</PackageId>
-      <PackageVersion>1.0.0</PackageVersion>
+      <PackageVersion>1.0.1</PackageVersion>
       <Id>multi-instance-channel-virtual-modules</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -266,7 +266,7 @@ It requires that a manufacturer specific get has been issued on the node.</Descr
   </ProgramBlock>
   <ProgramBlock>
     <ScriptSetup>Program.AddFeature("HomeAutomation.ZWave", "DoorWindow,DoorLock,Thermostat,Sensor", "HomeGenie.ZWaveWakeUpAlwaysAwake", "Set node as always awake", "checkbox");
-Program.AddFeature("HomeAutomation.ZWave", "DoorWindow,DoorLock,Thermostat,Sensor", "HomeGenie.ZWaveWakeUpSleep", "Send to sleep after given delay (seconds, 0=disabled)", "slider:0:60:1");
+Program.AddFeature("HomeAutomation.ZWave", "DoorWindow,DoorLock,Thermostat,Sensor", "HomeGenie.ZWaveWakeUpSleep", "Send to sleep after given delay (seconds, 0=disabled)", "slider:0:60:1:0");
 Program.Run();
 </ScriptSetup>
     <ScriptSource>When.ModuleParameterChanged((module, parameter) =&gt; {
@@ -370,11 +370,11 @@ Program.GoBackground();</ScriptSource>
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-zwave</PackageId>
-      <PackageVersion>1.0.0</PackageVersion>
+      <PackageVersion>1.0.1</PackageVersion>
       <Id>query-on-wake-up</Id>
-      <Version>1.0.1</Version>
+      <Version>1.0.2</Version>
       <Required>true</Required>
-      <Checksum>01610B331E18D10255479AE6131B403B</Checksum>
+      <Checksum>D49A30460829B2EF478758D75F1DB572</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>91</Address>
@@ -390,7 +390,7 @@ Program.GoBackground();</ScriptSource>
         <Description>Set node as always awake</Description>
       </ProgramFeature>
       <ProgramFeature>
-        <FieldType>slider:0:60:1</FieldType>
+        <FieldType>slider:0:60:1:0</FieldType>
         <ForDomains>HomeAutomation.ZWave</ForDomains>
         <ForTypes>DoorWindow,DoorLock,Thermostat,Sensor</ForTypes>
         <Property>HomeGenie.ZWaveWakeUpSleep</Property>
@@ -432,7 +432,7 @@ Program.Run();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-zwave</PackageId>
-      <PackageVersion>1.0.0</PackageVersion>
+      <PackageVersion>1.0.1</PackageVersion>
       <Id>z-wave-thermostat-poll</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>

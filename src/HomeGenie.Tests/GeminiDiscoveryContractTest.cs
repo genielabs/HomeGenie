@@ -26,36 +26,30 @@ public class GeminiDiscoveryContractTest
         var gemini=Program("homegenie-ml-ai","933");var executor=Program("homegenie-base","581");var shared=Program("homegenie-base","583");
         string Class(XElement p,string name)=>CSharpSyntaxTree.ParseText("class Holder {"+(string)p.Element("ScriptContext")+"}").GetRoot()
             .DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n=>n.Identifier.Text==name).ToFullString();
-        string source=(string)shared.Element("ScriptContext");
-        int begin=source.IndexOf("    var moduleIds = resources[",StringComparison.Ordinal);
-        int end=source.IndexOf("    if ((bool)selected[\"automationPrograms\"]",begin,StringComparison.Ordinal);
-        Assert.That(end,Is.GreaterThan(begin),"Module lookup block must end before the program inventory.");
-        string block=source.Substring(begin,end-begin);
-        var code="using System;using System.IO;using System.Text;using System.Linq;using System.Collections.Generic;using Newtonsoft.Json;using Newtonsoft.Json.Linq;\n"+
-            Class(shared,"WidgetContextRequest")+Class(executor,"GenieResponseContract")+
+        var code="using System.Security.Cryptography;using System;using System.IO;using System.Text;using System.Linq;using System.Collections.Generic;using Newtonsoft.Json;using Newtonsoft.Json.Linq;\n"+
+            Class(shared,"GenieCapabilities")+Class(shared,"AiGeniePreparation")+Class(shared,"AiGenieContext")+Class(shared,"WidgetContextRequest")+Class(executor,"GenieResponseContract")+
             $$$"""
 public static class DiscoveryLookupProbe {
  public static JObject Run(JObject resources,bool allowed,bool error) {
-    var selected=JObject.FromObject(new {devices=allowed});var data=new JObject();var Api=new DiscoveryApi(error);
-    Func<string,object,object> call=(route,payload)=>Api.Call(route);
-    Func<object,JToken> contextToken=value=>value is string text?JToken.Parse(text):JToken.FromObject(value);
-{{{block}}}
-    return new JObject { ["data"]=data,["calls"]=Api.Calls };
+    var api=new DiscoveryApi(error);
+    var request=JObject.Parse("{version:1,message:'inspect',context:{devices:false,widgets:false,automationPrograms:false,dashboards:false,deepKnowledge:false},capabilities:{deviceControl:false,automation:false,widgets:false}}");
+    request["context"]["devices"]=allowed;
+    request["resources"]=resources;
+    var data=AiGenieContext.Lookup(request,"",(route,payload)=>route.EndsWith("/Context.Policy")
+        ? new JObject { ["context"]=request["context"].DeepClone(),["profileKey"]="test" } : api.Call(route));
+    return new JObject { ["data"]=data,["calls"]=api.Calls };
  }
 }
 public class DiscoveryApi {
  public int Calls;readonly bool error;public DiscoveryApi(bool error){this.error=error;}
  public object Call(string route) {
    Calls++;
-   if(!(route.StartsWith("HomeAutomation.HomeGenie/Config/Modules.Get/") && route.EndsWith("/Schema")) &&
-      !(route.StartsWith("HomeAutomation.HomeGenie/Config/Modules.ParameterGet/")&&route.EndsWith("/Context")))
-       throw new Exception("Unexpected non-discovery API");
-   if(error)return new JObject{["Status"]="Error",["Message"]="Sensitive parameters are not available to AI context."};
+   if(!route.StartsWith("HomeAutomation.HomeGenie/Config/Modules.Get/"))throw new Exception("Unexpected API");
+   if(error)return new JObject{["Status"]="Error",["Message"]="PRIVATE"};
    if(route.Contains("Legacy.Lights"))return new JObject{["Name"]="ApiKey",["Value"]="PRIVATE"};
    var parts=route.Split('/');
-   if(route.Contains("Old.Schema"))return new JObject{["version"]=1,["module"]=new JObject{["domain"]=parts[3],["address"]=parts[4]},["properties"]=new JArray()};
-   if(route.Contains("Modules.Get"))return new JObject{["version"]=1,["module"]=new JObject{["domain"]=parts[3],["address"]=parts[4]},["properties"]=new JArray(),["features"]=new JArray()};
-   return new JObject{["version"]=1,["domain"]=parts[3],["address"]=parts[4],["key"]=parts[5],["present"]=true,["value"]="100"};
+   if(route.Contains("Incomplete.Module"))return new JObject{["Domain"]=parts[3],["Address"]=parts[4]};
+   return new JObject{["Domain"]=parts[3],["Address"]=parts[4],["Properties"]=new JArray(new JObject{["Name"]="Test.Feature",["Value"]="100"})};
  }
 }
 """;
@@ -69,10 +63,10 @@ public class DiscoveryApi {
         probe=assembly.GetType("DiscoveryLookupProbe");
     }
     private JObject Run(JObject resources,bool allowed=true,bool error=false)=>(JObject)probe.GetMethod("Run").Invoke(null,new object[]{resources,allowed,error});
-    [Test] public void LookupsUseOnlyDescriptiveAndContextualReadApis()
+    [Test] public void DescriptionAndReadShareOneModuleLookup()
     {
         var result=Run(JObject.Parse("{'moduleIds':['Test.Lights/1'],'parameterIds':['Test.Lights/1/Test.Feature']}"));
-        Assert.That((int)result["calls"],Is.EqualTo(2));Assert.That(result["data"]["moduleDescriptions"].Count(),Is.EqualTo(1));
+        Assert.That((int)result["calls"],Is.EqualTo(1));Assert.That(result["data"]["moduleDescriptions"].Count(),Is.EqualTo(1));
         Assert.That(result["data"]["moduleParameters"].Count(),Is.EqualTo(1));
     }
     [Test] public void DisabledDevicesContextRejectsReadsBeforeCallingApis()
@@ -83,12 +77,12 @@ public class DiscoveryApi {
     [Test] public void ReadErrorsAreNotForwardedAsSuccessfulContext()
     {
         var error=Assert.Throws<TargetInvocationException>(()=>Run(JObject.Parse("{'parameterIds':['Test.Lights/1/ApiKey']}"),error:true));
-        Assert.That(error.InnerException.Message,Does.Contain("Sensitive parameters"));
+        Assert.That(error.InnerException.Message,Does.Contain("unavailable").And.Not.Contain("PRIVATE"));
     }
     [Test] public void OlderBackendRawParameterResponseCannotLeakIntoModelContext()
     {
         var error=Assert.Throws<TargetInvocationException>(()=>Run(JObject.Parse("{'parameterIds':['Legacy.Lights/1/ApiKey']}")));
-        Assert.That(error.InnerException.Message,Does.Contain("Update HomeGenie").And.Not.Contain("PRIVATE"));
+        Assert.That(error.InnerException.Message,Does.Contain("unavailable").And.Not.Contain("PRIVATE"));
     }
     [TestCase("Test.Lights/1/extra")] [TestCase("Test.Lights/1%2Fextra")] [TestCase("Test.Lights/1?query")]
     public void MalformedModuleIdsCannotInjectApiPaths(string id)
@@ -121,8 +115,8 @@ public class DiscoveryApi {
                 Assert.Throws<TargetInvocationException>(()=>method.Invoke(null,new object[]{command}));
         }
     }
-    [Test] public void OlderNestedPropertySchemaIsRejectedBeforeItEntersContext() {
-        var error=Assert.Throws<TargetInvocationException>(()=>Run(JObject.Parse("{'moduleIds':['Old.Schema/1']}")));
-        Assert.That(error.InnerException.Message,Does.Contain("Update HomeGenie"));
+    [Test] public void ModuleWithoutPropertiesIsRejectedBeforeItEntersContext() {
+        var error=Assert.Throws<TargetInvocationException>(()=>Run(JObject.Parse("{'moduleIds':['Incomplete.Module/1']}")));
+        Assert.That(error.InnerException.Message,Does.Contain("unavailable"));
     }
 }

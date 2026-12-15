@@ -80,7 +80,7 @@ Gemini's current bounds (12 total rounds, up to 3 lookups, 2 contract repairs, 5
 
 ## Companion milestone: descriptive module/feature discovery
 
-After defining the provider/host contracts and baseline tests (step 1), implement read-only module/feature discovery before extracting the shared context assembly in step 3. It need not block Gemini transport extraction in step 2. Read-only Modules.Get/{domain}/{address}/Schema and Programs.List/Features and Programs.Get/{id}/Features[/{feature}] are now implemented, together with gated Gemini moduleIds/parameterIds lookups and the context-safe ParameterGet view. See [module discovery](module-discovery.md). Earlier discovery and standard setting-change tests passed. Verification of the renamed Schema/Features/Context routes passed on Vulkan after backend and package updates, including the Gemini setting-change batch and independent readback; provider-engine extraction remains unimplemented. Modules.Get/{domain}/{address}/Schema excludes field values and timestamps, while preserving existing Modules.Get and targeted ParameterGet. Discover applicable features and their owner programs from existing metadata, with bounded filters and no full Programs.List source payload. Reuse applicability rules without Modules.FeaturesGet's missing-property initialization side effects. Missing metadata stays absent and descriptive discovery does not imply write access.
+AI Genie owns the filtering of module descriptions and targeted parameter reads. AI Action Executor independently validates configuration writes. The catalog of program features remains available for inspecting declarations. See [module discovery](module-discovery.md).
 
 Integrate this catalog through Context Engine and the common engine, then add separately authorized, validated parameter changes via Action Executor with prior values and read-back outcomes. Creating/updating an automation program can register new AddFeature declarations that become discoverable automatically. Module configuration is distinct from ordinary device control; broad system API administration comes later. Pilot Smart Device carefully: zero timeout currently means default 30 seconds and disabling its Enable property disables the whole feature. No new auto-off-specific option should be invented by the model.
 
@@ -214,8 +214,8 @@ AI Genie 0.8.0 adds `System.Utility/AiGenie/Text.Context.Step`; Lailama 1.0.21
 uses it before action extraction. The local model continues to produce ordinary
 text and `api-call` blocks. A fenced `context-request` containing `moduleIds` or
 `parameterIds` requests read-only reference data. The shared step calls the same
-`Context.Prepare` collector as Gemini, which uses module Schema and parameter
-Context APIs. It accepts no arbitrary API route. Mixed read/write blocks,
+`Context.Prepare` collector as Gemini, which selects public data from the standard
+`Modules.Get` response. It accepts no arbitrary API route. Mixed read/write blocks,
 unsupported resources, malformed markers and a fourth lookup fail before dispatch.
 Reference-data failures are errors, not model-generated values. Text inside a
 closed reasoning block is not interpreted as a context request.

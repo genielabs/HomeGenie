@@ -37,7 +37,7 @@ public class AiGenieKnowledgeTest
         var fixture = JObject.Parse(File.ReadAllText(path));
         var values = (JObject)fixture["module"]["parameters"];
         var properties = new JArray(values.Properties().Select(pair => new JObject {
-            ["key"] = pair.Name, ["sensitive"] = false, ["present"] = true
+            ["Name"] = pair.Name
         }));
         var method = service.GetTypes().Single(t => t.Name == "AiGenieDiscovery").GetMethod("ReadResolvedParameter");
         Func<string, JObject> read = key => new JObject { ["key"] = key, ["present"] = true, ["value"] = values[key] };
@@ -301,16 +301,20 @@ public class AiGenieKnowledgeTest
     {
         var type=service.GetTypes().Single(t=>t.Name=="AiGenieDiscovery");
         var schema=new JArray();
-        void Add(string name,bool sensitive=false,bool present=true) =>
-            schema.Add(new JObject{["key"]=name,["sensitive"]=sensitive,["present"]=present});
+        void Add(string name,string type="") =>
+            schema.Add(new JObject{["Name"]=name,["FieldType"]=type});
         string[] Search(string key) => ((JObject)type.GetMethod("SearchParameters").Invoke(null,new object[]{schema,key}))["matches"].Values<string>().ToArray();
         var reads=new System.Collections.Generic.List<string>();
         Func<string,JObject> read=name=>{reads.Add(name);return new JObject{["key"]=name,["present"]=true};};
         JObject Read(string key) => (JObject)type.GetMethod("ReadResolvedParameter").Invoke(null,new object[]{schema,key,read});
         Add("Sensor.Temperature");
         Add("Sensor.TargetTemperature");
-        Add("Private.Temperature",sensitive:true);
-        Add("Old.Temperature",present:false);
+        Add("Custom.Temperature","password");
+        Add("ConfigureOptions.Temperature");
+        Add("外気.温度");
+        Add("Custom.AccessTokenCount");
+        Assert.That(Search("温度"),Is.EqualTo(new[]{"外気.温度"}));
+        Assert.That(Search("AccessTokenCount"),Is.EqualTo(new[]{"Custom.AccessTokenCount"}));
         Assert.That(Search("temperature"),Is.EqualTo(new[]{"Sensor.Temperature"}));
         Assert.That((string)Read("Temperature")["key"],Is.EqualTo("Sensor.Temperature"));
         Add("Outdoor.Temperature");
@@ -383,8 +387,8 @@ public class AiGenieKnowledgeTest
         Assert.Throws<TargetInvocationException>(()=>Discover("search_parameter","{id:'Hue/1',module_id:'Other/1'}"));
         Assert.Throws<TargetInvocationException>(()=>Discover("search_parameter","{module_id:'Thermostat/1',other:'x'}"));
         Assert.Throws<TargetInvocationException>(()=>Discover("list_parameters","{module_id:'Thermostat/1'}"));
-        var schema=JArray.Parse(@"[{key:'Sensor.Temperature',present:true,sensitive:false},{key:'Thermostat.Mode',present:true,sensitive:false},
-            {key:'Secret.Temperature',present:true,sensitive:true},{key:'Old.Temperature',present:false,sensitive:false}]");
+        var schema=JArray.Parse(@"[{Name:'Sensor.Temperature'},{Name:'Thermostat.Mode'},
+            {Name:'Secret.Temperature',FieldType:'password'}]");
         var discover=type.Assembly.GetTypes().Single(t=>t.Name=="AiGenieDiscovery").GetMethod("SearchParameters");
         JObject FindNames(string terms)=>(JObject)discover.Invoke(null,new object[]{schema,terms});
         var all=FindNames(null);
@@ -396,12 +400,12 @@ public class AiGenieKnowledgeTest
         Assert.That((JArray)fallback["matches"],Is.Empty);
         Assert.That(JToken.DeepEquals(fallback["available"],all["available"]),Is.True);
         Assert.That(fallback.ContainsKey("notes"),Is.False);
-        schema.Add(JObject.Parse("{key:'Status.Level',present:true,sensitive:false}"));
+        schema.Add(JObject.Parse("{Name:'Status.Level'}"));
         var levelNotes=(JArray)FindNames("Status.Level")["notes"];
         Assert.That(levelNotes.Values<string>().Single(),Does.Contain("0 to 1").And.Contain("above 0 means on"));
         Assert.That(FindNames(null)["notes"],Is.EqualTo(levelNotes));
         Assert.That(FindNames("Voltage")["notes"],Is.EqualTo(levelNotes));
-        schema.Add(JObject.Parse("{key:'Status.ColorHsb',present:true,sensitive:false}"));
+        schema.Add(JObject.Parse("{Name:'Status.ColorHsb'}"));
         var colorNotes=(JArray)FindNames("ColorHsb")["notes"];
         Assert.That(colorNotes.Values<string>().Single(),Does.Contain("third").And.Contain("0 to 1"));
         Assert.That(FindNames(null)["notes"].Values<string>(),Is.EquivalentTo(levelNotes.Concat(colorNotes).Values<string>()));
@@ -469,7 +473,7 @@ public class AiGenieKnowledgeTest
         var requested=new System.Collections.Generic.List<string>();
         Func<string,JArray> schema=id=>{
             requested.Add(id);
-            return JArray.Parse("[{key:'Status.Level',present:true,sensitive:false,value:'1'},{key:'Private.Key',present:true,sensitive:true}]");
+            return JArray.Parse("[{Name:'Status.Level',value:'1'},{Name:'Private.Key',FieldType:'password'}]");
         };
         JObject Inventory(string key)=>(JObject)type.GetMethod("Inventory").Invoke(null,new object[]{key,catalog,programs.OfType<JObject>(),schema});
         JArray Rows(string key)=>(JArray)Inventory(key)["modules"];
@@ -518,8 +522,8 @@ public class AiGenieKnowledgeTest
         object Call(string path,object payload) {
             calls.Add(path);
             if(path.EndsWith("/Context.Policy"))return new JObject {["context"]=req["context"].DeepClone(),["profileKey"]="test"};
-            Assert.That(path,Is.EqualTo("HomeAutomation.HomeGenie/Config/Modules.ParameterGet/Hue/1/Status.Level/Context"));
-            return JObject.Parse("{version:1,domain:'Hue',address:'1',key:'Status.Level',present:true,value:'0'}");
+            Assert.That(path,Is.EqualTo("HomeAutomation.HomeGenie/Config/Modules.Get/Hue/1"));
+            return JObject.Parse("{Domain:'Hue',Address:'1',Properties:[{Name:'Status.Level',Value:'0'}]}");
         }
         var value=(JObject)type.GetMethod("TargetedStep").Invoke(null,new object[]{input,(Func<string,object,object>)Call,data});
         Assert.That(calls,Has.Count.EqualTo(2));
@@ -531,6 +535,7 @@ public class AiGenieKnowledgeTest
     }
 
     [TestCase("homegenie-ml-ai", "940")]
+    [TestCase("homegenie-base", "581")]
     [TestCase("homegenie-base", "583")]
     [TestCase("homegenie-ml-ai", "578")]
     [TestCase("homegenie-ml-ai", "933")]
@@ -547,7 +552,7 @@ public class AiGenieKnowledgeTest
             setup = p.ScriptSetup, source = p.ScriptSource, context = p.ScriptContext, data = p.Data });
         var manifest = JObject.Parse(File.ReadAllText(Path.Combine(path, "package.json")));
         var entry = manifest["programs"].Single(program => (string)program["hid"] == address);
-        if (address == "583")
+        if (address == "583" || address == "581")
         {
             var ml = JObject.Parse(File.ReadAllText(Path.Combine(data, "packages/homegenie/homegenie-ml-ai/package.json")));
             var dependency = ml["programs"].Single(program => (string)program["hid"] == address);
@@ -592,6 +597,45 @@ public class AiGenieKnowledgeTest
     }
 
     [Test]
+    public void ChatReadsPublicFeatureWithTimestampAndSkipsPassword()
+    {
+        var scope=JObject.Parse("{version:1,message:'Read',context:{devices:true,automationPrograms:false,widgets:false},capabilities:{deviceControl:false,automation:false,widgets:false}}");
+        var module=new HomeGenie.Data.Module{Domain="Hue",Address="1",Name="Desk"};
+        var turn=new Dictionary<string,object> {
+            ["requestId"]="field", ["receivedAtUtc"]=DateTime.UtcNow, ["scope"]=scope,
+            ["prompt"]=JObject.Parse(File.ReadAllText(Path.Combine(data,"programs","940","chat_prompt.json"))),
+            ["token"]=System.Threading.CancellationToken.None,
+            ["messages"]=JArray.Parse("[{role:'user',content:'Read'}]"),
+            ["liveScope"]=(Func<bool,JObject>)(_=>scope),
+            ["generate"]=(Func<int,JArray,JArray,JObject>)((round,messages,functions)=>{
+                if(round>0) {
+                    var result=JObject.Parse((string)messages.Last["content"]);
+                    if(round==1) {
+                        Assert.That((string)result["value"],Is.EqualTo("19"));
+                        Assert.That(result["updateTime"].Value<DateTime>().ToUniversalTime(),Is.EqualTo(new DateTime(2026,12,15,12,34,56,DateTimeKind.Utc)));
+                    } else {
+                        Assert.That((bool)result["present"],Is.False);
+                        return JObject.Parse("{answer:'ok',calls:[]}");
+                    }
+                }
+                var key=round==0?"外気.温度":"Hidden";
+                return JObject.Parse("{assistant:{role:'assistant'},calls:[{id:'call"+round+"',name:'read_parameter',arguments:{id:'Hue/1',parameter:'"+key+"'}}]}");
+            })
+        };
+        var target=service.GetTypes().Single(t=>t.Name=="AiGenieTextContext").GetMethod("TargetedStep");
+        object Api(string route,object body) {
+            if(route.EndsWith("/Text.Context.TargetedStep"))return target.Invoke(null,new object[]{body,(Func<string,object,object>)Api,data});
+            if(route.EndsWith("/Context.Policy"))return new JObject{["context"]=scope["context"].DeepClone(),["profileKey"]="test"};
+            Assert.That(route,Does.EndWith("/Modules.Get/Hue/1"));
+            return JObject.Parse("{Domain:'Hue',Address:'1',Properties:[{Name:'外気.温度',Value:'19',UpdateTime:'2026-12-15T12:34:56Z'},{Name:'Hidden',FieldType:'password',Value:'PRIVATE'}]}");
+        }
+        Func<string,object,object> api=Api;
+        Func<string,string,IEnumerable<HomeGenie.Data.Module>> find=(domain,address)=>new[]{module};
+        var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Run");
+        Assert.That(loop.Invoke(null,new object[]{turn,api,null,find,null}),Is.EqualTo("ok"));
+    }
+
+    [Test]
     public void SystemSnapshotReadsOnlyPermittedTelemetryOnce()
     {
         var scope=JObject.Parse("{context:{devices:true,automationPrograms:false},capabilities:{deviceControl:false}}");
@@ -623,14 +667,13 @@ public class AiGenieKnowledgeTest
         Func<string,object,object> api=(route,body)=>{
             if(route.EndsWith("Groups.List"))return groups;
             reads++;
-            if(route.EndsWith("/Status.ColorHsb/Context"))throw new InvalidOperationException("private");
-            if(!route.EndsWith("/Hue/1/Status.Level/Context"))throw new Exception(route);
-            return JObject.Parse("{version:1,domain:'Hue',address:'1',key:'Status.Level',present:true,value:'0'}");
+            Assert.That(route,Does.EndWith("/Modules.Get/Hue/1"));
+            return JObject.Parse("{Domain:'Hue',Address:'1',Properties:[{Name:'Status.Level',Value:'0'},{Name:'Status.ColorHsb',FieldType:'password',Value:'private'}]}");
         };
         Func<string,string,IEnumerable<HomeGenie.Data.Module>> find=(domain,address)=>catalog;
         var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Run");
         Assert.That(loop.Invoke(null,new object[]{turn,api,null,find,null}),Is.EqualTo("ok"));
-        Assert.That(reads,Is.EqualTo(2));
+        Assert.That(reads,Is.EqualTo(1));
     }
 
     [Test]

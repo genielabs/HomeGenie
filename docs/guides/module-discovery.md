@@ -1,37 +1,19 @@
-# Module schema and program features
+# Module data and program features
 
-These read-only views expose existing module/ProgramFeature metadata without returning every program's source or any current field values. They do not initialize missing parameters or grant write permissions.
-
-## Routes
-
-The HTTP prefix is `/api/HomeAutomation.HomeGenie/`. Internal Api.Call commands omit `/api/`.
+The HTTP prefix is `/api/HomeAutomation.HomeGenie/`. Internal `Api.Call` commands omit `/api/`.
 
 | Route | Purpose |
 | --- | --- |
-| `Config/Modules.Get/{domain}/{address}/Schema` | Module identity, properties and applicable features, without values/timestamps/sources |
-| `Automation/Programs.List/Features` | Paged searchable feature catalog across programs |
-| `Automation/Programs.Get/{programId}/Features` | Feature definitions declared by one program, including disabled owners |
-| `Automation/Programs.Get/{programId}/Features/{feature}` | One exact feature definition, identified by its property name |
-| `Config/Modules.ParameterGet/{domain}/{address}/{property}/Context` | Compact current-value read with sensitive-field and size checks |
+| `Config/Modules.Get/{domain}/{address}` | Read a module with its existing properties, including values and field types |
+| `Config/Modules.ParameterGet/{domain}/{address}/{property}` | Read a single existing parameter |
+| `Config/Modules.FeaturesGet/{domain}/{address}` | Build the settings UI from applicable features declared by active programs |
+| `Automation/Programs.List/Features` | Search the paged catalog of program features |
+| `Automation/Programs.Get/{programId}/Features` | Read the declarations of one program, including disabled owners |
+| `Automation/Programs.Get/{programId}/Features/{feature}` | Read an exact declaration by property name |
 
-Selectors are case-sensitive: Schema, Features and Context. The replaced standalone discovery commands have no aliases. Ordinary Modules.Get, Programs.Get, Programs.List and ParameterGet retain their existing output. Modules.FeaturesGet retains its UI role and missing-field initialization; schema reads never initialize fields.
+Module and parameter reads reject extra path options. Remove the former `Schema` and `Context` suffixes when migrating a client. The standard responses can contain private values. Select the data intended for the recipient before forwarding it.
 
-## Module schema
-
-Schema contains version=1, module identity, total, offset, limit, nextOffset and two arrays:
-
-- properties: fields whose effective FieldType is absent/empty.
-- features: fields whose effective FieldType is nonempty.
-
-The effective type uses stored module metadata when present, otherwise the applicable declared feature metadata. Each key appears in only one array. There is no nested features array inside properties. Both rows use key, description, fieldType, present and sensitive. programs identifies declaring programs by id/name/enabled and retains each declaration's fieldType, so multiple owners can be represented without duplicating the key or losing constraints. A locally typed field can be a feature without any declaring owner; that alone does not authorize an AI write.
-
-Applicable definitions include active owners only, respecting the existing domain/type/property/value and virtual-module matching rules. Declared but absent fields have present=false; their values are not created. Inactive definitions can still be inspected through program feature views. Neither current values, timestamps, source code nor program Data enter the schema.
-
-Schema accepts an optional JSON body containing offset and limit only. Pagination applies to the combined ordered unique key set, then splits that page into properties/features. Limits are 1–200, default 100; nextOffset indicates omitted rows in either array. Gemini currently receives the first page only and must not infer that omitted keys do not exist.
-
-```http
-GET /api/HomeAutomation.HomeGenie/Config/Modules.Get/Example.Lights/1/Schema
-```
+`Modules.FeaturesGet` initializes missing fields for applicable declarations and refreshes existing metadata while preserving values and timestamps. Scripts using `module.Parameter(key)` keep the existing parameter when present. For a missing key the helper applies an active matching feature's defaults or creates an ordinary empty parameter.
 
 ## Program feature views
 
@@ -47,13 +29,13 @@ Example body for Automation/Programs.List/Features:
 
 ## Current values and AI integration
 
-ParameterGet/.../Context returns only version, domain, address, key, present and value. Absent fields stay absent. Password types, recognizable credential names and values above 4096 UTF-8 bytes are rejected. The sensitivity filter is conservative, not a complete classification of arbitrary custom properties. Existing HTTP authorization applies.
+AI Genie (583) uses `Modules.Get` for both discovery and selected reads. With Devices context enabled, `resources.moduleIds` requests descriptions of existing fields. Rows contain the key, description and field type. Fields with a nonempty type appear under `features`, others under `properties`. Descriptions omit values and timestamps.
 
-Gemini's kind=context resources.moduleIds (domain/address) requests the schema; parameterIds (domain/address/property) requests selected Context values. Both require Devices context. Source requests via programIds still require Automation Programs context. Each ID array is bounded at 16 and existing byte/lookup-round limits remain. Schema/value response shapes and target identities are checked so an older backend's full ordinary Get response cannot be inserted as context. History/import/rendering never executes lookups or actions.
+`resources.parameterIds` requests specific values by domain, address and property. Results include `updateTime` when available. AI Genie excludes `ConfigureOptions.*` and fields declared as `password`, and limits individual values to 4096 UTF-8 bytes. Program source access requires Automation Programs context.
 
 ## Validated setting changes
 
-The Action Executor program validates an explicit setting-change request against schema.features and all declaring programs' field types. Existing active applicable checkbox and bounded slider settings are supported; arbitrary properties and sensitive fields are rejected. Gemini additionally requires deviceControl and Devices context.
+AI Action Executor (581) checks that the parameter exists via `Modules.ParameterGet` before calling `Modules.FeaturesGet`. It validates the value against every active applicable declaration. Only checkboxes and bounded sliders are writable. The executor excludes `ConfigureOptions.*` and password fields independently of the provider.
 
 Writes use the unchanged API:
 
@@ -65,8 +47,6 @@ The executor reads the prior value, rechecks it before writing, calls ParameterS
 
 Smart Device (145) remains the pilot. Timeout=0 means its 30-second default; disabling SmartLights.Enable disables the whole feature, not just auto-off. Do not infer such semantics from field type alone.
 
-## Deployment and verification
+## Deployment
 
-Rebuild/restart the backend and update AI Action Executor 1.2.5 and Gemini Genie 1.0.9. Deploy shared homegenie-genie skill 1.0.5. Ordinary chat stores and current settings remain unchanged. No runtime inventory is rewritten during source development.
-
-The preceding standard-API live test passed on Vulkan (60 -> 30 -> 60 seconds, completed/verified receipts and independent reads). The Schema/Features/Context migration also passed live on Vulkan on 2026-10-16: catalog and single-feature reads, disjoint property/feature classification (14 properties, 20 features for Porch Light), unchanged ordinary Get responses, and a Gemini batch changing 60 -> 30 -> 60 through standard ParameterSet with two completed/verified receipts and independent final readback. Automated tests cover classification, owner aggregation, no values/missing-field initialization, filters/paging/inactive owners, contextual read guards and compiled shipped consumers.
+Update AI Action Executor to 1.2.21 or later and AI Genie to 0.27.73 or later before switching to the rebuilt server. Update the bundled HomeGenie Genie instructions alongside the programs. Verify a module description, a timestamped read and a setting change on a test module.

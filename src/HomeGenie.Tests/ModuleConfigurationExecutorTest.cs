@@ -29,10 +29,21 @@ public class FakeData {public string Folder;public string GetFolder()=>Folder;}
 public class FakeApi {
  public int Calls,Reads;public string Mode,Value="30";
  public object Call(string route) {
-  if(route.Contains("Modules.Get") && route.EndsWith("/Schema"))return JObject.Parse("{'version':1,'module':{'domain':'Test.Lights','address':'1'},'properties':[],'features':[{'key':'Test.Timeout','fieldType':'slider:30:3600:30:30','present':true,'sensitive':false,'programs':[{'fieldType':'slider:30:3600:30:30','enabled':true}]}]}");
-  if(route.Contains("Modules.ParameterGet") && route.EndsWith("/Context")) {
+  string key = Mode=="option" ? "ConfigureOptions.Timeout" : Mode=="name" ? "Test.SecretDelay" : "Test.Timeout";
+  if(route=="HomeAutomation.HomeGenie/Config/Modules.ParameterGet/Test.Lights/1/"+key) {
    Reads++;
-   return new JObject{["version"]=1,["domain"]="Test.Lights",["address"]="1",["key"]="Test.Timeout",["present"]=true,["value"]=Mode=="stale"&&Reads==2?"90":Mode=="mismatch"&&Reads==3?"90":Value};
+   if(Mode=="missing")return new JObject { ["Status"]="Error" };
+   return new JObject { ["Name"]=key, ["FieldType"]=Mode=="private"?"Password":"",
+    ["Value"]=Mode=="stale"&&Reads==2?"90":Mode=="mismatch"&&Reads==3?"90":Value };
+  }
+  if(route=="HomeAutomation.HomeGenie/Config/Modules.FeaturesGet/Test.Lights/1") {
+   if(Mode=="inactive")return "[]";
+   var type=Mode=="checkbox"||Mode=="password"||Mode=="text"?Mode:"slider";
+   var item=new JObject { ["field"]=new JObject { ["key"]=key, ["value"]=Value },
+    ["type"]=new JObject { ["id"]=type,["options"]=type=="slider"?new JArray("30","3600","30","30"):new JArray() } };
+   var items=new JArray(item);
+   if(Mode=="conflict")items.Add(new JObject { ["field"]=new JObject { ["key"]=key }, ["type"]=new JObject { ["id"]="password",["options"]=new JArray() } });
+   return new JArray(new JObject { ["items"]=items }).ToString();
   }
   if(!route.StartsWith("HomeAutomation.HomeGenie/Config/Modules.ParameterSet/"))throw new Exception("Unexpected route");
   Calls++;if(Mode=="throw")throw new Exception();if(Mode=="null")return null;
@@ -44,17 +55,13 @@ public static class ConfigurationProbe {
   string folder=Path.Combine(Path.GetTempPath(),"hg-config-ledger-"+Guid.NewGuid());Directory.CreateDirectory(folder);
   try {
    var executor=new ExecutorProbe();executor.Data.Folder=folder;var api=new FakeApi{Mode=mode};
-   string command="HomeAutomation.HomeGenie/Config/Modules.ParameterSet/Test.Lights/1/Test.Timeout/"+value;
+   string command="HomeAutomation.HomeGenie/Config/Modules.ParameterSet/Test.Lights/1/"+(mode=="option"?"ConfigureOptions.Timeout":mode=="name"?"Test.SecretDelay":"Test.Timeout")+"/"+value;
    var result=executor.ExecuteApiCommands(api,new[]{command},"request")[0];
    var replay=executor.ExecuteApiCommands(api,new[]{command},"request")[0];
    return new JObject{["result"]=JToken.FromObject(result),["replay"]=JToken.FromObject(replay),["calls"]=api.Calls};
   } finally {Directory.Delete(folder,true);}
  }
- public static void Validate(string type,bool sensitive,bool active,string value) {
-  var description=JObject.Parse("{'version':1,'module':{'domain':'Test.Lights','address':'1'},'properties':[],'features':[{'key':'Test.Timeout','fieldType':'slider:30:3600:30:30','present':true,'sensitive':false,'programs':[{'fieldType':'slider:30:3600:30:30','enabled':true}]}]}");
-  description["features"][0]["sensitive"]=sensitive;description["features"][0]["programs"][0]["fieldType"]=type;description["features"][0]["programs"][0]["enabled"]=active;
-  ModuleSettingAction.Validate(description,"Test.Lights","1","Test.Timeout",value);
- }
+
 }
 
 """;
@@ -73,12 +80,21 @@ public static class ConfigurationProbe {
     [Test] public void ConcurrentChangeBeforeWriteFailsWithoutSideEffects() {var r=Run("stale");Assert.That((string)r["result"]["State"],Is.EqualTo("failed"));Assert.That((int)r["calls"],Is.Zero);}
     [TestCase("throw")] [TestCase("null")] [TestCase("mismatch")]
     public void UncertainWritesNeverAdvertiseSuccessOrRepeat(string mode) {var r=Run(mode);Assert.That((string)r["result"]["State"],Is.EqualTo("unknown"));Assert.That((int)r["calls"],Is.EqualTo(1));}
-    [TestCase("password",false,true,"60")] [TestCase("text",false,true,"60")] [TestCase("slider:30:3600:30",true,true,"60")] [TestCase("slider:30:3600:30",false,false,"60")]
-    public void UnsupportedSensitiveAndInactiveSettingsAreRejected(string type,bool sensitive,bool active,string value) {
-      Assert.Throws<TargetInvocationException>(()=>probe.GetMethod("Validate").Invoke(null,new object[]{type,sensitive,active,value}));
+    [TestCase("password")] [TestCase("private")] [TestCase("option")] [TestCase("text")]
+    [TestCase("missing")] [TestCase("inactive")] [TestCase("conflict")]
+    public void UnavailableOrUnsupportedSettingsAreNeverWritten(string mode) {
+        var result=Run(mode);
+        Assert.That((int)result["calls"],Is.Zero);
+        Assert.That((bool)result["result"]["Success"],Is.False);
+        Assert.That(result["result"]["Response"]?["previousValue"],Is.Null);
+    }
+    [Test] public void PublicSliderIsAllowedRegardlessOfItsName() {
+        var result=Run("name");
+        Assert.That((bool)result["result"]["Success"],Is.True,result.ToString());
+        Assert.That((int)result["calls"],Is.EqualTo(1));
     }
     [Test] public void CheckboxesRequireCanonicalValues() {
-      probe.GetMethod("Validate").Invoke(null,new object[]{"checkbox",false,true,"Off"});
-      Assert.Throws<TargetInvocationException>(()=>probe.GetMethod("Validate").Invoke(null,new object[]{"checkbox",false,true,"false"}));
+        Assert.That((bool)Run("checkbox","Off")["result"]["Success"],Is.True);
+        Assert.That((int)Run("checkbox","60")["calls"],Is.Zero);
     }
 }

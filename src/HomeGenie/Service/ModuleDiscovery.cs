@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
 using HomeGenie.Automation;
 using HomeGenie.Data;
 using Newtonsoft.Json.Linq;
@@ -33,6 +31,7 @@ public static class ModuleDiscovery
     public static string[] ImplementedFeatures(Module module, IEnumerable<VirtualModule> virtualModules)
     {
         string parent = module.Properties.ToArray().FirstOrDefault(p => p.Name == Constants.Properties.VirtualModuleParentId)?.Value;
+        if (parent == null) return Array.Empty<string>();
         var declared = virtualModules?.FirstOrDefault(v => v.ParentId == parent && v.Domain == module.Domain && v.Address == module.Address);
         return declared?.ImplementFeatures?.ToArray() ?? Array.Empty<string>();
     }
@@ -85,50 +84,26 @@ public static class ModuleDiscovery
         return result;
     }
 
-    public static JObject Schema(Module module, IEnumerable<ProgramBlock> programs,
-        IEnumerable<string> implemented = null, int offset = 0, int limit = 100)
-    {
-        if (module == null) throw new ArgumentException("Unknown module.");
-        Page(offset, limit);
-        var owners = programs.Where(p => p.IsEnabled).ToArray();
-        var applicable = owners.SelectMany(p => (p.Features?.ToArray() ?? Array.Empty<ProgramFeature>())
-            .Where(f => Applies(f, module, implemented)).Select(f => (program:p, feature:f))).ToArray();
-        var fields = module.Properties.ToArray().GroupBy(p => p.Name).ToDictionary(g => g.Key, g => g.First());
-        var keys = fields.Keys.Concat(applicable.Select(f => f.feature.Property)).Distinct().OrderBy(k => k, StringComparer.Ordinal).ToArray();
-        var properties = new JArray(); var features = new JArray();
-        foreach (string key in keys.Skip(offset).Take(limit)) {
-            fields.TryGetValue(key, out var field);
-            var definitions = applicable.Where(f => f.feature.Property == key).ToArray();
-            var definition = definitions.FirstOrDefault(d => !string.IsNullOrWhiteSpace(d.feature.FieldType)).feature;
-            string fieldType = !string.IsNullOrWhiteSpace(field?.FieldType) ? field.FieldType : definition?.FieldType ?? "";
-            var row = new JObject { ["key"] = key, ["description"] = definition?.Description ?? field?.Description ?? "",
-                ["fieldType"] = fieldType, ["present"] = field != null,
-                ["sensitive"] = Sensitive(key, field?.FieldType) || definitions.Any(d => Sensitive(key, d.feature.FieldType)),
-                ["programs"] = new JArray(definitions.Select(d => {
-                    var owner = Owner(d.program); owner["fieldType"] = d.feature.FieldType ?? ""; return owner;
-                })) };
-            if (string.IsNullOrWhiteSpace(fieldType)) properties.Add(row); else features.Add(row);
-        }
-        return new JObject { ["version"] = 1, ["module"] = new JObject { ["domain"] = module.Domain, ["address"] = module.Address,
-                ["name"] = module.Name ?? "", ["description"] = module.Description ?? "", ["deviceType"] = module.DeviceType.ToString() },
-            ["total"] = keys.Length, ["offset"] = offset, ["limit"] = limit,
-            ["nextOffset"] = offset + limit < keys.Length ? offset + limit : (int?)null, ["properties"] = properties, ["features"] = features };
-    }
+    internal static bool IsPassword(string type) =>
+        string.Equals(type?.Split(':')[0].Trim(), "password", StringComparison.OrdinalIgnoreCase);
 
-    public static JObject ReadParameter(Module module, IEnumerable<ProgramBlock> programs, string key, IEnumerable<string> implemented = null)
-    {
-        if (module == null || string.IsNullOrWhiteSpace(key)) throw new ArgumentException("A known module and parameter are required.");
-        var field = module.Properties.ToArray().FirstOrDefault(p => p.Name == key);
-        if (Sensitive(key, field?.FieldType) || programs.Any(p => (p.Features?.ToArray() ?? Array.Empty<ProgramFeature>())
-            .Any(f => f.Property == key && Sensitive(key, f.FieldType))))
-            throw new InvalidOperationException("Sensitive parameters are not available to AI context.");
-        string value = field?.Value;
-        if (value != null && Encoding.UTF8.GetByteCount(value) > 4096) throw new InvalidOperationException("Parameter exceeds the AI context read budget.");
-        return new JObject { ["version"] = 1, ["domain"] = module.Domain, ["address"] = module.Address, ["key"] = key,
-            ["present"] = field != null, ["value"] = value };
-    }
+    // Some parameters predate the feature that declares their type. Carry that
+    // declaration to clients without changing the module or its update time.
+    public static ProgramFeature[] PasswordFeatures(IEnumerable<ProgramBlock> programs) =>
+        programs.SelectMany(p => p.Features?.ToArray() ?? Array.Empty<ProgramFeature>())
+            .Where(f => IsPassword(f.FieldType)).ToArray();
 
-    public static bool Sensitive(string key, string fieldType) =>
-        (fieldType ?? "").Split(':')[0].Equals("password", StringComparison.OrdinalIgnoreCase) ||
-        Regex.IsMatch(key ?? "", @"(?i)(password|passwd|secret|api[._-]?key|access[._-]?token|refresh[._-]?token|private[._-]?key|credential)");
+    public static string ModuleJson(Module module, ProgramFeature[] passwords, IEnumerable<VirtualModule> virtualModules)
+    {
+        if (passwords.Length == 0) return Utility.Module2Json(module, false);
+        var fields = module.Properties.ToArray();
+        var missing = passwords.Where(f => fields.Any(p => p.Name == f.Property && !IsPassword(p.FieldType))).ToArray();
+        if (missing.Length == 0) return Utility.Module2Json(module, false);
+        var implemented = ImplementedFeatures(module, virtualModules);
+        var data = JObject.FromObject(module.Clone());
+        foreach (var feature in missing.Where(f => Applies(f, module, implemented)))
+            foreach (var row in data["Properties"].Where(p => (string)p["Name"] == feature.Property))
+                row["FieldType"] = feature.FieldType;
+        return data.ToString();
+    }
 }

@@ -53,8 +53,7 @@ public class AiGenieRequestExecutionTest {
   if(route=="System.Utility/ContextEngine/Context.Policy")return new JObject{["context"]=((JObject)payload)["context"].DeepClone(),["profileKey"]="test",["prompt"]="policy"};
   if(route=="System.Utility/ContextEngine/Prompt.Compose")return new JObject{["prompt"]=JObject.FromObject(payload)["template"]?.ToString()??"instructions"};
   if(route=="System.Utility/ContextEngine/Render")return "Test.Lights/1 Porch Light";
-  if(route.EndsWith("/Test.Lights/1/Schema")){reads++;return JObject.Parse("{'version':1,'module':{'domain':'Test.Lights','address':'1'},'properties':[],'features':[]}");}
-  if(route.EndsWith("Modules.ParameterGet/Test.Lights/1/Sensor.Counter/Context")){reads++;return JObject.Parse("{'version':1,'domain':'Test.Lights','address':'1','key':'Sensor.Counter','present':true,'value':'90'}");}
+  if(route=="HomeAutomation.HomeGenie/Config/Modules.Get/Test.Lights/1"){reads++;return JObject.Parse("{'Domain':'Test.Lights','Address':'1','Properties':[{'Name':'Sensor.Counter','Value':'90'}]}");}
   if(route.StartsWith("HomeAutomation.HomeGenie/Config/Modules.Get/")) {
    var properties=new JArray(new JObject{["Name"]="AI.Chat.Context",["Value"]=context.ToString(Formatting.None)},new JObject{["Name"]="AI.Chat.Capabilities",["Value"]=caps.ToString(Formatting.None)});
    if(masterOff)properties.Add(new JObject{["Name"]="ConfigureOptions.SendContextData",["Value"]="Off"});

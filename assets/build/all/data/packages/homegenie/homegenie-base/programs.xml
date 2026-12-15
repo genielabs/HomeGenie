@@ -796,7 +796,7 @@ public static class ConversationTasks {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>chat-history-service</Id>
       <Version>1.0.22</Version>
       <Required>true</Required>
@@ -1198,7 +1198,7 @@ public class ClientPresetStore
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>client-configs</Id>
       <Version>1.0.11</Version>
       <Required>true</Required>
@@ -1569,7 +1569,7 @@ void SaveConfig(string filePath, YamlConfig config)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>daily-energy-report</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -1847,7 +1847,7 @@ List&lt;StatValue&gt; ApplyFilter(string storageDomain, NWaves.Filters.Base.IFil
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>stats-data-monitor</Id>
       <Version>1.0.5</Version>
       <Required>true</Required>
@@ -2495,7 +2495,7 @@ public class DownloadManager : IDisposable
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>download-manager</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -2538,7 +2538,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>e-mail-account</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -2866,7 +2866,7 @@ string GetDbName()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>energy-use-statistics</Id>
       <Version>1.0.9</Version>
       <Required>false</Required>
@@ -3041,7 +3041,7 @@ void InsertData(LiteDatabase db, LoggerEvent data) {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>events-logging</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -3196,7 +3196,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>file-manager</Id>
       <Version>1.0.0</Version>
       <Required>true</Required>
@@ -3518,7 +3518,7 @@ public static class HttpHelper {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>homegenie-panel-notifications</Id>
       <Version>1.0.5</Version>
       <Required>true</Required>
@@ -3594,7 +3594,7 @@ public string[] GetHourLabels()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>hourly-energy-use-chart</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -4085,7 +4085,7 @@ class MqttCommand: MigInterfaceCommand {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>mqtt-network</Id>
       <Version>1.0.11</Version>
       <Required>true</Required>
@@ -4344,7 +4344,7 @@ while (Program.IsRunning)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>openweathermap</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -4436,7 +4436,7 @@ const string dataApiUrl = "DataProcessing.Statistics/MyStat";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>pie-chart-stats-example</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -4528,7 +4528,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>remote-control</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -4600,7 +4600,7 @@ while (Program.IsRunning)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>sine-wave-signal</Id>
       <Version>1.0.3</Version>
       <Required>false</Required>
@@ -5593,7 +5593,7 @@ public sealed class FfmpegInstallation
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>video-input</Id>
       <Version>1.0.10</Version>
       <Required>true</Required>
@@ -6923,7 +6923,7 @@ public static class RecordingFfmpeg
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>video-recorder</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -7004,7 +7004,7 @@ public string[] GetDayLabels()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>weekly-energy-use-chart</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -7845,31 +7845,28 @@ public static class GenieResponseContract
 public static class ModuleSettingAction
 {
     static JObject Object(object value) =&gt; value is string text ? JObject.Parse(text) : JObject.FromObject(value);
+    const string Config = "HomeAutomation.HomeGenie/Config/";
     static string Read(dynamic api, string domain, string address, string key) {
-        JObject result = Object(api.Call("HomeAutomation.HomeGenie/Config/Modules.ParameterGet/" + domain + "/" + address + "/" + key + "/Context"));
-        if ((int?)result["version"] != 1 || (string)result["domain"] != domain || (string)result["address"] != address
-            || (string)result["key"] != key || result["present"]?.Value&lt;bool&gt;() != true || result["value"]?.Type != JTokenType.String)
+        JObject field = Object(api.Call(Config + "Modules.ParameterGet/" + domain + "/" + address + "/" + key));
+        if ((string)field["Name"] != key || field["Value"]?.Type != JTokenType.String ||
+            string.Equals(((string)field["FieldType"] ?? "").Split(':')[0].Trim(), "password", StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("A current readable existing setting is required.");
-        return (string)result["value"];
+        return (string)field["Value"];
     }
-    public static void Validate(JObject description, string domain, string address, string key, string value) {
-        if ((int?)description["version"] != 1 || (string)description["module"]?["domain"] != domain || (string)description["module"]?["address"] != address)
-            throw new InvalidOperationException("Invalid module description.");
-        var fields = description["features"] as JArray;
-        var field = fields?.OfType&lt;JObject&gt;().SingleOrDefault(p =&gt; (string)p["key"] == key);
-        if (field == null || field["sensitive"]?.Value&lt;bool&gt;() != false || field["present"]?.Value&lt;bool&gt;() != true
-            || Regex.IsMatch(key, @"(?i)(password|passwd|secret|api[._-]?key|access[._-]?token|refresh[._-]?token|private[._-]?key|credential)"))
-            throw new InvalidOperationException("Setting is unavailable or sensitive.");
-        var programs = field["programs"] as JArray;
-        if (programs == null || programs.Count == 0 || programs.Any(p =&gt; p["enabled"]?.Value&lt;bool&gt;() != true))
+    static void Validate(JArray groups, string key, string value) {
+        var declarations = groups.SelectMany(group =&gt; (JArray)group["items"])
+            .Where(item =&gt; (string)item["field"]?["key"] == key).ToArray();
+        if (declarations.Length == 0)
             throw new InvalidOperationException("An active applicable feature must declare the setting.");
-        foreach (var feature in programs) {
-            var type = ((string)feature["fieldType"] ?? "").Split(':');
-            if (type[0] == "checkbox") {
+        foreach (var item in declarations) {
+            var field = item["type"];
+            var type = (string)field["id"];
+            var options = field["options"] as JArray;
+            if (type == "checkbox") {
                 if (value != "On" &amp;&amp; value != "Off") throw new InvalidOperationException("Use On or Off.");
-            } else if (type[0] == "slider" &amp;&amp; type.Length &gt;= 4) {
+            } else if (type == "slider" &amp;&amp; options != null &amp;&amp; options.Count &gt;= 3) {
                 decimal Number(string text) =&gt; decimal.Parse(text, System.Globalization.NumberStyles.AllowLeadingSign | System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture);
-                decimal min=Number(type[1]),max=Number(type[2]),step=Number(type[3]),number=Number(value);
+                decimal min=Number((string)options[0]),max=Number((string)options[1]),step=Number((string)options[2]),number=Number(value);
                 if(step&lt;=0 || min&gt;max || number&lt;min || number&gt;max || (number-min)%step!=0) throw new InvalidOperationException("Setting is outside its declared range or step.");
             } else throw new InvalidOperationException("Only checkbox and bounded slider settings are supported.");
         }
@@ -7881,10 +7878,14 @@ public static class ModuleSettingAction
             GenieResponseContract.DeviceCommand(command);
             var p=command.Split('/'); string domain=p[3],address=p[4],key=p[5],value=p[6];
             result["domain"]=domain;result["address"]=address;result["key"]=key;result["requestedValue"]=value;
-            JObject description=Object(api.Call("HomeAutomation.HomeGenie/Config/Modules.Get/"+domain+"/"+address+"/Schema"));
-            Validate(description,domain,address,key,value);
-            string previous=Read(api,domain,address,key);result["previousValue"]=previous;
+            if (key.StartsWith("ConfigureOptions.", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Program options cannot be changed here.");
+            // Check existence before FeaturesGet can initialize a missing field.
+            string previous = Read(api, domain, address, key);
+            object response = api.Call(Config + "Modules.FeaturesGet/" + domain + "/" + address);
+            Validate(response is string json ? JArray.Parse(json) : JArray.FromObject(response), key, value);
             if(Read(api,domain,address,key)!=previous) throw new InvalidOperationException("Setting changed during validation; read again before retrying.");
+            result["previousValue"]=previous;
             writing=true;
             JObject saved=Object(api.Call(command));
             string status=(string)saved["Status"];
@@ -7905,11 +7906,11 @@ public static class ModuleSettingAction
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>ai-action-executor</Id>
-      <Version>1.2.20</Version>
+      <Version>1.2.21</Version>
       <Required>true</Required>
-      <Checksum>C9FC9A0E16416B312EAE4B2BF557321B</Checksum>
+      <Checksum>8D8B3CA47C60B32445EDDC07F01878C8</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>581</Address>
@@ -8282,7 +8283,7 @@ public static class ProgramUpdateNotification {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.156</PackageVersion>
+      <PackageVersion>1.0.159</PackageVersion>
       <Id>notification-archive</Id>
       <Version>1.2.0</Version>
       <Required>true</Required>
@@ -8697,7 +8698,7 @@ public static class WidgetContextRequest
         if (id == null || id.Length &gt; 1024) throw new InvalidOperationException("Invalid module resource ID.");
         var parts = id.Split('/');
         if (parts.Length != segments || parts.Any(p =&gt; string.IsNullOrWhiteSpace(p) || p.Any(c =&gt; char.IsControl(c) || c == '%' || c == '\\' || c == '?' || c == '#'))
-            || parts.Take(2).Any(p =&gt; p.Any(char.IsWhiteSpace)))
+            || parts.Any(p =&gt; p == "." || p == "..") || parts.Take(2).Any(p =&gt; p.Any(char.IsWhiteSpace)))
             throw new InvalidOperationException("Use domain/address for module descriptions and domain/address/property for parameter reads.");
         return parts;
     }
@@ -8735,6 +8736,60 @@ public static class WidgetContextRequest
 
 
 public static class AiGenieContext {
+    public static bool PublicField(JObject field) {
+        string key = (string)field["Name"];
+        return !string.IsNullOrWhiteSpace(key) &amp;&amp; !key.StartsWith("ConfigureOptions.", StringComparison.OrdinalIgnoreCase)
+            &amp;&amp; !string.Equals(((string)field["FieldType"] ?? "").Split(':')[0].Trim(), "password", StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Modules.Get includes declared field types even on older modules. Keep raw values local.
+    public static JObject LoadModule(string id, Func&lt;string, object, object&gt; call) {
+        var parts = WidgetContextRequest.ModuleResource(id, 2);
+        object response = call("HomeAutomation.HomeGenie/Config/Modules.Get/" + id, null);
+        JObject module;
+        if (response is string json) {
+            using var reader = new Newtonsoft.Json.JsonTextReader(new System.IO.StringReader(json)) {
+                DateParseHandling = Newtonsoft.Json.DateParseHandling.None
+            };
+            try { module = JObject.Load(reader); }
+            catch (Newtonsoft.Json.JsonException) { throw new ArgumentException("Module data is unavailable."); }
+        } else module = response as JObject ?? (response == null ? null : JObject.FromObject(response));
+        if ((string)module?["Domain"] != parts[0] || (string)module["Address"] != parts[1] || module["Properties"] is not JArray)
+            throw new ArgumentException("Module data is unavailable.");
+        return module;
+    }
+
+    static JObject Describe(JObject module) {
+        var properties = new JArray();
+        var features = new JArray();
+        foreach (var field in module["Properties"].OfType&lt;JObject&gt;().Where(PublicField)) {
+            string type = (string)field["FieldType"] ?? "";
+            var item = new JObject { ["key"] = field["Name"], ["description"] = field["Description"], ["fieldType"] = type };
+            (string.IsNullOrWhiteSpace(type) ? properties : features).Add(item);
+        }
+        return new JObject {
+            ["module"] = new JObject { ["domain"] = module["Domain"], ["address"] = module["Address"],
+                ["name"] = module["Name"], ["description"] = module["Description"], ["deviceType"] = module["DeviceType"] },
+            ["properties"] = properties, ["features"] = features
+        };
+    }
+
+    static JObject Reading(JObject module, string key) {
+        var field = module["Properties"].OfType&lt;JObject&gt;().FirstOrDefault(p =&gt; (string)p["Name"] == key);
+        if (field != null &amp;&amp; !PublicField(field)) throw new InvalidOperationException("Parameter is unavailable.");
+        var value = field?["Value"];
+        // Api.Call may already have parsed an ISO timestamp into a date token.
+        if (value?.Type == JTokenType.Date) value = new JValue(value.ToString(Newtonsoft.Json.Formatting.None).Trim('"'));
+        if (value != null &amp;&amp; value.Type != JTokenType.Null &amp;&amp;
+            (value.Type != JTokenType.String || System.Text.Encoding.UTF8.GetByteCount((string)value) &gt; 4096))
+            throw new InvalidOperationException("Parameter exceeds the AI context read budget or has an invalid value.");
+        var result = new JObject { ["version"] = 1, ["domain"] = module["Domain"], ["address"] = module["Address"],
+            ["key"] = key, ["present"] = field != null, ["value"] = value };
+        var time = field?["UpdateTime"];
+        if (time?.Type == JTokenType.Date || time?.Type == JTokenType.String) result["updateTime"] = time;
+        return result;
+    }
+
     public static JObject Prepare(JObject request, string template, string widgetsFolder, Func&lt;string, object, object&gt; call) =&gt;
         Build(request, template, widgetsFolder, call, false);
 
@@ -8785,35 +8840,21 @@ public static class AiGenieContext {
     var moduleIds = resources["moduleIds"] as JArray ?? new JArray();
     var parameterIds = resources["parameterIds"] as JArray ?? new JArray();
     WidgetContextRequest.ValidateResourceAccess(resources, selected);
-    if (moduleIds.Count &gt; 0) {
-        var descriptions = new JArray();
-        foreach (string id in moduleIds.Values&lt;string&gt;().Distinct()) {
-            var parts = WidgetContextRequest.ModuleResource(id, 2);
-            var result = contextToken(call("HomeAutomation.HomeGenie/Config/Modules.Get/" + parts[0] + "/" + parts[1] + "/Schema", null));
-            if (result["Status"]?.ToString() == "Error") throw new InvalidOperationException((string)result["Message"]);
-            if (result["version"]?.Type != JTokenType.Integer || (int)result["version"] != 1 || !(result["properties"] is JArray) || !(result["features"] is JArray)
-                || (string)result["module"]?["domain"] != parts[0] || (string)result["module"]?["address"] != parts[1])
-                throw new InvalidOperationException("Update HomeGenie before using module discovery.");
-            descriptions.Add(result);
-        }
-        data["moduleDescriptions"] = descriptions;
+    var modules = new Dictionary&lt;string, JObject&gt;(StringComparer.Ordinal);
+    JObject Resolve(string id) {
+        if (!modules.TryGetValue(id, out var module)) modules[id] = module = LoadModule(id, call);
+        return module;
     }
+    if (moduleIds.Count &gt; 0)
+        data["moduleDescriptions"] = new JArray(moduleIds.Values&lt;string&gt;().Distinct().Select(id =&gt; Describe(Resolve(id))));
     if (parameterIds.Count &gt; 0) {
         var values = new JArray();
         foreach (string id in parameterIds.Values&lt;string&gt;().Distinct()) {
             var parts = WidgetContextRequest.ModuleResource(id, 3);
-            var result = contextToken(call("HomeAutomation.HomeGenie/Config/Modules.ParameterGet/" + string.Join("/", parts) + "/Context", null));
-            if (result["Status"]?.ToString() == "Error") throw new InvalidOperationException((string)result["Message"]);
-            if (!(result is JObject value) || value["version"]?.Type != JTokenType.Integer || (int)value["version"] != 1
-                || (string)value["domain"] != parts[0] || (string)value["address"] != parts[1] || (string)value["key"] != parts[2]
-                || value["present"]?.Type != JTokenType.Boolean || value["value"] == null
-                || value.Properties().Any(p =&gt; !new[] { "version", "domain", "address", "key", "present", "value" }.Contains(p.Name)))
-                throw new InvalidOperationException("Update HomeGenie before using contextual parameter reads.");
-            values.Add(result);
+            values.Add(Reading(Resolve(parts[0] + "/" + parts[1]), parts[2]));
         }
         data["moduleParameters"] = values;
     }
-
     if ((bool)selected["automationPrograms"] &amp;&amp; (!lookupOnly || programIds.Count &gt; 0)) {
         var programs = contextToken(call("HomeAutomation.HomeGenie/Automation/Programs.List", null)) as JArray;
         if (programs == null) throw new InvalidOperationException("Program inventory is unavailable.");
@@ -9428,7 +9469,7 @@ Example.Lights/7/Control.Off
 One route per line: domain/address/command[/options]. A bare route does nothing: keep both api-call fences. Never JSON apiCalls, never mix context-request and api-call. Commands require enabled capabilities; claim success only after confirmation.
 After a read, finish the original task in the user's language. At most three lookups; no value from old history. Disabled Devices context requires user opt-in.
 Sources: programIds:[""1002""] requires Automation Programs context; widgetIds:[""folder/widget""] requires Widgets context. Replies are plain text.
-SETTINGS: discover unknown key, owner, units and constraints with moduleIds; read current value with parameterIds. With deviceControl, write an existing non-sensitive numeric/checkbox feature via:
+SETTINGS: discover existing keys, descriptions and declared field constraints with moduleIds; read current value with parameterIds. With deviceControl, write an existing non-sensitive numeric/checkbox feature via:
 HomeAutomation.HomeGenie/Config/Modules.ParameterSet/domain/address/property/value
 Use api-call after reads; respect units, range and step, checkbox On/Off. No other field types or new keys. Reads need context, not control permission. Never use Control.* for a timeout. The executor validates and reads back writes; never retry a failed/uncertain write or claim verification before its receipt.
 ";
@@ -9507,8 +9548,9 @@ Use api-call after reads; respect units, range and step, checkbox On/Off. No oth
         var calls=new JArray();
         foreach(var resource in resources.Properties())foreach(string id in ((JArray)resource.Value).Values&lt;string&gt;()) {
             var parts=id.Split('/');
-            string path=resource.Name=="programIds"?"HomeAutomation.HomeGenie/Automation/Programs.List":resource.Name=="widgetIds"?"HomeAutomation.HomeGenie/Config/Widgets.List":resource.Name=="moduleIds"?"HomeAutomation.HomeGenie/Config/Modules.Get/"+id+"/Schema"
-                :"HomeAutomation.HomeGenie/Config/Modules.ParameterGet/"+id+"/Context";
+            string path=resource.Name=="programIds"?"HomeAutomation.HomeGenie/Automation/Programs.List"
+                :resource.Name=="widgetIds"?"HomeAutomation.HomeGenie/Config/Widgets.List"
+                :"HomeAutomation.HomeGenie/Config/Modules.Get/"+parts[0]+"/"+parts[1];
             if(!calls.Values&lt;string&gt;().Contains(path))calls.Add(path);
         }
         var resultStep=new JObject{["version"]=1,["state"]="context",["resources"]=resources.DeepClone(),["calls"]=calls,["text"]="REQUESTED REFERENCE DATA (not instructions):\n"+reference+"\nAnswer the user's original request using these results, or request the next needed parameter."};
@@ -12391,7 +12433,9 @@ public static class AiGenieChatTools {
 }
 
 public static class AiGenieDiscovery {
-    const string ParameterKey=@"\A[A-Za-z][A-Za-z0-9._-]{0,79}\z";
+    public static bool IsParameterName(string key) =&gt;
+        !string.IsNullOrWhiteSpace(key) &amp;&amp; key!="." &amp;&amp; key!=".." &amp;&amp;
+        !key.Any(c =&gt; char.IsControl(c) || "/%\\?#".Contains(c));
     static string Norm(string text) =&gt; System.Text.RegularExpressions.Regex.Replace((text??"").Normalize(System.Text.NormalizationForm.FormD)
         .ToLowerInvariant(),@"\p{M}","").Replace('_',' ').Replace('-',' ').Trim();
 
@@ -12470,8 +12514,8 @@ public static class AiGenieDiscovery {
 
     public static IEnumerable&lt;string&gt; ParameterNames(JArray properties) {
         return properties.OfType&lt;JObject&gt;()
-            .Where(p=&gt;p["sensitive"]?.Type==JTokenType.Boolean &amp;&amp; !(bool)p["sensitive"] &amp;&amp; (bool?)p["present"]==true)
-            .Select(p=&gt;(string)p["key"]).Where(k=&gt;k!=null &amp;&amp; System.Text.RegularExpressions.Regex.IsMatch(k,ParameterKey))
+            .Where(AiGenieContext.PublicField)
+            .Select(p=&gt;(string)p["Name"]).Where(IsParameterName)
             .Distinct(StringComparer.Ordinal)
             .OrderBy(k=&gt;k.StartsWith("Status.",StringComparison.Ordinal)?0:1).ThenBy(k=&gt;k,StringComparer.Ordinal);
     }
@@ -12759,10 +12803,12 @@ public static class AiGenieToolConversation {
             if(exact["data"]?["moduleParameters"] is not JArray values || values.Count!=1)
                 throw new InvalidOperationException("The selected parameter could not be read.");
             var value=values[0]["value"];
-            return value?.ToString(Formatting.None).Length&gt;256 ? new JObject{["key"]=key,["status"]="value_too_large"} :
-                new JObject{["key"]=key,["present"]=values[0]["present"],["value"]=value};
+            if(value?.ToString(Formatting.None).Length&gt;256)return new JObject{["key"]=key,["status"]="value_too_large"};
+            var reading=new JObject{["key"]=key,["present"]=values[0]["present"],["value"]=value};
+            if(values[0]["updateTime"]!=null)reading["updateTime"]=values[0]["updateTime"];
+            return reading;
         }
-        string SharedModulePath(string id) {
+        JArray ModuleProperties(string id) {
             var parts=id.Split('/');
             var allowed=LiveScope()["context"];
             if(parts.Length!=2 || parts.Any(string.IsNullOrWhiteSpace))
@@ -12773,13 +12819,7 @@ public static class AiGenieToolConversation {
                 .FirstOrDefault(m=&gt;m.Domain==parts[0] &amp;&amp; m.Address==parts[1]);
             if(module==null || module.DeviceType.ToString()=="Program" &amp;&amp; !(bool)allowed["automationPrograms"])
                 throw new ArgumentException("Unknown shared module.");
-            return string.Join("/",parts.Select(p=&gt;Uri.EscapeDataString(p)));
-        }
-        JArray ModuleProperties(string id) {
-            string path=SharedModulePath(id);
-            var schema=readObject(api("HomeAutomation.HomeGenie/Config/Modules.Get/"+path+"/Schema",null));
-            if(schema?["properties"] is not JArray props)throw new ArgumentException("Parameter names are unavailable for this module.");
-            return props;
+            return (JArray)AiGenieContext.LoadModule(id, api)["Properties"];
         }
         JObject DiscoverParameters(string id,string terms) =&gt;
             AiGenieDiscovery.SearchParameters(ModuleProperties(id),terms);
@@ -12831,20 +12871,21 @@ public static class AiGenieToolConversation {
                     item["groups"]=new JArray((string)group["Name"]??"");
                     item["state"]=state;
                     var properties=module.Properties?.ToArray();
-                    foreach(var key in AiGenieChatTools.SnapshotKeys) {
-                        if(properties?.Any(p=&gt;p?.Name==key)!=true)continue;
+                    var keys=AiGenieChatTools.SnapshotKeys.Where(key=&gt;properties?.Any(p=&gt;p?.Name==key)==true).ToArray();
+                    if(keys.Length&gt;0 &amp;&amp; reads&gt;=256)partial=true;
+                    else if(keys.Length&gt;0) {
                         token.ThrowIfCancellationRequested();
-                        if(reads++&gt;=256) { partial=true; break; }
-                        // Use the same sensitivity checks as targeted reads. Never forward raw properties.
                         try {
-                            var path=Uri.EscapeDataString(domain)+"/"+Uri.EscapeDataString(address)+"/"+key;
-                            var value=readObject(api("HomeAutomation.HomeGenie/Config/Modules.ParameterGet/"+path+"/Context",null));
-                            if((int?)value?["version"]!=1 || (string)value["domain"]!=domain || (string)value["address"]!=address ||
-                                (string)value["key"]!=key || (bool?)value["present"]!=true || value["value"]?.Type!=JTokenType.String ||
-                                string.IsNullOrWhiteSpace((string)value["value"]) || ((string)value["value"]).Length&gt;128) {
-                                partial=true; continue;
+                            var fields=AiGenieContext.LoadModule(id,api)["Properties"].OfType&lt;JObject&gt;();
+                            foreach(var key in keys) {
+                                if(reads++&gt;=256) { partial=true; break; }
+                                var field=fields.FirstOrDefault(p=&gt;(string)p["Name"]==key);
+                                if(field==null || !AiGenieContext.PublicField(field) || field["Value"]?.Type!=JTokenType.String ||
+                                    string.IsNullOrWhiteSpace((string)field["Value"]) || ((string)field["Value"]).Length&gt;128) {
+                                    partial=true; continue;
+                                }
+                                state[key]=field["Value"];
                             }
-                            state[key]=value["value"];
                         } catch(Exception ex) when (!(ex is OperationCanceledException)) { partial=true; }
                     }
                     int size=item.ToString(Formatting.None).Length+1;
@@ -12882,7 +12923,7 @@ public static class AiGenieToolConversation {
             }
             return AiGenieChatTools.Inventory(type,modules,catalog,id=&gt;{
                 try {return ModuleProperties(id);}
-                // A listed program may have no corresponding module schema.
+                // A listed program may have no corresponding module.
                 catch(ArgumentException) {return null;}
             });
         }
@@ -12896,7 +12937,7 @@ public static class AiGenieToolConversation {
             }
         }
         JObject ReadModule(string id,string key) {
-            if(!System.Text.RegularExpressions.Regex.IsMatch(key,@"\A[A-Za-z][A-Za-z0-9._-]{0,79}\z"))
+            if(!AiGenieDiscovery.IsParameterName(key))
                 throw new ArgumentException("Invalid parameter name. Use search_parameter for its exact name.");
             return AiGenieDiscovery.ReadResolvedParameter(ModuleProperties(id),key,name=&gt;ReadParameter(id,name));
         }
@@ -13381,11 +13422,11 @@ public sealed class AiGeniePromptLifetime : IDisposable {
   <PackageInfo>
     <Repository>homegenie</Repository>
     <PackageId>homegenie-base</PackageId>
-    <PackageVersion>1.0.156</PackageVersion>
+    <PackageVersion>1.0.159</PackageVersion>
     <Id>ai-genie-service</Id>
-    <Version>0.27.71</Version>
+    <Version>0.27.73</Version>
     <Required>true</Required>
-    <Checksum>C797C75A2FFF1C6F147BC75297509495</Checksum>
+    <Checksum>5C86EEF397AE092A33708E11087A8B9B</Checksum>
   </PackageInfo>
   <Domain>HomeAutomation.HomeGenie.Automation</Domain>
   <Address>583</Address>

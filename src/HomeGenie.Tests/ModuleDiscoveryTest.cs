@@ -18,17 +18,25 @@ public class ModuleDiscoveryTest
         ScriptSource="PRIVATE SOURCE MUST NOT LEAK", Data="PRIVATE DATA MUST NOT LEAK",
         Features = new() { new ProgramFeature { ForDomains="", ForTypes="Switch,Light,Dimmer,Color", Property="HomeGenie.SmartLights.Enable", Description="Enable Smart Light Control", FieldType="checkbox" } } };
 
-    [Test] public void DescribeDoesNotInitializeMissingFieldsOrSerializeValuesSourcesAndTimestamps()
+    [TestCase("Modules.Get/Test.Lights/1/Schema")]
+    [TestCase("Modules.ParameterGet/Test.Lights/1/Status.Level/Context")]
+    [TestCase("Modules.Get/Test.Lights/1/Unexpected")]
+    [TestCase("Modules.ParameterGet/Test.Lights/1/Status.Level/Unexpected")]
+    public void ExtraReadOptionsDoNotFallBackToRawModuleData(string route)
     {
-        var module=Light();module.Properties.Add(new ModuleParameter { Name="Sensor.Payload", Value=new string('x',100000), Description="Payload" });
-        module.Properties.Add(new ModuleParameter { Name="ApiKey",Value="SECRET VALUE",FieldType="password" });
-        string before=JsonConvert.SerializeObject(module);
-        var description=ModuleDiscovery.Schema(module,new[]{Program()});string json=description.ToString();
-        Assert.That(JsonConvert.SerializeObject(module),Is.EqualTo(before));
-        Assert.That(description["features"].Any(p=>(string)p["key"]=="HomeGenie.SmartLights.Enable" && (bool)p["present"]==false),Is.True);
-        Assert.That(json,Does.Not.Contain("SECRET VALUE").And.Not.Contain("PRIVATE SOURCE").And.Not.Contain("PRIVATE DATA").And.Not.Contain("timestamp").And.Not.Contain("UpdateTime").And.Not.Contain(new string('x',100)));
-        Assert.That(description["features"].Single(p=>(string)p["key"]=="ApiKey")["sensitive"].Value<bool>(),Is.True);
+        var request = new MIG.MigClientRequest(null, new MIG.MigInterfaceCommand("HomeAutomation.HomeGenie/Config/" + route));
+        var handler = new HomeGenie.Service.Handlers.Config(null);
+        handler.ProcessRequest(request);
+        var response = JObject.FromObject(request.ResponseData);
+        Assert.That((string)response["Message"], Does.Contain("Unexpected module read option"));
     }
+
+    [Test] public void FeatureCatalogDoesNotIncludeProgramSourceOrData()
+    {
+        var json = ModuleDiscovery.ProgramFeatures(new[] { Program() }, null).ToString();
+        Assert.That(json, Does.Not.Contain("PRIVATE SOURCE").And.Not.Contain("PRIVATE DATA"));
+    }
+
     [TestCase("Light",true)] [TestCase("Sensor",false)]
     public void TypeAndDomainFiltersMatchExistingUiRules(string type,bool expected)
     {
@@ -36,14 +44,12 @@ public class ModuleDiscoveryTest
         Assert.That(ModuleDiscovery.Applies(feature,module),Is.EqualTo(expected));
         feature.ForDomains="Other.Domain";Assert.That(ModuleDiscovery.Applies(feature,module),Is.False);
     }
-    [Test] public void PropertyPresenceAndValueFiltersDoNotExposeTheValue()
+    [Test] public void PropertyFiltersRequirePresenceAndMatchingValue()
     {
         var module=Light();var feature=Program().Features[0];feature.ForTypes="Light:Mode=Automatic";
         Assert.That(ModuleDiscovery.Applies(feature,module),Is.False);
         module.Properties.Add(new ModuleParameter{Name="Mode",Value="Manual"});Assert.That(ModuleDiscovery.Applies(feature,module),Is.False);
         module.Properties[0].Value="Automatic";Assert.That(ModuleDiscovery.Applies(feature,module),Is.True);
-        var program=Program();program.Features[0]=feature;
-        Assert.That(ModuleDiscovery.Schema(module,new[]{program})["properties"].Single(p=>(string)p["key"]=="Mode")["value"],Is.Null);
     }
     [Test] public void ExplicitVirtualFeaturesMatchAnyDeclaredPatternAndOverrideTypeFilters()
     {
@@ -55,7 +61,6 @@ public class ModuleDiscoveryTest
     [Test] public void DisabledOwnerIsNotAnApplicableFeatureAndCatalogCanDescribeItsInactiveDefinition()
     {
         var owner=Program(false);Assert.That((int)ModuleDiscovery.Features(new[]{owner})["total"],Is.Zero);
-        Assert.That((int)ModuleDiscovery.Schema(Light(),new[]{owner})["total"],Is.Zero);
         var result=ModuleDiscovery.Features(new[]{owner},includeDisabled:true);
         Assert.That((int)result["total"],Is.EqualTo(1));Assert.That((bool)result["items"][0]["program"]["enabled"],Is.False);
     }
@@ -73,40 +78,35 @@ public class ModuleDiscoveryTest
         Assert.That((int)ModuleDiscovery.Features(new[]{owner},query:"different")["total"],Is.EqualTo(1));
         Assert.That((int)ModuleDiscovery.Features(new[]{owner},programId:999)["total"],Is.Zero);
         Assert.Throws<ArgumentException>(()=>ModuleDiscovery.Features(new[]{owner},limit:201));
-        Assert.Throws<ArgumentException>(()=>ModuleDiscovery.Schema(Light(),new[]{owner},offset:-1));
+        Assert.Throws<ArgumentException>(()=>ModuleDiscovery.Features(new[]{owner},offset:-1));
     }
-    [TestCase("ConfigureOptions.ApiKey","")] [TestCase("Auth.AccessToken","")] [TestCase("ArbitraryName","password")]
-    public void SensitiveFieldsAreIdentified(string key,string type)=>Assert.That(ModuleDiscovery.Sensitive(key,type),Is.True);
 
-    [Test] public void TargetedReadsAreBoundedAndSensitiveDefinitionsAreRespected()
+    [Test] public void DeclaredPasswordTypeIsProjectedWithoutChangingStoredValuesOrCreatingFields()
     {
-        var module=Light();var owner=Program();
-        module.Properties.Add(new ModuleParameter{Name="Status.Level",Value="100"});
-        module.Properties.Add(new ModuleParameter{Name="Large",Value=new string('x',4097)});
-        module.Properties.Add(new ModuleParameter{Name="Hidden",Value="PRIVATE"});
-        owner.Features.Add(new ProgramFeature{Property="Hidden",FieldType="password"});
-        Assert.That((string)ModuleDiscovery.ReadParameter(module,new[]{owner},"Status.Level")["value"],Is.EqualTo("100"));
-        Assert.Throws<InvalidOperationException>(()=>ModuleDiscovery.ReadParameter(module,new[]{owner},"Hidden"));
-        Assert.Throws<InvalidOperationException>(()=>ModuleDiscovery.ReadParameter(module,new[]{owner},"Large"));
-        int count=module.Properties.Count;
-        Assert.That((bool)ModuleDiscovery.ReadParameter(module,new[]{owner},"Missing")["present"],Is.False);
-        Assert.That(module.Properties.Count,Is.EqualTo(count));
+        var module = Light();
+        var owner = Program();
+        owner.Features.Add(new ProgramFeature { Property = "Custom.Field", FieldType = "Password:optional", ForTypes = "Light" });
+        owner.Features.Add(new ProgramFeature { Property = "Other.Field", FieldType = "password", ForTypes = "Sensor" });
+        owner.Features.Add(new ProgramFeature { Property = "Missing", FieldType = "password", ForTypes = "Light" });
+        module.Properties.Add(new ModuleParameter { Name = "Custom.Field", Value = "stored" });
+        module.Properties.Add(new ModuleParameter { Name = "Other.Field", Value = "public" });
+        var before = JsonConvert.SerializeObject(module);
+        var json = ModuleDiscovery.ModuleJson(module, ModuleDiscovery.PasswordFeatures(new[] { owner }), Array.Empty<VirtualModule>());
+        var fields = JObject.Parse(json)["Properties"].ToDictionary(p => (string)p["Name"]);
+        Assert.That(fields.Count, Is.EqualTo(2));
+        Assert.That((string)fields["Custom.Field"]["FieldType"], Is.EqualTo("Password:optional"));
+        Assert.That((string)fields["Custom.Field"]["Value"], Is.EqualTo("stored"));
+        Assert.That((string)fields["Other.Field"]["FieldType"], Is.Empty);
+        Assert.That(JsonConvert.SerializeObject(module), Is.EqualTo(before));
     }
-    [Test] public void SchemaClassifiesByFieldTypeAndNeverNestsFeaturesInsideProperties() {
-        var module=Light();var owner=Program();
-        module.Properties.Add(new ModuleParameter{Name="Status.Level",Value="42"});
-        module.Properties.Add(new ModuleParameter{Name="Local.Setting",FieldType="text",Value="PRIVATE"});
-        var second=Program();second.Address=146;
-        owner.Features.Add(new ProgramFeature{Property="Declared.Property",FieldType="",ForTypes="Light"});
-        var schema=ModuleDiscovery.Schema(module,new[]{owner,second});
-        Assert.That(schema["properties"].All(p=>string.IsNullOrWhiteSpace((string)p["fieldType"]) && p["features"]==null),Is.True);
-        Assert.That(schema["features"].All(p=>!string.IsNullOrWhiteSpace((string)p["fieldType"]) && p["features"]==null),Is.True);
-        var feature=schema["features"].Single(p=>(string)p["key"]=="HomeGenie.SmartLights.Enable");
-        Assert.That(feature["programs"].Count(),Is.EqualTo(2));
-        Assert.That(schema["properties"].Select(p=>(string)p["key"]).Intersect(schema["features"].Select(p=>(string)p["key"])),Is.Empty);
-        Assert.That(schema.ToString(),Does.Not.Contain("PRIVATE"));
-        Assert.That((int)ModuleDiscovery.ProgramFeatures(new[]{owner},null,145)["total"],Is.EqualTo(1));
+
+    [Test] public void ProgramCatalogOmitsUntypedProperties()
+    {
+        var owner = Program();
+        owner.Features.Add(new ProgramFeature { Property = "Declared.Property", FieldType = "", ForTypes = "Light" });
+        Assert.That((int)ModuleDiscovery.ProgramFeatures(new[] { owner }, null, 145)["total"], Is.EqualTo(1));
     }
+
     [Test] public void ProgramViewsSupportCatalogExactFeatureDisabledOwnersAndRejectUnknownTargets() {
         var owner=Program(false);
         Assert.That((int)ModuleDiscovery.ProgramFeatures(new[]{owner},null)["total"],Is.Zero);

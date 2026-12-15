@@ -21,6 +21,7 @@
  */
 
 using System;
+using System.Linq;
 using HomeGenie.Data;
 using HomeGenie.Service;
 
@@ -163,17 +164,16 @@ namespace HomeGenie.Automation.Scripting
         /// <param name="parameter">Parameter.</param>
         public ModuleParameter Parameter(string parameter)
         {
-            ModuleParameter value = null;
-            if (module != null)
+            if (module == null) return null;
+            var value = Utility.ModuleParameterGet(module, parameter);
+            if (value != null) return value;
+
+            if (!string.IsNullOrEmpty(parameter) && homegenie?.ProgramManager != null)
             {
-                value = Utility.ModuleParameterGet(module, parameter);
-                // create parameter if does not exists
-                if (value == null)
-                {
-                    value = Utility.ModuleParameterSet(module, parameter, "");
-                }
+                value = ModuleFeatures.Ensure(module, homegenie.ProgramManager.Programs.ToArray(),
+                    homegenie.VirtualModules, parameter).FirstOrDefault().Parameter;
             }
-            return value;
+            return value ?? Utility.ModuleParameterSet(module, parameter, "");
         }
 
         /// <summary>

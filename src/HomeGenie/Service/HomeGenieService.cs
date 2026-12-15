@@ -332,6 +332,7 @@ namespace HomeGenie.Service
             string jsonModules = "";
             try
             {
+                var passwords = hideProperties ? null : ModuleDiscovery.PasswordFeatures(masterControlProgram.Programs.ToArray());
                 jsonModules = "[";
                 for (int m = 0; m < systemModules.Count; m++)// Module m in Modules)
                 {
@@ -346,7 +347,7 @@ namespace HomeGenie.Service
                             continue;
                         }
                     }
-                    jsonModules += Utility.Module2Json(module, hideProperties) + ",\n";
+                    jsonModules += (hideProperties ? Utility.Module2Json(module, true) : ModuleDiscovery.ModuleJson(module, passwords, VirtualModules)) + ",\n";
                 }
                 jsonModules = jsonModules.TrimEnd(',', '\n');
                 jsonModules += "]";

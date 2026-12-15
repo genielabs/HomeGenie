@@ -713,17 +713,15 @@ namespace HomeGenie.Service.Handlers
                 break;
 
             case "Modules.Get":
+                if (!string.IsNullOrEmpty(migCommand.GetOption(2)))
+                {
+                    request.ResponseData = new ResponseStatus(Status.Error, "Unexpected module read option.");
+                    break;
+                }
                 try
                 {
                     var module = homegenie.Modules.Find(m => m.Domain == migCommand.GetOption(0) && m.Address == migCommand.GetOption(1));
-                    if (migCommand.GetOption(2) == "Schema") {
-                        var filter = string.IsNullOrWhiteSpace(request.RequestText) ? new JObject() : JObject.Parse(request.RequestText);
-                        if (filter.Properties().Any(p => p.Name != "offset" && p.Name != "limit") || !string.IsNullOrEmpty(migCommand.GetOption(3)))
-                            throw new ArgumentException("Schema supports only offset and limit filters.");
-                        request.ResponseData = ModuleDiscovery.Schema(module, homegenie.ProgramManager.Programs.ToArray(),
-                            module == null ? null : ModuleDiscovery.ImplementedFeatures(module, homegenie.VirtualModules),
-                            (int?)filter["offset"] ?? 0, (int?)filter["limit"] ?? 100);
-                    } else request.ResponseData = module == null ? null : Utility.Module2Json(module, false);
+                    request.ResponseData = module == null ? null : ModuleDiscovery.ModuleJson(module, ModuleDiscovery.PasswordFeatures(homegenie.ProgramManager.Programs.ToArray()), homegenie.VirtualModules);
                 }
                 catch (Exception ex)
                 {
@@ -737,94 +735,60 @@ namespace HomeGenie.Service.Handlers
                         m.Domain == migCommand.GetOption(0) && m.Address == migCommand.GetOption(1));
                     if (module != null)
                     {
-                        var implementedFeatures = new List<string>();
-                        // check explicit features list if it's a virtual module
-                        var parentId = Utility.ModuleParameterGet(
-                            module,
-                            Properties.VirtualModuleParentId
-                        );
-                        if (parentId != null)
-                        {
-                            var virtualModule = homegenie.VirtualModules.Find(rm => rm.ParentId == parentId.Value && rm.Domain == module.Domain && rm.Address == module.Address);
-                            if (virtualModule != null)
-                            {
-                                implementedFeatures = virtualModule.ImplementFeatures;
-                            }
-                        }
+                        var features = ModuleFeatures.Ensure(module, homegenie.ProgramManager.Programs.ToArray(),
+                            homegenie.VirtualModules);
                         var res = new List<ModuleOptions>();
-                        for (int pn = 0; pn < homegenie.ProgramManager.Programs.Count; pn++)
+                        foreach (var group in features.GroupBy(item => item.Program))
                         {
-                            var p = homegenie.ProgramManager.Programs[pn];
-                            if (!p.IsEnabled || p.Features == null) continue;
-                            var pf = new ModuleOptions()
+                            var p = group.Key;
+                            var options = new ModuleOptions
                             {
                                 id = p.Address.ToString(),
                                 name = p.Name,
                                 description = p.Description,
                                 items = new List<OptionField>()
                             };
-                            for (int i = 0; i < p.Features.Count; i++)
+                            foreach (var item in group)
                             {
-                                var f = p.Features[i];
-                                if (!ModuleDiscovery.Applies(f, module, implementedFeatures)) continue;
-                                string[] type = f.FieldType.Split(':');
-                                string defaultFieldValue = "";
-                                if (type.Length > 1 && type[0] == "slider") // this is currently the only field with default value option
+                                var parameter = item.Parameter;
+                                var fieldType = ModuleDiscovery.IsPassword(parameter.FieldType)
+                                    ? parameter.FieldType : item.Feature.FieldType;
+                                var type = (fieldType ?? "").Split(':');
+                                options.items.Add(new OptionField
                                 {
-                                    defaultFieldValue = type.Length > 4 ? type[4] : type[1];
-                                }
-                                var mf = Utility.ModuleParameterGet(module, f.Property);
-                                // add the field if does not exist
-                                if (mf == null)
-                                {
-                                    mf = new ModuleParameter()
+                                    pid = options.id,
+                                    field = new ModuleField
                                     {
-                                        ParentId = p.Address,
-                                        Name = f.Property,
-                                        Description = f.Description,
-                                        FieldType =  f.FieldType,
-                                        Value = defaultFieldValue
-                                    };
-                                    module.Properties.Add(mf);
-                                }
-                                // add matching item
-                                pf.items.Add(new OptionField()
-                                {
-                                    pid = p.Address.ToString(),
-                                    field = new ModuleField()
-                                    {
-                                        key = mf.Name,
-                                        value = mf.Value,
-                                        timestamp = mf.UpdateTime.ToString("o")
+                                        key = parameter.Name,
+                                        value = parameter.Value,
+                                        timestamp = parameter.UpdateTime.ToString("o")
                                     },
-                                    type = new OptionFieldType()
+                                    type = new OptionFieldType
                                     {
                                         id = type[0],
                                         options = type.Skip(1).ToList<object>()
                                     },
                                     name = p.Name,
-                                    description = f.Description
+                                    description = item.Feature.Description
                                 });
                             }
-                            if (pf.items.Count > 0) {
-                                // pf.items.Sort((i1, i2) => (i1.description).CompareTo(i2.description));
-                                res.Add(pf);
-                            }
-                            res.Sort((pf1, pf2) => (pf1.name).CompareTo(pf2.name));
+                            res.Add(options);
                         }
+                        res.Sort((left, right) => string.Compare(left.name, right.name, StringComparison.CurrentCulture));
                         // this should be serialized automatically but implicit serialization returns empty items
                         request.ResponseData = JsonConvert.SerializeObject(res);
                     }
                 }
                 break;
             case "Modules.ParameterGet":
+                if (!string.IsNullOrEmpty(migCommand.GetOption(3)))
+                {
+                    request.ResponseData = new ResponseStatus(Status.Error, "Unexpected module read option.");
+                    break;
+                }
                 try
                 {
                     var module = homegenie.Modules.Find(m => m.Domain == migCommand.GetOption(0) && m.Address == migCommand.GetOption(1));
-                    if (migCommand.GetOption(3) == "Context") {
-                        request.ResponseData = ModuleDiscovery.ReadParameter(module, homegenie.ProgramManager.Programs.ToArray(), migCommand.GetOption(2));
-                        break;
-                    }
                     var parameter = Utility.ModuleParameterGet(module, migCommand.GetOption(2));
                     if (parameter != null)
                         request.ResponseData = JsonConvert.SerializeObject(parameter, Formatting.Indented);
@@ -1239,12 +1203,13 @@ namespace HomeGenie.Service.Handlers
                 if (theGroup != null)
                 {
                     string jsonmodules = "[";
+                    var passwords = ModuleDiscovery.PasswordFeatures(homegenie.ProgramManager.Programs.ToArray());
                     for (int m = 0; m < theGroup.Modules.Count; m++)
                     {
                         var groupModule = homegenie.Modules.Find(mm => mm.Domain == theGroup.Modules[m].Domain && mm.Address == theGroup.Modules[m].Address);
                         if (groupModule != null)
                         {
-                            jsonmodules += Utility.Module2Json(groupModule, false) + ",\n";
+                            jsonmodules += ModuleDiscovery.ModuleJson(groupModule, passwords, homegenie.VirtualModules) + ",\n";
                         }
                     }
                     jsonmodules = jsonmodules.TrimEnd(',', '\n');
