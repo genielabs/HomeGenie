@@ -1,0 +1,409 @@
+{
+  "Commands": [
+    {
+      "Command": "Control.On",
+      "Aliases": [
+        "sytytä",
+        "kytke {target} päälle",
+        "avaa"
+      ]
+    },
+    {
+      "Command": "Control.Off",
+      "Aliases": [
+        "sammuta",
+        "kytke {target} pois",
+        "sulje"
+      ]
+    },
+    {
+      "Command": "Control.Level",
+      "Aliases": [
+        "aseta",
+        "säädä"
+      ],
+      "ExpectsValue": "number"
+    },
+    {
+      "Command": "Control.Toggle",
+      "Aliases": [
+        "vaihda tila"
+      ]
+    },
+    {
+      "Command": "Programs.Run",
+      "Aliases": [
+        "käynnistä"
+      ]
+    },
+    {
+      "Command": "Programs.Break",
+      "Aliases": [
+        "pysäytä"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "lisää",
+        "nosta"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "vähennä",
+        "laske"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "vaihda väri"
+      ]
+    }
+  ],
+  "Types": [
+    {
+      "Type": "Light,Dimmer,Color",
+      "Aliases": [
+        "kaikki valot",
+        "valot",
+        "lamput"
+      ]
+    },
+    {
+      "Type": "Switch",
+      "Aliases": [
+        "kytkimet",
+        "pistorasiat"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "kaihtimet",
+        "kaikki kaihtimet",
+        "rullaverhot"
+      ]
+    }
+  ],
+  "Grammar": {
+    "CurrentGroup": ["täällä", "tässä näkymässä"],
+    "Polite": [
+      "kiitos",
+      "voisitko"
+    ],
+    "Negations": [
+      "älä",
+      "ei",
+      "ilman"
+    ],
+    "Exclusions": [
+      "paitsi"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "huoneessa",
+      "ryhmässä",
+      "tilassa"
+    ],
+    "ValueMarkers": [
+      "tasolle",
+      "arvoon"
+    ],
+    "DeltaMarkers": [
+      "noin"
+    ],
+    "ColorMarkers": [
+      "väriksi"
+    ],
+    "Percent": [
+      "prosenttia",
+      "prosenttiin"
+    ],
+    "Join": [
+      "ja",
+      "sitten"
+    ],
+    "ColorPrefixes": [
+      "väri"
+    ],
+    "DevicePrefixes": [
+      "valo",
+      "lamppu",
+      "pistorasia"
+    ],
+    "ShutterPrefixes": [
+      "kaihdin",
+      "rullaverho"
+    ],
+    "ProgramPrefixes": [
+      "ohjelma"
+    ],
+    "LevelPrefixes": [
+      "kirkkaus"
+    ],
+    "LevelSuffixes": [
+      "kirkkaus"
+    ]
+  },
+  "Numbers": [
+    "nolla",
+    "yksi",
+    "kaksi",
+    "kolme",
+    "neljä",
+    "viisi",
+    "kuusi",
+    "seitsemän",
+    "kahdeksan",
+    "yhdeksän",
+    "kymmenen",
+    "yksitoista",
+    "kaksitoista",
+    "kolmetoista",
+    "neljätoista",
+    "viisitoista",
+    "kuusitoista",
+    "seitsemäntoista",
+    "kahdeksantoista",
+    "yhdeksäntoista",
+    "kaksikymmentä",
+    "kaksikymmentäyksi",
+    "kaksikymmentäkaksi",
+    "kaksikymmentäkolme",
+    "kaksikymmentäneljä",
+    "kaksikymmentäviisi",
+    "kaksikymmentäkuusi",
+    "kaksikymmentäseitsemän",
+    "kaksikymmentäkahdeksan",
+    "kaksikymmentäyhdeksän",
+    "kolmekymmentä",
+    "kolmekymmentäyksi",
+    "kolmekymmentäkaksi",
+    "kolmekymmentäkolme",
+    "kolmekymmentäneljä",
+    "kolmekymmentäviisi",
+    "kolmekymmentäkuusi",
+    "kolmekymmentäseitsemän",
+    "kolmekymmentäkahdeksan",
+    "kolmekymmentäyhdeksän",
+    "neljäkymmentä",
+    "neljäkymmentäyksi",
+    "neljäkymmentäkaksi",
+    "neljäkymmentäkolme",
+    "neljäkymmentäneljä",
+    "neljäkymmentäviisi",
+    "neljäkymmentäkuusi",
+    "neljäkymmentäseitsemän",
+    "neljäkymmentäkahdeksan",
+    "neljäkymmentäyhdeksän",
+    "viisikymmentä",
+    "viisikymmentäyksi",
+    "viisikymmentäkaksi",
+    "viisikymmentäkolme",
+    "viisikymmentäneljä",
+    "viisikymmentäviisi",
+    "viisikymmentäkuusi",
+    "viisikymmentäseitsemän",
+    "viisikymmentäkahdeksan",
+    "viisikymmentäyhdeksän",
+    "kuusikymmentä",
+    "kuusikymmentäyksi",
+    "kuusikymmentäkaksi",
+    "kuusikymmentäkolme",
+    "kuusikymmentäneljä",
+    "kuusikymmentäviisi",
+    "kuusikymmentäkuusi",
+    "kuusikymmentäseitsemän",
+    "kuusikymmentäkahdeksan",
+    "kuusikymmentäyhdeksän",
+    "seitsemänkymmentä",
+    "seitsemänkymmentäyksi",
+    "seitsemänkymmentäkaksi",
+    "seitsemänkymmentäkolme",
+    "seitsemänkymmentäneljä",
+    "seitsemänkymmentäviisi",
+    "seitsemänkymmentäkuusi",
+    "seitsemänkymmentäseitsemän",
+    "seitsemänkymmentäkahdeksan",
+    "seitsemänkymmentäyhdeksän",
+    "kahdeksankymmentä",
+    "kahdeksankymmentäyksi",
+    "kahdeksankymmentäkaksi",
+    "kahdeksankymmentäkolme",
+    "kahdeksankymmentäneljä",
+    "kahdeksankymmentäviisi",
+    "kahdeksankymmentäkuusi",
+    "kahdeksankymmentäseitsemän",
+    "kahdeksankymmentäkahdeksan",
+    "kahdeksankymmentäyhdeksän",
+    "yhdeksänkymmentä",
+    "yhdeksänkymmentäyksi",
+    "yhdeksänkymmentäkaksi",
+    "yhdeksänkymmentäkolme",
+    "yhdeksänkymmentäneljä",
+    "yhdeksänkymmentäviisi",
+    "yhdeksänkymmentäkuusi",
+    "yhdeksänkymmentäseitsemän",
+    "yhdeksänkymmentäkahdeksan",
+    "yhdeksänkymmentäyhdeksän",
+    "sata"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "punainen": "0,1",
+    "punaiseksi": "0,1",
+    "sinooperi": "0.041667,1",
+    "oranssi": "0.083333,1",
+    "meripihka": "0.125,1",
+    "kultainen": "0.141667,1",
+    "keltainen": "0.166667,1",
+    "limenvihreä": "0.25,1",
+    "vihreä": "0.333333,1",
+    "vihreäksi": "0.333333,1",
+    "smaragdinvihreä": "0.402778,1",
+    "mintunvihreä": "0.444444,0.5",
+    "turkoosi": "0.483333,0.71",
+    "syaani": "0.5,1",
+    "taivaansininen": "0.541667,0.6",
+    "vaaleansininen": "0.569444,0.75",
+    "sininen": "0.666667,1",
+    "siniseksi": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "violetti": "0.75,1",
+    "laventeli": "0.75,0.35",
+    "liila": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "vaaleanpunainen": "0.916667,0.45",
+    "pinkki": "0.944444,0.9",
+    "koralli": "0.033333,0.7",
+    "valkoinen": "0,0",
+    "lämmin valkoinen": "0.105556,0.4",
+    "kylmä valkoinen": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "fi",
+    "Examples": {
+      "lightsOn": [
+        "mitkä valot ovat päällä"
+      ],
+      "temperature": [
+        "mikä on lämpötila"
+      ],
+      "humidity": [
+        "mikä on ilmankosteus"
+      ],
+      "power": [
+        "paljonko sähköä kuluu"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "valot päällä",
+        "valot palavat"
+      ],
+      "lightsOff": [
+        "valot pois päältä"
+      ],
+      "lights": [
+        "mitkä valot"
+      ],
+      "shutters": [
+        "kaihtimien asento"
+      ],
+      "temperature": [
+        "mikä lämpötila",
+        "paljonko lämmintä"
+      ],
+      "humidity": [
+        "mikä ilmankosteus"
+      ],
+      "power": [
+        "paljonko sähköä"
+      ]
+    },
+    "TimePhrases": [
+      "nyt"
+    ],
+    "Patterns": {
+      "lights": [
+        "valot",
+        "näytä valot"
+      ],
+      "shutters": [
+        "kaihtimien asento"
+      ],
+      "temperature": [
+        "lämpötila"
+      ],
+      "humidity": [
+        "ilmankosteus"
+      ],
+      "power": [
+        "teho",
+        "paljonko sähköä kuluu"
+      ],
+      "state": [
+        "{x} tila",
+        "onko {x} päällä",
+        "onko {x} auki"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Valot päällä",
+      "lightsOff": "Valot pois päältä",
+      "on": "Päällä",
+      "off": "Pois päältä",
+      "open": "Auki",
+      "closed": "Kiinni",
+      "missing": "Ei tietoja",
+      "noTarget": "Laitetta ei löytynyt.",
+      "ambiguous": "Useita osumia.",
+      "unknownCount": "Tila tuntematon",
+      "position": "Auki",
+      "active": "Päällä",
+      "inactive": "Pois päältä",
+      "lights": "Valot",
+      "shutters": "Kaihtimien asento",
+      "temperature": "Lämpötila",
+      "humidity": "Ilmankosteus",
+      "power": "Teho"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "huoneessa",
+      "ryhmässä",
+      "tilassa"
+    ],
+    "Types": {
+      "Shutter": [
+        "kaihdin",
+        "rullaverho"
+      ],
+      "Thermostat": [
+        "termostaatti"
+      ],
+      "Sensor": [
+        "anturi"
+      ],
+      "Light": [
+        "valo",
+        "lamppu"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Esimerkkikomentoja",
+    "replace": "Korvataanko luonnos tällä esimerkillä?",
+    "on": "Sytytä {name}",
+    "off": "Sammuta {name}",
+    "level": "Aseta {name} 40%",
+    "color": "Aseta {name} punaiseksi",
+    "open": "Avaa {name}",
+    "close": "Sulje {name}",
+    "stop": "Pysäytä {name}",
+    "increase": "Nosta {name} 10%"
+  }
+}

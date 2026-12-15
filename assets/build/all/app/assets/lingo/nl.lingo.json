@@ -3,6 +3,10 @@
     {
       "Command": "Control.On",
       "Aliases": [
+        "zet {target} aan",
+        "schakel {target} in",
+        "doe {target} aan",
+        "open",
         "aanzetten",
         "inschakelen",
         "activeren",
@@ -12,6 +16,10 @@
     {
       "Command": "Control.Off",
       "Aliases": [
+        "zet {target} uit",
+        "schakel {target} uit",
+        "doe {target} uit",
+        "sluit",
         "uitzetten",
         "uitschakelen",
         "deactiveren",
@@ -21,6 +29,9 @@
     {
       "Command": "Control.Level",
       "Aliases": [
+        "zet",
+        "stel {target} in",
+        "dim",
         "niveau",
         "instellen",
         "zetten",
@@ -31,6 +42,7 @@
     {
       "Command": "Control.Toggle",
       "Aliases": [
+        "wissel",
         "omschakelen",
         "wisselen",
         "inverteren"
@@ -39,6 +51,7 @@
     {
       "Command": "Programs.Run",
       "Aliases": [
+        "start",
         "starten",
         "uitvoeren",
         "afspelen"
@@ -47,9 +60,28 @@
     {
       "Command": "Programs.Break",
       "Aliases": [
+        "stop",
         "stoppen",
         "onderbreken",
         "annuleren"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "verhoog"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "verlaag"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "verander de kleur van"
       ]
     }
   ],
@@ -57,8 +89,10 @@
     {
       "Type": "Light,Dimmer,Color",
       "Aliases": [
-        "alle lichten",
+        "alle lampen",
+        "lampen",
         "lichten",
+        "alle lichten",
         "elk licht",
         "verlichting"
       ]
@@ -66,13 +100,361 @@
     {
       "Type": "Switch",
       "Aliases": [
-        "alle schakelaars",
         "schakelaars",
+        "stopcontacten",
+        "alle schakelaars",
         "elke schakelaar",
         "alle stopcontacten",
-        "stopcontacten",
         "elk stopcontact"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rolluiken",
+        "alle rolluiken"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["hier", "dit dashboard"],
+    "Polite": [
+      "alsjeblieft",
+      "kun je"
+    ],
+    "Negations": [
+      "niet",
+      "geen",
+      "nooit",
+      "zonder"
+    ],
+    "Exclusions": [
+      "behalve",
+      "uitgezonderd"
+    ],
+    "Articles": [
+      "de",
+      "het"
+    ],
+    "GroupMarkers": [
+      "in",
+      "in de",
+      "in het",
+      "van",
+      "van de",
+      "van het",
+      "bij"
+    ],
+    "ValueMarkers": [
+      "op",
+      "naar"
+    ],
+    "DeltaMarkers": [
+      "met"
+    ],
+    "ColorMarkers": [
+      "op",
+      "naar"
+    ],
+    "Percent": [
+      "procent"
+    ],
+    "Join": [
+      "en",
+      "dan"
+    ],
+    "ColorPrefixes": [
+      "kleur van"
+    ],
+    "DevicePrefixes": [
+      "lamp",
+      "licht",
+      "schakelaar",
+      "stopcontact"
+    ],
+    "ShutterPrefixes": [
+      "rolluik"
+    ],
+    "ProgramPrefixes": [
+      "programma"
+    ],
+    "LevelPrefixes": [
+      "helderheid van",
+      "helderheid"
+    ],
+    "LevelSuffixes": [
+      "helderheid van"
+    ]
+  },
+  "Numbers": [
+    "nul",
+    "een",
+    "twee",
+    "drie",
+    "vier",
+    "vijf",
+    "zes",
+    "zeven",
+    "acht",
+    "negen",
+    "tien",
+    "elf",
+    "twaalf",
+    "dertien",
+    "veertien",
+    "vijftien",
+    "zestien",
+    "zeventien",
+    "achttien",
+    "negentien",
+    "twintig",
+    "eenentwintig",
+    "tweeëntwintig",
+    "drieëntwintig",
+    "vierentwintig",
+    "vijfentwintig",
+    "zesentwintig",
+    "zevenentwintig",
+    "achtentwintig",
+    "negenentwintig",
+    "dertig",
+    "eenendertig",
+    "tweeëndertig",
+    "drieëndertig",
+    "vierendertig",
+    "vijfendertig",
+    "zesendertig",
+    "zevenendertig",
+    "achtendertig",
+    "negenendertig",
+    "veertig",
+    "eenenveertig",
+    "tweeënveertig",
+    "drieënveertig",
+    "vierenveertig",
+    "vijfenveertig",
+    "zesenveertig",
+    "zevenenveertig",
+    "achtenveertig",
+    "negenenveertig",
+    "vijftig",
+    "eenenvijftig",
+    "tweeënvijftig",
+    "drieënvijftig",
+    "vierenvijftig",
+    "vijfenvijftig",
+    "zesenvijftig",
+    "zevenenvijftig",
+    "achtenvijftig",
+    "negenenvijftig",
+    "zestig",
+    "eenenzestig",
+    "tweeënzestig",
+    "drieënzestig",
+    "vierenzestig",
+    "vijfenzestig",
+    "zesenzestig",
+    "zevenenzestig",
+    "achtenzestig",
+    "negenenzestig",
+    "zeventig",
+    "eenenzeventig",
+    "tweeënzeventig",
+    "drieënzeventig",
+    "vierenzeventig",
+    "vijfenzeventig",
+    "zesenzeventig",
+    "zevenenzeventig",
+    "achtenzeventig",
+    "negenenzeventig",
+    "tachtig",
+    "eenentachtig",
+    "tweeëntachtig",
+    "drieëntachtig",
+    "vierentachtig",
+    "vijfentachtig",
+    "zesentachtig",
+    "zevenentachtig",
+    "achtentachtig",
+    "negenentachtig",
+    "negentig",
+    "eenennegentig",
+    "tweeënnegentig",
+    "drieënnegentig",
+    "vierennegentig",
+    "vijfennegentig",
+    "zesennegentig",
+    "zevenennegentig",
+    "achtennegentig",
+    "negenennegentig",
+    "honderd"
+  ],
+  "NumberAliases": {
+    "één": 1
+  },
+  "Colors": {
+    "rood": "0,1",
+    "vermiljoen": "0.041667,1",
+    "oranje": "0.083333,1",
+    "amber": "0.125,1",
+    "goud": "0.141667,1",
+    "geel": "0.166667,1",
+    "limoengroen": "0.25,1",
+    "groen": "0.333333,1",
+    "smaragdgroen": "0.402778,1",
+    "mintgroen": "0.444444,0.5",
+    "turkoois": "0.483333,0.71",
+    "cyaan": "0.5,1",
+    "hemelsblauw": "0.541667,0.6",
+    "lichtblauw": "0.569444,0.75",
+    "blauw": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "violet": "0.75,1",
+    "paars": "0.75,1",
+    "lavendel": "0.75,0.35",
+    "lila": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "roze": "0.916667,0.45",
+    "felroze": "0.944444,0.9",
+    "koraal": "0.033333,0.7",
+    "wit": "0,0",
+    "warm wit": "0.105556,0.4",
+    "koel wit": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "nl",
+    "Examples": {
+      "lightsOn": [
+        "welke lampen staan aan"
+      ],
+      "temperature": [
+        "wat is de temperatuur"
+      ],
+      "humidity": [
+        "wat is de luchtvochtigheid"
+      ],
+      "power": [
+        "hoeveel stroom verbruik ik"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "lampen aan",
+        "lampen ingeschakeld"
+      ],
+      "lightsOff": [
+        "lampen uit",
+        "lampen uitgeschakeld"
+      ],
+      "lights": [
+        "welke lampen"
+      ],
+      "shutters": [
+        "positie rolluiken"
+      ],
+      "temperature": [
+        "wat temperatuur",
+        "hoe warm",
+        "hoeveel graden"
+      ],
+      "humidity": [
+        "wat luchtvochtigheid"
+      ],
+      "power": [
+        "hoeveel stroom",
+        "hoeveel verbruikt"
+      ]
+    },
+    "TimePhrases": [
+      "nu",
+      "op dit moment"
+    ],
+    "Patterns": {
+      "lightsOn": [
+        "welke lampen {x} staan aan"
+      ],
+      "lights": [
+        "lampen",
+        "toon de lampen"
+      ],
+      "shutters": [
+        "rolluiken",
+        "stand van de rolluiken"
+      ],
+      "temperature": [
+        "temperatuur"
+      ],
+      "humidity": [
+        "luchtvochtigheid"
+      ],
+      "power": [
+        "vermogen",
+        "hoeveel stroom verbruik ik",
+        "hoeveel verbruikt"
+      ],
+      "state": [
+        "status van {x}",
+        "staat {x} aan",
+        "is {x} aan",
+        "is {x} open"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Lampen aan",
+      "lightsOff": "Lampen uit",
+      "on": "Aan",
+      "off": "Uit",
+      "open": "Open",
+      "closed": "Gesloten",
+      "missing": "Geen gegevens",
+      "noTarget": "Geen apparaat gevonden.",
+      "ambiguous": "Meerdere resultaten.",
+      "unknownCount": "Onbekende status",
+      "position": "Opening",
+      "active": "Aan",
+      "inactive": "Uit",
+      "lights": "Lampen",
+      "shutters": "Rolluiken",
+      "temperature": "Temperatuur",
+      "humidity": "Luchtvochtigheid",
+      "power": "Vermogen"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "in",
+      "in de",
+      "in het",
+      "van",
+      "van de",
+      "van het",
+      "bij"
+    ],
+    "Types": {
+      "Shutter": [
+        "rolluik"
+      ],
+      "Thermostat": [
+        "thermostaat"
+      ],
+      "Sensor": [
+        "sensor"
+      ],
+      "Light": [
+        "lamp",
+        "licht"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Voorbeeldopdrachten",
+    "replace": "Concept vervangen door dit voorbeeld?",
+    "on": "Zet {name} aan",
+    "off": "Zet {name} uit",
+    "level": "Zet {name} op 40%",
+    "color": "Zet {name} op rood",
+    "open": "Open {name}",
+    "close": "Sluit {name}",
+    "stop": "Stop {name}",
+    "increase": "Verhoog {name} met 10%"
+  }
 }

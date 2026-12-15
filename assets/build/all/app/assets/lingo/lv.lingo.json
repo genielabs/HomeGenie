@@ -1,0 +1,406 @@
+{
+  "Commands": [
+    {
+      "Command": "Control.On",
+      "Aliases": [
+        "ieslēdz",
+        "iededz",
+        "atver"
+      ]
+    },
+    {
+      "Command": "Control.Off",
+      "Aliases": [
+        "izslēdz",
+        "nodzēs",
+        "aizver"
+      ]
+    },
+    {
+      "Command": "Control.Level",
+      "Aliases": [
+        "iestati"
+      ],
+      "ExpectsValue": "number"
+    },
+    {
+      "Command": "Control.Toggle",
+      "Aliases": [
+        "pārslēdz"
+      ]
+    },
+    {
+      "Command": "Programs.Run",
+      "Aliases": [
+        "palaid"
+      ]
+    },
+    {
+      "Command": "Programs.Break",
+      "Aliases": [
+        "apturi"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "palielini",
+        "pacel"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "samazini",
+        "nolaid"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "maini krāsu"
+      ]
+    }
+  ],
+  "Types": [
+    {
+      "Type": "Light,Dimmer,Color",
+      "Aliases": [
+        "visas gaismas",
+        "gaismas",
+        "lampas"
+      ]
+    },
+    {
+      "Type": "Switch",
+      "Aliases": [
+        "slēdžus",
+        "rozetes"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "žalūzijas",
+        "visas žalūzijas"
+      ]
+    }
+  ],
+  "Grammar": {
+    "CurrentGroup": ["šeit", "šajā panelī"],
+    "Polite": [
+      "lūdzu"
+    ],
+    "Negations": [
+      "ne",
+      "nekad",
+      "bez"
+    ],
+    "Exclusions": [
+      "izņemot"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "grupā",
+      "telpā",
+      "istabā"
+    ],
+    "ValueMarkers": [
+      "uz",
+      "līdz"
+    ],
+    "DeltaMarkers": [
+      "par"
+    ],
+    "ColorMarkers": [
+      "uz"
+    ],
+    "Percent": [
+      "procenti",
+      "procentiem",
+      "procentus"
+    ],
+    "Join": [
+      "un",
+      "tad"
+    ],
+    "ColorPrefixes": [
+      "krāsu"
+    ],
+    "DevicePrefixes": [
+      "gaismu",
+      "lampu",
+      "rozeti"
+    ],
+    "ShutterPrefixes": [
+      "žalūziju"
+    ],
+    "ProgramPrefixes": [
+      "programmu"
+    ],
+    "LevelPrefixes": [
+      "spilgtumu"
+    ],
+    "LevelSuffixes": [
+      "spilgtumu"
+    ]
+  },
+  "Numbers": [
+    "nulle",
+    "viens",
+    "divi",
+    "trīs",
+    "četri",
+    "pieci",
+    "seši",
+    "septiņi",
+    "astoņi",
+    "deviņi",
+    "desmit",
+    "vienpadsmit",
+    "divpadsmit",
+    "trīspadsmit",
+    "četrpadsmit",
+    "piecpadsmit",
+    "sešpadsmit",
+    "septiņpadsmit",
+    "astoņpadsmit",
+    "deviņpadsmit",
+    "divdesmit",
+    "divdesmit viens",
+    "divdesmit divi",
+    "divdesmit trīs",
+    "divdesmit četri",
+    "divdesmit pieci",
+    "divdesmit seši",
+    "divdesmit septiņi",
+    "divdesmit astoņi",
+    "divdesmit deviņi",
+    "trīsdesmit",
+    "trīsdesmit viens",
+    "trīsdesmit divi",
+    "trīsdesmit trīs",
+    "trīsdesmit četri",
+    "trīsdesmit pieci",
+    "trīsdesmit seši",
+    "trīsdesmit septiņi",
+    "trīsdesmit astoņi",
+    "trīsdesmit deviņi",
+    "četrdesmit",
+    "četrdesmit viens",
+    "četrdesmit divi",
+    "četrdesmit trīs",
+    "četrdesmit četri",
+    "četrdesmit pieci",
+    "četrdesmit seši",
+    "četrdesmit septiņi",
+    "četrdesmit astoņi",
+    "četrdesmit deviņi",
+    "piecdesmit",
+    "piecdesmit viens",
+    "piecdesmit divi",
+    "piecdesmit trīs",
+    "piecdesmit četri",
+    "piecdesmit pieci",
+    "piecdesmit seši",
+    "piecdesmit septiņi",
+    "piecdesmit astoņi",
+    "piecdesmit deviņi",
+    "sešdesmit",
+    "sešdesmit viens",
+    "sešdesmit divi",
+    "sešdesmit trīs",
+    "sešdesmit četri",
+    "sešdesmit pieci",
+    "sešdesmit seši",
+    "sešdesmit septiņi",
+    "sešdesmit astoņi",
+    "sešdesmit deviņi",
+    "septiņdesmit",
+    "septiņdesmit viens",
+    "septiņdesmit divi",
+    "septiņdesmit trīs",
+    "septiņdesmit četri",
+    "septiņdesmit pieci",
+    "septiņdesmit seši",
+    "septiņdesmit septiņi",
+    "septiņdesmit astoņi",
+    "septiņdesmit deviņi",
+    "astoņdesmit",
+    "astoņdesmit viens",
+    "astoņdesmit divi",
+    "astoņdesmit trīs",
+    "astoņdesmit četri",
+    "astoņdesmit pieci",
+    "astoņdesmit seši",
+    "astoņdesmit septiņi",
+    "astoņdesmit astoņi",
+    "astoņdesmit deviņi",
+    "deviņdesmit",
+    "deviņdesmit viens",
+    "deviņdesmit divi",
+    "deviņdesmit trīs",
+    "deviņdesmit četri",
+    "deviņdesmit pieci",
+    "deviņdesmit seši",
+    "deviņdesmit septiņi",
+    "deviņdesmit astoņi",
+    "deviņdesmit deviņi",
+    "simts"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "sarkans": "0,1",
+    "sarkanu": "0,1",
+    "cinobrs": "0.041667,1",
+    "oranžs": "0.083333,1",
+    "dzintara": "0.125,1",
+    "zelta": "0.141667,1",
+    "dzeltens": "0.166667,1",
+    "laima": "0.25,1",
+    "zaļš": "0.333333,1",
+    "zaļu": "0.333333,1",
+    "smaragda": "0.402778,1",
+    "piparmētru": "0.444444,0.5",
+    "tirkīza": "0.483333,0.71",
+    "ciāna": "0.5,1",
+    "debeszils": "0.541667,0.6",
+    "gaiši zils": "0.569444,0.75",
+    "zils": "0.666667,1",
+    "zilu": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "violets": "0.75,1",
+    "lavandas": "0.75,0.35",
+    "ceriņu": "0.791667,0.45",
+    "fuksīna": "0.833333,1",
+    "rozā": "0.916667,0.45",
+    "koši rozā": "0.944444,0.9",
+    "koraļļu": "0.033333,0.7",
+    "balts": "0,0",
+    "silti balts": "0.105556,0.4",
+    "auksti balts": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "lv",
+    "Examples": {
+      "lightsOn": [
+        "kuras gaismas ir ieslēgtas"
+      ],
+      "temperature": [
+        "kāda ir temperatūra"
+      ],
+      "humidity": [
+        "kāds ir mitrums"
+      ],
+      "power": [
+        "cik daudz elektrības patērēju"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "gaismas ieslēgtas",
+        "lampas deg"
+      ],
+      "lightsOff": [
+        "gaismas izslēgtas"
+      ],
+      "lights": [
+        "kuras gaismas"
+      ],
+      "shutters": [
+        "žalūziju stāvoklis"
+      ],
+      "temperature": [
+        "kāda temperatūra",
+        "cik grādu"
+      ],
+      "humidity": [
+        "kāds mitrums"
+      ],
+      "power": [
+        "cik elektrības"
+      ]
+    },
+    "TimePhrases": [
+      "tagad"
+    ],
+    "Patterns": {
+      "lights": [
+        "gaismas",
+        "parādi gaismas"
+      ],
+      "shutters": [
+        "žalūziju stāvoklis"
+      ],
+      "temperature": [
+        "temperatūra"
+      ],
+      "humidity": [
+        "mitrums"
+      ],
+      "power": [
+        "jauda",
+        "cik daudz elektrības patērēju"
+      ],
+      "state": [
+        "{x} stāvoklis",
+        "vai {x} ir ieslēgta",
+        "vai {x} deg"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Ieslēgtas gaismas",
+      "lightsOff": "Izslēgtas gaismas",
+      "on": "Ieslēgts",
+      "off": "Izslēgts",
+      "open": "Atvērts",
+      "closed": "Aizvērts",
+      "missing": "Nav datu",
+      "noTarget": "Ierīce nav atrasta.",
+      "ambiguous": "Vairāki rezultāti.",
+      "unknownCount": "Nezināms stāvoklis",
+      "position": "Atvērums",
+      "active": "Ieslēgts",
+      "inactive": "Izslēgts",
+      "lights": "Gaismas",
+      "shutters": "Žalūziju stāvoklis",
+      "temperature": "Temperatūra",
+      "humidity": "Mitrums",
+      "power": "Jauda"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "grupā",
+      "telpā",
+      "istabā"
+    ],
+    "Types": {
+      "Shutter": [
+        "žalūziju"
+      ],
+      "Thermostat": [
+        "termostats",
+        "termostata"
+      ],
+      "Sensor": [
+        "sensors"
+      ],
+      "Light": [
+        "gaismu",
+        "lampu"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Komandu piemēri",
+    "replace": "Aizstāt melnrakstu ar šo piemēru?",
+    "on": "Ieslēdz {name}",
+    "off": "Izslēdz {name}",
+    "level": "Iestati {name} uz 40%",
+    "color": "Iestati {name} uz sarkanu",
+    "open": "Atver {name}",
+    "close": "Aizver {name}",
+    "stop": "Apturi {name}",
+    "increase": "Palielini {name} par 10%"
+  }
+}

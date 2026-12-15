@@ -1,0 +1,623 @@
+{
+  "Commands": [
+    {
+      "Command": "Control.On",
+      "Aliases": [
+        "укључи",
+        "упали",
+        "отвори",
+        "uključi",
+        "upali",
+        "otvori"
+      ]
+    },
+    {
+      "Command": "Control.Off",
+      "Aliases": [
+        "искључи",
+        "угаси",
+        "затвори",
+        "isključi",
+        "ugasi",
+        "zatvori"
+      ]
+    },
+    {
+      "Command": "Control.Level",
+      "Aliases": [
+        "постави",
+        "подеси",
+        "postavi",
+        "podesi"
+      ],
+      "ExpectsValue": "number"
+    },
+    {
+      "Command": "Control.Toggle",
+      "Aliases": [
+        "пребаци",
+        "prebaci"
+      ]
+    },
+    {
+      "Command": "Programs.Run",
+      "Aliases": [
+        "покрени",
+        "pokreni"
+      ]
+    },
+    {
+      "Command": "Programs.Break",
+      "Aliases": [
+        "заустави",
+        "zaustavi"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "повећај",
+        "подигни",
+        "povećaj",
+        "podigni"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "смањи",
+        "спусти",
+        "smanji",
+        "spusti"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "промени боју",
+        "promeni boju"
+      ]
+    }
+  ],
+  "Types": [
+    {
+      "Type": "Light,Dimmer,Color",
+      "Aliases": [
+        "сва светла",
+        "светла",
+        "све лампе",
+        "sva svetla",
+        "svetla",
+        "sve lampe"
+      ]
+    },
+    {
+      "Type": "Switch",
+      "Aliases": [
+        "прекидачи",
+        "прекидаче",
+        "утичнице",
+        "prekidači",
+        "prekidače",
+        "utičnice"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "ролетне",
+        "све ролетне",
+        "roletne",
+        "sve roletne"
+      ]
+    }
+  ],
+  "Grammar": {
+    "CurrentGroup": ["овде", "ovde", "овој табли", "ovoj tabli"],
+    "Polite": [
+      "молим",
+      "молим те",
+      "molim",
+      "molim te"
+    ],
+    "Negations": [
+      "не",
+      "немој",
+      "без",
+      "ne",
+      "nemoj",
+      "bez"
+    ],
+    "Exclusions": [
+      "осим",
+      "изузев",
+      "osim",
+      "izuzev"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "у",
+      "на",
+      "за",
+      "из",
+      "u",
+      "na",
+      "za",
+      "iz"
+    ],
+    "ValueMarkers": [
+      "на",
+      "na"
+    ],
+    "DeltaMarkers": [
+      "за",
+      "za"
+    ],
+    "ColorMarkers": [
+      "на",
+      "у",
+      "na",
+      "u"
+    ],
+    "Percent": [
+      "посто",
+      "процената",
+      "posto",
+      "procenata"
+    ],
+    "Join": [
+      "и",
+      "затим",
+      "i",
+      "zatim"
+    ],
+    "ColorPrefixes": [
+      "боју",
+      "boju"
+    ],
+    "DevicePrefixes": [
+      "светло",
+      "лампу",
+      "утичницу",
+      "svetlo",
+      "lampu",
+      "utičnicu"
+    ],
+    "ShutterPrefixes": [
+      "ролетну",
+      "roletnu"
+    ],
+    "ProgramPrefixes": [
+      "програм",
+      "program"
+    ],
+    "LevelPrefixes": [
+      "осветљеност",
+      "јачину",
+      "osvetljenost",
+      "jačinu"
+    ],
+    "LevelSuffixes": [
+      "осветљеност",
+      "osvetljenost"
+    ]
+  },
+  "Numbers": [
+    "нула",
+    "један",
+    "два",
+    "три",
+    "четири",
+    "пет",
+    "шест",
+    "седам",
+    "осам",
+    "девет",
+    "десет",
+    "једанаест",
+    "дванаест",
+    "тринаест",
+    "четрнаест",
+    "петнаест",
+    "шеснаест",
+    "седамнаест",
+    "осамнаест",
+    "деветнаест",
+    "двадесет",
+    "двадесет један",
+    "двадесет два",
+    "двадесет три",
+    "двадесет четири",
+    "двадесет пет",
+    "двадесет шест",
+    "двадесет седам",
+    "двадесет осам",
+    "двадесет девет",
+    "тридесет",
+    "тридесет један",
+    "тридесет два",
+    "тридесет три",
+    "тридесет четири",
+    "тридесет пет",
+    "тридесет шест",
+    "тридесет седам",
+    "тридесет осам",
+    "тридесет девет",
+    "четрдесет",
+    "четрдесет један",
+    "четрдесет два",
+    "четрдесет три",
+    "четрдесет четири",
+    "четрдесет пет",
+    "четрдесет шест",
+    "четрдесет седам",
+    "четрдесет осам",
+    "четрдесет девет",
+    "педесет",
+    "педесет један",
+    "педесет два",
+    "педесет три",
+    "педесет четири",
+    "педесет пет",
+    "педесет шест",
+    "педесет седам",
+    "педесет осам",
+    "педесет девет",
+    "шездесет",
+    "шездесет један",
+    "шездесет два",
+    "шездесет три",
+    "шездесет четири",
+    "шездесет пет",
+    "шездесет шест",
+    "шездесет седам",
+    "шездесет осам",
+    "шездесет девет",
+    "седамдесет",
+    "седамдесет један",
+    "седамдесет два",
+    "седамдесет три",
+    "седамдесет четири",
+    "седамдесет пет",
+    "седамдесет шест",
+    "седамдесет седам",
+    "седамдесет осам",
+    "седамдесет девет",
+    "осамдесет",
+    "осамдесет један",
+    "осамдесет два",
+    "осамдесет три",
+    "осамдесет четири",
+    "осамдесет пет",
+    "осамдесет шест",
+    "осамдесет седам",
+    "осамдесет осам",
+    "осамдесет девет",
+    "деведесет",
+    "деведесет један",
+    "деведесет два",
+    "деведесет три",
+    "деведесет четири",
+    "деведесет пет",
+    "деведесет шест",
+    "деведесет седам",
+    "деведесет осам",
+    "деведесет девет",
+    "сто"
+  ],
+  "NumberAliases": {
+    "nula": 0,
+    "jedan": 1,
+    "dva": 2,
+    "tri": 3,
+    "četiri": 4,
+    "pet": 5,
+    "šest": 6,
+    "sedam": 7,
+    "osam": 8,
+    "devet": 9,
+    "deset": 10,
+    "jedanaest": 11,
+    "dvanaest": 12,
+    "trinaest": 13,
+    "četrnaest": 14,
+    "petnaest": 15,
+    "šesnaest": 16,
+    "sedamnaest": 17,
+    "osamnaest": 18,
+    "devetnaest": 19,
+    "dvadeset": 20,
+    "dvadeset jedan": 21,
+    "dvadeset dva": 22,
+    "dvadeset tri": 23,
+    "dvadeset četiri": 24,
+    "dvadeset pet": 25,
+    "dvadeset šest": 26,
+    "dvadeset sedam": 27,
+    "dvadeset osam": 28,
+    "dvadeset devet": 29,
+    "trideset": 30,
+    "trideset jedan": 31,
+    "trideset dva": 32,
+    "trideset tri": 33,
+    "trideset četiri": 34,
+    "trideset pet": 35,
+    "trideset šest": 36,
+    "trideset sedam": 37,
+    "trideset osam": 38,
+    "trideset devet": 39,
+    "četrdeset": 40,
+    "četrdeset jedan": 41,
+    "četrdeset dva": 42,
+    "četrdeset tri": 43,
+    "četrdeset četiri": 44,
+    "četrdeset pet": 45,
+    "četrdeset šest": 46,
+    "četrdeset sedam": 47,
+    "četrdeset osam": 48,
+    "četrdeset devet": 49,
+    "pedeset": 50,
+    "pedeset jedan": 51,
+    "pedeset dva": 52,
+    "pedeset tri": 53,
+    "pedeset četiri": 54,
+    "pedeset pet": 55,
+    "pedeset šest": 56,
+    "pedeset sedam": 57,
+    "pedeset osam": 58,
+    "pedeset devet": 59,
+    "šezdeset": 60,
+    "šezdeset jedan": 61,
+    "šezdeset dva": 62,
+    "šezdeset tri": 63,
+    "šezdeset četiri": 64,
+    "šezdeset pet": 65,
+    "šezdeset šest": 66,
+    "šezdeset sedam": 67,
+    "šezdeset osam": 68,
+    "šezdeset devet": 69,
+    "sedamdeset": 70,
+    "sedamdeset jedan": 71,
+    "sedamdeset dva": 72,
+    "sedamdeset tri": 73,
+    "sedamdeset četiri": 74,
+    "sedamdeset pet": 75,
+    "sedamdeset šest": 76,
+    "sedamdeset sedam": 77,
+    "sedamdeset osam": 78,
+    "sedamdeset devet": 79,
+    "osamdeset": 80,
+    "osamdeset jedan": 81,
+    "osamdeset dva": 82,
+    "osamdeset tri": 83,
+    "osamdeset četiri": 84,
+    "osamdeset pet": 85,
+    "osamdeset šest": 86,
+    "osamdeset sedam": 87,
+    "osamdeset osam": 88,
+    "osamdeset devet": 89,
+    "devedeset": 90,
+    "devedeset jedan": 91,
+    "devedeset dva": 92,
+    "devedeset tri": 93,
+    "devedeset četiri": 94,
+    "devedeset pet": 95,
+    "devedeset šest": 96,
+    "devedeset sedam": 97,
+    "devedeset osam": 98,
+    "devedeset devet": 99,
+    "sto": 100
+  },
+  "Colors": {
+    "црвено": "0,1",
+    "црвену": "0,1",
+    "цинобер": "0.041667,1",
+    "наранџасто": "0.083333,1",
+    "ћилибарно": "0.125,1",
+    "златно": "0.141667,1",
+    "жуто": "0.166667,1",
+    "лимета": "0.25,1",
+    "зелено": "0.333333,1",
+    "зелену": "0.333333,1",
+    "смарагдно": "0.402778,1",
+    "боја менте": "0.444444,0.5",
+    "тиркизно": "0.483333,0.71",
+    "цијан": "0.5,1",
+    "небескоплаво": "0.541667,0.6",
+    "светлоплаво": "0.569444,0.75",
+    "плаво": "0.666667,1",
+    "плаву": "0.666667,1",
+    "индиго": "0.708333,0.85",
+    "љубичасто": "0.75,1",
+    "лаванда": "0.75,0.35",
+    "лила": "0.791667,0.45",
+    "магента": "0.833333,1",
+    "розе": "0.916667,0.45",
+    "јаркорозе": "0.944444,0.9",
+    "корално": "0.033333,0.7",
+    "бело": "0,0",
+    "топло бело": "0.105556,0.4",
+    "хладно бело": "0.583333,0.15",
+    "crveno": "0,1",
+    "crvenu": "0,1",
+    "cinober": "0.041667,1",
+    "narandžasto": "0.083333,1",
+    "ćilibarno": "0.125,1",
+    "zlatno": "0.141667,1",
+    "žuto": "0.166667,1",
+    "limeta": "0.25,1",
+    "zeleno": "0.333333,1",
+    "zelenu": "0.333333,1",
+    "smaragdno": "0.402778,1",
+    "boja mente": "0.444444,0.5",
+    "tirkizno": "0.483333,0.71",
+    "cijan": "0.5,1",
+    "nebeskoplavo": "0.541667,0.6",
+    "svetloplavo": "0.569444,0.75",
+    "plavo": "0.666667,1",
+    "plavu": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "ljubičasto": "0.75,1",
+    "lavanda": "0.75,0.35",
+    "lila": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "roze": "0.916667,0.45",
+    "jarkoroze": "0.944444,0.9",
+    "koralno": "0.033333,0.7",
+    "belo": "0,0",
+    "toplo belo": "0.105556,0.4",
+    "hladno belo": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "sr",
+    "Examples": {
+      "lightsOn": [
+        "која светла су упаљена"
+      ],
+      "temperature": [
+        "колика је температура"
+      ],
+      "humidity": [
+        "колика је влажност"
+      ],
+      "power": [
+        "колико струје трошим"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "светла упаљена",
+        "светла укључена",
+        "svetla upaljena",
+        "svetla uključena"
+      ],
+      "lightsOff": [
+        "светла угашена",
+        "svetla ugašena"
+      ],
+      "lights": [
+        "која светла",
+        "koja svetla"
+      ],
+      "shutters": [
+        "положај ролетни",
+        "položaj roletni"
+      ],
+      "temperature": [
+        "колика температура",
+        "kolika temperatura"
+      ],
+      "humidity": [
+        "колика влажност",
+        "kolika vlažnost"
+      ],
+      "power": [
+        "колико струје",
+        "koliko struje"
+      ]
+    },
+    "TimePhrases": [
+      "сада",
+      "sada"
+    ],
+    "Patterns": {
+      "lights": [
+        "светла",
+        "прикажи светла",
+        "svetla",
+        "prikaži svetla"
+      ],
+      "shutters": [
+        "положај ролетни",
+        "položaj roletni"
+      ],
+      "temperature": [
+        "температура",
+        "temperatura"
+      ],
+      "humidity": [
+        "влажност",
+        "vlažnost"
+      ],
+      "power": [
+        "снага",
+        "колико струје трошим",
+        "snaga",
+        "koliko struje trošim"
+      ],
+      "state": [
+        "стање {x}",
+        "да ли је {x} укључена",
+        "да ли је {x} упаљено",
+        "stanje {x}",
+        "da li je {x} uključena",
+        "da li je {x} upaljeno"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Упаљена светла",
+      "lightsOff": "Угашена светла",
+      "on": "Укључено",
+      "off": "Искључено",
+      "open": "Отворено",
+      "closed": "Затворено",
+      "missing": "Нема података",
+      "noTarget": "Уређај није пронађен.",
+      "ambiguous": "Више резултата.",
+      "unknownCount": "Непознато стање",
+      "position": "Отвореност",
+      "active": "Укључено",
+      "inactive": "Искључено",
+      "lights": "Светла",
+      "shutters": "Положај ролетни",
+      "temperature": "Температура",
+      "humidity": "Влажност",
+      "power": "Снага"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "у",
+      "на",
+      "за",
+      "из",
+      "u",
+      "na",
+      "za",
+      "iz"
+    ],
+    "Types": {
+      "Shutter": [
+        "ролетну",
+        "roletnu"
+      ],
+      "Thermostat": [
+        "термостат",
+        "термостата",
+        "termostat",
+        "termostata"
+      ],
+      "Sensor": [
+        "сензор",
+        "senzor"
+      ],
+      "Light": [
+        "светло",
+        "лампу",
+        "svetlo",
+        "lampu"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Примери команди",
+    "replace": "Заменити нацрт овим примером?",
+    "on": "Укључи {name}",
+    "off": "Искључи {name}",
+    "level": "Подеси {name} на 40%",
+    "color": "Подеси {name} на црвено",
+    "open": "Отвори {name}",
+    "close": "Затвори {name}",
+    "stop": "Заустави {name}",
+    "increase": "Повећај {name} за 10%"
+  }
+}

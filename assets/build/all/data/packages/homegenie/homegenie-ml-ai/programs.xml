@@ -495,8 +495,8 @@ readonly object indexLock = new object();
                 ["status"]=matches.Count==0 ? "no_match" : "found", ["matches"]=matches };
         }
 
-        const string Release = "0.2.3";
-        const string Digest = "63cbf40da8079ca06fbbf34ed39aad012d650f20cd1afea5377f61a828d13dc2";
+        const string Release = "0.2.6";
+        const string Digest = "c7e3c340dc766fefaf54c4ff0227ed3dd2de9a1d4935721690252e2d9273c1a7";
         readonly Dictionary&lt;string,JObject&gt; topics = new Dictionary&lt;string,JObject&gt;(StringComparer.Ordinal);
         readonly Dictionary&lt;string,string&gt; files = new Dictionary&lt;string,string&gt;(StringComparer.Ordinal);
         readonly string directory;
@@ -746,11 +746,11 @@ readonly object indexLock = new object();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.149</PackageVersion>
+      <PackageVersion>1.0.154</PackageVersion>
       <Id>context-engine</Id>
-      <Version>1.0.14</Version>
+      <Version>1.0.16</Version>
       <Required>true</Required>
-      <Checksum>97DE58131E64A0DDCC73E10CB3DD8C0E</Checksum>
+      <Checksum>B52DCFE2CE71101C758264A4EB909949</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>578</Address>
@@ -1074,7 +1074,7 @@ private static List&lt;MaskPoint&gt; ExtractContourPointsInternal(BitmapBuffer r
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.149</PackageVersion>
+      <PackageVersion>1.0.154</PackageVersion>
       <Id>instance-segmentation</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -1161,6 +1161,7 @@ Program.Setup(() =&gt; {
     .AddOption(OPTION_SYSTEM_INSTRUCTIONS, "", "5. System prompt for background requests", $"editor:file:{systemPromptFile}:markdown")
     .AddOption(OPTION_MODEL_LIST, "", "6. AI Model List", $"editor:file:{modelsFile}:yaml")
     .AddOption("GoalDiagnostics", "Off", "7. Show objective diagnostics in chat", "checkbox")
+    .AddOption("PanelInference", "Off", "8. Allow HomeGenie Panel to use this model", "checkbox")
 
     // Assign the custom UI widget for the chat interface
     .UseWidget("homegenie/generic/program")
@@ -1565,6 +1566,12 @@ else
         if(calls.Count&gt;0)assistant["tool_calls"]=calls.DeepClone();
         return new JObject{["answer"]=answer,["assistant"]=assistant,["calls"]=calls};
     }
+    var panelRound=new LailamaPanelRound(nativeLifetime,GenerateToolRound);
+    Api.Handle(API_URL+"/Panel.Round", input =&gt; {
+        if(Program.Option("PanelInference")?.Value!="On")
+            return new JObject{["version"]=1,["state"]="disabled"};
+        return panelRound.Handle(Api.Parse(input).Data);
+    });
     Api.Handle(API_URL+"/Provider.Tools.Generate", input =&gt; Api.Call(API_URL+"/Provider.Text.Generate",Api.Parse(input).Data));
     Api.Handle(API_URL+"/Provider.Generate", input =&gt; Api.Call(API_URL+"/Provider.Text.Generate",Api.Parse(input).Data));
     Api.Handle(API_URL+"/Provider.Text.Generate", input =&gt; {
@@ -1813,6 +1820,8 @@ else
                     ["messages"]=messages,["displayArtifact"]=(Action&lt;string&gt;)Display,["scope"]=scope,["liveScope"]=(Func&lt;bool,JObject&gt;)LiveScope,
                     ["generate"]=(Func&lt;int,JArray,JArray,JObject&gt;)GenerateRound,["token"]=requestCts.Token,
                     ["requestId"]=telemetry.RequestId,["receivedAtUtc"]=receivedAtUtc,["receipts"]=telemetry.ContextCalls,
+                    ["deviceIds"]=history["deviceIds"],["rememberIds"]=telemetry.RememberIds,
+                    ["notes"]=history["notes"],["semanticMemory"]=telemetry.SemanticMemory,["memorySource"]=feedback==null?rawInput:null,
                     ["offset"]=(Func&lt;int&gt;)(()=&gt;transcript.Length),["separator"]=(Action)(()=&gt;Display("\n\n")),
                     ["notify"]=(Action&lt;JObject&gt;)(step=&gt;Program.Emit("LLM.ToolStep",step.ToString(Formatting.None))),
                     ["record"]=(Action&lt;string,string&gt;)((name,payload)=&gt;executor.Record("HG TOOL RESULT "+name,payload)),
@@ -2352,6 +2361,8 @@ public class ChatRequestMetrics {
     public string RequestId=&gt;(string)turn["requestId"];
     public string ContextProfileKey {get=&gt;profile;set {((Action&lt;string&gt;)turn["profile"])(value);profile=value;}}
     public JArray ContextCalls=&gt;(JArray)turn["contextCalls"];
+    public JObject SemanticMemory=&gt;turn.TryGetValue("semanticMemory",out var memory)?memory as JObject:null;
+    public JArray RememberIds=&gt;turn.TryGetValue("rememberIds",out var ids)?ids as JArray:null;
     public void FirstToken()=&gt;((Action)turn["firstToken"])();
     public void GenerationComplete()=&gt;((Action)turn["generationComplete"])();
     public void ActionsCompleted(long elapsedMs,int count,int failed)=&gt;((Action&lt;long,int,int&gt;)turn["actionsCompleted"])(elapsedMs,count,failed);
@@ -2373,6 +2384,93 @@ public class ChatRequestMetrics {
 
 // Native resources are released only after the operation owning them has finished.
 // A background cleanup with a bounded stop wait also covers slow native Dispose calls.
+// Panel supplies the conversation and executes tools locally. Never dispatch model output on HG.
+public sealed class LailamaPanelRound {
+    readonly object gate=new object();
+    readonly LailamaNativeLifetime lifetime;
+    readonly Func&lt;string,int,JArray,JArray,CancellationToken,Action&lt;string&gt;,JObject&gt; generate;
+    string id;
+    JObject reply;
+    CancellationTokenSource running;
+    DateTime expires;
+
+    public LailamaPanelRound(LailamaNativeLifetime lifetime,
+        Func&lt;string,int,JArray,JArray,CancellationToken,Action&lt;string&gt;,JObject&gt; generate) {
+        this.lifetime=lifetime;
+        this.generate=generate;
+    }
+
+    static JObject Status(string state) =&gt; new JObject {["version"]=1,["state"]=state};
+
+    async Task Expire(string ticket,DateTime deadline) {
+        await Task.Delay(TimeSpan.FromSeconds(45)).ConfigureAwait(false);
+        lock(gate) {
+            if(id==ticket &amp;&amp; expires==deadline &amp;&amp; running==null) { reply=null; id=null; }
+        }
+    }
+
+    public JObject Handle(object raw) {
+        string json=raw is byte[] bytes ? Encoding.UTF8.GetString(bytes) : raw is JObject obj ? obj.ToString(Formatting.None) : raw as string;
+        if(string.IsNullOrEmpty(json) || json.Length&gt;262144)return Status("invalid");
+        JObject input;
+        try { input=JObject.Parse(json); } catch(Newtonsoft.Json.JsonException) { return Status("invalid"); }
+        if(input["version"]?.Type!=JTokenType.Integer || input["version"].ToString()!="1" ||
+            input["id"]?.Type!=JTokenType.String || !Guid.TryParseExact((string)input["id"],"D",out var key) ||
+            key==Guid.Empty || input["operation"]?.Type!=JTokenType.String)return Status("invalid");
+        string ticket=key.ToString("D"), op=(string)input["operation"];
+        lock(gate) {
+            if(running==null &amp;&amp; DateTime.UtcNow&gt;=expires) { reply=null; id=null; }
+            if(op=="cancel" || op=="poll") {
+                if(id!=ticket)return Status("missing");
+                if(op=="cancel") {
+                    if(running!=null)try { lock(running) running.Cancel(); } catch(ObjectDisposedException) { }
+                    id=null; reply=null;
+                    return Status("cancelled");
+                }
+                if(reply==null) {
+                    // Renew only for the owner. A disconnected phone must not keep the model busy.
+                    if(running!=null)try { lock(running) running.CancelAfter(TimeSpan.FromSeconds(90)); }
+                        catch(ObjectDisposedException) { }
+                    return Status("running");
+                }
+                var result=reply; reply=null; id=null;
+                return result;
+            }
+            if(op!="start" || input["messages"] is not JArray messages || messages.Count&lt;2 ||
+                messages.Count&gt;256 || input["tools"] is not JArray tools || tools.Count&gt;16 ||
+                messages.Select((m,i)=&gt;m is JObject &amp;&amp; m["content"]?.Type==JTokenType.String &amp;&amp;
+                    m["role"]?.Type==JTokenType.String &amp;&amp; (i==0 ? (string)m["role"]=="system" :
+                    (string)m["role"] is "user" or "assistant" or "tool")).Any(valid=&gt;!valid) ||
+                tools.Any(t=&gt;t is not JObject || t["function"] is not JObject))return Status("invalid");
+            if(running!=null || reply!=null || !lifetime.TryBegin(out var lease))return Status("busy");
+            id=ticket;
+            running=lease;
+            lease.CancelAfter(TimeSpan.FromSeconds(90));
+            var job=lifetime.RunOwned&lt;JObject&gt;(lease,()=&gt;{
+                try {
+                    var data=generate("panel",0,messages,tools,lease.Token,null);
+                    lease.Token.ThrowIfCancellationRequested();
+                    data["state"]="completed"; data["version"]=1;
+                    return data;
+                } catch(OperationCanceledException){return Status("cancelled");}
+                  catch(LailamaContextLimitException){return Status("context_limit");}
+                  catch(Exception ex){return Status(ex.Data["finishState"] as string=="output_limit"?"output_limit":"failed");}
+            });
+            job.ContinueWith(done=&gt;{
+                lock(gate) {
+                    running=null;
+                    if(id!=ticket)return;
+                    reply=done.Status==TaskStatus.RanToCompletion ? done.Result : Status("failed");
+                    expires=DateTime.UtcNow.AddSeconds(45);
+                    _=Expire(ticket,expires);
+                }
+            });
+            return Status("running");
+        }
+    }
+}
+
+
 public sealed class LailamaNativeLifetime
 {
     private readonly object gate = new object();
@@ -2572,13 +2670,13 @@ public sealed class LailamaChatFormat {
                     pos=tag+marker.Length;
                     continue;
                 }
-                if(!thinking &amp;&amp; (tail.StartsWith(toolOpen,StringComparison.Ordinal) ||
+                if(!thinking &amp;&amp; (tail.StartsWith("&lt;memory",StringComparison.OrdinalIgnoreCase) || tail.StartsWith(toolOpen,StringComparison.Ordinal) ||
                     tail.StartsWith("&lt;|im_end|&gt;",StringComparison.Ordinal) || tail.StartsWith("&lt;|endoftext|&gt;",StringComparison.Ordinal))) {
                     hidden=true;
                     break;
                 }
                 if(marker.StartsWith(tail,StringComparison.OrdinalIgnoreCase) || !thinking &amp;&amp;
-                    (toolOpen.StartsWith(tail,StringComparison.Ordinal) || "&lt;|im_end|&gt;".StartsWith(tail,StringComparison.Ordinal) ||
+                    ("&lt;memory".StartsWith(tail,StringComparison.OrdinalIgnoreCase) || toolOpen.StartsWith(tail,StringComparison.Ordinal) || "&lt;|im_end|&gt;".StartsWith(tail,StringComparison.Ordinal) ||
                      "&lt;|endoftext|&gt;".StartsWith(tail,StringComparison.Ordinal))) {
                     pending=tail;
                     break;
@@ -2893,11 +2991,11 @@ public static class LailamaModelDefaults {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.149</PackageVersion>
+      <PackageVersion>1.0.154</PackageVersion>
       <Id>lailama</Id>
-      <Version>1.3.66</Version>
+      <Version>1.3.69</Version>
       <Required>true</Required>
-      <Checksum>6C7AB1883B3DADAE1C8591BFDBFF9A23</Checksum>
+      <Checksum>2550E30AA2C54A71493C925E851CB36D</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>940</Address>
@@ -3099,7 +3197,7 @@ VideoPlayerWidgetOverlayDetect = "Widget.Data.VideoPlayer.Overlay.Detect";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.149</PackageVersion>
+      <PackageVersion>1.0.154</PackageVersion>
       <Id>object-detection</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -3285,7 +3383,7 @@ VideoPlayerWidgetOverlayPose = "Widget.Data.VideoPlayer.Overlay.Pose";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.149</PackageVersion>
+      <PackageVersion>1.0.154</PackageVersion>
       <Id>pose-estimation</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -3859,7 +3957,7 @@ public object ForwardBackgroundRequest(object payload,string providerId,string o
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.149</PackageVersion>
+      <PackageVersion>1.0.154</PackageVersion>
       <Id>gemini-genie</Id>
       <Version>1.0.44</Version>
       <Required>true</Required>
@@ -4393,7 +4491,7 @@ public static class OpenAIGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.149</PackageVersion>
+      <PackageVersion>1.0.154</PackageVersion>
       <Id>openai-genie</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -4944,7 +5042,7 @@ public static class ClaudeGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.149</PackageVersion>
+      <PackageVersion>1.0.154</PackageVersion>
       <Id>claude-genie</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -5474,7 +5572,7 @@ public static class DeepSeekGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.149</PackageVersion>
+      <PackageVersion>1.0.154</PackageVersion>
       <Id>deepseek-genie</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -6028,7 +6126,7 @@ public static class QwenGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.149</PackageVersion>
+      <PackageVersion>1.0.154</PackageVersion>
       <Id>qwen-genie</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>

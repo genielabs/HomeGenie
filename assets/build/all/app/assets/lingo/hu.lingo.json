@@ -1,0 +1,429 @@
+{
+  "Commands": [
+    {
+      "Command": "Control.On",
+      "Aliases": [
+        "kapcsold be",
+        "kapcsold fel",
+        "gyújtsd fel",
+        "nyisd ki",
+        "húzd fel"
+      ]
+    },
+    {
+      "Command": "Control.Off",
+      "Aliases": [
+        "kapcsold ki",
+        "kapcsold le",
+        "oltsd le",
+        "zárd be",
+        "húzd le"
+      ]
+    },
+    {
+      "Command": "Control.Level",
+      "Aliases": [
+        "állítsd",
+        "állítsd be"
+      ],
+      "ExpectsValue": "number"
+    },
+    {
+      "Command": "Control.Toggle",
+      "Aliases": [
+        "váltsd át"
+      ]
+    },
+    {
+      "Command": "Programs.Run",
+      "Aliases": [
+        "indítsd el"
+      ]
+    },
+    {
+      "Command": "Programs.Break",
+      "Aliases": [
+        "állítsd le"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "növeld",
+        "emeld fel"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "csökkentsd",
+        "engedd le"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "változtasd meg a színét"
+      ]
+    }
+  ],
+  "Types": [
+    {
+      "Type": "Light,Dimmer,Color",
+      "Aliases": [
+        "összes lámpát",
+        "lámpákat",
+        "minden lámpát",
+        "lámpák"
+      ]
+    },
+    {
+      "Type": "Switch",
+      "Aliases": [
+        "kapcsolókat",
+        "aljzatokat"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "redőnyöket",
+        "összes redőnyt",
+        "redőnyök"
+      ]
+    }
+  ],
+  "Grammar": {
+    "CurrentGroup": ["itt", "ezen az irányítópulton"],
+    "Polite": [
+      "kérlek",
+      "légy szíves"
+    ],
+    "Negations": [
+      "ne",
+      "nem",
+      "soha"
+    ],
+    "Exclusions": [
+      "kivéve"
+    ],
+    "Articles": [
+      "a",
+      "az"
+    ],
+    "GroupMarkers": [
+      "itt",
+      "ebben a csoportban",
+      "csoportban"
+    ],
+    "ValueMarkers": [
+      "erre",
+      "értékre"
+    ],
+    "DeltaMarkers": [
+      "ennyivel"
+    ],
+    "ColorMarkers": [
+      "erre"
+    ],
+    "Percent": [
+      "százalék",
+      "százalékra",
+      "százalékkal",
+      "%-ra",
+      "%-re"
+    ],
+    "Join": [
+      "és",
+      "majd"
+    ],
+    "ColorPrefixes": [
+      "színét"
+    ],
+    "DevicePrefixes": [
+      "lámpát",
+      "lámpa",
+      "kapcsolót"
+    ],
+    "ShutterPrefixes": [
+      "redőnyt",
+      "redőny"
+    ],
+    "ProgramPrefixes": [
+      "programot"
+    ],
+    "LevelPrefixes": [
+      "fényerőt"
+    ],
+    "LevelSuffixes": [
+      "fényerőt"
+    ],
+    "Suffixes": [
+      "t",
+      "et",
+      "ot",
+      "at"
+    ]
+  },
+  "Numbers": [
+    "nulla",
+    "egy",
+    "kettő",
+    "három",
+    "négy",
+    "öt",
+    "hat",
+    "hét",
+    "nyolc",
+    "kilenc",
+    "tíz",
+    "tizenegy",
+    "tizenkettő",
+    "tizenhárom",
+    "tizennégy",
+    "tizenöt",
+    "tizenhat",
+    "tizenhét",
+    "tizennyolc",
+    "tizenkilenc",
+    "húsz",
+    "huszonegy",
+    "huszonkettő",
+    "huszonhárom",
+    "huszonnégy",
+    "huszonöt",
+    "huszonhat",
+    "huszonhét",
+    "huszonnyolc",
+    "huszonkilenc",
+    "harminc",
+    "harmincegy",
+    "harminckettő",
+    "harminchárom",
+    "harmincnégy",
+    "harmincöt",
+    "harminchat",
+    "harminchét",
+    "harmincnyolc",
+    "harminckilenc",
+    "negyven",
+    "negyvenegy",
+    "negyvenkettő",
+    "negyvenhárom",
+    "negyvennégy",
+    "negyvenöt",
+    "negyvenhat",
+    "negyvenhét",
+    "negyvennyolc",
+    "negyvenkilenc",
+    "ötven",
+    "ötvenegy",
+    "ötvenkettő",
+    "ötvenhárom",
+    "ötvennégy",
+    "ötvenöt",
+    "ötvenhat",
+    "ötvenhét",
+    "ötvennyolc",
+    "ötvenkilenc",
+    "hatvan",
+    "hatvanegy",
+    "hatvankettő",
+    "hatvanhárom",
+    "hatvannégy",
+    "hatvanöt",
+    "hatvanhat",
+    "hatvanhét",
+    "hatvannyolc",
+    "hatvankilenc",
+    "hetven",
+    "hetvenegy",
+    "hetvenkettő",
+    "hetvenhárom",
+    "hetvennégy",
+    "hetvenöt",
+    "hetvenhat",
+    "hetvenhét",
+    "hetvennyolc",
+    "hetvenkilenc",
+    "nyolcvan",
+    "nyolcvanegy",
+    "nyolcvankettő",
+    "nyolcvanhárom",
+    "nyolcvannégy",
+    "nyolcvanöt",
+    "nyolcvanhat",
+    "nyolcvanhét",
+    "nyolcvannyolc",
+    "nyolcvankilenc",
+    "kilencven",
+    "kilencvenegy",
+    "kilencvenkettő",
+    "kilencvenhárom",
+    "kilencvennégy",
+    "kilencvenöt",
+    "kilencvenhat",
+    "kilencvenhét",
+    "kilencvennyolc",
+    "kilencvenkilenc",
+    "száz"
+  ],
+  "NumberAliases": {
+    "két": 2
+  },
+  "Colors": {
+    "piros": "0,1",
+    "pirosra": "0,1",
+    "cinóber": "0.041667,1",
+    "narancssárga": "0.083333,1",
+    "borostyán": "0.125,1",
+    "arany": "0.141667,1",
+    "sárga": "0.166667,1",
+    "lime": "0.25,1",
+    "zöld": "0.333333,1",
+    "zöldre": "0.333333,1",
+    "smaragdzöld": "0.402778,1",
+    "mentazöld": "0.444444,0.5",
+    "türkiz": "0.483333,0.71",
+    "ciánkék": "0.5,1",
+    "égkék": "0.541667,0.6",
+    "világoskék": "0.569444,0.75",
+    "kék": "0.666667,1",
+    "kékre": "0.666667,1",
+    "indigó": "0.708333,0.85",
+    "lila": "0.75,1",
+    "levendula": "0.75,0.35",
+    "orgona": "0.791667,0.45",
+    "bíbor": "0.833333,1",
+    "rózsaszín": "0.916667,0.45",
+    "élénk rózsaszín": "0.944444,0.9",
+    "korall": "0.033333,0.7",
+    "fehér": "0,0",
+    "meleg fehér": "0.105556,0.4",
+    "hideg fehér": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "hu",
+    "Examples": {
+      "lightsOn": [
+        "melyik lámpák világítanak"
+      ],
+      "temperature": [
+        "mennyi a hőmérséklet"
+      ],
+      "humidity": [
+        "mennyi a páratartalom"
+      ],
+      "power": [
+        "mennyit fogyasztok"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "lámpák világítanak",
+        "lámpák bekapcsolva"
+      ],
+      "lightsOff": [
+        "lámpák kikapcsolva"
+      ],
+      "lights": [
+        "mely lámpák",
+        "melyik lámpák"
+      ],
+      "shutters": [
+        "redőnyök állása"
+      ],
+      "temperature": [
+        "mennyi hőmérséklet",
+        "hány fok"
+      ],
+      "humidity": [
+        "mennyi páratartalom"
+      ],
+      "power": [
+        "mennyit fogyasztok"
+      ]
+    },
+    "TimePhrases": [
+      "most"
+    ],
+    "Patterns": {
+      "lights": [
+        "lámpák",
+        "mutasd a lámpákat"
+      ],
+      "shutters": [
+        "redőnyök állása"
+      ],
+      "temperature": [
+        "hőmérséklet"
+      ],
+      "humidity": [
+        "páratartalom"
+      ],
+      "power": [
+        "teljesítmény",
+        "mennyit fogyasztok"
+      ],
+      "state": [
+        "{x} állapota",
+        "világít {x}",
+        "be van kapcsolva {x}"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Bekapcsolt lámpák",
+      "lightsOff": "Kikapcsolt lámpák",
+      "on": "Bekapcsolva",
+      "off": "Kikapcsolva",
+      "open": "Nyitva",
+      "closed": "Zárva",
+      "missing": "Nincs adat",
+      "noTarget": "Nincs megfelelő eszköz.",
+      "ambiguous": "Több találat.",
+      "unknownCount": "Ismeretlen állapot",
+      "position": "Nyitottság",
+      "active": "Bekapcsolva",
+      "inactive": "Kikapcsolva",
+      "lights": "Lámpák",
+      "shutters": "Redőnyök állása",
+      "temperature": "Hőmérséklet",
+      "humidity": "Páratartalom",
+      "power": "Teljesítmény"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "itt",
+      "ebben a csoportban",
+      "csoportban"
+    ],
+    "Types": {
+      "Shutter": [
+        "redőnyt",
+        "redőny"
+      ],
+      "Thermostat": [
+        "termosztát"
+      ],
+      "Sensor": [
+        "érzékelő"
+      ],
+      "Light": [
+        "lámpát",
+        "lámpa"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Példaparancsok",
+    "replace": "Lecseréli a piszkozatot erre a példára?",
+    "on": "Kapcsold be {name}",
+    "off": "Kapcsold ki {name}",
+    "level": "Állítsd {name} 40%",
+    "color": "Állítsd {name} pirosra",
+    "open": "Nyisd ki {name}",
+    "close": "Zárd be {name}",
+    "stop": "Állítsd le {name}",
+    "increase": "Növeld {name} 10%"
+  }
+}

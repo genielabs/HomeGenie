@@ -4,24 +4,25 @@
       "Command": "Control.On",
       "Aliases": [
         "włącz",
-        "aktywuj",
-        "uruchom",
-        "otwórz"
+        "zapal",
+        "otwórz",
+        "aktywuj"
       ]
     },
     {
       "Command": "Control.Off",
       "Aliases": [
         "wyłącz",
-        "dezaktywuj",
-        "zamknij"
+        "zgaś",
+        "zamknij",
+        "dezaktywuj"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
-        "poziom",
         "ustaw",
+        "poziom",
         "ściemnij"
       ],
       "ExpectsValue": "number"
@@ -30,7 +31,6 @@
       "Command": "Control.Toggle",
       "Aliases": [
         "przełącz",
-        "zmień",
         "odwróć"
       ]
     },
@@ -51,6 +51,26 @@
         "przerwij",
         "anuluj"
       ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "zwiększ",
+        "podnieś"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "zmniejsz",
+        "opuść"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "zmień kolor"
+      ]
     }
   ],
   "Types": [
@@ -59,6 +79,7 @@
       "Aliases": [
         "wszystkie światła",
         "światła",
+        "lampy",
         "każde światło",
         "oświetlenie"
       ]
@@ -66,13 +87,340 @@
     {
       "Type": "Switch",
       "Aliases": [
-        "wszystkie przełączniki",
         "przełączniki",
+        "gniazdka",
+        "wszystkie przełączniki",
         "każdy przełącznik",
         "wszystkie gniazdka",
-        "gniazdka",
         "każde gniazdko"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rolety",
+        "wszystkie rolety",
+        "żaluzje"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["tutaj", "tu", "tym panelu"],
+    "Polite": [
+      "proszę"
+    ],
+    "Negations": [
+      "nie",
+      "nigdy",
+      "bez"
+    ],
+    "Exclusions": [
+      "oprócz",
+      "poza"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "w",
+      "we",
+      "na",
+      "z",
+      "dla"
+    ],
+    "ValueMarkers": [
+      "na",
+      "do"
+    ],
+    "DeltaMarkers": [
+      "o"
+    ],
+    "ColorMarkers": [
+      "na"
+    ],
+    "Percent": [
+      "procent"
+    ],
+    "Join": [
+      "i",
+      "potem"
+    ],
+    "ColorPrefixes": [
+      "kolor"
+    ],
+    "DevicePrefixes": [
+      "światło",
+      "lampę",
+      "gniazdko"
+    ],
+    "ShutterPrefixes": [
+      "roletę"
+    ],
+    "ProgramPrefixes": [
+      "program"
+    ],
+    "LevelPrefixes": [
+      "jasność"
+    ],
+    "LevelSuffixes": [
+      "jasność"
+    ]
+  },
+  "Numbers": [
+    "zero",
+    "jeden",
+    "dwa",
+    "trzy",
+    "cztery",
+    "pięć",
+    "sześć",
+    "siedem",
+    "osiem",
+    "dziewięć",
+    "dziesięć",
+    "jedenaście",
+    "dwanaście",
+    "trzynaście",
+    "czternaście",
+    "piętnaście",
+    "szesnaście",
+    "siedemnaście",
+    "osiemnaście",
+    "dziewiętnaście",
+    "dwadzieścia",
+    "dwadzieścia jeden",
+    "dwadzieścia dwa",
+    "dwadzieścia trzy",
+    "dwadzieścia cztery",
+    "dwadzieścia pięć",
+    "dwadzieścia sześć",
+    "dwadzieścia siedem",
+    "dwadzieścia osiem",
+    "dwadzieścia dziewięć",
+    "trzydzieści",
+    "trzydzieści jeden",
+    "trzydzieści dwa",
+    "trzydzieści trzy",
+    "trzydzieści cztery",
+    "trzydzieści pięć",
+    "trzydzieści sześć",
+    "trzydzieści siedem",
+    "trzydzieści osiem",
+    "trzydzieści dziewięć",
+    "czterdzieści",
+    "czterdzieści jeden",
+    "czterdzieści dwa",
+    "czterdzieści trzy",
+    "czterdzieści cztery",
+    "czterdzieści pięć",
+    "czterdzieści sześć",
+    "czterdzieści siedem",
+    "czterdzieści osiem",
+    "czterdzieści dziewięć",
+    "pięćdziesiąt",
+    "pięćdziesiąt jeden",
+    "pięćdziesiąt dwa",
+    "pięćdziesiąt trzy",
+    "pięćdziesiąt cztery",
+    "pięćdziesiąt pięć",
+    "pięćdziesiąt sześć",
+    "pięćdziesiąt siedem",
+    "pięćdziesiąt osiem",
+    "pięćdziesiąt dziewięć",
+    "sześćdziesiąt",
+    "sześćdziesiąt jeden",
+    "sześćdziesiąt dwa",
+    "sześćdziesiąt trzy",
+    "sześćdziesiąt cztery",
+    "sześćdziesiąt pięć",
+    "sześćdziesiąt sześć",
+    "sześćdziesiąt siedem",
+    "sześćdziesiąt osiem",
+    "sześćdziesiąt dziewięć",
+    "siedemdziesiąt",
+    "siedemdziesiąt jeden",
+    "siedemdziesiąt dwa",
+    "siedemdziesiąt trzy",
+    "siedemdziesiąt cztery",
+    "siedemdziesiąt pięć",
+    "siedemdziesiąt sześć",
+    "siedemdziesiąt siedem",
+    "siedemdziesiąt osiem",
+    "siedemdziesiąt dziewięć",
+    "osiemdziesiąt",
+    "osiemdziesiąt jeden",
+    "osiemdziesiąt dwa",
+    "osiemdziesiąt trzy",
+    "osiemdziesiąt cztery",
+    "osiemdziesiąt pięć",
+    "osiemdziesiąt sześć",
+    "osiemdziesiąt siedem",
+    "osiemdziesiąt osiem",
+    "osiemdziesiąt dziewięć",
+    "dziewięćdziesiąt",
+    "dziewięćdziesiąt jeden",
+    "dziewięćdziesiąt dwa",
+    "dziewięćdziesiąt trzy",
+    "dziewięćdziesiąt cztery",
+    "dziewięćdziesiąt pięć",
+    "dziewięćdziesiąt sześć",
+    "dziewięćdziesiąt siedem",
+    "dziewięćdziesiąt osiem",
+    "dziewięćdziesiąt dziewięć",
+    "sto"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "czerwony": "0,1",
+    "cynobrowy": "0.041667,1",
+    "pomarańczowy": "0.083333,1",
+    "bursztynowy": "0.125,1",
+    "złoty": "0.141667,1",
+    "żółty": "0.166667,1",
+    "limonkowy": "0.25,1",
+    "zielony": "0.333333,1",
+    "szmaragdowy": "0.402778,1",
+    "miętowy": "0.444444,0.5",
+    "turkusowy": "0.483333,0.71",
+    "cyjan": "0.5,1",
+    "błękitny": "0.541667,0.6",
+    "jasnoniebieski": "0.569444,0.75",
+    "niebieski": "0.666667,1",
+    "indygo": "0.708333,0.85",
+    "fioletowy": "0.75,1",
+    "lawendowy": "0.75,0.35",
+    "liliowy": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "różowy": "0.916667,0.45",
+    "intensywny róż": "0.944444,0.9",
+    "koralowy": "0.033333,0.7",
+    "biały": "0,0",
+    "ciepły biały": "0.105556,0.4",
+    "zimny biały": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "pl",
+    "Examples": {
+      "lightsOn": [
+        "które światła są włączone"
+      ],
+      "temperature": [
+        "jaka jest temperatura"
+      ],
+      "humidity": [
+        "jaka jest wilgotność"
+      ],
+      "power": [
+        "ile prądu zużywam"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "światła włączone",
+        "światła świecą"
+      ],
+      "lightsOff": [
+        "światła wyłączone"
+      ],
+      "lights": [
+        "które światła"
+      ],
+      "shutters": [
+        "pozycja rolet"
+      ],
+      "temperature": [
+        "jaka temperatura",
+        "ile stopni"
+      ],
+      "humidity": [
+        "jaka wilgotność"
+      ],
+      "power": [
+        "ile prądu"
+      ]
+    },
+    "TimePhrases": [
+      "teraz"
+    ],
+    "Patterns": {
+      "lights": [
+        "światła",
+        "pokaż światła"
+      ],
+      "shutters": [
+        "rolety"
+      ],
+      "temperature": [
+        "temperatura"
+      ],
+      "humidity": [
+        "wilgotność"
+      ],
+      "power": [
+        "moc",
+        "ile prądu zużywam"
+      ],
+      "state": [
+        "stan {x}",
+        "czy {x} jest włączona",
+        "czy {x} jest włączone",
+        "czy {x} jest włączony",
+        "czy {x} świeci"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Włączone światła",
+      "lightsOff": "Wyłączone światła",
+      "on": "Włączone",
+      "off": "Wyłączone",
+      "open": "Otwarte",
+      "closed": "Zamknięte",
+      "missing": "Brak danych",
+      "noTarget": "Nie znaleziono urządzenia.",
+      "ambiguous": "Wiele wyników.",
+      "unknownCount": "Nieznany stan",
+      "position": "Otwarcie",
+      "active": "Włączone",
+      "inactive": "Wyłączone",
+      "lights": "Światła",
+      "shutters": "Rolety",
+      "temperature": "Temperatura",
+      "humidity": "Wilgotność",
+      "power": "Moc"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "w",
+      "we",
+      "na",
+      "z",
+      "dla"
+    ],
+    "Types": {
+      "Shutter": [
+        "roletę"
+      ],
+      "Thermostat": [
+        "termostat",
+        "termostatu"
+      ],
+      "Sensor": [
+        "czujnik"
+      ],
+      "Light": [
+        "światło",
+        "lampę"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Przykłady poleceń",
+    "replace": "Zastąpić wersję roboczą tym przykładem?",
+    "on": "Włącz {name}",
+    "off": "Wyłącz {name}",
+    "level": "Ustaw {name} na 40%",
+    "color": "Ustaw {name} na czerwony",
+    "open": "Otwórz {name}",
+    "close": "Zamknij {name}",
+    "stop": "Zatrzymaj {name}",
+    "increase": "Zwiększ {name} o 10%"
+  }
 }

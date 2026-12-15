@@ -1,0 +1,402 @@
+{
+  "Commands": [
+    {
+      "Command": "Control.On",
+      "Aliases": [
+        "lülita {target} sisse",
+        "pane {target} põlema",
+        "süüta",
+        "ava"
+      ]
+    },
+    {
+      "Command": "Control.Off",
+      "Aliases": [
+        "lülita {target} välja",
+        "kustuta",
+        "sulge"
+      ]
+    },
+    {
+      "Command": "Control.Level",
+      "Aliases": [
+        "sea",
+        "määra"
+      ],
+      "ExpectsValue": "number"
+    },
+    {
+      "Command": "Control.Toggle",
+      "Aliases": [
+        "vaheta"
+      ]
+    },
+    {
+      "Command": "Programs.Run",
+      "Aliases": [
+        "käivita"
+      ]
+    },
+    {
+      "Command": "Programs.Break",
+      "Aliases": [
+        "peata"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "suurenda",
+        "tõsta"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "vähenda",
+        "langeta"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "muuda värvi"
+      ]
+    }
+  ],
+  "Types": [
+    {
+      "Type": "Light,Dimmer,Color",
+      "Aliases": [
+        "kõik tuled",
+        "tuled",
+        "lambid"
+      ]
+    },
+    {
+      "Type": "Switch",
+      "Aliases": [
+        "lülitid",
+        "pistikupesad"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rulood",
+        "kõik rulood"
+      ]
+    }
+  ],
+  "Grammar": {
+    "CurrentGroup": ["siin", "sellel töölaual"],
+    "Polite": [
+      "palun"
+    ],
+    "Negations": [
+      "ära",
+      "ei",
+      "ilma"
+    ],
+    "Exclusions": [
+      "välja arvatud"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "ruumis",
+      "grupis",
+      "toas"
+    ],
+    "ValueMarkers": [
+      "tasemele",
+      "peale"
+    ],
+    "DeltaMarkers": [
+      "võrra"
+    ],
+    "ColorMarkers": [
+      "värviks"
+    ],
+    "Percent": [
+      "protsenti"
+    ],
+    "Join": [
+      "ja",
+      "siis"
+    ],
+    "ColorPrefixes": [
+      "värv"
+    ],
+    "DevicePrefixes": [
+      "tuli",
+      "lamp",
+      "pistikupesa"
+    ],
+    "ShutterPrefixes": [
+      "ruloo"
+    ],
+    "ProgramPrefixes": [
+      "programm"
+    ],
+    "LevelPrefixes": [
+      "heledus"
+    ],
+    "LevelSuffixes": [
+      "heledus"
+    ]
+  },
+  "Numbers": [
+    "null",
+    "üks",
+    "kaks",
+    "kolm",
+    "neli",
+    "viis",
+    "kuus",
+    "seitse",
+    "kaheksa",
+    "üheksa",
+    "kümme",
+    "üksteist",
+    "kaksteist",
+    "kolmteist",
+    "neliteist",
+    "viisteist",
+    "kuusteist",
+    "seitseteist",
+    "kaheksateist",
+    "üheksateist",
+    "kakskümmend",
+    "kakskümmendüks",
+    "kakskümmendkaks",
+    "kakskümmendkolm",
+    "kakskümmendneli",
+    "kakskümmendviis",
+    "kakskümmendkuus",
+    "kakskümmendseitse",
+    "kakskümmendkaheksa",
+    "kakskümmendüheksa",
+    "kolmkümmend",
+    "kolmkümmendüks",
+    "kolmkümmendkaks",
+    "kolmkümmendkolm",
+    "kolmkümmendneli",
+    "kolmkümmendviis",
+    "kolmkümmendkuus",
+    "kolmkümmendseitse",
+    "kolmkümmendkaheksa",
+    "kolmkümmendüheksa",
+    "nelikümmend",
+    "nelikümmendüks",
+    "nelikümmendkaks",
+    "nelikümmendkolm",
+    "nelikümmendneli",
+    "nelikümmendviis",
+    "nelikümmendkuus",
+    "nelikümmendseitse",
+    "nelikümmendkaheksa",
+    "nelikümmendüheksa",
+    "viiskümmend",
+    "viiskümmendüks",
+    "viiskümmendkaks",
+    "viiskümmendkolm",
+    "viiskümmendneli",
+    "viiskümmendviis",
+    "viiskümmendkuus",
+    "viiskümmendseitse",
+    "viiskümmendkaheksa",
+    "viiskümmendüheksa",
+    "kuuskümmend",
+    "kuuskümmendüks",
+    "kuuskümmendkaks",
+    "kuuskümmendkolm",
+    "kuuskümmendneli",
+    "kuuskümmendviis",
+    "kuuskümmendkuus",
+    "kuuskümmendseitse",
+    "kuuskümmendkaheksa",
+    "kuuskümmendüheksa",
+    "seitsekümmend",
+    "seitsekümmendüks",
+    "seitsekümmendkaks",
+    "seitsekümmendkolm",
+    "seitsekümmendneli",
+    "seitsekümmendviis",
+    "seitsekümmendkuus",
+    "seitsekümmendseitse",
+    "seitsekümmendkaheksa",
+    "seitsekümmendüheksa",
+    "kaheksakümmend",
+    "kaheksakümmendüks",
+    "kaheksakümmendkaks",
+    "kaheksakümmendkolm",
+    "kaheksakümmendneli",
+    "kaheksakümmendviis",
+    "kaheksakümmendkuus",
+    "kaheksakümmendseitse",
+    "kaheksakümmendkaheksa",
+    "kaheksakümmendüheksa",
+    "üheksakümmend",
+    "üheksakümmendüks",
+    "üheksakümmendkaks",
+    "üheksakümmendkolm",
+    "üheksakümmendneli",
+    "üheksakümmendviis",
+    "üheksakümmendkuus",
+    "üheksakümmendseitse",
+    "üheksakümmendkaheksa",
+    "üheksakümmendüheksa",
+    "sada"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "punane": "0,1",
+    "kinaver": "0.041667,1",
+    "oranž": "0.083333,1",
+    "merevaik": "0.125,1",
+    "kuldne": "0.141667,1",
+    "kollane": "0.166667,1",
+    "laimiroheline": "0.25,1",
+    "roheline": "0.333333,1",
+    "smaragdroheline": "0.402778,1",
+    "mündiroheline": "0.444444,0.5",
+    "türkiis": "0.483333,0.71",
+    "tsüaan": "0.5,1",
+    "taevasinine": "0.541667,0.6",
+    "helesinine": "0.569444,0.75",
+    "sinine": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "lilla": "0.75,1",
+    "lavendel": "0.75,0.35",
+    "sirel": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "roosa": "0.916667,0.45",
+    "erkroosa": "0.944444,0.9",
+    "korall": "0.033333,0.7",
+    "valge": "0,0",
+    "soe valge": "0.105556,0.4",
+    "külm valge": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "et",
+    "Examples": {
+      "lightsOn": [
+        "millised tuled põlevad"
+      ],
+      "temperature": [
+        "mis on temperatuur"
+      ],
+      "humidity": [
+        "kui suur on õhuniiskus"
+      ],
+      "power": [
+        "kui palju elektrit tarbin"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "tuled põlevad"
+      ],
+      "lightsOff": [
+        "tuled kustus"
+      ],
+      "lights": [
+        "millised tuled",
+        "mis tuled"
+      ],
+      "shutters": [
+        "ruloode asend"
+      ],
+      "temperature": [
+        "mis temperatuur",
+        "kui soe"
+      ],
+      "humidity": [
+        "kui õhuniiskus"
+      ],
+      "power": [
+        "kui elektrit tarbin"
+      ]
+    },
+    "TimePhrases": [
+      "praegu"
+    ],
+    "Patterns": {
+      "lights": [
+        "tuled",
+        "näita tulesid"
+      ],
+      "shutters": [
+        "ruloode asend"
+      ],
+      "temperature": [
+        "temperatuur"
+      ],
+      "humidity": [
+        "õhuniiskus"
+      ],
+      "power": [
+        "võimsus",
+        "kui palju elektrit tarbin"
+      ],
+      "state": [
+        "{x} olek",
+        "kas {x} põleb",
+        "kas {x} on sees"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Põlevad tuled",
+      "lightsOff": "Kustunud tuled",
+      "on": "Sees",
+      "off": "Väljas",
+      "open": "Avatud",
+      "closed": "Suletud",
+      "missing": "Andmed puuduvad",
+      "noTarget": "Seadet ei leitud.",
+      "ambiguous": "Mitu vastet.",
+      "unknownCount": "Olek teadmata",
+      "position": "Avatus",
+      "active": "Sees",
+      "inactive": "Väljas",
+      "lights": "Tuled",
+      "shutters": "Ruloode asend",
+      "temperature": "Temperatuur",
+      "humidity": "Õhuniiskus",
+      "power": "Võimsus"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "ruumis",
+      "grupis",
+      "toas"
+    ],
+    "Types": {
+      "Shutter": [
+        "ruloo"
+      ],
+      "Thermostat": [
+        "termostaat"
+      ],
+      "Sensor": [
+        "andur"
+      ],
+      "Light": [
+        "tuli",
+        "lamp"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Käskude näited",
+    "replace": "Kas asendada mustand selle näitega?",
+    "on": "Lülita {name} sisse",
+    "off": "Lülita {name} välja",
+    "level": "Sea {name} 40%",
+    "color": "Sea {name} värviks punane",
+    "open": "Ava {name}",
+    "close": "Sulge {name}",
+    "stop": "Peata {name}",
+    "increase": "Suurenda {name} 10%"
+  }
+}

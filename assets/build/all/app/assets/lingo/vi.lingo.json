@@ -19,15 +19,18 @@
     {
       "Command": "Control.Level",
       "Aliases": [
-        "mức",
         "đặt",
-        "điều chỉnh"
+        "chỉnh",
+        "mức",
+        "điều chỉnh",
+        "đặt độ sáng"
       ],
       "ExpectsValue": "number"
     },
     {
       "Command": "Control.Toggle",
       "Aliases": [
+        "đảo trạng thái",
         "chuyển đổi",
         "đảo ngược"
       ]
@@ -47,6 +50,26 @@
         "ngừng",
         "hủy"
       ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "tăng",
+        "nâng"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "giảm",
+        "hạ"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "đổi màu"
+      ]
     }
   ],
   "Types": [
@@ -54,6 +77,7 @@
       "Type": "Light,Dimmer,Color",
       "Aliases": [
         "tất cả đèn",
+        "đèn",
         "các đèn",
         "mọi đèn",
         "hệ thống chiếu sáng"
@@ -62,6 +86,8 @@
     {
       "Type": "Switch",
       "Aliases": [
+        "công tắc",
+        "ổ cắm",
         "tất cả công tắc",
         "các công tắc",
         "mọi công tắc",
@@ -69,6 +95,342 @@
         "các ổ cắm",
         "mọi ổ cắm"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rèm",
+        "tất cả rèm",
+        "cửa cuốn"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["ở đây", "bảng điều khiển này"],
+    "Polite": [
+      "làm ơn",
+      "vui lòng"
+    ],
+    "Negations": [
+      "đừng",
+      "chớ"
+    ],
+    "Exclusions": [
+      "trừ",
+      "ngoại trừ"
+    ],
+    "Articles": [
+      "các",
+      "cái"
+    ],
+    "GroupMarkers": [
+      "trong",
+      "ở",
+      "tại",
+      "của",
+      "trong phòng"
+    ],
+    "ValueMarkers": [
+      "thành",
+      "lên",
+      "xuống",
+      "ở"
+    ],
+    "DeltaMarkers": [
+      "mức",
+      "thêm"
+    ],
+    "ColorMarkers": [
+      "thành",
+      "sang"
+    ],
+    "Percent": [
+      "phần trăm"
+    ],
+    "Join": [
+      "và",
+      "rồi"
+    ],
+    "ColorPrefixes": [
+      "màu"
+    ],
+    "DevicePrefixes": [
+      "đèn",
+      "ổ cắm"
+    ],
+    "ShutterPrefixes": [
+      "rèm"
+    ],
+    "ProgramPrefixes": [
+      "chương trình"
+    ],
+    "LevelPrefixes": [
+      "độ sáng"
+    ],
+    "LevelSuffixes": [
+      "độ sáng"
+    ],
+    "NegationPrefixes": [
+      "không"
+    ]
+  },
+  "Numbers": [
+    "không",
+    "một",
+    "hai",
+    "ba",
+    "bốn",
+    "năm",
+    "sáu",
+    "bảy",
+    "tám",
+    "chín",
+    "mười",
+    "mười một",
+    "mười hai",
+    "mười ba",
+    "mười bốn",
+    "mười lăm",
+    "mười sáu",
+    "mười bảy",
+    "mười tám",
+    "mười chín",
+    "hai mươi",
+    "hai mươi mốt",
+    "hai mươi hai",
+    "hai mươi ba",
+    "hai mươi bốn",
+    "hai mươi lăm",
+    "hai mươi sáu",
+    "hai mươi bảy",
+    "hai mươi tám",
+    "hai mươi chín",
+    "ba mươi",
+    "ba mươi mốt",
+    "ba mươi hai",
+    "ba mươi ba",
+    "ba mươi bốn",
+    "ba mươi lăm",
+    "ba mươi sáu",
+    "ba mươi bảy",
+    "ba mươi tám",
+    "ba mươi chín",
+    "bốn mươi",
+    "bốn mươi mốt",
+    "bốn mươi hai",
+    "bốn mươi ba",
+    "bốn mươi bốn",
+    "bốn mươi lăm",
+    "bốn mươi sáu",
+    "bốn mươi bảy",
+    "bốn mươi tám",
+    "bốn mươi chín",
+    "năm mươi",
+    "năm mươi mốt",
+    "năm mươi hai",
+    "năm mươi ba",
+    "năm mươi bốn",
+    "năm mươi lăm",
+    "năm mươi sáu",
+    "năm mươi bảy",
+    "năm mươi tám",
+    "năm mươi chín",
+    "sáu mươi",
+    "sáu mươi mốt",
+    "sáu mươi hai",
+    "sáu mươi ba",
+    "sáu mươi bốn",
+    "sáu mươi lăm",
+    "sáu mươi sáu",
+    "sáu mươi bảy",
+    "sáu mươi tám",
+    "sáu mươi chín",
+    "bảy mươi",
+    "bảy mươi mốt",
+    "bảy mươi hai",
+    "bảy mươi ba",
+    "bảy mươi bốn",
+    "bảy mươi lăm",
+    "bảy mươi sáu",
+    "bảy mươi bảy",
+    "bảy mươi tám",
+    "bảy mươi chín",
+    "tám mươi",
+    "tám mươi mốt",
+    "tám mươi hai",
+    "tám mươi ba",
+    "tám mươi bốn",
+    "tám mươi lăm",
+    "tám mươi sáu",
+    "tám mươi bảy",
+    "tám mươi tám",
+    "tám mươi chín",
+    "chín mươi",
+    "chín mươi mốt",
+    "chín mươi hai",
+    "chín mươi ba",
+    "chín mươi bốn",
+    "chín mươi lăm",
+    "chín mươi sáu",
+    "chín mươi bảy",
+    "chín mươi tám",
+    "chín mươi chín",
+    "một trăm"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "đỏ": "0,1",
+    "đỏ son": "0.041667,1",
+    "cam": "0.083333,1",
+    "hổ phách": "0.125,1",
+    "vàng kim": "0.141667,1",
+    "vàng": "0.166667,1",
+    "xanh chanh": "0.25,1",
+    "xanh lá": "0.333333,1",
+    "xanh lá cây": "0.333333,1",
+    "xanh ngọc lục bảo": "0.402778,1",
+    "bạc hà": "0.444444,0.5",
+    "xanh ngọc lam": "0.483333,0.71",
+    "xanh lơ": "0.5,1",
+    "xanh da trời": "0.541667,0.6",
+    "xanh nhạt": "0.569444,0.75",
+    "xanh dương": "0.666667,1",
+    "xanh lam": "0.666667,1",
+    "chàm": "0.708333,0.85",
+    "tím": "0.75,1",
+    "oải hương": "0.75,0.35",
+    "tím nhạt": "0.791667,0.45",
+    "đỏ tía": "0.833333,1",
+    "hồng": "0.916667,0.45",
+    "hồng đậm": "0.944444,0.9",
+    "san hô": "0.033333,0.7",
+    "trắng": "0,0",
+    "trắng ấm": "0.105556,0.4",
+    "trắng lạnh": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "vi",
+    "Examples": {
+      "lightsOn": [
+        "đèn nào đang bật"
+      ],
+      "temperature": [
+        "nhiệt độ bao nhiêu"
+      ],
+      "humidity": [
+        "độ ẩm bao nhiêu"
+      ],
+      "power": [
+        "đang tiêu thụ bao nhiêu điện"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "đèn bật",
+        "đèn sáng"
+      ],
+      "lightsOff": [
+        "đèn tắt"
+      ],
+      "lights": [
+        "đèn nào",
+        "danh sách đèn"
+      ],
+      "shutters": [
+        "vị trí rèm"
+      ],
+      "temperature": [
+        "nhiệt độ bao nhiêu",
+        "mấy độ"
+      ],
+      "humidity": [
+        "độ ẩm bao nhiêu"
+      ],
+      "power": [
+        "tiêu thụ điện"
+      ]
+    },
+    "TimePhrases": [
+      "bây giờ",
+      "hiện tại"
+    ],
+    "Patterns": {
+      "lights": [
+        "xem đèn"
+      ],
+      "shutters": [
+        "vị trí rèm"
+      ],
+      "temperature": [
+        "nhiệt độ"
+      ],
+      "humidity": [
+        "độ ẩm"
+      ],
+      "power": [
+        "công suất",
+        "đang tiêu thụ bao nhiêu điện"
+      ],
+      "state": [
+        "trạng thái {x}",
+        "{x} có bật không",
+        "{x} đang bật không",
+        "{x} có mở không"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Đèn đang bật",
+      "lightsOff": "Đèn đang tắt",
+      "on": "Bật",
+      "off": "Tắt",
+      "open": "Mở",
+      "closed": "Đóng",
+      "missing": "Không có dữ liệu",
+      "noTarget": "Không tìm thấy thiết bị.",
+      "ambiguous": "Có nhiều kết quả.",
+      "unknownCount": "Chưa rõ trạng thái",
+      "position": "Độ mở",
+      "active": "Bật",
+      "inactive": "Tắt",
+      "lights": "Danh sách đèn",
+      "shutters": "Vị trí rèm",
+      "temperature": "Nhiệt độ",
+      "humidity": "Độ ẩm",
+      "power": "Công suất"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "trong",
+      "ở",
+      "tại",
+      "của",
+      "trong phòng"
+    ],
+    "Types": {
+      "Shutter": [
+        "rèm"
+      ],
+      "Thermostat": [
+        "bộ điều nhiệt"
+      ],
+      "Sensor": [
+        "cảm biến"
+      ],
+      "Light": [
+        "đèn"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Ví dụ về lệnh",
+    "replace": "Thay bản nháp bằng ví dụ này?",
+    "on": "Bật {name}",
+    "off": "Tắt {name}",
+    "level": "Đặt {name} ở 40%",
+    "color": "Đặt {name} thành đỏ",
+    "open": "Mở {name}",
+    "close": "Đóng {name}",
+    "stop": "Dừng {name}",
+    "increase": "Tăng {name} thêm 10%"
+  }
 }

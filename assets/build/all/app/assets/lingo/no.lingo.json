@@ -4,25 +4,27 @@
       "Command": "Control.On",
       "Aliases": [
         "slå på",
+        "tenn",
+        "åpne",
         "sett på",
-        "aktiver",
-        "åpne"
+        "aktiver"
       ]
     },
     {
       "Command": "Control.Off",
       "Aliases": [
         "slå av",
-        "deaktiver",
-        "lukk"
+        "slukk",
+        "lukk",
+        "deaktiver"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
+        "sett",
         "nivå",
         "still inn",
-        "sett",
         "dim"
       ],
       "ExpectsValue": "number"
@@ -30,16 +32,15 @@
     {
       "Command": "Control.Toggle",
       "Aliases": [
-        "veksle",
-        "endre",
-        "bytt"
+        "bytt",
+        "veksle"
       ]
     },
     {
       "Command": "Programs.Run",
       "Aliases": [
-        "kjør",
         "start",
+        "kjør",
         "spill av"
       ]
     },
@@ -49,6 +50,26 @@
         "stopp",
         "avbryt"
       ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "øk",
+        "skru opp"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "senk",
+        "skru ned"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "endre fargen på"
+      ]
     }
   ],
   "Types": [
@@ -56,7 +77,9 @@
       "Type": "Light,Dimmer,Color",
       "Aliases": [
         "alle lys",
+        "lysene",
         "lys",
+        "lampene",
         "alle lamper",
         "lamper",
         "hvert lys",
@@ -66,13 +89,353 @@
     {
       "Type": "Switch",
       "Aliases": [
-        "alle brytere",
         "brytere",
+        "stikkontakter",
+        "alle brytere",
         "hver bryter",
         "alle stikkontakter",
-        "stikkontakter",
         "hver stikkontakt"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rullegardiner",
+        "alle rullegardiner",
+        "persienner"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["her", "dette dashbordet"],
+    "Polite": [
+      "vennligst",
+      "kan du"
+    ],
+    "Negations": [
+      "ikke",
+      "aldri",
+      "uten"
+    ],
+    "Exclusions": [
+      "unntatt",
+      "bortsett fra"
+    ],
+    "Articles": [
+      "den",
+      "det",
+      "de"
+    ],
+    "GroupMarkers": [
+      "i",
+      "på",
+      "fra",
+      "for",
+      "i gruppen"
+    ],
+    "ValueMarkers": [
+      "til",
+      "på"
+    ],
+    "DeltaMarkers": [
+      "med"
+    ],
+    "ColorMarkers": [
+      "til",
+      "på"
+    ],
+    "Percent": [
+      "prosent"
+    ],
+    "Join": [
+      "og",
+      "deretter"
+    ],
+    "ColorPrefixes": [
+      "fargen på"
+    ],
+    "DevicePrefixes": [
+      "lampe",
+      "lampen",
+      "bryter"
+    ],
+    "ShutterPrefixes": [
+      "rullegardin",
+      "persienne"
+    ],
+    "ProgramPrefixes": [
+      "program"
+    ],
+    "LevelPrefixes": [
+      "lysstyrken på",
+      "lysstyrke"
+    ],
+    "LevelSuffixes": [
+      "lysstyrken på"
+    ]
+  },
+  "Numbers": [
+    "null",
+    "en",
+    "to",
+    "tre",
+    "fire",
+    "fem",
+    "seks",
+    "sju",
+    "åtte",
+    "ni",
+    "ti",
+    "elleve",
+    "tolv",
+    "tretten",
+    "fjorten",
+    "femten",
+    "seksten",
+    "sytten",
+    "atten",
+    "nitten",
+    "tjue",
+    "tjueen",
+    "tjueto",
+    "tjuetre",
+    "tjuefire",
+    "tjuefem",
+    "tjueseks",
+    "tjuesju",
+    "tjueåtte",
+    "tjueni",
+    "tretti",
+    "trettien",
+    "trettito",
+    "trettitre",
+    "trettifire",
+    "trettifem",
+    "trettiseks",
+    "trettisju",
+    "trettiåtte",
+    "trettini",
+    "førti",
+    "førtien",
+    "førtito",
+    "førtitre",
+    "førtifire",
+    "førtifem",
+    "førtiseks",
+    "førtisju",
+    "førtiåtte",
+    "førtini",
+    "femti",
+    "femtien",
+    "femtito",
+    "femtitre",
+    "femtifire",
+    "femtifem",
+    "femtiseks",
+    "femtisju",
+    "femtiåtte",
+    "femtini",
+    "seksti",
+    "sekstien",
+    "sekstito",
+    "sekstitre",
+    "sekstifire",
+    "sekstifem",
+    "sekstiseks",
+    "sekstisju",
+    "sekstiåtte",
+    "sekstini",
+    "sytti",
+    "syttien",
+    "syttito",
+    "syttitre",
+    "syttifire",
+    "syttifem",
+    "syttiseks",
+    "syttisju",
+    "syttiåtte",
+    "syttini",
+    "åtti",
+    "åttien",
+    "åttito",
+    "åttitre",
+    "åttifire",
+    "åttifem",
+    "åttiseks",
+    "åttisju",
+    "åttiåtte",
+    "åttini",
+    "nitti",
+    "nittien",
+    "nittito",
+    "nittitre",
+    "nittifire",
+    "nittifem",
+    "nittiseks",
+    "nittisju",
+    "nittiåtte",
+    "nittini",
+    "hundre"
+  ],
+  "NumberAliases": {
+    "syv": 7,
+    "ett": 1
+  },
+  "Colors": {
+    "rød": "0,1",
+    "sinober": "0.041667,1",
+    "oransje": "0.083333,1",
+    "rav": "0.125,1",
+    "gull": "0.141667,1",
+    "gul": "0.166667,1",
+    "limegrønn": "0.25,1",
+    "grønn": "0.333333,1",
+    "smaragdgrønn": "0.402778,1",
+    "mintgrønn": "0.444444,0.5",
+    "turkis": "0.483333,0.71",
+    "cyan": "0.5,1",
+    "himmelblå": "0.541667,0.6",
+    "lyseblå": "0.569444,0.75",
+    "blå": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "fiolett": "0.75,1",
+    "lilla": "0.75,1",
+    "lavendel": "0.75,0.35",
+    "lyselilla": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "rosa": "0.916667,0.45",
+    "sterk rosa": "0.944444,0.9",
+    "korall": "0.033333,0.7",
+    "hvit": "0,0",
+    "varm hvit": "0.105556,0.4",
+    "kald hvit": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "no",
+    "Examples": {
+      "lightsOn": [
+        "hvilke lys er på"
+      ],
+      "temperature": [
+        "hva er temperaturen"
+      ],
+      "humidity": [
+        "hva er luftfuktigheten"
+      ],
+      "power": [
+        "hvor mye strøm bruker jeg"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "lys på",
+        "lamper på"
+      ],
+      "lightsOff": [
+        "lys av",
+        "lamper av"
+      ],
+      "lights": [
+        "hvilke lys"
+      ],
+      "shutters": [
+        "posisjon rullegardiner"
+      ],
+      "temperature": [
+        "hva temperaturen",
+        "hvor varmt"
+      ],
+      "humidity": [
+        "hva luftfuktigheten"
+      ],
+      "power": [
+        "hvor strøm bruker"
+      ]
+    },
+    "TimePhrases": [
+      "nå"
+    ],
+    "Patterns": {
+      "lights": [
+        "lys",
+        "vis lys"
+      ],
+      "shutters": [
+        "rullegardiner"
+      ],
+      "temperature": [
+        "temperatur"
+      ],
+      "humidity": [
+        "luftfuktighet"
+      ],
+      "power": [
+        "effekt",
+        "hvor mye strøm bruker jeg"
+      ],
+      "state": [
+        "status for {x}",
+        "er {x} på",
+        "er {x} av",
+        "er {x} åpen"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Lys på",
+      "lightsOff": "Lys av",
+      "on": "På",
+      "off": "Av",
+      "open": "Åpen",
+      "closed": "Lukket",
+      "missing": "Ingen data",
+      "noTarget": "Ingen enhet funnet.",
+      "ambiguous": "Flere treff.",
+      "unknownCount": "Ukjent status",
+      "position": "Åpning",
+      "active": "På",
+      "inactive": "Av",
+      "lights": "Lys",
+      "shutters": "Rullegardiner",
+      "temperature": "Temperatur",
+      "humidity": "Luftfuktighet",
+      "power": "Effekt"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "i",
+      "på",
+      "fra",
+      "for",
+      "i gruppen"
+    ],
+    "Types": {
+      "Shutter": [
+        "rullegardin",
+        "persienne"
+      ],
+      "Thermostat": [
+        "termostat",
+        "termostaten"
+      ],
+      "Sensor": [
+        "sensor"
+      ],
+      "Light": [
+        "lampe",
+        "lampen"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Eksempler på kommandoer",
+    "replace": "Erstatt utkastet med dette eksemplet?",
+    "on": "Slå på {name}",
+    "off": "Slå av {name}",
+    "level": "Sett {name} til 40%",
+    "color": "Sett {name} til rød",
+    "open": "Åpne {name}",
+    "close": "Lukk {name}",
+    "stop": "Stopp {name}",
+    "increase": "Øk {name} med 10%"
+  }
 }

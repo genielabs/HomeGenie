@@ -1,0 +1,408 @@
+{
+  "Commands": [
+    {
+      "Command": "Control.On",
+      "Aliases": [
+        "įjunk",
+        "įžiebk",
+        "atidaryk"
+      ]
+    },
+    {
+      "Command": "Control.Off",
+      "Aliases": [
+        "išjunk",
+        "užgesink",
+        "uždaryk"
+      ]
+    },
+    {
+      "Command": "Control.Level",
+      "Aliases": [
+        "nustatyk"
+      ],
+      "ExpectsValue": "number"
+    },
+    {
+      "Command": "Control.Toggle",
+      "Aliases": [
+        "perjunk"
+      ]
+    },
+    {
+      "Command": "Programs.Run",
+      "Aliases": [
+        "paleisk"
+      ]
+    },
+    {
+      "Command": "Programs.Break",
+      "Aliases": [
+        "sustabdyk"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "padidink",
+        "pakelk"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "sumažink",
+        "nuleisk"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "pakeisk spalvą"
+      ]
+    }
+  ],
+  "Types": [
+    {
+      "Type": "Light,Dimmer,Color",
+      "Aliases": [
+        "visas šviesas",
+        "šviesas",
+        "šviesos",
+        "visas lempas"
+      ]
+    },
+    {
+      "Type": "Switch",
+      "Aliases": [
+        "jungiklius",
+        "lizdus"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "žaliuzes",
+        "visas žaliuzes",
+        "roletus"
+      ]
+    }
+  ],
+  "Grammar": {
+    "CurrentGroup": ["čia", "šiame skydelyje"],
+    "Polite": [
+      "prašau"
+    ],
+    "Negations": [
+      "ne",
+      "niekada",
+      "be"
+    ],
+    "Exclusions": [
+      "išskyrus"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "grupėje",
+      "kambaryje",
+      "patalpoje"
+    ],
+    "ValueMarkers": [
+      "iki",
+      "į"
+    ],
+    "DeltaMarkers": [
+      "per"
+    ],
+    "ColorMarkers": [
+      "į"
+    ],
+    "Percent": [
+      "procentų",
+      "procentus",
+      "procentą"
+    ],
+    "Join": [
+      "ir",
+      "tada"
+    ],
+    "ColorPrefixes": [
+      "spalvą"
+    ],
+    "DevicePrefixes": [
+      "šviesą",
+      "lempą",
+      "lizdą"
+    ],
+    "ShutterPrefixes": [
+      "roletą"
+    ],
+    "ProgramPrefixes": [
+      "programą"
+    ],
+    "LevelPrefixes": [
+      "ryškumą"
+    ],
+    "LevelSuffixes": [
+      "ryškumą"
+    ]
+  },
+  "Numbers": [
+    "nulis",
+    "vienas",
+    "du",
+    "trys",
+    "keturi",
+    "penki",
+    "šeši",
+    "septyni",
+    "aštuoni",
+    "devyni",
+    "dešimt",
+    "vienuolika",
+    "dvylika",
+    "trylika",
+    "keturiolika",
+    "penkiolika",
+    "šešiolika",
+    "septyniolika",
+    "aštuoniolika",
+    "devyniolika",
+    "dvidešimt",
+    "dvidešimt vienas",
+    "dvidešimt du",
+    "dvidešimt trys",
+    "dvidešimt keturi",
+    "dvidešimt penki",
+    "dvidešimt šeši",
+    "dvidešimt septyni",
+    "dvidešimt aštuoni",
+    "dvidešimt devyni",
+    "trisdešimt",
+    "trisdešimt vienas",
+    "trisdešimt du",
+    "trisdešimt trys",
+    "trisdešimt keturi",
+    "trisdešimt penki",
+    "trisdešimt šeši",
+    "trisdešimt septyni",
+    "trisdešimt aštuoni",
+    "trisdešimt devyni",
+    "keturiasdešimt",
+    "keturiasdešimt vienas",
+    "keturiasdešimt du",
+    "keturiasdešimt trys",
+    "keturiasdešimt keturi",
+    "keturiasdešimt penki",
+    "keturiasdešimt šeši",
+    "keturiasdešimt septyni",
+    "keturiasdešimt aštuoni",
+    "keturiasdešimt devyni",
+    "penkiasdešimt",
+    "penkiasdešimt vienas",
+    "penkiasdešimt du",
+    "penkiasdešimt trys",
+    "penkiasdešimt keturi",
+    "penkiasdešimt penki",
+    "penkiasdešimt šeši",
+    "penkiasdešimt septyni",
+    "penkiasdešimt aštuoni",
+    "penkiasdešimt devyni",
+    "šešiasdešimt",
+    "šešiasdešimt vienas",
+    "šešiasdešimt du",
+    "šešiasdešimt trys",
+    "šešiasdešimt keturi",
+    "šešiasdešimt penki",
+    "šešiasdešimt šeši",
+    "šešiasdešimt septyni",
+    "šešiasdešimt aštuoni",
+    "šešiasdešimt devyni",
+    "septyniasdešimt",
+    "septyniasdešimt vienas",
+    "septyniasdešimt du",
+    "septyniasdešimt trys",
+    "septyniasdešimt keturi",
+    "septyniasdešimt penki",
+    "septyniasdešimt šeši",
+    "septyniasdešimt septyni",
+    "septyniasdešimt aštuoni",
+    "septyniasdešimt devyni",
+    "aštuoniasdešimt",
+    "aštuoniasdešimt vienas",
+    "aštuoniasdešimt du",
+    "aštuoniasdešimt trys",
+    "aštuoniasdešimt keturi",
+    "aštuoniasdešimt penki",
+    "aštuoniasdešimt šeši",
+    "aštuoniasdešimt septyni",
+    "aštuoniasdešimt aštuoni",
+    "aštuoniasdešimt devyni",
+    "devyniasdešimt",
+    "devyniasdešimt vienas",
+    "devyniasdešimt du",
+    "devyniasdešimt trys",
+    "devyniasdešimt keturi",
+    "devyniasdešimt penki",
+    "devyniasdešimt šeši",
+    "devyniasdešimt septyni",
+    "devyniasdešimt aštuoni",
+    "devyniasdešimt devyni",
+    "šimtas"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "raudona": "0,1",
+    "raudoną": "0,1",
+    "cinoberio": "0.041667,1",
+    "oranžinė": "0.083333,1",
+    "gintarinė": "0.125,1",
+    "auksinė": "0.141667,1",
+    "geltona": "0.166667,1",
+    "laimo": "0.25,1",
+    "žalia": "0.333333,1",
+    "žalią": "0.333333,1",
+    "smaragdinė": "0.402778,1",
+    "mėtinė": "0.444444,0.5",
+    "turkio": "0.483333,0.71",
+    "žydra": "0.5,1",
+    "dangaus mėlyna": "0.541667,0.6",
+    "šviesiai mėlyna": "0.569444,0.75",
+    "mėlyna": "0.666667,1",
+    "mėlyną": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "violetinė": "0.75,1",
+    "levandų": "0.75,0.35",
+    "alyvinė": "0.791667,0.45",
+    "purpurinė": "0.833333,1",
+    "rožinė": "0.916667,0.45",
+    "ryškiai rožinė": "0.944444,0.9",
+    "koralinė": "0.033333,0.7",
+    "balta": "0,0",
+    "šilta balta": "0.105556,0.4",
+    "šalta balta": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "lt",
+    "Examples": {
+      "lightsOn": [
+        "kurios šviesos įjungtos"
+      ],
+      "temperature": [
+        "kokia temperatūra"
+      ],
+      "humidity": [
+        "kokia drėgmė"
+      ],
+      "power": [
+        "kiek elektros naudoju"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "šviesos įjungtos",
+        "lempos dega"
+      ],
+      "lightsOff": [
+        "šviesos išjungtos"
+      ],
+      "lights": [
+        "kurios šviesos"
+      ],
+      "shutters": [
+        "žaliuzių padėtis"
+      ],
+      "temperature": [
+        "kokia temperatūra",
+        "kiek laipsnių"
+      ],
+      "humidity": [
+        "kokia drėgmė"
+      ],
+      "power": [
+        "kiek elektros"
+      ]
+    },
+    "TimePhrases": [
+      "dabar"
+    ],
+    "Patterns": {
+      "lights": [
+        "šviesos",
+        "rodyk šviesas"
+      ],
+      "shutters": [
+        "žaliuzių padėtis"
+      ],
+      "temperature": [
+        "temperatūra"
+      ],
+      "humidity": [
+        "drėgmė"
+      ],
+      "power": [
+        "galia",
+        "kiek elektros naudoju"
+      ],
+      "state": [
+        "{x} būsena",
+        "ar {x} įjungta",
+        "ar {x} dega"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Įjungtos šviesos",
+      "lightsOff": "Išjungtos šviesos",
+      "on": "Įjungta",
+      "off": "Išjungta",
+      "open": "Atidaryta",
+      "closed": "Uždaryta",
+      "missing": "Duomenų nėra",
+      "noTarget": "Įrenginio nerasta.",
+      "ambiguous": "Keli rezultatai.",
+      "unknownCount": "Būsena nežinoma",
+      "position": "Atidarymas",
+      "active": "Įjungta",
+      "inactive": "Išjungta",
+      "lights": "Šviesos",
+      "shutters": "Žaliuzių padėtis",
+      "temperature": "Temperatūra",
+      "humidity": "Drėgmė",
+      "power": "Galia"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "grupėje",
+      "kambaryje",
+      "patalpoje"
+    ],
+    "Types": {
+      "Shutter": [
+        "roletą"
+      ],
+      "Thermostat": [
+        "termostatas",
+        "termostato"
+      ],
+      "Sensor": [
+        "jutiklis"
+      ],
+      "Light": [
+        "šviesą",
+        "lempą"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Komandų pavyzdžiai",
+    "replace": "Pakeisti juodraštį šiuo pavyzdžiu?",
+    "on": "Įjunk {name}",
+    "off": "Išjunk {name}",
+    "level": "Nustatyk {name} į 40%",
+    "color": "Nustatyk {name} į raudoną",
+    "open": "Atidaryk {name}",
+    "close": "Uždaryk {name}",
+    "stop": "Sustabdyk {name}",
+    "increase": "Padidink {name} 10%"
+  }
+}

@@ -30,6 +30,15 @@ public class AiGenieTurnTest {
   (System.Collections.Generic.IDictionary<string,object>)turn.GetMethod("Create").Invoke(null,new object[]{
    new System.Collections.Generic.Dictionary<string,object>{{"version",1},{"storeId","940"},{"persist",persist},{"contextCalls",receipts}},call??((route,data)=>null)});
  static JObject Snapshot(System.Collections.Generic.IDictionary<string,object> state,string outcome="completed")=>JObject.FromObject(((Func<string,object>)state["snapshot"])(outcome));
+ [Test] public void OnlyCompletedRepliesPersistDeviceReferences() {
+  var state=Create();
+  ((JArray)state["rememberIds"]).Add("Hue/1");
+  ((JObject)state["semanticMemory"])["version"]=1;
+  foreach(string outcome in new[]{"submitted","error","cancelled"})Assert.That(Snapshot(state,outcome)["semanticMemory"],Is.Null);
+  Assert.That((int)Snapshot(state)["semanticMemory"]["version"],Is.EqualTo(1));
+  foreach(string outcome in new[]{"submitted","error","cancelled"})Assert.That(Snapshot(state,outcome)["deviceMemory"],Is.Null);
+  Assert.That((string)Snapshot(state)["deviceMemory"]["ids"][0],Is.EqualTo("Hue/1"));
+ }
  [TestCase(false)] [TestCase(true)] public void UserAndFinalReplyKeepMetadataAndOnlyOneFinalWrite(bool receipts) {
   var writes=new System.Collections.Generic.List<JObject>();var state=Create(receipts:receipts,call:(route,data)=>{Assert.That(route,Is.EqualTo("System.Utility/ChatHistory/Add"));writes.Add(JObject.FromObject(data));return null;});
   ((Action<string>)state["profile"])("context-v1:10000|cap-v1:100");

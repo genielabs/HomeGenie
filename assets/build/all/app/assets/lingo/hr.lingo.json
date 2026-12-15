@@ -1,0 +1,411 @@
+{
+  "Commands": [
+    {
+      "Command": "Control.On",
+      "Aliases": [
+        "uključi",
+        "upali",
+        "otvori"
+      ]
+    },
+    {
+      "Command": "Control.Off",
+      "Aliases": [
+        "isključi",
+        "ugasi",
+        "zatvori"
+      ]
+    },
+    {
+      "Command": "Control.Level",
+      "Aliases": [
+        "postavi",
+        "namjesti"
+      ],
+      "ExpectsValue": "number"
+    },
+    {
+      "Command": "Control.Toggle",
+      "Aliases": [
+        "prebaci"
+      ]
+    },
+    {
+      "Command": "Programs.Run",
+      "Aliases": [
+        "pokreni"
+      ]
+    },
+    {
+      "Command": "Programs.Break",
+      "Aliases": [
+        "zaustavi"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "povećaj",
+        "podigni"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "smanji",
+        "spusti"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "promijeni boju"
+      ]
+    }
+  ],
+  "Types": [
+    {
+      "Type": "Light,Dimmer,Color",
+      "Aliases": [
+        "sva svjetla",
+        "svjetla",
+        "sve lampe"
+      ]
+    },
+    {
+      "Type": "Switch",
+      "Aliases": [
+        "prekidači",
+        "prekidače",
+        "utičnice"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rolete",
+        "sve rolete"
+      ]
+    }
+  ],
+  "Grammar": {
+    "CurrentGroup": ["ovdje", "ovoj nadzornoj ploči"],
+    "Polite": [
+      "molim",
+      "molim te"
+    ],
+    "Negations": [
+      "ne",
+      "nemoj",
+      "bez"
+    ],
+    "Exclusions": [
+      "osim",
+      "izuzev"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "u",
+      "na",
+      "za",
+      "iz"
+    ],
+    "ValueMarkers": [
+      "na"
+    ],
+    "DeltaMarkers": [
+      "za"
+    ],
+    "ColorMarkers": [
+      "na",
+      "u"
+    ],
+    "Percent": [
+      "posto"
+    ],
+    "Join": [
+      "i",
+      "zatim"
+    ],
+    "ColorPrefixes": [
+      "boju"
+    ],
+    "DevicePrefixes": [
+      "svjetlo",
+      "lampu",
+      "utičnicu"
+    ],
+    "ShutterPrefixes": [
+      "roletu"
+    ],
+    "ProgramPrefixes": [
+      "program"
+    ],
+    "LevelPrefixes": [
+      "svjetlinu",
+      "svjetlina"
+    ],
+    "LevelSuffixes": [
+      "svjetlinu"
+    ]
+  },
+  "Numbers": [
+    "nula",
+    "jedan",
+    "dva",
+    "tri",
+    "četiri",
+    "pet",
+    "šest",
+    "sedam",
+    "osam",
+    "devet",
+    "deset",
+    "jedanaest",
+    "dvanaest",
+    "trinaest",
+    "četrnaest",
+    "petnaest",
+    "šesnaest",
+    "sedamnaest",
+    "osamnaest",
+    "devetnaest",
+    "dvadeset",
+    "dvadeset jedan",
+    "dvadeset dva",
+    "dvadeset tri",
+    "dvadeset četiri",
+    "dvadeset pet",
+    "dvadeset šest",
+    "dvadeset sedam",
+    "dvadeset osam",
+    "dvadeset devet",
+    "trideset",
+    "trideset jedan",
+    "trideset dva",
+    "trideset tri",
+    "trideset četiri",
+    "trideset pet",
+    "trideset šest",
+    "trideset sedam",
+    "trideset osam",
+    "trideset devet",
+    "četrdeset",
+    "četrdeset jedan",
+    "četrdeset dva",
+    "četrdeset tri",
+    "četrdeset četiri",
+    "četrdeset pet",
+    "četrdeset šest",
+    "četrdeset sedam",
+    "četrdeset osam",
+    "četrdeset devet",
+    "pedeset",
+    "pedeset jedan",
+    "pedeset dva",
+    "pedeset tri",
+    "pedeset četiri",
+    "pedeset pet",
+    "pedeset šest",
+    "pedeset sedam",
+    "pedeset osam",
+    "pedeset devet",
+    "šezdeset",
+    "šezdeset jedan",
+    "šezdeset dva",
+    "šezdeset tri",
+    "šezdeset četiri",
+    "šezdeset pet",
+    "šezdeset šest",
+    "šezdeset sedam",
+    "šezdeset osam",
+    "šezdeset devet",
+    "sedamdeset",
+    "sedamdeset jedan",
+    "sedamdeset dva",
+    "sedamdeset tri",
+    "sedamdeset četiri",
+    "sedamdeset pet",
+    "sedamdeset šest",
+    "sedamdeset sedam",
+    "sedamdeset osam",
+    "sedamdeset devet",
+    "osamdeset",
+    "osamdeset jedan",
+    "osamdeset dva",
+    "osamdeset tri",
+    "osamdeset četiri",
+    "osamdeset pet",
+    "osamdeset šest",
+    "osamdeset sedam",
+    "osamdeset osam",
+    "osamdeset devet",
+    "devedeset",
+    "devedeset jedan",
+    "devedeset dva",
+    "devedeset tri",
+    "devedeset četiri",
+    "devedeset pet",
+    "devedeset šest",
+    "devedeset sedam",
+    "devedeset osam",
+    "devedeset devet",
+    "sto"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "crveno": "0,1",
+    "crvenu": "0,1",
+    "cinober": "0.041667,1",
+    "narančasto": "0.083333,1",
+    "jantarno": "0.125,1",
+    "zlatno": "0.141667,1",
+    "žuto": "0.166667,1",
+    "limeta": "0.25,1",
+    "zeleno": "0.333333,1",
+    "zelenu": "0.333333,1",
+    "smaragdno": "0.402778,1",
+    "boja mente": "0.444444,0.5",
+    "tirkizno": "0.483333,0.71",
+    "cijan": "0.5,1",
+    "nebeskoplavo": "0.541667,0.6",
+    "svijetloplavo": "0.569444,0.75",
+    "plavo": "0.666667,1",
+    "plavu": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "ljubičasto": "0.75,1",
+    "lavanda": "0.75,0.35",
+    "lila": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "ružičasto": "0.916667,0.45",
+    "jarkoružičasto": "0.944444,0.9",
+    "koraljno": "0.033333,0.7",
+    "bijelo": "0,0",
+    "toplo bijelo": "0.105556,0.4",
+    "hladno bijelo": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "hr",
+    "Examples": {
+      "lightsOn": [
+        "koja su svjetla upaljena"
+      ],
+      "temperature": [
+        "kolika je temperatura"
+      ],
+      "humidity": [
+        "kolika je vlažnost"
+      ],
+      "power": [
+        "koliko struje trošim"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "svjetla upaljena",
+        "svjetla uključena"
+      ],
+      "lightsOff": [
+        "svjetla ugašena"
+      ],
+      "lights": [
+        "koja svjetla"
+      ],
+      "shutters": [
+        "položaj roleta"
+      ],
+      "temperature": [
+        "kolika temperatura",
+        "koliko stupnjeva"
+      ],
+      "humidity": [
+        "kolika vlažnost"
+      ],
+      "power": [
+        "koliko struje"
+      ]
+    },
+    "TimePhrases": [
+      "sada"
+    ],
+    "Patterns": {
+      "lights": [
+        "svjetla",
+        "prikaži svjetla"
+      ],
+      "shutters": [
+        "položaj roleta"
+      ],
+      "temperature": [
+        "temperatura"
+      ],
+      "humidity": [
+        "vlažnost"
+      ],
+      "power": [
+        "snaga",
+        "koliko struje trošim"
+      ],
+      "state": [
+        "stanje {x}",
+        "je li {x} uključena",
+        "je li {x} upaljeno"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Upaljena svjetla",
+      "lightsOff": "Ugašena svjetla",
+      "on": "Uključeno",
+      "off": "Isključeno",
+      "open": "Otvoreno",
+      "closed": "Zatvoreno",
+      "missing": "Nema podataka",
+      "noTarget": "Uređaj nije pronađen.",
+      "ambiguous": "Više rezultata.",
+      "unknownCount": "Nepoznato stanje",
+      "position": "Otvorenost",
+      "active": "Uključeno",
+      "inactive": "Isključeno",
+      "lights": "Svjetla",
+      "shutters": "Položaj roleta",
+      "temperature": "Temperatura",
+      "humidity": "Vlažnost",
+      "power": "Snaga"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "u",
+      "na",
+      "za",
+      "iz"
+    ],
+    "Types": {
+      "Shutter": [
+        "roletu"
+      ],
+      "Thermostat": [
+        "termostat",
+        "termostata"
+      ],
+      "Sensor": [
+        "senzor"
+      ],
+      "Light": [
+        "svjetlo",
+        "lampu"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Primjeri naredbi",
+    "replace": "Zamijeniti skicu ovim primjerom?",
+    "on": "Uključi {name}",
+    "off": "Isključi {name}",
+    "level": "Postavi {name} na 40%",
+    "color": "Postavi {name} na crveno",
+    "open": "Otvori {name}",
+    "close": "Zatvori {name}",
+    "stop": "Zaustavi {name}",
+    "increase": "Povećaj {name} za 10%"
+  }
+}

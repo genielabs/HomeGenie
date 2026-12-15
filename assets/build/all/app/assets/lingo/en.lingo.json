@@ -7,7 +7,12 @@
         "switch on",
         "on",
         "activate",
-        "open"
+        "open",
+        "power on",
+        "enable",
+        "turn {target} on",
+        "switch {target} on",
+        "power {target} on"
       ]
     },
     {
@@ -17,7 +22,12 @@
         "switch off",
         "off",
         "deactivate",
-        "close"
+        "close",
+        "power off",
+        "disable",
+        "turn {target} off",
+        "switch {target} off",
+        "power {target} off"
       ]
     },
     {
@@ -25,7 +35,10 @@
       "Aliases": [
         "level",
         "set",
-        "dim"
+        "dim",
+        "adjust",
+        "change brightness of",
+        "change the brightness of"
       ],
       "ExpectsValue": "number"
     },
@@ -34,7 +47,8 @@
       "Aliases": [
         "toggle",
         "invert",
-        "switch"
+        "switch",
+        "toggle the state of"
       ]
     },
     {
@@ -43,7 +57,8 @@
         "run",
         "start",
         "play",
-        "execute"
+        "execute",
+        "launch"
       ]
     },
     {
@@ -52,7 +67,40 @@
         "stop",
         "break",
         "interrupt",
-        "cancel"
+        "cancel",
+        "halt"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "increase",
+        "raise",
+        "brighten",
+        "turn up",
+        "turn {target} up"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "decrease",
+        "lower",
+        "reduce",
+        "turn down",
+        "turn {target} down"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "change the color of",
+        "change the colour of",
+        "change color of",
+        "change colour of",
+        "make",
+        "color",
+        "colour"
       ]
     }
   ],
@@ -63,7 +111,16 @@
         "all lights",
         "lights",
         "every light",
-        "lighting"
+        "lighting",
+        "all the lights",
+        "all lamps",
+        "all the lamps",
+        "lamps",
+        "every lamp",
+        "all bulbs",
+        "bulbs",
+        "light bulbs",
+        "all light bulbs"
       ]
     },
     {
@@ -73,8 +130,449 @@
         "switches",
         "every switch",
         "outlets",
-        "all outlets"
+        "all outlets",
+        "all the switches",
+        "all the outlets",
+        "sockets",
+        "all sockets",
+        "plugs",
+        "all plugs"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "shutters",
+        "all shutters",
+        "all the shutters",
+        "roller shutters",
+        "all roller shutters",
+        "blinds",
+        "all blinds",
+        "all the blinds"
       ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["here", "this dashboard", "this group"],
+    "Polite": [
+      "please",
+      "thanks",
+      "thank you",
+      "could you",
+      "can you",
+      "would you",
+      "kindly",
+      "for me"
+    ],
+    "Negations": [
+      "no",
+      "not",
+      "never",
+      "don t",
+      "dont",
+      "without",
+      "avoid",
+      "do not"
+    ],
+    "Exclusions": [
+      "except",
+      "excluding",
+      "exclude",
+      "but",
+      "apart from",
+      "other than",
+      "minus"
+    ],
+    "Articles": [
+      "the"
+    ],
+    "DevicePrefixes": [
+      "light",
+      "lamp",
+      "bulb",
+      "switch",
+      "outlet",
+      "socket",
+      "device"
+    ],
+    "ProgramPrefixes": [
+      "program",
+      "automation"
+    ],
+    "GroupMarkers": [
+      "in the group",
+      "in group",
+      "in the",
+      "in",
+      "of the",
+      "of",
+      "inside the",
+      "inside",
+      "for the",
+      "for"
+    ],
+    "LevelPrefixes": [
+      "brightness of",
+      "level of",
+      "brightness",
+      "level",
+      "position of"
+    ],
+    "LevelSuffixes": [
+      "brightness",
+      "level"
+    ],
+    "ValueMarkers": [
+      "to",
+      "at",
+      "to the",
+      "at a brightness of",
+      "with brightness"
+    ],
+    "Percent": [
+      "percent",
+      "per cent"
+    ],
+    "Join": [
+      "and",
+      "then",
+      "and then"
+    ],
+    "ShutterPrefixes": [
+      "roller shutter",
+      "shutter",
+      "blind"
+    ],
+    "DeltaMarkers": [
+      "by"
+    ],
+    "ColorPrefixes": [
+      "color of",
+      "colour of",
+      "color",
+      "colour"
+    ],
+    "ColorMarkers": [
+      "to",
+      "in",
+      "color",
+      "colour"
+    ]
+  },
+  "Numbers": [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+    "twenty",
+    "twenty one",
+    "twenty two",
+    "twenty three",
+    "twenty four",
+    "twenty five",
+    "twenty six",
+    "twenty seven",
+    "twenty eight",
+    "twenty nine",
+    "thirty",
+    "thirty one",
+    "thirty two",
+    "thirty three",
+    "thirty four",
+    "thirty five",
+    "thirty six",
+    "thirty seven",
+    "thirty eight",
+    "thirty nine",
+    "forty",
+    "forty one",
+    "forty two",
+    "forty three",
+    "forty four",
+    "forty five",
+    "forty six",
+    "forty seven",
+    "forty eight",
+    "forty nine",
+    "fifty",
+    "fifty one",
+    "fifty two",
+    "fifty three",
+    "fifty four",
+    "fifty five",
+    "fifty six",
+    "fifty seven",
+    "fifty eight",
+    "fifty nine",
+    "sixty",
+    "sixty one",
+    "sixty two",
+    "sixty three",
+    "sixty four",
+    "sixty five",
+    "sixty six",
+    "sixty seven",
+    "sixty eight",
+    "sixty nine",
+    "seventy",
+    "seventy one",
+    "seventy two",
+    "seventy three",
+    "seventy four",
+    "seventy five",
+    "seventy six",
+    "seventy seven",
+    "seventy eight",
+    "seventy nine",
+    "eighty",
+    "eighty one",
+    "eighty two",
+    "eighty three",
+    "eighty four",
+    "eighty five",
+    "eighty six",
+    "eighty seven",
+    "eighty eight",
+    "eighty nine",
+    "ninety",
+    "ninety one",
+    "ninety two",
+    "ninety three",
+    "ninety four",
+    "ninety five",
+    "ninety six",
+    "ninety seven",
+    "ninety eight",
+    "ninety nine",
+    "one hundred"
+  ],
+  "NumberAliases": {
+    "hundred": 100
+  },
+  "Colors": {
+    "red": "0,1",
+    "vermilion": "0.041667,1",
+    "orange": "0.083333,1",
+    "amber": "0.125,1",
+    "gold": "0.141667,1",
+    "golden": "0.141667,1",
+    "yellow": "0.166667,1",
+    "lime": "0.25,1",
+    "lime green": "0.25,1",
+    "green": "0.333333,1",
+    "emerald": "0.402778,1",
+    "emerald green": "0.402778,1",
+    "mint": "0.444444,0.5",
+    "mint green": "0.444444,0.5",
+    "turquoise": "0.483333,0.71",
+    "cyan": "0.5,1",
+    "aqua": "0.5,1",
+    "sky blue": "0.541667,0.6",
+    "light blue": "0.569444,0.75",
+    "azure": "0.569444,0.75",
+    "blue": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "violet": "0.75,1",
+    "purple": "0.75,1",
+    "lavender": "0.75,0.35",
+    "lilac": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "fuchsia": "0.833333,1",
+    "pink": "0.916667,0.45",
+    "hot pink": "0.944444,0.9",
+    "coral": "0.033333,0.7",
+    "white": "0,0",
+    "warm white": "0.105556,0.4",
+    "cool white": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "en",
+    "Examples": {
+      "lightsOn": [
+        "which lights are on"
+      ],
+      "temperature": [
+        "what is the temperature"
+      ],
+      "humidity": [
+        "what is the humidity"
+      ],
+      "power": [
+        "how much power am I using"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "lights on",
+        "lamps on"
+      ],
+      "lightsOff": [
+        "lights off",
+        "lamps off"
+      ],
+      "lights": [
+        "list lights",
+        "show lights",
+        "light status",
+        "status lights",
+        "what lights",
+        "which lights"
+      ],
+      "shutters": [
+        "shutter positions",
+        "shutter status",
+        "show shutters",
+        "position shutters"
+      ],
+      "temperature": [
+        "what temperature",
+        "how warm",
+        "how hot",
+        "show temperature",
+        "how many degrees"
+      ],
+      "humidity": [
+        "what humidity",
+        "how humid",
+        "show humidity"
+      ],
+      "power": [
+        "how much power",
+        "how many watts",
+        "power consumption",
+        "power usage"
+      ]
+    },
+    "TimePhrases": [
+      "at the moment",
+      "right now",
+      "now",
+      "currently"
+    ],
+    "Patterns": {
+      "temperature": [
+        "temperature"
+      ],
+      "humidity": [
+        "humidity"
+      ],
+      "state": [
+        "is {x} on",
+        "is {x} off",
+        "is {x} open",
+        "is {x} closed",
+        "how bright is {x}",
+        "how far open is {x}",
+        "what is the level of {x}",
+        "what is the brightness of {x}",
+        "what is the position of {x}",
+        "what is the status of {x}",
+        "what s the status of {x}",
+        "status of {x}",
+        "brightness of {x}",
+        "position of {x}",
+        "what s the level of {x}",
+        "what s the position of {x}",
+        "what is {x} set to"
+      ],
+      "power": [
+        "how much power is {x} using",
+        "how much power does {x} use",
+        "how many watts is {x} using",
+        "what is the power consumption of {x}"
+      ],
+      "lightsOn": [
+        "which {x} lights are on"
+      ],
+      "lightsOff": [
+        "which {x} lights are off"
+      ]
+    },
+    "Labels": {
+      "unknownCount": "Unknown state",
+      "lightsOn": "Lights on",
+      "lightsOff": "Lights off",
+      "lights": "Lights",
+      "shutters": "Shutters",
+      "temperature": "Temperature",
+      "humidity": "Humidity",
+      "power": "Current power",
+      "on": "On",
+      "off": "Off",
+      "active": "On",
+      "inactive": "Off",
+      "open": "Open",
+      "closed": "Closed",
+      "position": "Open",
+      "missing": "Reading unavailable",
+      "noTarget": "No matching device.",
+      "ambiguous": "Multiple matches. Specify the device name or group."
+    },
+    "Introductions": [
+      "tell me",
+      "show me",
+      "do you know"
+    ],
+    "Qualifiers": [
+      "in the group",
+      "in group",
+      "in the",
+      "in",
+      "of the",
+      "of",
+      "at the",
+      "at",
+      "from the",
+      "from",
+      "on the",
+      "on",
+      "for the",
+      "for"
+    ],
+    "Types": {
+      "Shutter": [
+        "shutter",
+        "blind"
+      ],
+      "Thermostat": [
+        "thermostat"
+      ],
+      "Sensor": [
+        "sensor"
+      ],
+      "Light": [
+        "light",
+        "lamp"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Command examples",
+    "replace": "Replace your draft with this example?",
+    "on": "Turn on {name}",
+    "off": "Turn off {name}",
+    "level": "Set {name} to 40%",
+    "color": "Set {name} to red at 40%",
+    "open": "Open {name}",
+    "close": "Close {name}",
+    "stop": "Stop {name}",
+    "increase": "Increase {name} by 10%"
+  }
 }

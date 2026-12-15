@@ -17,7 +17,7 @@ internal static class WidgetArchive
     private const int MaxInfo = 1024 * 1024;
     private const long MaxBytes = 128L * 1024 * 1024;
     private static readonly string[] Extensions = { ".html", ".css", ".js", ".module.js", ".i18n.json" };
-    private static readonly object Gate = new();
+    private static readonly object Gate = WidgetRepository.WriteGate;
 
     private static string Relative(string name)
     {

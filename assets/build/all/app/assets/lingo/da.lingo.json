@@ -4,27 +4,29 @@
       "Command": "Control.On",
       "Aliases": [
         "tænd",
+        "tænd for",
+        "åbn",
         "slå til",
         "sæt på",
-        "aktiver",
-        "åbn"
+        "aktiver"
       ]
     },
     {
       "Command": "Control.Off",
       "Aliases": [
         "sluk",
+        "sluk for",
+        "luk",
         "slå fra",
-        "deaktiver",
-        "luk"
+        "deaktiver"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
-        "niveau",
-        "indstil",
         "sæt",
+        "indstil",
+        "niveau",
         "dæmp"
       ],
       "ExpectsValue": "number"
@@ -33,15 +35,14 @@
       "Command": "Control.Toggle",
       "Aliases": [
         "skift",
-        "ændr",
         "vend om"
       ]
     },
     {
       "Command": "Programs.Run",
       "Aliases": [
-        "kør",
         "start",
+        "kør",
         "afspil"
       ]
     },
@@ -52,16 +53,38 @@
         "afbryd",
         "annuller"
       ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "øg",
+        "skru op for"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "sænk",
+        "skru ned for"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "skift farve på"
+      ]
     }
   ],
   "Types": [
     {
       "Type": "Light,Dimmer,Color",
       "Aliases": [
+        "alle lys",
+        "lyset",
+        "lys",
+        "lamperne",
         "alle lamper",
         "lamper",
-        "alle lys",
-        "lys",
         "hver lampe",
         "belysning"
       ]
@@ -69,13 +92,349 @@
     {
       "Type": "Switch",
       "Aliases": [
-        "alle kontakter",
         "kontakter",
+        "stikkontakter",
+        "alle kontakter",
         "hver kontakt",
         "alle stikkontakter",
-        "stikkontakter",
         "hver stikkontakt"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rulleskodder",
+        "alle rulleskodder",
+        "persienner"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["her", "dette dashboard"],
+    "Polite": [
+      "venligst",
+      "kan du"
+    ],
+    "Negations": [
+      "ikke",
+      "aldrig",
+      "uden"
+    ],
+    "Exclusions": [
+      "undtagen",
+      "bortset fra"
+    ],
+    "Articles": [
+      "den",
+      "det",
+      "de"
+    ],
+    "GroupMarkers": [
+      "i",
+      "på",
+      "fra",
+      "for",
+      "i gruppen"
+    ],
+    "ValueMarkers": [
+      "til",
+      "på"
+    ],
+    "DeltaMarkers": [
+      "med"
+    ],
+    "ColorMarkers": [
+      "til",
+      "på"
+    ],
+    "Percent": [
+      "procent"
+    ],
+    "Join": [
+      "og",
+      "derefter"
+    ],
+    "ColorPrefixes": [
+      "farven på"
+    ],
+    "DevicePrefixes": [
+      "lampe",
+      "lampen",
+      "kontakt"
+    ],
+    "ShutterPrefixes": [
+      "rulleskodde",
+      "persienne"
+    ],
+    "ProgramPrefixes": [
+      "program"
+    ],
+    "LevelPrefixes": [
+      "lysstyrken på",
+      "lysstyrke"
+    ],
+    "LevelSuffixes": [
+      "lysstyrken på"
+    ]
+  },
+  "Numbers": [
+    "nul",
+    "en",
+    "to",
+    "tre",
+    "fire",
+    "fem",
+    "seks",
+    "syv",
+    "otte",
+    "ni",
+    "ti",
+    "elleve",
+    "tolv",
+    "tretten",
+    "fjorten",
+    "femten",
+    "seksten",
+    "sytten",
+    "atten",
+    "nitten",
+    "tyve",
+    "enogtyve",
+    "toogtyve",
+    "treogtyve",
+    "fireogtyve",
+    "femogtyve",
+    "seksogtyve",
+    "syvogtyve",
+    "otteogtyve",
+    "niogtyve",
+    "tredive",
+    "enogtredive",
+    "toogtredive",
+    "treogtredive",
+    "fireogtredive",
+    "femogtredive",
+    "seksogtredive",
+    "syvogtredive",
+    "otteogtredive",
+    "niogtredive",
+    "fyrre",
+    "enogfyrre",
+    "toogfyrre",
+    "treogfyrre",
+    "fireogfyrre",
+    "femogfyrre",
+    "seksogfyrre",
+    "syvogfyrre",
+    "otteogfyrre",
+    "niogfyrre",
+    "halvtreds",
+    "enoghalvtreds",
+    "tooghalvtreds",
+    "treoghalvtreds",
+    "fireoghalvtreds",
+    "femoghalvtreds",
+    "seksoghalvtreds",
+    "syvoghalvtreds",
+    "otteoghalvtreds",
+    "nioghalvtreds",
+    "tres",
+    "enogtres",
+    "toogtres",
+    "treogtres",
+    "fireogtres",
+    "femogtres",
+    "seksogtres",
+    "syvogtres",
+    "otteogtres",
+    "niogtres",
+    "halvfjerds",
+    "enoghalvfjerds",
+    "tooghalvfjerds",
+    "treoghalvfjerds",
+    "fireoghalvfjerds",
+    "femoghalvfjerds",
+    "seksoghalvfjerds",
+    "syvoghalvfjerds",
+    "otteoghalvfjerds",
+    "nioghalvfjerds",
+    "firs",
+    "enogfirs",
+    "toogfirs",
+    "treogfirs",
+    "fireogfirs",
+    "femogfirs",
+    "seksogfirs",
+    "syvogfirs",
+    "otteogfirs",
+    "niogfirs",
+    "halvfems",
+    "enoghalvfems",
+    "tooghalvfems",
+    "treoghalvfems",
+    "fireoghalvfems",
+    "femoghalvfems",
+    "seksoghalvfems",
+    "syvoghalvfems",
+    "otteoghalvfems",
+    "nioghalvfems",
+    "hundrede"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "rød": "0,1",
+    "cinnober": "0.041667,1",
+    "orange": "0.083333,1",
+    "rav": "0.125,1",
+    "guld": "0.141667,1",
+    "gul": "0.166667,1",
+    "limegrøn": "0.25,1",
+    "grøn": "0.333333,1",
+    "smaragdgrøn": "0.402778,1",
+    "mintgrøn": "0.444444,0.5",
+    "turkis": "0.483333,0.71",
+    "cyan": "0.5,1",
+    "himmelblå": "0.541667,0.6",
+    "lyseblå": "0.569444,0.75",
+    "blå": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "violet": "0.75,1",
+    "lilla": "0.75,1",
+    "lavendel": "0.75,0.35",
+    "lyslilla": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "lyserød": "0.916667,0.45",
+    "pink": "0.944444,0.9",
+    "koral": "0.033333,0.7",
+    "hvid": "0,0",
+    "varm hvid": "0.105556,0.4",
+    "kold hvid": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "da",
+    "Examples": {
+      "lightsOn": [
+        "hvilke lys er tændt"
+      ],
+      "temperature": [
+        "hvad er temperaturen"
+      ],
+      "humidity": [
+        "hvad er luftfugtigheden"
+      ],
+      "power": [
+        "hvor meget strøm bruger jeg"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "lys tændt",
+        "lamper tændt"
+      ],
+      "lightsOff": [
+        "lys slukket",
+        "lamper slukket"
+      ],
+      "lights": [
+        "hvilke lys"
+      ],
+      "shutters": [
+        "position rulleskodder"
+      ],
+      "temperature": [
+        "hvad temperaturen",
+        "hvor varmt"
+      ],
+      "humidity": [
+        "hvad luftfugtigheden"
+      ],
+      "power": [
+        "hvor strøm bruger"
+      ]
+    },
+    "TimePhrases": [
+      "lige nu"
+    ],
+    "Patterns": {
+      "lights": [
+        "lys",
+        "vis lys"
+      ],
+      "shutters": [
+        "rulleskodder"
+      ],
+      "temperature": [
+        "temperatur"
+      ],
+      "humidity": [
+        "luftfugtighed"
+      ],
+      "power": [
+        "effekt",
+        "hvor meget strøm bruger jeg"
+      ],
+      "state": [
+        "status for {x}",
+        "er {x} tændt",
+        "er {x} åben"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Tændte lys",
+      "lightsOff": "Slukkede lys",
+      "on": "Tændt",
+      "off": "Slukket",
+      "open": "Åben",
+      "closed": "Lukket",
+      "missing": "Ingen data",
+      "noTarget": "Ingen enhed fundet.",
+      "ambiguous": "Flere resultater.",
+      "unknownCount": "Ukendt status",
+      "position": "Åbning",
+      "active": "Tændt",
+      "inactive": "Slukket",
+      "lights": "Lys",
+      "shutters": "Rulleskodder",
+      "temperature": "Temperatur",
+      "humidity": "Luftfugtighed",
+      "power": "Effekt"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "i",
+      "på",
+      "fra",
+      "for",
+      "i gruppen"
+    ],
+    "Types": {
+      "Shutter": [
+        "rulleskodde",
+        "persienne"
+      ],
+      "Thermostat": [
+        "termostat",
+        "termostaten"
+      ],
+      "Sensor": [
+        "sensor"
+      ],
+      "Light": [
+        "lampe",
+        "lampen"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Eksempler på kommandoer",
+    "replace": "Erstat kladden med dette eksempel?",
+    "on": "Tænd {name}",
+    "off": "Sluk {name}",
+    "level": "Sæt {name} til 40%",
+    "color": "Sæt {name} til rød",
+    "open": "Åbn {name}",
+    "close": "Luk {name}",
+    "stop": "Stop {name}",
+    "increase": "Øg {name} med 10%"
+  }
 }

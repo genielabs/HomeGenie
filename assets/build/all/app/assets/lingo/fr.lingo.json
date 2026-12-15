@@ -3,6 +3,8 @@
     {
       "Command": "Control.On",
       "Aliases": [
+        "allume",
+        "ouvre",
         "allumer",
         "activer",
         "ouvrir",
@@ -12,6 +14,9 @@
     {
       "Command": "Control.Off",
       "Aliases": [
+        "éteins",
+        "éteint",
+        "ferme",
         "éteindre",
         "désactiver",
         "fermer"
@@ -20,24 +25,32 @@
     {
       "Command": "Control.Level",
       "Aliases": [
-        "niveau",
+        "met",
+        "mets",
+        "règle",
         "régler",
+        "définis",
+        "niveau",
         "définir",
-        "mettre à"
+        "mettre à",
+        "mets la luminosité de",
+        "règle la luminosité de"
       ],
       "ExpectsValue": "number"
     },
     {
       "Command": "Control.Toggle",
       "Aliases": [
+        "bascule",
         "basculer",
-        "inverser",
-        "changer"
+        "inverser"
       ]
     },
     {
       "Command": "Programs.Run",
       "Aliases": [
+        "lance",
+        "démarre",
         "lancer",
         "démarrer",
         "exécuter",
@@ -47,10 +60,32 @@
     {
       "Command": "Programs.Break",
       "Aliases": [
+        "arrête",
         "arrêter",
         "stopper",
         "interrompre",
         "annuler"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "augmente",
+        "monte"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "baisse",
+        "diminue"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "change la couleur de",
+        "change la couleur de la"
       ]
     }
   ],
@@ -60,6 +95,7 @@
       "Aliases": [
         "toutes les lumières",
         "lumières",
+        "lampes",
         "chaque lumière",
         "éclairage"
       ]
@@ -67,13 +103,374 @@
     {
       "Type": "Switch",
       "Aliases": [
-        "tous les interrupteurs",
         "interrupteurs",
+        "prises",
+        "tous les interrupteurs",
         "chaque interrupteur",
         "toutes les prises",
-        "prises",
         "chaque prise"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "volets",
+        "tous les volets",
+        "stores"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["ici", "ce tableau de bord", "ce groupe"],
+    "Polite": [
+      "s il te plaît",
+      "s il vous plaît",
+      "peux tu"
+    ],
+    "Negations": [
+      "ne",
+      "pas",
+      "jamais",
+      "sans",
+      "n"
+    ],
+    "Exclusions": [
+      "sauf",
+      "excepté"
+    ],
+    "Articles": [
+      "le",
+      "la",
+      "les",
+      "l"
+    ],
+    "GroupMarkers": [
+      "dans",
+      "dans le",
+      "dans la",
+      "du",
+      "de",
+      "de la",
+      "au",
+      "dans l",
+      "dans le groupe"
+    ],
+    "ValueMarkers": [
+      "à",
+      "sur",
+      "à la"
+    ],
+    "DeltaMarkers": [
+      "de",
+      "par"
+    ],
+    "ColorMarkers": [
+      "en",
+      "sur"
+    ],
+    "Percent": [
+      "pour cent"
+    ],
+    "Join": [
+      "et",
+      "puis"
+    ],
+    "ColorPrefixes": [
+      "couleur de"
+    ],
+    "DevicePrefixes": [
+      "lumière",
+      "lampe",
+      "prise",
+      "interrupteur"
+    ],
+    "ShutterPrefixes": [
+      "volet",
+      "store"
+    ],
+    "ProgramPrefixes": [
+      "programme"
+    ],
+    "LevelPrefixes": [
+      "luminosité",
+      "luminosité de"
+    ],
+    "LevelSuffixes": [
+      "luminosité"
+    ]
+  },
+  "Numbers": [
+    "zéro",
+    "un",
+    "deux",
+    "trois",
+    "quatre",
+    "cinq",
+    "six",
+    "sept",
+    "huit",
+    "neuf",
+    "dix",
+    "onze",
+    "douze",
+    "treize",
+    "quatorze",
+    "quinze",
+    "seize",
+    "dix-sept",
+    "dix-huit",
+    "dix-neuf",
+    "vingt",
+    "vingt et un",
+    "vingt-deux",
+    "vingt-trois",
+    "vingt-quatre",
+    "vingt-cinq",
+    "vingt-six",
+    "vingt-sept",
+    "vingt-huit",
+    "vingt-neuf",
+    "trente",
+    "trente et un",
+    "trente-deux",
+    "trente-trois",
+    "trente-quatre",
+    "trente-cinq",
+    "trente-six",
+    "trente-sept",
+    "trente-huit",
+    "trente-neuf",
+    "quarante",
+    "quarante et un",
+    "quarante-deux",
+    "quarante-trois",
+    "quarante-quatre",
+    "quarante-cinq",
+    "quarante-six",
+    "quarante-sept",
+    "quarante-huit",
+    "quarante-neuf",
+    "cinquante",
+    "cinquante et un",
+    "cinquante-deux",
+    "cinquante-trois",
+    "cinquante-quatre",
+    "cinquante-cinq",
+    "cinquante-six",
+    "cinquante-sept",
+    "cinquante-huit",
+    "cinquante-neuf",
+    "soixante",
+    "soixante et un",
+    "soixante-deux",
+    "soixante-trois",
+    "soixante-quatre",
+    "soixante-cinq",
+    "soixante-six",
+    "soixante-sept",
+    "soixante-huit",
+    "soixante-neuf",
+    "soixante-dix",
+    "soixante et onze",
+    "soixante-douze",
+    "soixante-treize",
+    "soixante-quatorze",
+    "soixante-quinze",
+    "soixante-seize",
+    "soixante-dix-sept",
+    "soixante-dix-huit",
+    "soixante-dix-neuf",
+    "quatre-vingts",
+    "quatre-vingt-un",
+    "quatre-vingt-deux",
+    "quatre-vingt-trois",
+    "quatre-vingt-quatre",
+    "quatre-vingt-cinq",
+    "quatre-vingt-six",
+    "quatre-vingt-sept",
+    "quatre-vingt-huit",
+    "quatre-vingt-neuf",
+    "quatre-vingt-dix",
+    "quatre-vingt-onze",
+    "quatre-vingt-douze",
+    "quatre-vingt-treize",
+    "quatre-vingt-quatorze",
+    "quatre-vingt-quinze",
+    "quatre-vingt-seize",
+    "quatre-vingt-dix-sept",
+    "quatre-vingt-dix-huit",
+    "quatre-vingt-dix-neuf",
+    "cent"
+  ],
+  "NumberAliases": {
+    "quatre-vingt": 80
+  },
+  "Colors": {
+    "rouge": "0,1",
+    "vermillon": "0.041667,1",
+    "orange": "0.083333,1",
+    "ambre": "0.125,1",
+    "doré": "0.141667,1",
+    "jaune": "0.166667,1",
+    "vert citron": "0.25,1",
+    "vert": "0.333333,1",
+    "verte": "0.333333,1",
+    "émeraude": "0.402778,1",
+    "menthe": "0.444444,0.5",
+    "turquoise": "0.483333,0.71",
+    "cyan": "0.5,1",
+    "bleu ciel": "0.541667,0.6",
+    "bleu clair": "0.569444,0.75",
+    "bleu": "0.666667,1",
+    "bleue": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "violet": "0.75,1",
+    "lavande": "0.75,0.35",
+    "lilas": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "rose": "0.916667,0.45",
+    "rose vif": "0.944444,0.9",
+    "corail": "0.033333,0.7",
+    "blanc": "0,0",
+    "blanche": "0,0",
+    "blanc chaud": "0.105556,0.4",
+    "blanc froid": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "fr",
+    "Examples": {
+      "lightsOn": [
+        "quelles lumières sont allumées"
+      ],
+      "temperature": [
+        "quelle est la température"
+      ],
+      "humidity": [
+        "quel est le taux d humidité"
+      ],
+      "power": [
+        "combien est ce que je consomme"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "lumières allumées",
+        "lampes allumées"
+      ],
+      "lightsOff": [
+        "lumières éteintes",
+        "lampes éteintes"
+      ],
+      "lights": [
+        "quelles lumières",
+        "liste lumières"
+      ],
+      "shutters": [
+        "position volets"
+      ],
+      "temperature": [
+        "quelle température",
+        "combien degrés"
+      ],
+      "humidity": [
+        "quel humidité",
+        "quelle humidité"
+      ],
+      "power": [
+        "combien consomme",
+        "quelle consommation"
+      ]
+    },
+    "TimePhrases": [
+      "maintenant",
+      "en ce moment"
+    ],
+    "Patterns": {
+      "lights": [
+        "lumières"
+      ],
+      "shutters": [
+        "volets",
+        "position des volets"
+      ],
+      "temperature": [
+        "température"
+      ],
+      "humidity": [
+        "humidité"
+      ],
+      "power": [
+        "puissance",
+        "combien est ce que je consomme",
+        "quelle est la consommation"
+      ],
+      "state": [
+        "état de {x}",
+        "{x} est allumée",
+        "{x} est allumé",
+        "est ce que {x} est allumée",
+        "{x} est ouverte"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Lumières allumées",
+      "lightsOff": "Lumières éteintes",
+      "on": "Allumé",
+      "off": "Éteint",
+      "open": "Ouvert",
+      "closed": "Fermé",
+      "missing": "Donnée indisponible",
+      "noTarget": "Aucun appareil correspondant.",
+      "ambiguous": "Plusieurs résultats.",
+      "unknownCount": "État inconnu",
+      "position": "Ouverture",
+      "active": "Allumé",
+      "inactive": "Éteint",
+      "lights": "Lumières",
+      "shutters": "Volets",
+      "temperature": "Température",
+      "humidity": "Humidité",
+      "power": "Puissance"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "dans",
+      "dans le",
+      "dans la",
+      "du",
+      "de",
+      "de la",
+      "au",
+      "dans l",
+      "dans le groupe"
+    ],
+    "Types": {
+      "Shutter": [
+        "volet",
+        "store"
+      ],
+      "Thermostat": [
+        "thermostat"
+      ],
+      "Sensor": [
+        "capteur"
+      ],
+      "Light": [
+        "lumière",
+        "lampe"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Exemples de commandes",
+    "replace": "Remplacer le brouillon par cet exemple ?",
+    "on": "Allume {name}",
+    "off": "Éteins {name}",
+    "level": "Mets {name} à 40%",
+    "color": "Mets {name} en rouge",
+    "open": "Ouvre {name}",
+    "close": "Ferme {name}",
+    "stop": "Arrête {name}",
+    "increase": "Augmente {name} de 10%"
+  }
 }

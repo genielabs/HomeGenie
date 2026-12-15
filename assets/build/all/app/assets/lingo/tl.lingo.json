@@ -1,0 +1,414 @@
+{
+  "Commands": [
+    {
+      "Command": "Control.On",
+      "Aliases": [
+        "buksan",
+        "sindihan",
+        "iangat"
+      ]
+    },
+    {
+      "Command": "Control.Off",
+      "Aliases": [
+        "patayin",
+        "isara",
+        "ibabâ"
+      ]
+    },
+    {
+      "Command": "Control.Level",
+      "Aliases": [
+        "itakda",
+        "i-set"
+      ],
+      "ExpectsValue": "number"
+    },
+    {
+      "Command": "Control.Toggle",
+      "Aliases": [
+        "palitan ang estado"
+      ]
+    },
+    {
+      "Command": "Programs.Run",
+      "Aliases": [
+        "simulan",
+        "patakbuhin"
+      ]
+    },
+    {
+      "Command": "Programs.Break",
+      "Aliases": [
+        "ihinto",
+        "itigil"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "itaas",
+        "dagdagan"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "ibaba",
+        "bawasan"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "palitan ang kulay ng"
+      ]
+    }
+  ],
+  "Types": [
+    {
+      "Type": "Light,Dimmer,Color",
+      "Aliases": [
+        "lahat ng ilaw",
+        "mga ilaw",
+        "lahat ng mga ilaw"
+      ]
+    },
+    {
+      "Type": "Switch",
+      "Aliases": [
+        "mga switch",
+        "mga saksakan"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "mga blinds",
+        "lahat ng blinds",
+        "mga kurtina"
+      ]
+    }
+  ],
+  "Grammar": {
+    "CurrentGroup": ["dito", "dashboard na ito"],
+    "Polite": [
+      "pakiusap",
+      "pakisuyo"
+    ],
+    "Negations": [
+      "huwag",
+      "wag",
+      "hindi",
+      "walang"
+    ],
+    "Exclusions": [
+      "maliban sa",
+      "bukod sa"
+    ],
+    "Articles": [
+      "ang",
+      "yung"
+    ],
+    "GroupMarkers": [
+      "sa",
+      "ng",
+      "para sa"
+    ],
+    "ValueMarkers": [
+      "sa"
+    ],
+    "DeltaMarkers": [
+      "ng"
+    ],
+    "ColorMarkers": [
+      "sa",
+      "ng"
+    ],
+    "Percent": [
+      "porsiyento",
+      "porsyento",
+      "percent"
+    ],
+    "Join": [
+      "at",
+      "pagkatapos"
+    ],
+    "ColorPrefixes": [
+      "kulay ng"
+    ],
+    "DevicePrefixes": [
+      "ilaw",
+      "saksakan"
+    ],
+    "ShutterPrefixes": [
+      "blind",
+      "kurtina"
+    ],
+    "ProgramPrefixes": [
+      "programa"
+    ],
+    "LevelPrefixes": [
+      "liwanag ng"
+    ],
+    "LevelSuffixes": [
+      "liwanag ng"
+    ]
+  },
+  "Numbers": [
+    "sero",
+    "isa",
+    "dalawa",
+    "tatlo",
+    "apat",
+    "lima",
+    "anim",
+    "pito",
+    "walo",
+    "siyam",
+    "sampu",
+    "labing-isa",
+    "labindalawa",
+    "labintatlo",
+    "labing-apat",
+    "labinlima",
+    "labing-anim",
+    "labimpito",
+    "labingwalo",
+    "labinsiyam",
+    "dalawampu",
+    "dalawampu t isa",
+    "dalawampu t dalawa",
+    "dalawampu t tatlo",
+    "dalawampu t apat",
+    "dalawampu t lima",
+    "dalawampu t anim",
+    "dalawampu t pito",
+    "dalawampu t walo",
+    "dalawampu t siyam",
+    "tatlumpu",
+    "tatlumpu t isa",
+    "tatlumpu t dalawa",
+    "tatlumpu t tatlo",
+    "tatlumpu t apat",
+    "tatlumpu t lima",
+    "tatlumpu t anim",
+    "tatlumpu t pito",
+    "tatlumpu t walo",
+    "tatlumpu t siyam",
+    "apatnapu",
+    "apatnapu t isa",
+    "apatnapu t dalawa",
+    "apatnapu t tatlo",
+    "apatnapu t apat",
+    "apatnapu t lima",
+    "apatnapu t anim",
+    "apatnapu t pito",
+    "apatnapu t walo",
+    "apatnapu t siyam",
+    "limampu",
+    "limampu t isa",
+    "limampu t dalawa",
+    "limampu t tatlo",
+    "limampu t apat",
+    "limampu t lima",
+    "limampu t anim",
+    "limampu t pito",
+    "limampu t walo",
+    "limampu t siyam",
+    "animnapu",
+    "animnapu t isa",
+    "animnapu t dalawa",
+    "animnapu t tatlo",
+    "animnapu t apat",
+    "animnapu t lima",
+    "animnapu t anim",
+    "animnapu t pito",
+    "animnapu t walo",
+    "animnapu t siyam",
+    "pitumpu",
+    "pitumpu t isa",
+    "pitumpu t dalawa",
+    "pitumpu t tatlo",
+    "pitumpu t apat",
+    "pitumpu t lima",
+    "pitumpu t anim",
+    "pitumpu t pito",
+    "pitumpu t walo",
+    "pitumpu t siyam",
+    "walumpu",
+    "walumpu t isa",
+    "walumpu t dalawa",
+    "walumpu t tatlo",
+    "walumpu t apat",
+    "walumpu t lima",
+    "walumpu t anim",
+    "walumpu t pito",
+    "walumpu t walo",
+    "walumpu t siyam",
+    "siyamnapu",
+    "siyamnapu t isa",
+    "siyamnapu t dalawa",
+    "siyamnapu t tatlo",
+    "siyamnapu t apat",
+    "siyamnapu t lima",
+    "siyamnapu t anim",
+    "siyamnapu t pito",
+    "siyamnapu t walo",
+    "siyamnapu t siyam",
+    "isang daan"
+  ],
+  "NumberAliases": {
+    "zero": 0
+  },
+  "Colors": {
+    "pula": "0,1",
+    "matingkad na pula": "0.041667,1",
+    "kahel": "0.083333,1",
+    "ambar": "0.125,1",
+    "ginto": "0.141667,1",
+    "dilaw": "0.166667,1",
+    "berdeng dayap": "0.25,1",
+    "berde": "0.333333,1",
+    "esmeralda": "0.402778,1",
+    "mint": "0.444444,0.5",
+    "turkesa": "0.483333,0.71",
+    "cyan": "0.5,1",
+    "asul langit": "0.541667,0.6",
+    "mapusyaw na asul": "0.569444,0.75",
+    "asul": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "lila": "0.75,1",
+    "lavender": "0.75,0.35",
+    "lilak": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "rosas": "0.916667,0.45",
+    "matingkad na rosas": "0.944444,0.9",
+    "korales": "0.033333,0.7",
+    "puti": "0,0",
+    "mainit na puti": "0.105556,0.4",
+    "malamig na puti": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "tl",
+    "Examples": {
+      "lightsOn": [
+        "aling mga ilaw ang nakabukas"
+      ],
+      "temperature": [
+        "ano ang temperatura"
+      ],
+      "humidity": [
+        "gaano kahalumigmig"
+      ],
+      "power": [
+        "gaano kalakas ang konsumo ng kuryente"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "ilaw nakabukas",
+        "ilaw nakasindi"
+      ],
+      "lightsOff": [
+        "ilaw patay"
+      ],
+      "lights": [
+        "aling ilaw"
+      ],
+      "shutters": [
+        "posisyon blinds"
+      ],
+      "temperature": [
+        "ano temperatura",
+        "ilang digri"
+      ],
+      "humidity": [
+        "gaano kahalumigmig"
+      ],
+      "power": [
+        "konsumo kuryente"
+      ]
+    },
+    "TimePhrases": [
+      "ngayon"
+    ],
+    "Patterns": {
+      "lights": [
+        "mga ilaw",
+        "ipakita ang mga ilaw"
+      ],
+      "shutters": [
+        "posisyon ng mga blinds"
+      ],
+      "temperature": [
+        "temperatura"
+      ],
+      "humidity": [
+        "halumigmig"
+      ],
+      "power": [
+        "konsumo ng kuryente",
+        "gaano kalakas ang konsumo ng kuryente"
+      ],
+      "state": [
+        "estado ng {x}",
+        "nakabukas ba {x}",
+        "nakasindi ba {x}"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Mga ilaw na bukas",
+      "lightsOff": "Mga ilaw na patay",
+      "on": "Bukas",
+      "off": "Patay",
+      "open": "Bukas",
+      "closed": "Sarado",
+      "missing": "Walang datos",
+      "noTarget": "Walang nahanap na device.",
+      "ambiguous": "Maraming tugma.",
+      "unknownCount": "Hindi tiyak ang estado",
+      "position": "Pagkabukas",
+      "active": "Bukas",
+      "inactive": "Patay",
+      "lights": "Mga ilaw",
+      "shutters": "Posisyon ng mga blinds",
+      "temperature": "Temperatura",
+      "humidity": "Halumigmig",
+      "power": "Konsumo ng kuryente"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "sa",
+      "ng",
+      "para sa"
+    ],
+    "Types": {
+      "Shutter": [
+        "blind",
+        "kurtina"
+      ],
+      "Thermostat": [
+        "termostat"
+      ],
+      "Sensor": [
+        "sensor"
+      ],
+      "Light": [
+        "ilaw"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Mga halimbawa ng utos",
+    "replace": "Palitan ang draft ng halimbawang ito?",
+    "on": "Buksan ang {name}",
+    "off": "Patayin ang {name}",
+    "level": "Itakda ang {name} sa 40%",
+    "color": "Itakda ang {name} sa pula",
+    "open": "Buksan ang {name}",
+    "close": "Isara ang {name}",
+    "stop": "Ihinto ang {name}",
+    "increase": "Dagdagan ang {name} ng 10%"
+  }
+}

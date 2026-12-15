@@ -6,7 +6,10 @@
         "accendi",
         "attiva",
         "on",
-        "apri"
+        "apri",
+        "accendere",
+        "attivare",
+        "aprire"
       ]
     },
     {
@@ -15,15 +18,24 @@
         "spegni",
         "disattiva",
         "off",
-        "chiudi"
+        "chiudi",
+        "spegnere",
+        "disattivare",
+        "chiudere"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
-        "livello",
         "imposta",
-        "dimmera"
+        "regola",
+        "porta",
+        "metti",
+        "livello",
+        "dimmera",
+        "impostare",
+        "regolare",
+        "portare"
       ],
       "ExpectsValue": "number"
     },
@@ -32,8 +44,10 @@
       "Aliases": [
         "commuta",
         "inverti",
-        "cambia",
-        "switch"
+        "switch",
+        "cambia stato",
+        "cambia lo stato di",
+        "inverti lo stato di"
       ]
     },
     {
@@ -42,7 +56,10 @@
         "avvia",
         "esegui",
         "riproduci",
-        "start"
+        "start",
+        "lancia",
+        "avviare",
+        "eseguire"
       ]
     },
     {
@@ -52,7 +69,39 @@
         "interrompi",
         "arresta",
         "stop",
-        "cancella"
+        "cancella",
+        "fermare",
+        "interrompere"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "alza",
+        "aumenta",
+        "incrementa",
+        "aumentare",
+        "alza la luminosità di"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "abbassa",
+        "riduci",
+        "diminuisci",
+        "ridurre",
+        "diminuisci la luminosità di"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "cambia il colore di",
+        "cambia colore a",
+        "cambia colore di",
+        "cambia il colore della",
+        "colora"
       ]
     }
   ],
@@ -63,7 +112,13 @@
         "tutte le luci",
         "luci",
         "ogni luce",
-        "illuminazione"
+        "illuminazione",
+        "tutte le lampade",
+        "lampade",
+        "ogni lampada",
+        "tutte le lampadine",
+        "lampadine",
+        "ogni lampadina"
       ]
     },
     {
@@ -74,8 +129,532 @@
         "ogni interruttore",
         "tutte le prese",
         "prese",
-        "ogni presa"
+        "ogni presa",
+        "tutte le prese elettriche",
+        "prese elettriche"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "tapparelle",
+        "tutte le tapparelle",
+        "ogni tapparella",
+        "serrande",
+        "tutte le serrande",
+        "avvolgibili",
+        "tutti gli avvolgibili"
       ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["qui", "qua", "questa dashboard", "questo gruppo"],
+    "Polite": [
+      "per favore",
+      "per piacere",
+      "gentilmente",
+      "grazie",
+      "puoi",
+      "potresti",
+      "mi puoi",
+      "mi potresti",
+      "vorrei"
+    ],
+    "Negations": [
+      "non",
+      "mai",
+      "nessun",
+      "nessuna",
+      "senza",
+      "evita",
+      "evitare"
+    ],
+    "Exclusions": [
+      "tranne",
+      "eccetto",
+      "escluso",
+      "esclusa",
+      "escludi",
+      "escludendo",
+      "a parte",
+      "meno"
+    ],
+    "Articles": [
+      "la",
+      "il",
+      "lo",
+      "i",
+      "gli",
+      "le",
+      "l"
+    ],
+    "DevicePrefixes": [
+      "luce",
+      "lampada",
+      "lampadina",
+      "presa",
+      "interruttore",
+      "dispositivo"
+    ],
+    "ProgramPrefixes": [
+      "programma",
+      "automazione"
+    ],
+    "GroupMarkers": [
+      "nel gruppo",
+      "del gruppo",
+      "della stanza",
+      "nella stanza",
+      "in",
+      "nel",
+      "nello",
+      "nella",
+      "nell",
+      "di",
+      "del",
+      "dello",
+      "della",
+      "dell"
+    ],
+    "LevelPrefixes": [
+      "luminosità di",
+      "luminosita di",
+      "luminosità della",
+      "luminosità delle",
+      "luminosità del",
+      "luminosità",
+      "luminosita",
+      "livello di",
+      "livello della",
+      "livello delle",
+      "livello del",
+      "livello",
+      "luminosità dell",
+      "luminosità dei",
+      "posizione di",
+      "posizione della",
+      "posizione delle"
+    ],
+    "ValueMarkers": [
+      "a",
+      "al",
+      "all",
+      "allo",
+      "sul",
+      "su",
+      "fino al",
+      "con luminosità al",
+      "con luminosità",
+      "con intensità al"
+    ],
+    "Percent": [
+      "per cento",
+      "percento"
+    ],
+    "Join": [
+      "e",
+      "poi",
+      "e poi"
+    ],
+    "ShutterPrefixes": [
+      "tapparella",
+      "serranda",
+      "avvolgibile"
+    ],
+    "DeltaMarkers": [
+      "di",
+      "del",
+      "dell",
+      "di un",
+      "di una"
+    ],
+    "ColorPrefixes": [
+      "il colore di",
+      "colore di",
+      "colore della",
+      "colore delle",
+      "colore del",
+      "colore"
+    ],
+    "ColorMarkers": [
+      "di colore",
+      "con il colore",
+      "con colore",
+      "sul",
+      "su",
+      "in",
+      "a",
+      "colore",
+      "di"
+    ]
+  },
+  "Numbers": [
+    "zero",
+    "uno",
+    "due",
+    "tre",
+    "quattro",
+    "cinque",
+    "sei",
+    "sette",
+    "otto",
+    "nove",
+    "dieci",
+    "undici",
+    "dodici",
+    "tredici",
+    "quattordici",
+    "quindici",
+    "sedici",
+    "diciassette",
+    "diciotto",
+    "diciannove",
+    "venti",
+    "ventuno",
+    "ventidue",
+    "ventitré",
+    "ventiquattro",
+    "venticinque",
+    "ventisei",
+    "ventisette",
+    "ventotto",
+    "ventinove",
+    "trenta",
+    "trentuno",
+    "trentadue",
+    "trentatré",
+    "trentaquattro",
+    "trentacinque",
+    "trentasei",
+    "trentasette",
+    "trentotto",
+    "trentanove",
+    "quaranta",
+    "quarantuno",
+    "quarantadue",
+    "quarantatré",
+    "quarantaquattro",
+    "quarantacinque",
+    "quarantasei",
+    "quarantasette",
+    "quarantotto",
+    "quarantanove",
+    "cinquanta",
+    "cinquantuno",
+    "cinquantadue",
+    "cinquantatré",
+    "cinquantaquattro",
+    "cinquantacinque",
+    "cinquantasei",
+    "cinquantasette",
+    "cinquantotto",
+    "cinquantanove",
+    "sessanta",
+    "sessantuno",
+    "sessantadue",
+    "sessantatré",
+    "sessantaquattro",
+    "sessantacinque",
+    "sessantasei",
+    "sessantasette",
+    "sessantotto",
+    "sessantanove",
+    "settanta",
+    "settantuno",
+    "settantadue",
+    "settantatré",
+    "settantaquattro",
+    "settantacinque",
+    "settantasei",
+    "settantasette",
+    "settantotto",
+    "settantanove",
+    "ottanta",
+    "ottantuno",
+    "ottantadue",
+    "ottantatré",
+    "ottantaquattro",
+    "ottantacinque",
+    "ottantasei",
+    "ottantasette",
+    "ottantotto",
+    "ottantanove",
+    "novanta",
+    "novantuno",
+    "novantadue",
+    "novantatré",
+    "novantaquattro",
+    "novantacinque",
+    "novantasei",
+    "novantasette",
+    "novantotto",
+    "novantanove",
+    "cento"
+  ],
+  "NumberAliases": {
+    "ventitre": 23,
+    "trentatre": 33,
+    "quarantatre": 43,
+    "cinquantatre": 53,
+    "sessantatre": 63,
+    "settantatre": 73,
+    "ottantatre": 83,
+    "novantatre": 93
+  },
+  "Colors": {
+    "rosso": "0,1",
+    "rossa": "0,1",
+    "rosse": "0,1",
+    "vermiglio": "0.041667,1",
+    "arancione": "0.083333,1",
+    "arancio": "0.083333,1",
+    "arancioni": "0.083333,1",
+    "ambra": "0.125,1",
+    "oro": "0.141667,1",
+    "dorato": "0.141667,1",
+    "dorata": "0.141667,1",
+    "giallo": "0.166667,1",
+    "gialla": "0.166667,1",
+    "gialle": "0.166667,1",
+    "lime": "0.25,1",
+    "verde lime": "0.25,1",
+    "verde": "0.333333,1",
+    "verdi": "0.333333,1",
+    "smeraldo": "0.402778,1",
+    "verde smeraldo": "0.402778,1",
+    "verde menta": "0.444444,0.5",
+    "menta": "0.444444,0.5",
+    "turchese": "0.483333,0.71",
+    "turchesi": "0.483333,0.71",
+    "ciano": "0.5,1",
+    "acqua": "0.5,1",
+    "celeste": "0.541667,0.6",
+    "celeste chiaro": "0.541667,0.6",
+    "azzurro": "0.569444,0.75",
+    "azzurra": "0.569444,0.75",
+    "azzurre": "0.569444,0.75",
+    "blu chiaro": "0.569444,0.75",
+    "blu": "0.666667,1",
+    "indaco": "0.708333,0.85",
+    "viola": "0.75,1",
+    "violetto": "0.75,1",
+    "lavanda": "0.75,0.35",
+    "lilla": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "fucsia": "0.833333,1",
+    "rosa": "0.916667,0.45",
+    "rosa acceso": "0.944444,0.9",
+    "corallo": "0.033333,0.7",
+    "bianco": "0,0",
+    "bianca": "0,0",
+    "bianche": "0,0",
+    "bianco caldo": "0.105556,0.4",
+    "bianca calda": "0.105556,0.4",
+    "bianche calde": "0.105556,0.4",
+    "bianco freddo": "0.583333,0.15",
+    "bianca fredda": "0.583333,0.15",
+    "bianche fredde": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "it",
+    "Examples": {
+      "lightsOn": [
+        "quali luci sono accese"
+      ],
+      "temperature": [
+        "qual è la temperatura"
+      ],
+      "humidity": [
+        "quanta umidità c’è"
+      ],
+      "power": [
+        "quanto sto consumando"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "luci accese",
+        "lampade accese",
+        "qualche luce accesa",
+        "accese luci"
+      ],
+      "lightsOff": [
+        "luci spente",
+        "lampade spente",
+        "qualche luce spenta",
+        "spente luci"
+      ],
+      "lights": [
+        "che luci",
+        "quali luci",
+        "stato luci",
+        "mostra luci",
+        "elenca luci",
+        "come luci"
+      ],
+      "shutters": [
+        "stato tapparelle",
+        "posizione tapparelle",
+        "come tapparelle",
+        "livello tapparelle",
+        "quanto aperte tapparelle"
+      ],
+      "temperature": [
+        "che temperatura",
+        "qual temperatura",
+        "quanto temperatura",
+        "quanti gradi"
+      ],
+      "humidity": [
+        "quanta umidità",
+        "quanta umidita",
+        "qual umidità",
+        "qual umidita",
+        "che umidità",
+        "che umidita"
+      ],
+      "power": [
+        "quanto consumando",
+        "quanti watt",
+        "quanto consuma",
+        "quanto consumano",
+        "consumo attuale",
+        "consumo istantaneo",
+        "potenza istantanea"
+      ]
+    },
+    "TimePhrases": [
+      "in questo momento",
+      "al momento",
+      "adesso",
+      "ora",
+      "attuale",
+      "attualmente"
+    ],
+    "Patterns": {
+      "temperature": [
+        "temperatura",
+        "la temperatura"
+      ],
+      "humidity": [
+        "umidità",
+        "umidita",
+        "l umidità",
+        "l umidita"
+      ],
+      "state": [
+        "{x} è accesa",
+        "{x} è acceso",
+        "{x} è spenta",
+        "{x} è spento",
+        "{x} è aperta",
+        "{x} è chiusa",
+        "è accesa {x}",
+        "è acceso {x}",
+        "è spenta {x}",
+        "è spento {x}",
+        "è aperta {x}",
+        "è chiusa {x}",
+        "a che livello è {x}",
+        "quanto è aperta {x}",
+        "qual è lo stato di {x}",
+        "stato di {x}",
+        "livello di {x}",
+        "luminosità di {x}",
+        "qual è la luminosità di {x}",
+        "qual è la luminosità della {x}",
+        "qual è la posizione di {x}",
+        "posizione di {x}",
+        "qual è il livello di {x}",
+        "qual è lo stato della {x}",
+        "qual è il livello della {x}",
+        "a quanto è {x}",
+        "quanto è alzata {x}",
+        "è aperto {x}",
+        "è chiuso {x}",
+        "{x} è aperto",
+        "{x} è chiuso"
+      ],
+      "power": [
+        "quanto consuma {x}",
+        "quanto consumano {x}"
+      ]
+    },
+    "Labels": {
+      "unknownCount": "Stato sconosciuto",
+      "lightsOn": "Luci accese",
+      "lightsOff": "Luci spente",
+      "lights": "Luci",
+      "shutters": "Tapparelle",
+      "temperature": "Temperatura",
+      "humidity": "Umidità",
+      "power": "Potenza istantanea",
+      "on": "Accesa",
+      "off": "Spenta",
+      "active": "Attivo",
+      "inactive": "Disattivato",
+      "open": "Aperta",
+      "closed": "Chiusa",
+      "position": "Apertura",
+      "missing": "Dato non disponibile",
+      "noTarget": "Nessun dispositivo corrispondente.",
+      "ambiguous": "Più risultati. Specifica il nome del dispositivo o il gruppo."
+    },
+    "Introductions": [
+      "mi dici",
+      "dirmi",
+      "mi sai dire",
+      "sai dirmi",
+      "vorrei sapere",
+      "dimmi"
+    ],
+    "Qualifiers": [
+      "nel gruppo",
+      "del gruppo",
+      "della stanza",
+      "nella stanza",
+      "in",
+      "nel",
+      "nello",
+      "nella",
+      "nell",
+      "di",
+      "del",
+      "dello",
+      "della",
+      "dell",
+      "dal",
+      "dalla",
+      "sul",
+      "sulla"
+    ],
+    "Types": {
+      "Shutter": [
+        "tapparella",
+        "serranda"
+      ],
+      "Thermostat": [
+        "termostato"
+      ],
+      "Sensor": [
+        "sensore"
+      ],
+      "Light": [
+        "luce",
+        "lampada"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Esempi di comandi",
+    "replace": "Sostituire la bozza con questo esempio?",
+    "on": "Accendi {name}",
+    "off": "Spegni {name}",
+    "level": "Imposta {name} al 40%",
+    "color": "Imposta {name} al 40% rosso",
+    "open": "Apri {name}",
+    "close": "Chiudi {name}",
+    "stop": "Ferma {name}",
+    "increase": "Aumenta {name} del 10%"
+  }
 }

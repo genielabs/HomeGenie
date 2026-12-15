@@ -4,23 +4,25 @@
       "Command": "Control.On",
       "Aliases": [
         "zapni",
-        "aktivuj",
-        "otvor"
+        "rozsvieť",
+        "otvor",
+        "aktivuj"
       ]
     },
     {
       "Command": "Control.Off",
       "Aliases": [
         "vypni",
-        "deaktivuj",
-        "zatvor"
+        "zhasni",
+        "zatvor",
+        "deaktivuj"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
-        "úroveň",
-        "nastav"
+        "nastav",
+        "úroveň"
       ],
       "ExpectsValue": "number"
     },
@@ -47,6 +49,26 @@
         "preruš",
         "zruš"
       ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "zvýš",
+        "zdvihni"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "zníž",
+        "stiahni"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "zmeň farbu"
+      ]
     }
   ],
   "Types": [
@@ -62,13 +84,346 @@
     {
       "Type": "Switch",
       "Aliases": [
+        "spínače",
+        "zásuvky",
         "všetky vypínače",
         "vypínače",
         "každý vypínač",
         "všetky zásuvky",
-        "zásuvky",
         "každá zásuvka"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rolety",
+        "všetky rolety",
+        "žalúzie"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["tu", "tomto paneli"],
+    "Polite": [
+      "prosím"
+    ],
+    "Negations": [
+      "nie",
+      "nikdy",
+      "bez"
+    ],
+    "Exclusions": [
+      "okrem"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "v",
+      "vo",
+      "na",
+      "pri",
+      "z"
+    ],
+    "ValueMarkers": [
+      "na"
+    ],
+    "DeltaMarkers": [
+      "o"
+    ],
+    "ColorMarkers": [
+      "na"
+    ],
+    "Percent": [
+      "percent"
+    ],
+    "Join": [
+      "a",
+      "potom"
+    ],
+    "ColorPrefixes": [
+      "farbu"
+    ],
+    "DevicePrefixes": [
+      "svetlo",
+      "lampu",
+      "zásuvku"
+    ],
+    "ShutterPrefixes": [
+      "roletu",
+      "žalúziu"
+    ],
+    "ProgramPrefixes": [
+      "program"
+    ],
+    "LevelPrefixes": [
+      "jas"
+    ],
+    "LevelSuffixes": [
+      "jas"
+    ]
+  },
+  "Numbers": [
+    "nula",
+    "jeden",
+    "dva",
+    "tri",
+    "štyri",
+    "päť",
+    "šesť",
+    "sedem",
+    "osem",
+    "deväť",
+    "desať",
+    "jedenásť",
+    "dvanásť",
+    "trinásť",
+    "štrnásť",
+    "pätnásť",
+    "šestnásť",
+    "sedemnásť",
+    "osemnásť",
+    "devätnásť",
+    "dvadsať",
+    "dvadsaťjeden",
+    "dvadsaťdva",
+    "dvadsaťtri",
+    "dvadsaťštyri",
+    "dvadsaťpäť",
+    "dvadsaťšesť",
+    "dvadsaťsedem",
+    "dvadsaťosem",
+    "dvadsaťdeväť",
+    "tridsať",
+    "tridsaťjeden",
+    "tridsaťdva",
+    "tridsaťtri",
+    "tridsaťštyri",
+    "tridsaťpäť",
+    "tridsaťšesť",
+    "tridsaťsedem",
+    "tridsaťosem",
+    "tridsaťdeväť",
+    "štyridsať",
+    "štyridsaťjeden",
+    "štyridsaťdva",
+    "štyridsaťtri",
+    "štyridsaťštyri",
+    "štyridsaťpäť",
+    "štyridsaťšesť",
+    "štyridsaťsedem",
+    "štyridsaťosem",
+    "štyridsaťdeväť",
+    "päťdesiat",
+    "päťdesiatjeden",
+    "päťdesiatdva",
+    "päťdesiattri",
+    "päťdesiatštyri",
+    "päťdesiatpäť",
+    "päťdesiatšesť",
+    "päťdesiatsedem",
+    "päťdesiatosem",
+    "päťdesiatdeväť",
+    "šesťdesiat",
+    "šesťdesiatjeden",
+    "šesťdesiatdva",
+    "šesťdesiattri",
+    "šesťdesiatštyri",
+    "šesťdesiatpäť",
+    "šesťdesiatšesť",
+    "šesťdesiatsedem",
+    "šesťdesiatosem",
+    "šesťdesiatdeväť",
+    "sedemdesiat",
+    "sedemdesiatjeden",
+    "sedemdesiatdva",
+    "sedemdesiattri",
+    "sedemdesiatštyri",
+    "sedemdesiatpäť",
+    "sedemdesiatšesť",
+    "sedemdesiatsedem",
+    "sedemdesiatosem",
+    "sedemdesiatdeväť",
+    "osemdesiat",
+    "osemdesiatjeden",
+    "osemdesiatdva",
+    "osemdesiattri",
+    "osemdesiatštyri",
+    "osemdesiatpäť",
+    "osemdesiatšesť",
+    "osemdesiatsedem",
+    "osemdesiatosem",
+    "osemdesiatdeväť",
+    "deväťdesiat",
+    "deväťdesiatjeden",
+    "deväťdesiatdva",
+    "deväťdesiattri",
+    "deväťdesiatštyri",
+    "deväťdesiatpäť",
+    "deväťdesiatšesť",
+    "deväťdesiatsedem",
+    "deväťdesiatosem",
+    "deväťdesiatdeväť",
+    "sto"
+  ],
+  "NumberAliases": {
+    "jedna": 1
+  },
+  "Colors": {
+    "červená": "0,1",
+    "červenú": "0,1",
+    "rumelková": "0.041667,1",
+    "oranžová": "0.083333,1",
+    "jantárová": "0.125,1",
+    "zlatá": "0.141667,1",
+    "žltá": "0.166667,1",
+    "limetková": "0.25,1",
+    "zelená": "0.333333,1",
+    "zelenú": "0.333333,1",
+    "smaragdová": "0.402778,1",
+    "mätová": "0.444444,0.5",
+    "tyrkysová": "0.483333,0.71",
+    "azúrová": "0.5,1",
+    "nebeská modrá": "0.541667,0.6",
+    "svetlomodrá": "0.569444,0.75",
+    "modrá": "0.666667,1",
+    "modrú": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "fialová": "0.75,1",
+    "levanduľová": "0.75,0.35",
+    "orgovánová": "0.791667,0.45",
+    "purpurová": "0.833333,1",
+    "ružová": "0.916667,0.45",
+    "sýtoružová": "0.944444,0.9",
+    "koralová": "0.033333,0.7",
+    "biela": "0,0",
+    "bielu": "0,0",
+    "teplá biela": "0.105556,0.4",
+    "studená biela": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "sk",
+    "Examples": {
+      "lightsOn": [
+        "ktoré svetlá svietia"
+      ],
+      "temperature": [
+        "aká je teplota"
+      ],
+      "humidity": [
+        "aká je vlhkosť"
+      ],
+      "power": [
+        "akú mám spotrebu"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "svetlá svietia",
+        "svetlá zapnuté"
+      ],
+      "lightsOff": [
+        "svetlá vypnuté"
+      ],
+      "lights": [
+        "ktoré svetlá"
+      ],
+      "shutters": [
+        "poloha roliet"
+      ],
+      "temperature": [
+        "aká teplota",
+        "koľko stupňov"
+      ],
+      "humidity": [
+        "aká vlhkosť"
+      ],
+      "power": [
+        "akú spotrebu"
+      ]
+    },
+    "TimePhrases": [
+      "teraz"
+    ],
+    "Patterns": {
+      "lights": [
+        "svetlá",
+        "ukáž svetlá"
+      ],
+      "shutters": [
+        "rolety"
+      ],
+      "temperature": [
+        "teplota"
+      ],
+      "humidity": [
+        "vlhkosť"
+      ],
+      "power": [
+        "príkon",
+        "akú mám spotrebu"
+      ],
+      "state": [
+        "stav {x}",
+        "je {x} zapnutá",
+        "je {x} zapnuté",
+        "svieti {x}"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Zapnuté svetlá",
+      "lightsOff": "Vypnuté svetlá",
+      "on": "Zapnuté",
+      "off": "Vypnuté",
+      "open": "Otvorené",
+      "closed": "Zatvorené",
+      "missing": "Údaj nie je dostupný",
+      "noTarget": "Žiadne zariadenie.",
+      "ambiguous": "Viac výsledkov.",
+      "unknownCount": "Neznámy stav",
+      "position": "Otvorenie",
+      "active": "Zapnuté",
+      "inactive": "Vypnuté",
+      "lights": "Svetlá",
+      "shutters": "Rolety",
+      "temperature": "Teplota",
+      "humidity": "Vlhkosť",
+      "power": "Príkon"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "v",
+      "vo",
+      "na",
+      "pri",
+      "z"
+    ],
+    "Types": {
+      "Shutter": [
+        "roletu",
+        "žalúziu"
+      ],
+      "Thermostat": [
+        "termostat",
+        "termostatu"
+      ],
+      "Sensor": [
+        "senzor"
+      ],
+      "Light": [
+        "svetlo",
+        "lampu"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Príklady príkazov",
+    "replace": "Nahradiť koncept týmto príkladom?",
+    "on": "Zapni {name}",
+    "off": "Vypni {name}",
+    "level": "Nastav {name} na 40%",
+    "color": "Nastav {name} na červenú",
+    "open": "Otvor {name}",
+    "close": "Zatvor {name}",
+    "stop": "Zastav {name}",
+    "increase": "Zvýš {name} o 10%"
+  }
 }

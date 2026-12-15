@@ -3,6 +3,9 @@
     {
       "Command": "Control.On",
       "Aliases": [
+        "skakel {target} aan",
+        "sit {target} aan",
+        "maak {target} oop",
         "aanskakel",
         "aansit",
         "aktiveer",
@@ -12,6 +15,9 @@
     {
       "Command": "Control.Off",
       "Aliases": [
+        "skakel {target} af",
+        "sit {target} af",
+        "maak {target} toe",
         "afskakel",
         "afsit",
         "deaktiveer",
@@ -21,8 +27,8 @@
     {
       "Command": "Control.Level",
       "Aliases": [
-        "vlak",
         "stel",
+        "vlak",
         "demp"
       ],
       "ExpectsValue": "number"
@@ -31,8 +37,7 @@
       "Command": "Control.Toggle",
       "Aliases": [
         "wissel",
-        "omkeer",
-        "verander"
+        "omkeer"
       ]
     },
     {
@@ -51,6 +56,24 @@
         "onderbreek",
         "kanselleer"
       ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "verhoog"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "verlaag"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "verander die kleur van"
+      ]
     }
   ],
   "Types": [
@@ -66,13 +89,347 @@
     {
       "Type": "Switch",
       "Aliases": [
-        "al die skakelaars",
         "skakelaars",
+        "kragpunte",
+        "al die skakelaars",
         "elke skakelaar",
         "al die sokke",
         "sokke",
         "elke sok"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rolblindings",
+        "al die rolblindings",
+        "blindings"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["hier", "hierdie paneelbord"],
+    "Polite": [
+      "asseblief",
+      "kan jy"
+    ],
+    "Negations": [
+      "nie",
+      "geen",
+      "nooit",
+      "sonder"
+    ],
+    "Exclusions": [
+      "behalwe",
+      "uitgesonder"
+    ],
+    "Articles": [
+      "die"
+    ],
+    "GroupMarkers": [
+      "in",
+      "in die",
+      "van",
+      "van die"
+    ],
+    "ValueMarkers": [
+      "op",
+      "na"
+    ],
+    "DeltaMarkers": [
+      "met"
+    ],
+    "ColorMarkers": [
+      "na",
+      "op"
+    ],
+    "Percent": [
+      "persent"
+    ],
+    "Join": [
+      "en",
+      "dan"
+    ],
+    "ColorPrefixes": [
+      "kleur van"
+    ],
+    "DevicePrefixes": [
+      "lig",
+      "lamp",
+      "skakelaar"
+    ],
+    "ShutterPrefixes": [
+      "rolblinding",
+      "blinding"
+    ],
+    "ProgramPrefixes": [
+      "program"
+    ],
+    "LevelPrefixes": [
+      "helderheid van",
+      "helderheid"
+    ],
+    "LevelSuffixes": [
+      "helderheid van"
+    ]
+  },
+  "Numbers": [
+    "nul",
+    "een",
+    "twee",
+    "drie",
+    "vier",
+    "vyf",
+    "ses",
+    "sewe",
+    "agt",
+    "nege",
+    "tien",
+    "elf",
+    "twaalf",
+    "dertien",
+    "veertien",
+    "vyftien",
+    "sestien",
+    "sewentien",
+    "agtien",
+    "negentien",
+    "twintig",
+    "een en twintig",
+    "twee en twintig",
+    "drie en twintig",
+    "vier en twintig",
+    "vyf en twintig",
+    "ses en twintig",
+    "sewe en twintig",
+    "agt en twintig",
+    "nege en twintig",
+    "dertig",
+    "een en dertig",
+    "twee en dertig",
+    "drie en dertig",
+    "vier en dertig",
+    "vyf en dertig",
+    "ses en dertig",
+    "sewe en dertig",
+    "agt en dertig",
+    "nege en dertig",
+    "veertig",
+    "een en veertig",
+    "twee en veertig",
+    "drie en veertig",
+    "vier en veertig",
+    "vyf en veertig",
+    "ses en veertig",
+    "sewe en veertig",
+    "agt en veertig",
+    "nege en veertig",
+    "vyftig",
+    "een en vyftig",
+    "twee en vyftig",
+    "drie en vyftig",
+    "vier en vyftig",
+    "vyf en vyftig",
+    "ses en vyftig",
+    "sewe en vyftig",
+    "agt en vyftig",
+    "nege en vyftig",
+    "sestig",
+    "een en sestig",
+    "twee en sestig",
+    "drie en sestig",
+    "vier en sestig",
+    "vyf en sestig",
+    "ses en sestig",
+    "sewe en sestig",
+    "agt en sestig",
+    "nege en sestig",
+    "sewentig",
+    "een en sewentig",
+    "twee en sewentig",
+    "drie en sewentig",
+    "vier en sewentig",
+    "vyf en sewentig",
+    "ses en sewentig",
+    "sewe en sewentig",
+    "agt en sewentig",
+    "nege en sewentig",
+    "tagtig",
+    "een en tagtig",
+    "twee en tagtig",
+    "drie en tagtig",
+    "vier en tagtig",
+    "vyf en tagtig",
+    "ses en tagtig",
+    "sewe en tagtig",
+    "agt en tagtig",
+    "nege en tagtig",
+    "negentig",
+    "een en negentig",
+    "twee en negentig",
+    "drie en negentig",
+    "vier en negentig",
+    "vyf en negentig",
+    "ses en negentig",
+    "sewe en negentig",
+    "agt en negentig",
+    "nege en negentig",
+    "honderd"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "rooi": "0,1",
+    "vermiljoen": "0.041667,1",
+    "oranje": "0.083333,1",
+    "amber": "0.125,1",
+    "goud": "0.141667,1",
+    "geel": "0.166667,1",
+    "lemmetjiegroen": "0.25,1",
+    "groen": "0.333333,1",
+    "smaraggroen": "0.402778,1",
+    "kruisementgroen": "0.444444,0.5",
+    "turkoois": "0.483333,0.71",
+    "siaan": "0.5,1",
+    "hemelblou": "0.541667,0.6",
+    "ligblou": "0.569444,0.75",
+    "blou": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "violet": "0.75,1",
+    "pers": "0.75,1",
+    "laventel": "0.75,0.35",
+    "lila": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "pienk": "0.916667,0.45",
+    "helderpienk": "0.944444,0.9",
+    "koraal": "0.033333,0.7",
+    "wit": "0,0",
+    "warm wit": "0.105556,0.4",
+    "koel wit": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "af",
+    "Examples": {
+      "lightsOn": [
+        "watter ligte is aan"
+      ],
+      "temperature": [
+        "wat is die temperatuur"
+      ],
+      "humidity": [
+        "wat is die humiditeit"
+      ],
+      "power": [
+        "hoeveel krag gebruik ek"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "ligte aan"
+      ],
+      "lightsOff": [
+        "ligte af"
+      ],
+      "lights": [
+        "watter ligte"
+      ],
+      "shutters": [
+        "posisie rolblindings"
+      ],
+      "temperature": [
+        "wat temperatuur"
+      ],
+      "humidity": [
+        "wat humiditeit"
+      ],
+      "power": [
+        "hoeveel krag"
+      ]
+    },
+    "TimePhrases": [
+      "nou"
+    ],
+    "Patterns": {
+      "lightsOn": [
+        "watter ligte {x} is aan"
+      ],
+      "lights": [
+        "ligte",
+        "wys die ligte"
+      ],
+      "shutters": [
+        "rolblindings"
+      ],
+      "temperature": [
+        "temperatuur"
+      ],
+      "humidity": [
+        "humiditeit"
+      ],
+      "power": [
+        "kragverbruik",
+        "hoeveel krag gebruik ek"
+      ],
+      "state": [
+        "status van {x}",
+        "is {x} aan",
+        "is {x} af",
+        "is {x} oop"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Ligte aan",
+      "lightsOff": "Ligte af",
+      "on": "Aan",
+      "off": "Af",
+      "open": "Oop",
+      "closed": "Toe",
+      "missing": "Geen data",
+      "noTarget": "Geen toestel gevind nie.",
+      "ambiguous": "Meer as een resultaat.",
+      "unknownCount": "Onbekende status",
+      "position": "Opening",
+      "active": "Aan",
+      "inactive": "Af",
+      "lights": "Ligte",
+      "shutters": "Rolblindings",
+      "temperature": "Temperatuur",
+      "humidity": "Humiditeit",
+      "power": "Kragverbruik"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "in",
+      "in die",
+      "van",
+      "van die"
+    ],
+    "Types": {
+      "Shutter": [
+        "rolblinding",
+        "blinding"
+      ],
+      "Thermostat": [
+        "termostaat"
+      ],
+      "Sensor": [
+        "sensor"
+      ],
+      "Light": [
+        "lig",
+        "lamp"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Voorbeeldopdragte",
+    "replace": "Vervang jou konsep met hierdie voorbeeld?",
+    "on": "Skakel {name} aan",
+    "off": "Skakel {name} af",
+    "level": "Stel {name} op 40%",
+    "color": "Stel {name} op rooi",
+    "open": "Maak {name} oop",
+    "close": "Maak {name} toe",
+    "stop": "Stop {name}",
+    "increase": "Verhoog {name} met 10%"
+  }
 }

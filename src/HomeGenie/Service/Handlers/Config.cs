@@ -1503,6 +1503,22 @@ namespace HomeGenie.Service.Handlers
                 }
                 break;
 
+            case "Widgets.RepositoryVersions":
+                try { request.ResponseData = WidgetRepository.Versions(widgetBasePath); }
+                catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                break;
+
+            case "Widgets.RepositoryUpdate":
+                try
+                {
+                    var selection = JObject.Parse(request.RequestText ?? "");
+                    request.ResponseData = WidgetRepository.Update(widgetBasePath, (string)selection["id"],
+                        (string)selection["version"], (string)selection["installed"], (string)selection["confirmation"])
+                        .GetAwaiter().GetResult();
+                }
+                catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                break;
+
             case "Widgets.RepositoryInstall":
                 try
                 {
@@ -1621,6 +1637,7 @@ namespace HomeGenie.Service.Handlers
                 break;
 
             case "Widgets.Save":
+                lock (WidgetRepository.WriteGate)
                 {
                     var status = Status.Error;
                     string widgetData = request.RequestText;
@@ -1678,6 +1695,7 @@ namespace HomeGenie.Service.Handlers
                 break;
 
             case "Widgets.Delete":
+                lock (WidgetRepository.WriteGate)
                 {
                     var status = Status.Error;
                     string widgetId = migCommand.GetOption(0);

@@ -3,24 +3,40 @@
     {
       "Command": "Control.On",
       "Aliases": [
+        "liga",
+        "acende",
+        "abre",
+        "abra",
         "ligar",
         "acender",
         "ativar",
-        "abrir"
+        "abrir",
+        "ligue",
+        "acenda"
       ]
     },
     {
       "Command": "Control.Off",
       "Aliases": [
+        "desliga",
+        "apaga",
+        "fecha",
+        "feche",
         "desligar",
         "apagar",
         "desativar",
-        "fechar"
+        "fechar",
+        "desligue",
+        "apague"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
+        "define",
+        "ajusta",
+        "coloca",
+        "põe",
         "nível",
         "definir",
         "ajustar",
@@ -31,6 +47,7 @@
     {
       "Command": "Control.Toggle",
       "Aliases": [
+        "alterna",
         "alternar",
         "inverter",
         "trocar"
@@ -39,6 +56,8 @@
     {
       "Command": "Programs.Run",
       "Aliases": [
+        "inicia",
+        "executa",
         "iniciar",
         "executar",
         "rodar",
@@ -48,9 +67,34 @@
     {
       "Command": "Programs.Break",
       "Aliases": [
+        "para",
+        "pare",
+        "interrompe",
         "parar",
         "interromper",
         "cancelar"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "aumenta",
+        "aumente"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "diminui",
+        "reduz",
+        "diminua"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "muda a cor de",
+        "altere a cor de"
       ]
     }
   ],
@@ -60,6 +104,7 @@
       "Aliases": [
         "todas as luzes",
         "luzes",
+        "lâmpadas",
         "cada luz",
         "iluminação"
       ]
@@ -67,13 +112,370 @@
     {
       "Type": "Switch",
       "Aliases": [
-        "todos os interruptores",
         "interruptores",
+        "tomadas",
+        "todos os interruptores",
         "cada interruptor",
         "todas as tomadas",
-        "tomadas",
         "cada tomada"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "persianas",
+        "todas as persianas",
+        "estores"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["aqui", "este painel", "este grupo"],
+    "Polite": [
+      "por favor",
+      "podes"
+    ],
+    "Negations": [
+      "não",
+      "nunca",
+      "sem"
+    ],
+    "Exclusions": [
+      "exceto",
+      "menos"
+    ],
+    "Articles": [
+      "o",
+      "a",
+      "os",
+      "as"
+    ],
+    "GroupMarkers": [
+      "no",
+      "na",
+      "em",
+      "do",
+      "da",
+      "de"
+    ],
+    "ValueMarkers": [
+      "para",
+      "em",
+      "a"
+    ],
+    "DeltaMarkers": [
+      "em"
+    ],
+    "ColorMarkers": [
+      "para",
+      "em"
+    ],
+    "Percent": [
+      "por cento"
+    ],
+    "Join": [
+      "e",
+      "depois"
+    ],
+    "ColorPrefixes": [
+      "cor de"
+    ],
+    "DevicePrefixes": [
+      "luz",
+      "lâmpada",
+      "tomada",
+      "interruptor"
+    ],
+    "ShutterPrefixes": [
+      "persiana",
+      "estore"
+    ],
+    "ProgramPrefixes": [
+      "programa"
+    ],
+    "LevelPrefixes": [
+      "brilho",
+      "brilho de"
+    ],
+    "LevelSuffixes": [
+      "brilho"
+    ]
+  },
+  "Numbers": [
+    "zero",
+    "um",
+    "dois",
+    "três",
+    "quatro",
+    "cinco",
+    "seis",
+    "sete",
+    "oito",
+    "nove",
+    "dez",
+    "onze",
+    "doze",
+    "treze",
+    "catorze",
+    "quinze",
+    "dezasseis",
+    "dezassete",
+    "dezoito",
+    "dezanove",
+    "vinte",
+    "vinte e um",
+    "vinte e dois",
+    "vinte e três",
+    "vinte e quatro",
+    "vinte e cinco",
+    "vinte e seis",
+    "vinte e sete",
+    "vinte e oito",
+    "vinte e nove",
+    "trinta",
+    "trinta e um",
+    "trinta e dois",
+    "trinta e três",
+    "trinta e quatro",
+    "trinta e cinco",
+    "trinta e seis",
+    "trinta e sete",
+    "trinta e oito",
+    "trinta e nove",
+    "quarenta",
+    "quarenta e um",
+    "quarenta e dois",
+    "quarenta e três",
+    "quarenta e quatro",
+    "quarenta e cinco",
+    "quarenta e seis",
+    "quarenta e sete",
+    "quarenta e oito",
+    "quarenta e nove",
+    "cinquenta",
+    "cinquenta e um",
+    "cinquenta e dois",
+    "cinquenta e três",
+    "cinquenta e quatro",
+    "cinquenta e cinco",
+    "cinquenta e seis",
+    "cinquenta e sete",
+    "cinquenta e oito",
+    "cinquenta e nove",
+    "sessenta",
+    "sessenta e um",
+    "sessenta e dois",
+    "sessenta e três",
+    "sessenta e quatro",
+    "sessenta e cinco",
+    "sessenta e seis",
+    "sessenta e sete",
+    "sessenta e oito",
+    "sessenta e nove",
+    "setenta",
+    "setenta e um",
+    "setenta e dois",
+    "setenta e três",
+    "setenta e quatro",
+    "setenta e cinco",
+    "setenta e seis",
+    "setenta e sete",
+    "setenta e oito",
+    "setenta e nove",
+    "oitenta",
+    "oitenta e um",
+    "oitenta e dois",
+    "oitenta e três",
+    "oitenta e quatro",
+    "oitenta e cinco",
+    "oitenta e seis",
+    "oitenta e sete",
+    "oitenta e oito",
+    "oitenta e nove",
+    "noventa",
+    "noventa e um",
+    "noventa e dois",
+    "noventa e três",
+    "noventa e quatro",
+    "noventa e cinco",
+    "noventa e seis",
+    "noventa e sete",
+    "noventa e oito",
+    "noventa e nove",
+    "cem"
+  ],
+  "NumberAliases": {
+    "quatorze": 14,
+    "dezesseis": 16,
+    "dezessete": 17,
+    "dezenove": 19
+  },
+  "Colors": {
+    "vermelho": "0,1",
+    "vermelha": "0,1",
+    "vermelhão": "0.041667,1",
+    "laranja": "0.083333,1",
+    "âmbar": "0.125,1",
+    "dourado": "0.141667,1",
+    "amarelo": "0.166667,1",
+    "lima": "0.25,1",
+    "verde": "0.333333,1",
+    "esmeralda": "0.402778,1",
+    "menta": "0.444444,0.5",
+    "turquesa": "0.483333,0.71",
+    "ciano": "0.5,1",
+    "azul celeste": "0.541667,0.6",
+    "azul claro": "0.569444,0.75",
+    "azul": "0.666667,1",
+    "índigo": "0.708333,0.85",
+    "violeta": "0.75,1",
+    "roxo": "0.75,1",
+    "lavanda": "0.75,0.35",
+    "lilás": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "rosa": "0.916667,0.45",
+    "rosa choque": "0.944444,0.9",
+    "coral": "0.033333,0.7",
+    "branco": "0,0",
+    "branca": "0,0",
+    "branco quente": "0.105556,0.4",
+    "branco frio": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "pt",
+    "Examples": {
+      "lightsOn": [
+        "quais luzes estão acesas"
+      ],
+      "temperature": [
+        "qual é a temperatura"
+      ],
+      "humidity": [
+        "qual é a umidade"
+      ],
+      "power": [
+        "quanto estou a consumir"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "luzes acesas"
+      ],
+      "lightsOff": [
+        "luzes apagadas"
+      ],
+      "lights": [
+        "quais luzes",
+        "que luzes"
+      ],
+      "shutters": [
+        "posição persianas"
+      ],
+      "temperature": [
+        "qual temperatura",
+        "que temperatura",
+        "quantos graus"
+      ],
+      "humidity": [
+        "qual umidade",
+        "qual humidade"
+      ],
+      "power": [
+        "quanto consumir",
+        "quanto consumindo",
+        "quanto consome"
+      ]
+    },
+    "TimePhrases": [
+      "agora",
+      "neste momento"
+    ],
+    "Patterns": {
+      "lights": [
+        "luzes"
+      ],
+      "shutters": [
+        "persianas",
+        "posição das persianas"
+      ],
+      "temperature": [
+        "temperatura"
+      ],
+      "humidity": [
+        "humidade",
+        "umidade"
+      ],
+      "power": [
+        "potência",
+        "quanto estou a consumir",
+        "quanto estou consumindo",
+        "quanto consome"
+      ],
+      "state": [
+        "estado de {x}",
+        "{x} está acesa",
+        "{x} está ligada",
+        "{x} está ligado",
+        "{x} está aberta"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Luzes acesas",
+      "lightsOff": "Luzes apagadas",
+      "on": "Ligado",
+      "off": "Desligado",
+      "open": "Aberta",
+      "closed": "Fechada",
+      "missing": "Dado indisponível",
+      "noTarget": "Nenhum dispositivo encontrado.",
+      "ambiguous": "Vários resultados.",
+      "unknownCount": "Estado desconhecido",
+      "position": "Abertura",
+      "active": "Ligado",
+      "inactive": "Desligado",
+      "lights": "Luzes",
+      "shutters": "Persianas",
+      "temperature": "Temperatura",
+      "humidity": "Humidade",
+      "power": "Potência"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "no",
+      "na",
+      "em",
+      "do",
+      "da",
+      "de"
+    ],
+    "Types": {
+      "Shutter": [
+        "persiana",
+        "estore"
+      ],
+      "Thermostat": [
+        "termóstato",
+        "termostato"
+      ],
+      "Sensor": [
+        "sensor"
+      ],
+      "Light": [
+        "luz",
+        "lâmpada"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Exemplos de comandos",
+    "replace": "Substituir o rascunho por este exemplo?",
+    "on": "Ligue {name}",
+    "off": "Desligue {name}",
+    "level": "Define {name} para 40%",
+    "color": "Define {name} para vermelho",
+    "open": "Abra {name}",
+    "close": "Feche {name}",
+    "stop": "Pare {name}",
+    "increase": "Aumente {name} em 10%"
+  }
 }

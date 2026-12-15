@@ -3,26 +3,43 @@
     {
       "Command": "Control.On",
       "Aliases": [
+        "schalte {target} ein",
+        "mach {target} an",
+        "schalte {target} an",
+        "{target} einschalten",
+        "öffne",
+        "fahre {target} hoch",
         "einschalten",
         "anschalten",
         "anmachen",
         "aktivieren",
-        "öffnen"
+        "öffnen",
+        "schalt {target} ein"
       ]
     },
     {
       "Command": "Control.Off",
       "Aliases": [
+        "schalte {target} aus",
+        "mach {target} aus",
+        "{target} ausschalten",
+        "schließe",
+        "fahre {target} runter",
         "ausschalten",
         "ausmachen",
         "deaktivieren",
-        "schließen"
+        "schließen",
+        "schalt {target} aus"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
-        "Stufe",
+        "stelle",
+        "setze",
+        "stell",
+        "stelle {target} ein",
+        "stufe",
         "einstellen",
         "setzen",
         "dimmen"
@@ -32,6 +49,7 @@
     {
       "Command": "Control.Toggle",
       "Aliases": [
+        "wechsle",
         "umschalten",
         "wechseln",
         "invertieren"
@@ -40,6 +58,7 @@
     {
       "Command": "Programs.Run",
       "Aliases": [
+        "starte",
         "starten",
         "ausführen",
         "abspielen",
@@ -49,10 +68,32 @@
     {
       "Command": "Programs.Break",
       "Aliases": [
+        "stoppe",
+        "stop",
         "stoppen",
         "anhalten",
         "unterbrechen",
         "abbrechen"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "erhöhe",
+        "erhöhe die helligkeit von"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "verringere",
+        "senke"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "ändere die farbe von"
       ]
     }
   ],
@@ -60,23 +101,391 @@
     {
       "Type": "Light,Dimmer,Color",
       "Aliases": [
-        "alle Lichter",
-        "Lichter",
-        "jedes Licht",
-        "Beleuchtung"
+        "alle lichter",
+        "lichter",
+        "lampen",
+        "alle lampen",
+        "jedes licht",
+        "beleuchtung"
       ]
     },
     {
       "Type": "Switch",
       "Aliases": [
-        "alle Schalter",
-        "Schalter",
-
-        "jeder Schalter",
-        "alle Steckdosen",
-        "Steckdosen",
-        "jede Steckdose"
+        "schalter",
+        "steckdosen",
+        "alle schalter",
+        "jeder schalter",
+        "alle steckdosen",
+        "jede steckdose"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rollläden",
+        "alle rollläden",
+        "rollos",
+        "jalousien"
       ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["hier", "diesem dashboard"],
+    "Polite": [
+      "bitte",
+      "kannst du"
+    ],
+    "Negations": [
+      "nicht",
+      "nie",
+      "kein",
+      "ohne"
+    ],
+    "Exclusions": [
+      "außer",
+      "ausgenommen"
+    ],
+    "Articles": [
+      "die",
+      "das",
+      "den",
+      "der"
+    ],
+    "GroupMarkers": [
+      "im",
+      "in",
+      "in der",
+      "in dem",
+      "von",
+      "vom",
+      "des",
+      "am",
+      "in der gruppe"
+    ],
+    "ValueMarkers": [
+      "auf"
+    ],
+    "DeltaMarkers": [
+      "um"
+    ],
+    "ColorMarkers": [
+      "auf",
+      "in"
+    ],
+    "Percent": [
+      "prozent"
+    ],
+    "Join": [
+      "und",
+      "dann"
+    ],
+    "ColorPrefixes": [
+      "farbe von"
+    ],
+    "DevicePrefixes": [
+      "licht",
+      "lampe",
+      "schalter",
+      "steckdose"
+    ],
+    "ShutterPrefixes": [
+      "rollladen",
+      "rollo"
+    ],
+    "ProgramPrefixes": [
+      "programm"
+    ],
+    "LevelPrefixes": [
+      "helligkeit",
+      "helligkeit von"
+    ],
+    "LevelSuffixes": [
+      "helligkeit"
+    ]
+  },
+  "Numbers": [
+    "null",
+    "eins",
+    "zwei",
+    "drei",
+    "vier",
+    "fünf",
+    "sechs",
+    "sieben",
+    "acht",
+    "neun",
+    "zehn",
+    "elf",
+    "zwölf",
+    "dreizehn",
+    "vierzehn",
+    "fünfzehn",
+    "sechzehn",
+    "siebzehn",
+    "achtzehn",
+    "neunzehn",
+    "zwanzig",
+    "einundzwanzig",
+    "zweiundzwanzig",
+    "dreiundzwanzig",
+    "vierundzwanzig",
+    "fünfundzwanzig",
+    "sechsundzwanzig",
+    "siebenundzwanzig",
+    "achtundzwanzig",
+    "neunundzwanzig",
+    "dreißig",
+    "einunddreißig",
+    "zweiunddreißig",
+    "dreiunddreißig",
+    "vierunddreißig",
+    "fünfunddreißig",
+    "sechsunddreißig",
+    "siebenunddreißig",
+    "achtunddreißig",
+    "neununddreißig",
+    "vierzig",
+    "einundvierzig",
+    "zweiundvierzig",
+    "dreiundvierzig",
+    "vierundvierzig",
+    "fünfundvierzig",
+    "sechsundvierzig",
+    "siebenundvierzig",
+    "achtundvierzig",
+    "neunundvierzig",
+    "fünfzig",
+    "einundfünfzig",
+    "zweiundfünfzig",
+    "dreiundfünfzig",
+    "vierundfünfzig",
+    "fünfundfünfzig",
+    "sechsundfünfzig",
+    "siebenundfünfzig",
+    "achtundfünfzig",
+    "neunundfünfzig",
+    "sechzig",
+    "einundsechzig",
+    "zweiundsechzig",
+    "dreiundsechzig",
+    "vierundsechzig",
+    "fünfundsechzig",
+    "sechsundsechzig",
+    "siebenundsechzig",
+    "achtundsechzig",
+    "neunundsechzig",
+    "siebzig",
+    "einundsiebzig",
+    "zweiundsiebzig",
+    "dreiundsiebzig",
+    "vierundsiebzig",
+    "fünfundsiebzig",
+    "sechsundsiebzig",
+    "siebenundsiebzig",
+    "achtundsiebzig",
+    "neunundsiebzig",
+    "achtzig",
+    "einundachtzig",
+    "zweiundachtzig",
+    "dreiundachtzig",
+    "vierundachtzig",
+    "fünfundachtzig",
+    "sechsundachtzig",
+    "siebenundachtzig",
+    "achtundachtzig",
+    "neunundachtzig",
+    "neunzig",
+    "einundneunzig",
+    "zweiundneunzig",
+    "dreiundneunzig",
+    "vierundneunzig",
+    "fünfundneunzig",
+    "sechsundneunzig",
+    "siebenundneunzig",
+    "achtundneunzig",
+    "neunundneunzig",
+    "hundert"
+  ],
+  "NumberAliases": {
+    "ein": 1,
+    "einhundert": 100,
+    "dreissig": 30
+  },
+  "Colors": {
+    "rot": "0,1",
+    "zinnoberrot": "0.041667,1",
+    "orange": "0.083333,1",
+    "bernstein": "0.125,1",
+    "gold": "0.141667,1",
+    "gelb": "0.166667,1",
+    "limettengrün": "0.25,1",
+    "grün": "0.333333,1",
+    "smaragdgrün": "0.402778,1",
+    "mintgrün": "0.444444,0.5",
+    "türkis": "0.483333,0.71",
+    "cyan": "0.5,1",
+    "himmelblau": "0.541667,0.6",
+    "hellblau": "0.569444,0.75",
+    "blau": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "violett": "0.75,1",
+    "lila": "0.75,1",
+    "lavendel": "0.75,0.35",
+    "flieder": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "rosa": "0.916667,0.45",
+    "pink": "0.944444,0.9",
+    "koralle": "0.033333,0.7",
+    "weiß": "0,0",
+    "weiss": "0,0",
+    "warmweiß": "0.105556,0.4",
+    "kaltweiß": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "de",
+    "Examples": {
+      "lightsOn": [
+        "welche lichter sind an"
+      ],
+      "temperature": [
+        "wie hoch ist die temperatur"
+      ],
+      "humidity": [
+        "wie hoch ist die luftfeuchtigkeit"
+      ],
+      "power": [
+        "wie viel strom verbrauche ich"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "lichter an",
+        "lampen an",
+        "lichter eingeschaltet",
+        "lampen eingeschaltet"
+      ],
+      "lightsOff": [
+        "lichter aus",
+        "lampen aus",
+        "lichter ausgeschaltet",
+        "lampen ausgeschaltet"
+      ],
+      "lights": [
+        "welche lichter",
+        "welche lampen"
+      ],
+      "shutters": [
+        "position rollläden"
+      ],
+      "temperature": [
+        "wie temperatur",
+        "wie warm",
+        "wie grad",
+        "welche temperatur"
+      ],
+      "humidity": [
+        "wie luftfeuchtigkeit"
+      ],
+      "power": [
+        "wie strom verbrauche",
+        "wie verbraucht"
+      ]
+    },
+    "TimePhrases": [
+      "gerade",
+      "jetzt",
+      "im moment"
+    ],
+    "Patterns": {
+      "lightsOn": [
+        "welche lichter {x} sind an"
+      ],
+      "lights": [
+        "lichter"
+      ],
+      "shutters": [
+        "rollläden",
+        "position der rollläden"
+      ],
+      "temperature": [
+        "temperatur"
+      ],
+      "humidity": [
+        "luftfeuchtigkeit"
+      ],
+      "power": [
+        "leistung",
+        "wie viel strom verbrauche ich",
+        "wie viel verbraucht"
+      ],
+      "state": [
+        "status von {x}",
+        "ist {x} an",
+        "ist {x} eingeschaltet",
+        "ist {x} aus",
+        "wie hell ist {x}"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Eingeschaltete Lichter",
+      "lightsOff": "Ausgeschaltete Lichter",
+      "on": "An",
+      "off": "Aus",
+      "open": "Offen",
+      "closed": "Geschlossen",
+      "missing": "Wert nicht verfügbar",
+      "noTarget": "Kein passendes Gerät.",
+      "ambiguous": "Mehrere Treffer.",
+      "unknownCount": "Status unbekannt",
+      "position": "Öffnung",
+      "active": "An",
+      "inactive": "Aus",
+      "lights": "Lichter",
+      "shutters": "Rollläden",
+      "temperature": "Temperatur",
+      "humidity": "Luftfeuchtigkeit",
+      "power": "Leistung"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "im",
+      "in",
+      "in der",
+      "in dem",
+      "von",
+      "vom",
+      "des",
+      "am",
+      "in der gruppe"
+    ],
+    "Types": {
+      "Shutter": [
+        "rollladen",
+        "rollo"
+      ],
+      "Thermostat": [
+        "thermostat"
+      ],
+      "Sensor": [
+        "sensor"
+      ],
+      "Light": [
+        "licht",
+        "lampe"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Beispielbefehle",
+    "replace": "Entwurf durch dieses Beispiel ersetzen?",
+    "on": "Schalte {name} ein",
+    "off": "Schalte {name} aus",
+    "level": "Stelle {name} auf 40%",
+    "color": "Stelle {name} auf Rot",
+    "open": "Öffne {name}",
+    "close": "Schließe {name}",
+    "stop": "Stoppe {name}",
+    "increase": "Erhöhe {name} um 10%"
+  }
 }

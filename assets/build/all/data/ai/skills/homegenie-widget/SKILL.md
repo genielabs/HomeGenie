@@ -287,6 +287,7 @@ The flag takes effect only when the current widget has no small/medium/big size.
     ```
 * Keep the background transparent to inherit the application's theme. If the requested design needs a background, use theme variables or an explicitly requested color.
 * For `defaultSize: ''`, provide a content-driven layout or a suitable explicit/minimum host height. Percentage heights require a parent with a defined height; `min-height` alone does not make descendant percentage heights reliable. Use normal-flow content or an anchored container with a properly sized host.
+* Standalone dashboard games fill the entire host box edge to edge, including in previews. Use 100% width and height, no page scrolling, outer card frame, viewport deductions or height caps. Inset only the controls. Keep bottom gameplay buttons and their hit areas at least 56 CSS px from the bottom and both sides, or farther for larger system safe areas. Preserve these margins in portrait and short landscape. Reflow controls on narrow screens. Keep fixed-aspect boards inside the full-size scene.
 * Canvas, charts, and games must measure their actual view size and update their dimensions on resize. Dispose any ResizeObserver or custom resize listeners in `onDispose()`.
 
 ### 2.10 FLEX SCROLL CONTAINERS (FLA)

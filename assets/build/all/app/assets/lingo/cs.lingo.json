@@ -4,31 +4,32 @@
       "Command": "Control.On",
       "Aliases": [
         "zapni",
-        "aktivuj",
-        "otevři"
+        "rozsviť",
+        "otevři",
+        "aktivuj"
       ]
     },
     {
       "Command": "Control.Off",
       "Aliases": [
         "vypni",
-        "deaktivuj",
-        "zavři"
+        "zhasni",
+        "zavři",
+        "deaktivuj"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
-        "úroveň",
-        "nastav"
+        "nastav",
+        "úroveň"
       ],
       "ExpectsValue": "number"
     },
     {
       "Command": "Control.Toggle",
       "Aliases": [
-        "přepni",
-        "změň"
+        "přepni"
       ]
     },
     {
@@ -47,6 +48,26 @@
         "přeruš",
         "zruš"
       ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "zvyš",
+        "zvedni"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "sniž",
+        "stáhni"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "změň barvu"
+      ]
     }
   ],
   "Types": [
@@ -62,13 +83,347 @@
     {
       "Type": "Switch",
       "Aliases": [
+        "spínače",
+        "zásuvky",
         "všechny vypínače",
         "vypínače",
         "každý vypínač",
         "všechny zásuvky",
-        "zásuvky",
         "každá zásuvka"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rolety",
+        "všechny rolety",
+        "žaluzie"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["tady", "zde", "této nástěnce"],
+    "Polite": [
+      "prosím"
+    ],
+    "Negations": [
+      "ne",
+      "nikdy",
+      "bez"
+    ],
+    "Exclusions": [
+      "kromě",
+      "mimo"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "v",
+      "ve",
+      "na",
+      "u",
+      "z"
+    ],
+    "ValueMarkers": [
+      "na"
+    ],
+    "DeltaMarkers": [
+      "o"
+    ],
+    "ColorMarkers": [
+      "na"
+    ],
+    "Percent": [
+      "procent"
+    ],
+    "Join": [
+      "a",
+      "potom"
+    ],
+    "ColorPrefixes": [
+      "barvu"
+    ],
+    "DevicePrefixes": [
+      "světlo",
+      "lampu",
+      "zásuvku"
+    ],
+    "ShutterPrefixes": [
+      "roletu",
+      "žaluzii"
+    ],
+    "ProgramPrefixes": [
+      "program"
+    ],
+    "LevelPrefixes": [
+      "jas"
+    ],
+    "LevelSuffixes": [
+      "jas"
+    ]
+  },
+  "Numbers": [
+    "nula",
+    "jedna",
+    "dva",
+    "tři",
+    "čtyři",
+    "pět",
+    "šest",
+    "sedm",
+    "osm",
+    "devět",
+    "deset",
+    "jedenáct",
+    "dvanáct",
+    "třináct",
+    "čtrnáct",
+    "patnáct",
+    "šestnáct",
+    "sedmnáct",
+    "osmnáct",
+    "devatenáct",
+    "dvacet",
+    "dvacet jedna",
+    "dvacet dva",
+    "dvacet tři",
+    "dvacet čtyři",
+    "dvacet pět",
+    "dvacet šest",
+    "dvacet sedm",
+    "dvacet osm",
+    "dvacet devět",
+    "třicet",
+    "třicet jedna",
+    "třicet dva",
+    "třicet tři",
+    "třicet čtyři",
+    "třicet pět",
+    "třicet šest",
+    "třicet sedm",
+    "třicet osm",
+    "třicet devět",
+    "čtyřicet",
+    "čtyřicet jedna",
+    "čtyřicet dva",
+    "čtyřicet tři",
+    "čtyřicet čtyři",
+    "čtyřicet pět",
+    "čtyřicet šest",
+    "čtyřicet sedm",
+    "čtyřicet osm",
+    "čtyřicet devět",
+    "padesát",
+    "padesát jedna",
+    "padesát dva",
+    "padesát tři",
+    "padesát čtyři",
+    "padesát pět",
+    "padesát šest",
+    "padesát sedm",
+    "padesát osm",
+    "padesát devět",
+    "šedesát",
+    "šedesát jedna",
+    "šedesát dva",
+    "šedesát tři",
+    "šedesát čtyři",
+    "šedesát pět",
+    "šedesát šest",
+    "šedesát sedm",
+    "šedesát osm",
+    "šedesát devět",
+    "sedmdesát",
+    "sedmdesát jedna",
+    "sedmdesát dva",
+    "sedmdesát tři",
+    "sedmdesát čtyři",
+    "sedmdesát pět",
+    "sedmdesát šest",
+    "sedmdesát sedm",
+    "sedmdesát osm",
+    "sedmdesát devět",
+    "osmdesát",
+    "osmdesát jedna",
+    "osmdesát dva",
+    "osmdesát tři",
+    "osmdesát čtyři",
+    "osmdesát pět",
+    "osmdesát šest",
+    "osmdesát sedm",
+    "osmdesát osm",
+    "osmdesát devět",
+    "devadesát",
+    "devadesát jedna",
+    "devadesát dva",
+    "devadesát tři",
+    "devadesát čtyři",
+    "devadesát pět",
+    "devadesát šest",
+    "devadesát sedm",
+    "devadesát osm",
+    "devadesát devět",
+    "sto"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "červená": "0,1",
+    "červenou": "0,1",
+    "rumělková": "0.041667,1",
+    "oranžová": "0.083333,1",
+    "oranžovou": "0.083333,1",
+    "jantarová": "0.125,1",
+    "zlatá": "0.141667,1",
+    "žlutá": "0.166667,1",
+    "žlutou": "0.166667,1",
+    "limetková": "0.25,1",
+    "zelená": "0.333333,1",
+    "zelenou": "0.333333,1",
+    "smaragdová": "0.402778,1",
+    "mátová": "0.444444,0.5",
+    "tyrkysová": "0.483333,0.71",
+    "azurová": "0.5,1",
+    "nebesky modrá": "0.541667,0.6",
+    "světle modrá": "0.569444,0.75",
+    "modrá": "0.666667,1",
+    "modrou": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "fialová": "0.75,1",
+    "levandulová": "0.75,0.35",
+    "šeříková": "0.791667,0.45",
+    "purpurová": "0.833333,1",
+    "růžová": "0.916667,0.45",
+    "sytě růžová": "0.944444,0.9",
+    "korálová": "0.033333,0.7",
+    "bílá": "0,0",
+    "bílou": "0,0",
+    "teplá bílá": "0.105556,0.4",
+    "studená bílá": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "cs",
+    "Examples": {
+      "lightsOn": [
+        "která světla svítí"
+      ],
+      "temperature": [
+        "jaká je teplota"
+      ],
+      "humidity": [
+        "jaká je vlhkost"
+      ],
+      "power": [
+        "jakou mám spotřebu"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "světla svítí",
+        "světla zapnutá"
+      ],
+      "lightsOff": [
+        "světla vypnutá"
+      ],
+      "lights": [
+        "která světla"
+      ],
+      "shutters": [
+        "poloha rolet"
+      ],
+      "temperature": [
+        "jaká teplota",
+        "kolik stupňů"
+      ],
+      "humidity": [
+        "jaká vlhkost"
+      ],
+      "power": [
+        "jakou spotřebu"
+      ]
+    },
+    "TimePhrases": [
+      "teď"
+    ],
+    "Patterns": {
+      "lights": [
+        "světla",
+        "ukaž světla"
+      ],
+      "shutters": [
+        "rolety"
+      ],
+      "temperature": [
+        "teplota"
+      ],
+      "humidity": [
+        "vlhkost"
+      ],
+      "power": [
+        "příkon",
+        "jakou mám spotřebu"
+      ],
+      "state": [
+        "stav {x}",
+        "je {x} zapnutá",
+        "je {x} zapnuté",
+        "svítí {x}"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Rozsvícená světla",
+      "lightsOff": "Zhasnutá světla",
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "open": "Otevřeno",
+      "closed": "Zavřeno",
+      "missing": "Údaj není dostupný",
+      "noTarget": "Žádné zařízení nenalezeno.",
+      "ambiguous": "Více výsledků.",
+      "unknownCount": "Neznámý stav",
+      "position": "Otevření",
+      "active": "Zapnuto",
+      "inactive": "Vypnuto",
+      "lights": "Světla",
+      "shutters": "Rolety",
+      "temperature": "Teplota",
+      "humidity": "Vlhkost",
+      "power": "Příkon"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "v",
+      "ve",
+      "na",
+      "u",
+      "z"
+    ],
+    "Types": {
+      "Shutter": [
+        "roletu",
+        "žaluzii"
+      ],
+      "Thermostat": [
+        "termostat",
+        "termostatu"
+      ],
+      "Sensor": [
+        "senzor"
+      ],
+      "Light": [
+        "světlo",
+        "lampu"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Příklady příkazů",
+    "replace": "Nahradit koncept tímto příkladem?",
+    "on": "Zapni {name}",
+    "off": "Vypni {name}",
+    "level": "Nastav {name} na 40%",
+    "color": "Nastav {name} na červenou",
+    "open": "Otevři {name}",
+    "close": "Zavři {name}",
+    "stop": "Zastav {name}",
+    "increase": "Zvyš {name} o 10%"
+  }
 }

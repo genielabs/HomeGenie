@@ -24,7 +24,10 @@ public class AiGenieChatFeedbackTest {
    .GetRoot().DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n=>n.Identifier.Text==name).ToFullString();
   var paths=((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator)
    .Where(p=>Path.GetDirectoryName(p)==Path.GetDirectoryName(typeof(object).Assembly.Location)).Append(typeof(JsonConvert).Assembly.Location);
-  string code="using System;using System.IO;using System.Text;using System.Linq;using System.Collections.Generic;using Newtonsoft.Json;using Newtonsoft.Json.Linq;"+
+  var messageMethod=CSharpSyntaxTree.ParseText(Class("583","AiGenieCoordinator")).GetRoot()
+   .DescendantNodes().OfType<MethodDeclarationSyntax>().Single(m=>m.Identifier.Text=="Message").ToFullString();
+  string code="using System;using System.Threading;using System.IO;using System.Text;using System.Linq;using System.Collections.Generic;using Newtonsoft.Json;using Newtonsoft.Json.Linq;"+
+   "static class AiGenieCoordinator{"+messageMethod+"}"+
    Class("583","AiGenieChatFeedback")+Class("577","HistoryStore")+Class("577","ChatMessage")+Class("577","MessagePart");
   var compilation=CSharpCompilation.Create("Feedback"+Guid.NewGuid().ToString("N"),new[]{CSharpSyntaxTree.ParseText(code)},paths.Select(p=>MetadataReference.CreateFromFile(p)),new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
   using var stream=new MemoryStream();var result=compilation.Emit(stream);Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));

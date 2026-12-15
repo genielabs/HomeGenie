@@ -5,9 +5,9 @@
       "Aliases": [
         "tänd",
         "slå på",
+        "öppna",
         "sätt på",
-        "aktivera",
-        "öppna"
+        "aktivera"
       ]
     },
     {
@@ -15,16 +15,16 @@
       "Aliases": [
         "släck",
         "stäng av",
-        "inaktivera",
-        "stäng"
+        "stäng",
+        "inaktivera"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
-        "nivå",
         "ställ in",
-        "sätt"
+        "sätt",
+        "nivå"
       ],
       "ExpectsValue": "number"
     },
@@ -32,15 +32,14 @@
       "Command": "Control.Toggle",
       "Aliases": [
         "växla",
-        "ändra",
         "invertera"
       ]
     },
     {
       "Command": "Programs.Run",
       "Aliases": [
-        "kör",
         "starta",
+        "kör",
         "spela upp"
       ]
     },
@@ -50,6 +49,26 @@
         "stoppa",
         "avbryt"
       ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "öka",
+        "höj"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "minska",
+        "sänk"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "ändra färgen på"
+      ]
     }
   ],
   "Types": [
@@ -57,6 +76,7 @@
       "Type": "Light,Dimmer,Color",
       "Aliases": [
         "alla lampor",
+        "lamporna",
         "lampor",
         "alla ljus",
         "ljus",
@@ -67,13 +87,353 @@
     {
       "Type": "Switch",
       "Aliases": [
-        "alla strömbrytare",
         "strömbrytare",
+        "uttag",
+        "alla strömbrytare",
         "varje strömbrytare",
         "alla uttag",
-        "uttag",
         "varje uttag"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rullgardiner",
+        "alla rullgardiner",
+        "persienner"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["här", "den här panelen"],
+    "Polite": [
+      "tack",
+      "kan du"
+    ],
+    "Negations": [
+      "inte",
+      "aldrig",
+      "utan"
+    ],
+    "Exclusions": [
+      "utom",
+      "förutom"
+    ],
+    "Articles": [
+      "den",
+      "det",
+      "de"
+    ],
+    "GroupMarkers": [
+      "i",
+      "på",
+      "från",
+      "för",
+      "i gruppen"
+    ],
+    "ValueMarkers": [
+      "till",
+      "på"
+    ],
+    "DeltaMarkers": [
+      "med"
+    ],
+    "ColorMarkers": [
+      "till",
+      "på"
+    ],
+    "Percent": [
+      "procent"
+    ],
+    "Join": [
+      "och",
+      "sedan"
+    ],
+    "ColorPrefixes": [
+      "färgen på"
+    ],
+    "DevicePrefixes": [
+      "lampa",
+      "lampan",
+      "strömbrytare"
+    ],
+    "ShutterPrefixes": [
+      "rullgardin",
+      "persienn"
+    ],
+    "ProgramPrefixes": [
+      "program"
+    ],
+    "LevelPrefixes": [
+      "ljusstyrkan på",
+      "ljusstyrka"
+    ],
+    "LevelSuffixes": [
+      "ljusstyrkan på"
+    ]
+  },
+  "Numbers": [
+    "noll",
+    "ett",
+    "två",
+    "tre",
+    "fyra",
+    "fem",
+    "sex",
+    "sju",
+    "åtta",
+    "nio",
+    "tio",
+    "elva",
+    "tolv",
+    "tretton",
+    "fjorton",
+    "femton",
+    "sexton",
+    "sjutton",
+    "arton",
+    "nitton",
+    "tjugo",
+    "tjugoett",
+    "tjugotvå",
+    "tjugotre",
+    "tjugofyra",
+    "tjugofem",
+    "tjugosex",
+    "tjugosju",
+    "tjugoåtta",
+    "tjugonio",
+    "trettio",
+    "trettioett",
+    "trettiotvå",
+    "trettiotre",
+    "trettiofyra",
+    "trettiofem",
+    "trettiosex",
+    "trettiosju",
+    "trettioåtta",
+    "trettionio",
+    "fyrtio",
+    "fyrtioett",
+    "fyrtiotvå",
+    "fyrtiotre",
+    "fyrtiofyra",
+    "fyrtiofem",
+    "fyrtiosex",
+    "fyrtiosju",
+    "fyrtioåtta",
+    "fyrtionio",
+    "femtio",
+    "femtioett",
+    "femtiotvå",
+    "femtiotre",
+    "femtiofyra",
+    "femtiofem",
+    "femtiosex",
+    "femtiosju",
+    "femtioåtta",
+    "femtionio",
+    "sextio",
+    "sextioett",
+    "sextiotvå",
+    "sextiotre",
+    "sextiofyra",
+    "sextiofem",
+    "sextiosex",
+    "sextiosju",
+    "sextioåtta",
+    "sextionio",
+    "sjuttio",
+    "sjuttioett",
+    "sjuttiotvå",
+    "sjuttiotre",
+    "sjuttiofyra",
+    "sjuttiofem",
+    "sjuttiosex",
+    "sjuttiosju",
+    "sjuttioåtta",
+    "sjuttionio",
+    "åttio",
+    "åttioett",
+    "åttiotvå",
+    "åttiotre",
+    "åttiofyra",
+    "åttiofem",
+    "åttiosex",
+    "åttiosju",
+    "åttioåtta",
+    "åttionio",
+    "nittio",
+    "nittioett",
+    "nittiotvå",
+    "nittiotre",
+    "nittiofyra",
+    "nittiofem",
+    "nittiosex",
+    "nittiosju",
+    "nittioåtta",
+    "nittionio",
+    "hundra"
+  ],
+  "NumberAliases": {
+    "en": 1
+  },
+  "Colors": {
+    "röd": "0,1",
+    "cinnober": "0.041667,1",
+    "orange": "0.083333,1",
+    "bärnsten": "0.125,1",
+    "guld": "0.141667,1",
+    "gul": "0.166667,1",
+    "limegrön": "0.25,1",
+    "grön": "0.333333,1",
+    "smaragdgrön": "0.402778,1",
+    "mintgrön": "0.444444,0.5",
+    "turkos": "0.483333,0.71",
+    "cyan": "0.5,1",
+    "himmelsblå": "0.541667,0.6",
+    "ljusblå": "0.569444,0.75",
+    "blå": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "violett": "0.75,1",
+    "lila": "0.75,1",
+    "lavendel": "0.75,0.35",
+    "ljuslila": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "rosa": "0.916667,0.45",
+    "stark rosa": "0.944444,0.9",
+    "korall": "0.033333,0.7",
+    "vit": "0,0",
+    "varmvit": "0.105556,0.4",
+    "kallvit": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "sv",
+    "Examples": {
+      "lightsOn": [
+        "vilka lampor är tända"
+      ],
+      "temperature": [
+        "vad är temperaturen"
+      ],
+      "humidity": [
+        "vad är luftfuktigheten"
+      ],
+      "power": [
+        "hur mycket el använder jag"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "lampor tända",
+        "lampor på"
+      ],
+      "lightsOff": [
+        "lampor släckta",
+        "lampor av"
+      ],
+      "lights": [
+        "vilka lampor"
+      ],
+      "shutters": [
+        "position rullgardiner"
+      ],
+      "temperature": [
+        "vad temperaturen",
+        "hur varmt"
+      ],
+      "humidity": [
+        "vad luftfuktigheten"
+      ],
+      "power": [
+        "hur el använder"
+      ]
+    },
+    "TimePhrases": [
+      "just nu",
+      "nu"
+    ],
+    "Patterns": {
+      "lights": [
+        "lampor",
+        "visa lampor"
+      ],
+      "shutters": [
+        "rullgardiner"
+      ],
+      "temperature": [
+        "temperatur"
+      ],
+      "humidity": [
+        "luftfuktighet"
+      ],
+      "power": [
+        "effekt",
+        "hur mycket el använder jag"
+      ],
+      "state": [
+        "status för {x}",
+        "är {x} tänd",
+        "är {x} på",
+        "är {x} öppen"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Tända lampor",
+      "lightsOff": "Släckta lampor",
+      "on": "På",
+      "off": "Av",
+      "open": "Öppen",
+      "closed": "Stängd",
+      "missing": "Data saknas",
+      "noTarget": "Ingen enhet hittades.",
+      "ambiguous": "Flera träffar.",
+      "unknownCount": "Okänd status",
+      "position": "Öppning",
+      "active": "På",
+      "inactive": "Av",
+      "lights": "Lampor",
+      "shutters": "Rullgardiner",
+      "temperature": "Temperatur",
+      "humidity": "Luftfuktighet",
+      "power": "Effekt"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "i",
+      "på",
+      "från",
+      "för",
+      "i gruppen"
+    ],
+    "Types": {
+      "Shutter": [
+        "rullgardin",
+        "persienn"
+      ],
+      "Thermostat": [
+        "termostat",
+        "termostaten"
+      ],
+      "Sensor": [
+        "sensor"
+      ],
+      "Light": [
+        "lampa",
+        "lampan"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Exempel på kommandon",
+    "replace": "Ersätta utkastet med detta exempel?",
+    "on": "Tänd {name}",
+    "off": "Släck {name}",
+    "level": "Ställ in {name} på 40%",
+    "color": "Ställ in {name} på röd",
+    "open": "Öppna {name}",
+    "close": "Stäng {name}",
+    "stop": "Stoppa {name}",
+    "increase": "Öka {name} med 10%"
+  }
 }

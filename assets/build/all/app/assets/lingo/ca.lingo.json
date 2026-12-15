@@ -4,24 +4,25 @@
       "Command": "Control.On",
       "Aliases": [
         "encén",
-        "activa",
-        "obre"
+        "obre",
+        "activa"
       ]
     },
     {
       "Command": "Control.Off",
       "Aliases": [
         "apaga",
-        "desactiva",
-        "tanca"
+        "tanca",
+        "desactiva"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
+        "posa",
+        "ajusta",
         "nivell",
-        "estableix",
-        "ajusta"
+        "estableix"
       ],
       "ExpectsValue": "number"
     },
@@ -29,15 +30,14 @@
       "Command": "Control.Toggle",
       "Aliases": [
         "commuta",
-        "inverteix",
-        "canvia"
+        "inverteix"
       ]
     },
     {
       "Command": "Programs.Run",
       "Aliases": [
-        "engega",
         "inicia",
+        "engega",
         "executa"
       ]
     },
@@ -49,6 +49,26 @@
         "interromp",
         "cancel·la"
       ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "augmenta",
+        "puja"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "baixa",
+        "redueix"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "canvia el color de"
+      ]
     }
   ],
   "Types": [
@@ -56,6 +76,8 @@
       "Type": "Light,Dimmer,Color",
       "Aliases": [
         "tots els llums",
+        "llums",
+        "llums de casa",
         "els llums",
         "cada llum",
         "la il·luminació"
@@ -64,6 +86,8 @@
     {
       "Type": "Switch",
       "Aliases": [
+        "interruptors",
+        "endolls",
         "tots els interruptors",
         "els interruptors",
         "cada interruptor",
@@ -71,6 +95,350 @@
         "els endolls",
         "cada endoll"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "persianes",
+        "totes les persianes"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["aquí", "aquest tauler"],
+    "Polite": [
+      "si us plau",
+      "pots"
+    ],
+    "Negations": [
+      "no",
+      "mai",
+      "sense"
+    ],
+    "Exclusions": [
+      "excepte",
+      "menys"
+    ],
+    "Articles": [
+      "el",
+      "la",
+      "els",
+      "les",
+      "l"
+    ],
+    "GroupMarkers": [
+      "al",
+      "a la",
+      "a",
+      "del",
+      "de",
+      "de la",
+      "a l",
+      "de l"
+    ],
+    "ValueMarkers": [
+      "al",
+      "a"
+    ],
+    "DeltaMarkers": [
+      "un",
+      "en"
+    ],
+    "ColorMarkers": [
+      "a",
+      "en",
+      "de"
+    ],
+    "Percent": [
+      "per cent"
+    ],
+    "Join": [
+      "i"
+    ],
+    "ColorPrefixes": [
+      "color de"
+    ],
+    "DevicePrefixes": [
+      "llum",
+      "làmpada",
+      "interruptor",
+      "endoll"
+    ],
+    "ShutterPrefixes": [
+      "persiana"
+    ],
+    "ProgramPrefixes": [
+      "programa"
+    ],
+    "LevelPrefixes": [
+      "brillantor",
+      "brillantor de"
+    ],
+    "LevelSuffixes": [
+      "brillantor"
+    ]
+  },
+  "Numbers": [
+    "zero",
+    "un",
+    "dos",
+    "tres",
+    "quatre",
+    "cinc",
+    "sis",
+    "set",
+    "vuit",
+    "nou",
+    "deu",
+    "onze",
+    "dotze",
+    "tretze",
+    "catorze",
+    "quinze",
+    "setze",
+    "disset",
+    "divuit",
+    "dinou",
+    "vint",
+    "vint-i-un",
+    "vint-i-dos",
+    "vint-i-tres",
+    "vint-i-quatre",
+    "vint-i-cinc",
+    "vint-i-sis",
+    "vint-i-set",
+    "vint-i-vuit",
+    "vint-i-nou",
+    "trenta",
+    "trenta-un",
+    "trenta-dos",
+    "trenta-tres",
+    "trenta-quatre",
+    "trenta-cinc",
+    "trenta-sis",
+    "trenta-set",
+    "trenta-vuit",
+    "trenta-nou",
+    "quaranta",
+    "quaranta-un",
+    "quaranta-dos",
+    "quaranta-tres",
+    "quaranta-quatre",
+    "quaranta-cinc",
+    "quaranta-sis",
+    "quaranta-set",
+    "quaranta-vuit",
+    "quaranta-nou",
+    "cinquanta",
+    "cinquanta-un",
+    "cinquanta-dos",
+    "cinquanta-tres",
+    "cinquanta-quatre",
+    "cinquanta-cinc",
+    "cinquanta-sis",
+    "cinquanta-set",
+    "cinquanta-vuit",
+    "cinquanta-nou",
+    "seixanta",
+    "seixanta-un",
+    "seixanta-dos",
+    "seixanta-tres",
+    "seixanta-quatre",
+    "seixanta-cinc",
+    "seixanta-sis",
+    "seixanta-set",
+    "seixanta-vuit",
+    "seixanta-nou",
+    "setanta",
+    "setanta-un",
+    "setanta-dos",
+    "setanta-tres",
+    "setanta-quatre",
+    "setanta-cinc",
+    "setanta-sis",
+    "setanta-set",
+    "setanta-vuit",
+    "setanta-nou",
+    "vuitanta",
+    "vuitanta-un",
+    "vuitanta-dos",
+    "vuitanta-tres",
+    "vuitanta-quatre",
+    "vuitanta-cinc",
+    "vuitanta-sis",
+    "vuitanta-set",
+    "vuitanta-vuit",
+    "vuitanta-nou",
+    "noranta",
+    "noranta-un",
+    "noranta-dos",
+    "noranta-tres",
+    "noranta-quatre",
+    "noranta-cinc",
+    "noranta-sis",
+    "noranta-set",
+    "noranta-vuit",
+    "noranta-nou",
+    "cent"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "vermell": "0,1",
+    "vermella": "0,1",
+    "vermelló": "0.041667,1",
+    "taronja": "0.083333,1",
+    "ambre": "0.125,1",
+    "or": "0.141667,1",
+    "groc": "0.166667,1",
+    "llima": "0.25,1",
+    "verd": "0.333333,1",
+    "maragda": "0.402778,1",
+    "menta": "0.444444,0.5",
+    "turquesa": "0.483333,0.71",
+    "cian": "0.5,1",
+    "blau cel": "0.541667,0.6",
+    "blau clar": "0.569444,0.75",
+    "blau": "0.666667,1",
+    "indi": "0.708333,0.85",
+    "violeta": "0.75,1",
+    "lila": "0.75,1",
+    "lavanda": "0.75,0.35",
+    "malva": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "rosa": "0.916667,0.45",
+    "rosa intens": "0.944444,0.9",
+    "corall": "0.033333,0.7",
+    "blanc": "0,0",
+    "blanc càlid": "0.105556,0.4",
+    "blanc fred": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "ca",
+    "Examples": {
+      "lightsOn": [
+        "quins llums estan encesos"
+      ],
+      "temperature": [
+        "quina temperatura fa"
+      ],
+      "humidity": [
+        "quina humitat hi ha"
+      ],
+      "power": [
+        "quant estic consumint"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "llums encesos"
+      ],
+      "lightsOff": [
+        "llums apagats"
+      ],
+      "lights": [
+        "quins llums"
+      ],
+      "shutters": [
+        "posició persianes"
+      ],
+      "temperature": [
+        "quina temperatura",
+        "quants graus"
+      ],
+      "humidity": [
+        "quina humitat"
+      ],
+      "power": [
+        "quant consumint",
+        "quant consumeix"
+      ]
+    },
+    "TimePhrases": [
+      "ara"
+    ],
+    "Patterns": {
+      "lights": [
+        "llums"
+      ],
+      "shutters": [
+        "persianes",
+        "posició de les persianes"
+      ],
+      "temperature": [
+        "temperatura"
+      ],
+      "humidity": [
+        "humitat"
+      ],
+      "power": [
+        "potència",
+        "quant estic consumint",
+        "quant consumeix"
+      ],
+      "state": [
+        "estat de {x}",
+        "{x} està encès",
+        "{x} està encesa",
+        "està encès {x}"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Llums encesos",
+      "lightsOff": "Llums apagats",
+      "on": "Encès",
+      "off": "Apagat",
+      "open": "Oberta",
+      "closed": "Tancada",
+      "missing": "Dada no disponible",
+      "noTarget": "Cap dispositiu coincident.",
+      "ambiguous": "Diversos resultats.",
+      "unknownCount": "Estat desconegut",
+      "position": "Obertura",
+      "active": "Encès",
+      "inactive": "Apagat",
+      "lights": "Llums",
+      "shutters": "Persianes",
+      "temperature": "Temperatura",
+      "humidity": "Humitat",
+      "power": "Potència"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "al",
+      "a la",
+      "a",
+      "del",
+      "de",
+      "de la",
+      "a l",
+      "de l"
+    ],
+    "Types": {
+      "Shutter": [
+        "persiana"
+      ],
+      "Thermostat": [
+        "termòstat"
+      ],
+      "Sensor": [
+        "sensor"
+      ],
+      "Light": [
+        "llum",
+        "làmpada"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Exemples d’ordres",
+    "replace": "Vols substituir l’esborrany per aquest exemple?",
+    "on": "Encén {name}",
+    "off": "Apaga {name}",
+    "level": "Posa {name} al 40%",
+    "color": "Posa {name} en vermell",
+    "open": "Obre {name}",
+    "close": "Tanca {name}",
+    "stop": "Atura {name}",
+    "increase": "Puja {name} un 10%"
+  }
 }

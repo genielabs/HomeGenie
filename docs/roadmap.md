@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-12-14. This roadmap covers HomeGenie Server, YoT and HomeGenie Panel. Commit references below belong to the named project. See the [server changelog](../CHANGELOG.md).
+Updated 2026-12-15. This roadmap covers HomeGenie Server, YoT and HomeGenie Panel. Commit references below belong to the named project. See the [server changelog](../CHANGELOG.md).
 
 This is the active task list. Detailed stage-by-stage decisions, earlier API names, test counts and acceptance evidence are preserved in [implementation history](roadmap-history.md); they do not override this status. Completed work is not reopened merely because an earlier checkpoint still says pending.
 
@@ -25,6 +25,8 @@ Keep AI Genie's knowledge and behavior consistent across HomeGenie Server, stand
 - [x] After ten Server tool rounds, request a final answer with the previous results and no tools. Reject further calls before dispatch. Panel uses its own configurable call budget.
 - [ ] Define how both hosts select the same core rules and relevant topics using available capabilities, target runtime and context budget. Keep device state, permissions, conversation history and personal knowledge outside the distributed bundle. Let adapters handle model-specific formatting. A reference never grants permission to run an action.
 - [ ] Pilot one shared topic using the existing widget guides without changing the widget or dashboard UI. Compare the selected rules and references on Server, Lailama and standalone Panel. Check a small context window, missing topics, custom prompts and a provider change. Verify that each host describes only its available APIs. Expand to automation and the API catalog after review.
+
+- [x] Implement `get_system_snapshot` on Server and Panel with a shared AI Genie contract. Summarize the latest available readings by group, flag partial coverage and keep missing values unknown.
 
 ### 2. Minimal tools and reusable capabilities
 
@@ -93,7 +95,14 @@ Keep AI Genie's knowledge and behavior consistent across HomeGenie Server, stand
 - [x] Extend Lingo to 42 dictionaries with device-aware examples, local questions, keyword matching and multiple requests per message. Validate the sequence before dispatching device actions (`ca9a373a`, `a3b730d2`).
 - [x] Configure tool calls per response, the overall response timeout and chat transparency. Request one final reply without tools when the call budget is exhausted (`757a502d`).
 - [ ] Verify the signed 2.0.14 build and record Google Play availability. See `_stuff_to_check/panel-2.0.14.md` in the Panel repository.
-- [ ] Evaluate porting Panel’s local queries, multilingual dictionaries and command validation to HomeGenie Server. Check how each platform identifies modules and control groups.
+- [x] H3. Port Panel’s local commands and questions to the YoT client for HomeGenie Server. Both parsers use 42 dictionaries, match significant words and validate multi-command requests before dispatch. For space-separated names, allow one intervening word between consecutive terms while preserving exact matches and rejecting ambiguous commands.
+- [ ] Check the same device, group and program names on Android and the deployed YoT build. Include duplicate names, two-word gaps and mixed questions and commands.
+
+### Lingo 2.0 — lightweight, portable chatbot feasibility study
+
+- [ ] Prototype an offline conversational core that runs independently of Android, the browser and HomeGenie. Keep the existing Lingo command engine as the baseline. Use a shared dictionary format and a common test corpus across runtimes.
+- [ ] Compare small dictionaries with larger, megabyte-scale sets. Test synonyms, follow-up references, clarification of ambiguous names and varied responses. Keep dialogue state local and require an unambiguous target before dispatching any action.
+- [ ] Measure package size, peak memory, startup time, response latency and recognition accuracy on modest hardware. Track false activations separately. Use the results to decide whether to integrate the prototype into Panel and YoT.
 
 ### Earlier releases and follow-up
 
@@ -106,7 +115,8 @@ Keep AI Genie's knowledge and behavior consistent across HomeGenie Server, stand
 - [ ] Complete the 2.0.13 upgrade and device checks in the Panel repository (`_stuff_to_check/panel-2.0.13.md`). Verify the signed distribution build and record publication after the Google Play rollout.
 - [x] Import and export AI Genie chats as JSON. Default to dashboards for new games unless the user requests a widget. The maintainer verified tilt controls in chat previews and game continuity across screen rotation on the emulator.
 - [x] Suspend HomeGenie connections after 60 seconds in the background. Defer WebSocket retries until the app returns to the foreground. The maintainer verified timeout cancellation, suspension and reconnection on the emulator.
-- [ ] Offer **Lailama** as a generation provider alongside the existing providers in Preferences > AI Genie. Let the user select a configured HomeGenie Server connection with Lailama enabled and route generation requests through that connector.
+- [x] P1. Add **Lailama** to Panel’s AI Genie provider options and route requests through a configured HomeGenie Server connection.
+- [ ] Test Lailama from Panel on Vulkan after the RAM upgrade. Check ordinary chat, tool calls, cancellation and an unavailable server.
 - [ ] Log Gemini `usageMetadata` in debug Logcat for each AI Genie chat round, including input, output and thinking token counts when available.
 - [ ] Show a specific message for Gemini `MAX_TOKENS` explaining that the response reached the model output limit. Distinguish it from a timeout or an invalid response.
 - [ ] Preserve partial output when available and let AI Genie resume a truncated widget generation without starting over or replaying device commands. Validate the complete result before previewing it.

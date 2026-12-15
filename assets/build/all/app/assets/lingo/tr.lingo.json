@@ -1,0 +1,439 @@
+{
+  "Commands": [
+    {
+      "Command": "Control.On",
+      "Aliases": [
+        "{target} aç",
+        "aç",
+        "{target} yak",
+        "{target} yukarı kaldır"
+      ]
+    },
+    {
+      "Command": "Control.Off",
+      "Aliases": [
+        "{target} kapat",
+        "kapat",
+        "{target} söndür",
+        "{target} aşağı indir"
+      ]
+    },
+    {
+      "Command": "Control.Level",
+      "Aliases": [
+        "{target} ayarla",
+        "ayarla"
+      ],
+      "ExpectsValue": "number"
+    },
+    {
+      "Command": "Control.Toggle",
+      "Aliases": [
+        "{target} değiştir",
+        "değiştir"
+      ]
+    },
+    {
+      "Command": "Programs.Run",
+      "Aliases": [
+        "{target} başlat",
+        "başlat"
+      ]
+    },
+    {
+      "Command": "Programs.Break",
+      "Aliases": [
+        "{target} durdur",
+        "durdur"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "{target} artır",
+        "artır",
+        "{target} yükselt"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "{target} azalt",
+        "azalt",
+        "{target} indir"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "{target} yap",
+        "rengini değiştir"
+      ]
+    }
+  ],
+  "Types": [
+    {
+      "Type": "Light,Dimmer,Color",
+      "Aliases": [
+        "tüm ışıkları",
+        "bütün ışıkları",
+        "ışıkları",
+        "ışıklar",
+        "tüm lambaları",
+        "işıkları",
+        "işıklar"
+      ]
+    },
+    {
+      "Type": "Switch",
+      "Aliases": [
+        "anahtarları",
+        "prizleri"
+      ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "panjurları",
+        "tüm panjurları",
+        "panjurlar"
+      ]
+    }
+  ],
+  "Grammar": {
+    "CurrentGroup": ["burada", "bu panel"],
+    "Polite": [
+      "lütfen"
+    ],
+    "Negations": [
+      "değil",
+      "asla",
+      "açma",
+      "kapatma",
+      "yakma",
+      "söndürme"
+    ],
+    "Exclusions": [
+      "hariç",
+      "dışında"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "grupta",
+      "odada",
+      "içinde",
+      "için"
+    ],
+    "ValueMarkers": [
+      "yüzde"
+    ],
+    "DeltaMarkers": [
+      "yüzde"
+    ],
+    "ColorMarkers": [
+      "olarak"
+    ],
+    "Percent": [
+      "yüzde"
+    ],
+    "Join": [
+      "ve",
+      "sonra"
+    ],
+    "ColorPrefixes": [
+      "renk"
+    ],
+    "DevicePrefixes": [
+      "ışığı",
+      "lamba",
+      "prizi"
+    ],
+    "ShutterPrefixes": [
+      "panjur"
+    ],
+    "ProgramPrefixes": [
+      "program"
+    ],
+    "LevelPrefixes": [
+      "parlaklık",
+      "parlaklığını"
+    ],
+    "LevelSuffixes": [
+      "parlaklık"
+    ],
+    "PercentPrefixes": [
+      "%"
+    ],
+    "Suffixes": [
+      "ı",
+      "i",
+      "u",
+      "ü",
+      "yı",
+      "yi",
+      "yu",
+      "yü",
+      "a",
+      "e",
+      "ya",
+      "ye"
+    ]
+  },
+  "Numbers": [
+    "sıfır",
+    "bir",
+    "iki",
+    "üç",
+    "dört",
+    "beş",
+    "altı",
+    "yedi",
+    "sekiz",
+    "dokuz",
+    "on",
+    "on bir",
+    "on iki",
+    "on üç",
+    "on dört",
+    "on beş",
+    "on altı",
+    "on yedi",
+    "on sekiz",
+    "on dokuz",
+    "yirmi",
+    "yirmi bir",
+    "yirmi iki",
+    "yirmi üç",
+    "yirmi dört",
+    "yirmi beş",
+    "yirmi altı",
+    "yirmi yedi",
+    "yirmi sekiz",
+    "yirmi dokuz",
+    "otuz",
+    "otuz bir",
+    "otuz iki",
+    "otuz üç",
+    "otuz dört",
+    "otuz beş",
+    "otuz altı",
+    "otuz yedi",
+    "otuz sekiz",
+    "otuz dokuz",
+    "kırk",
+    "kırk bir",
+    "kırk iki",
+    "kırk üç",
+    "kırk dört",
+    "kırk beş",
+    "kırk altı",
+    "kırk yedi",
+    "kırk sekiz",
+    "kırk dokuz",
+    "elli",
+    "elli bir",
+    "elli iki",
+    "elli üç",
+    "elli dört",
+    "elli beş",
+    "elli altı",
+    "elli yedi",
+    "elli sekiz",
+    "elli dokuz",
+    "altmış",
+    "altmış bir",
+    "altmış iki",
+    "altmış üç",
+    "altmış dört",
+    "altmış beş",
+    "altmış altı",
+    "altmış yedi",
+    "altmış sekiz",
+    "altmış dokuz",
+    "yetmiş",
+    "yetmiş bir",
+    "yetmiş iki",
+    "yetmiş üç",
+    "yetmiş dört",
+    "yetmiş beş",
+    "yetmiş altı",
+    "yetmiş yedi",
+    "yetmiş sekiz",
+    "yetmiş dokuz",
+    "seksen",
+    "seksen bir",
+    "seksen iki",
+    "seksen üç",
+    "seksen dört",
+    "seksen beş",
+    "seksen altı",
+    "seksen yedi",
+    "seksen sekiz",
+    "seksen dokuz",
+    "doksan",
+    "doksan bir",
+    "doksan iki",
+    "doksan üç",
+    "doksan dört",
+    "doksan beş",
+    "doksan altı",
+    "doksan yedi",
+    "doksan sekiz",
+    "doksan dokuz",
+    "yüz"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "kırmızı": "0,1",
+    "narçiçeği": "0.041667,1",
+    "turuncu": "0.083333,1",
+    "kehribar": "0.125,1",
+    "altın": "0.141667,1",
+    "sarı": "0.166667,1",
+    "limon yeşili": "0.25,1",
+    "yeşil": "0.333333,1",
+    "zümrüt yeşili": "0.402778,1",
+    "nane yeşili": "0.444444,0.5",
+    "turkuaz": "0.483333,0.71",
+    "camgöbeği": "0.5,1",
+    "gök mavisi": "0.541667,0.6",
+    "açık mavi": "0.569444,0.75",
+    "mavi": "0.666667,1",
+    "çivit mavisi": "0.708333,0.85",
+    "mor": "0.75,1",
+    "lavanta": "0.75,0.35",
+    "leylak": "0.791667,0.45",
+    "macenta": "0.833333,1",
+    "pembe": "0.916667,0.45",
+    "parlak pembe": "0.944444,0.9",
+    "mercan": "0.033333,0.7",
+    "beyaz": "0,0",
+    "sıcak beyaz": "0.105556,0.4",
+    "soğuk beyaz": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "tr",
+    "Examples": {
+      "lightsOn": [
+        "hangi ışıklar açık"
+      ],
+      "temperature": [
+        "sıcaklık kaç derece"
+      ],
+      "humidity": [
+        "nem oranı nedir"
+      ],
+      "power": [
+        "ne kadar elektrik tüketiyorum"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "ışıklar açık",
+        "lambalar yanıyor"
+      ],
+      "lightsOff": [
+        "ışıklar kapalı"
+      ],
+      "lights": [
+        "hangi ışıklar"
+      ],
+      "shutters": [
+        "panjur konumları"
+      ],
+      "temperature": [
+        "sıcaklık kaç",
+        "kaç derece"
+      ],
+      "humidity": [
+        "nem nedir",
+        "nem kaç"
+      ],
+      "power": [
+        "ne elektrik tüketiyorum"
+      ]
+    },
+    "TimePhrases": [
+      "şimdi",
+      "şu anda"
+    ],
+    "Patterns": {
+      "lights": [
+        "ışıklar",
+        "ışıkları göster"
+      ],
+      "shutters": [
+        "panjur konumları"
+      ],
+      "temperature": [
+        "sıcaklık"
+      ],
+      "humidity": [
+        "nem"
+      ],
+      "power": [
+        "güç",
+        "ne kadar elektrik tüketiyorum"
+      ],
+      "state": [
+        "{x} durumu",
+        "{x} açık mı",
+        "{x} kapalı mı"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Açık ışıklar",
+      "lightsOff": "Kapalı ışıklar",
+      "on": "Açık",
+      "off": "Kapalı",
+      "open": "Açık",
+      "closed": "Kapalı",
+      "missing": "Veri yok",
+      "noTarget": "Cihaz bulunamadı.",
+      "ambiguous": "Birden fazla sonuç.",
+      "unknownCount": "Durum bilinmiyor",
+      "position": "Açıklık",
+      "active": "Açık",
+      "inactive": "Kapalı",
+      "lights": "Işıklar",
+      "shutters": "Panjur konumları",
+      "temperature": "Sıcaklık",
+      "humidity": "Nem",
+      "power": "Güç"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "grupta",
+      "odada",
+      "içinde",
+      "için"
+    ],
+    "Types": {
+      "Shutter": [
+        "panjur"
+      ],
+      "Thermostat": [
+        "termostat"
+      ],
+      "Sensor": [
+        "sensör"
+      ],
+      "Light": [
+        "ışığı",
+        "lamba"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Komut örnekleri",
+    "replace": "Taslak bu örnekle değiştirilsin mi?",
+    "on": "{name} aç",
+    "off": "{name} kapat",
+    "level": "{name} %40 ayarla",
+    "color": "{name} kırmızı yap",
+    "open": "{name} aç",
+    "close": "{name} kapat",
+    "stop": "{name} durdur",
+    "increase": "{name} %10 artır"
+  }
+}

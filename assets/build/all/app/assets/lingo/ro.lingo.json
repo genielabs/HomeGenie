@@ -3,25 +3,26 @@
     {
       "Command": "Control.On",
       "Aliases": [
+        "aprinde",
         "pornește",
-        "activează",
-        "deschide"
+        "deschide",
+        "activează"
       ]
     },
     {
       "Command": "Control.Off",
       "Aliases": [
-        "oprește",
         "stinge",
-        "dezactivează",
-        "închide"
+        "oprește",
+        "închide",
+        "dezactivează"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
-        "nivel",
         "setează",
+        "nivel",
         "ajustează"
       ],
       "ExpectsValue": "number"
@@ -30,25 +31,46 @@
       "Command": "Control.Toggle",
       "Aliases": [
         "comută",
-        "inversează",
-        "schimbă"
+        "inversează"
       ]
     },
     {
       "Command": "Programs.Run",
       "Aliases": [
-        "pornește",
         "rulează",
+        "pornește programul",
         "execută"
       ]
     },
     {
       "Command": "Programs.Break",
       "Aliases": [
-        "oprește",
+        "oprește programul",
         "stop",
         "întrerupe",
-        "anulează"
+        "anulează",
+        "oprește program",
+        "oprește mișcarea"
+      ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "crește",
+        "ridică"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "scade",
+        "coboară"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "schimbă culoarea"
       ]
     }
   ],
@@ -65,13 +87,345 @@
     {
       "Type": "Switch",
       "Aliases": [
-        "toate întrerupătoarele",
         "întrerupătoarele",
+        "prizele",
+        "toate întrerupătoarele",
         "fiecare întrerupător",
         "toate prizele",
-        "prizele",
         "fiecare priză"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "rulourile",
+        "toate rulourile",
+        "jaluzelele"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["aici", "acest panou"],
+    "Polite": [
+      "te rog"
+    ],
+    "Negations": [
+      "nu",
+      "niciodată",
+      "fără"
+    ],
+    "Exclusions": [
+      "cu excepția",
+      "exceptând"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "în",
+      "din",
+      "la",
+      "de la",
+      "pentru"
+    ],
+    "ValueMarkers": [
+      "la"
+    ],
+    "DeltaMarkers": [
+      "cu"
+    ],
+    "ColorMarkers": [
+      "în"
+    ],
+    "Percent": [
+      "la sută",
+      "procente"
+    ],
+    "Join": [
+      "și",
+      "apoi"
+    ],
+    "ColorPrefixes": [
+      "culoarea"
+    ],
+    "DevicePrefixes": [
+      "lumina",
+      "lampa",
+      "priza"
+    ],
+    "ShutterPrefixes": [
+      "ruloul"
+    ],
+    "ProgramPrefixes": [
+      "programul"
+    ],
+    "LevelPrefixes": [
+      "luminozitatea"
+    ],
+    "LevelSuffixes": [
+      "luminozitatea"
+    ],
+    "ShutterStop": [
+      "oprește"
+    ]
+  },
+  "Numbers": [
+    "zero",
+    "unu",
+    "doi",
+    "trei",
+    "patru",
+    "cinci",
+    "șase",
+    "șapte",
+    "opt",
+    "nouă",
+    "zece",
+    "unsprezece",
+    "doisprezece",
+    "treisprezece",
+    "paisprezece",
+    "cincisprezece",
+    "șaisprezece",
+    "șaptesprezece",
+    "optsprezece",
+    "nouăsprezece",
+    "douăzeci",
+    "douăzeci și unu",
+    "douăzeci și doi",
+    "douăzeci și trei",
+    "douăzeci și patru",
+    "douăzeci și cinci",
+    "douăzeci și șase",
+    "douăzeci și șapte",
+    "douăzeci și opt",
+    "douăzeci și nouă",
+    "treizeci",
+    "treizeci și unu",
+    "treizeci și doi",
+    "treizeci și trei",
+    "treizeci și patru",
+    "treizeci și cinci",
+    "treizeci și șase",
+    "treizeci și șapte",
+    "treizeci și opt",
+    "treizeci și nouă",
+    "patruzeci",
+    "patruzeci și unu",
+    "patruzeci și doi",
+    "patruzeci și trei",
+    "patruzeci și patru",
+    "patruzeci și cinci",
+    "patruzeci și șase",
+    "patruzeci și șapte",
+    "patruzeci și opt",
+    "patruzeci și nouă",
+    "cincizeci",
+    "cincizeci și unu",
+    "cincizeci și doi",
+    "cincizeci și trei",
+    "cincizeci și patru",
+    "cincizeci și cinci",
+    "cincizeci și șase",
+    "cincizeci și șapte",
+    "cincizeci și opt",
+    "cincizeci și nouă",
+    "șaizeci",
+    "șaizeci și unu",
+    "șaizeci și doi",
+    "șaizeci și trei",
+    "șaizeci și patru",
+    "șaizeci și cinci",
+    "șaizeci și șase",
+    "șaizeci și șapte",
+    "șaizeci și opt",
+    "șaizeci și nouă",
+    "șaptezeci",
+    "șaptezeci și unu",
+    "șaptezeci și doi",
+    "șaptezeci și trei",
+    "șaptezeci și patru",
+    "șaptezeci și cinci",
+    "șaptezeci și șase",
+    "șaptezeci și șapte",
+    "șaptezeci și opt",
+    "șaptezeci și nouă",
+    "optzeci",
+    "optzeci și unu",
+    "optzeci și doi",
+    "optzeci și trei",
+    "optzeci și patru",
+    "optzeci și cinci",
+    "optzeci și șase",
+    "optzeci și șapte",
+    "optzeci și opt",
+    "optzeci și nouă",
+    "nouăzeci",
+    "nouăzeci și unu",
+    "nouăzeci și doi",
+    "nouăzeci și trei",
+    "nouăzeci și patru",
+    "nouăzeci și cinci",
+    "nouăzeci și șase",
+    "nouăzeci și șapte",
+    "nouăzeci și opt",
+    "nouăzeci și nouă",
+    "o sută"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "roșu": "0,1",
+    "roșie": "0,1",
+    "vermilion": "0.041667,1",
+    "portocaliu": "0.083333,1",
+    "chihlimbar": "0.125,1",
+    "auriu": "0.141667,1",
+    "galben": "0.166667,1",
+    "lime": "0.25,1",
+    "verde": "0.333333,1",
+    "smarald": "0.402778,1",
+    "mentă": "0.444444,0.5",
+    "turcoaz": "0.483333,0.71",
+    "cyan": "0.5,1",
+    "bleu": "0.541667,0.6",
+    "albastru deschis": "0.569444,0.75",
+    "albastru": "0.666667,1",
+    "indigo": "0.708333,0.85",
+    "violet": "0.75,1",
+    "mov": "0.75,1",
+    "lavandă": "0.75,0.35",
+    "lila": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "roz": "0.916667,0.45",
+    "roz aprins": "0.944444,0.9",
+    "corai": "0.033333,0.7",
+    "alb": "0,0",
+    "alb cald": "0.105556,0.4",
+    "alb rece": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "ro",
+    "Examples": {
+      "lightsOn": [
+        "ce lumini sunt aprinse"
+      ],
+      "temperature": [
+        "care este temperatura"
+      ],
+      "humidity": [
+        "care este umiditatea"
+      ],
+      "power": [
+        "cât consum"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "lumini aprinse"
+      ],
+      "lightsOff": [
+        "lumini stinse"
+      ],
+      "lights": [
+        "ce lumini",
+        "care lumini"
+      ],
+      "shutters": [
+        "poziția rulourilor"
+      ],
+      "temperature": [
+        "care temperatura",
+        "ce temperatură",
+        "câte grade"
+      ],
+      "humidity": [
+        "care umiditatea"
+      ],
+      "power": [
+        "cât consum"
+      ]
+    },
+    "TimePhrases": [
+      "acum"
+    ],
+    "Patterns": {
+      "lights": [
+        "luminile",
+        "arată luminile"
+      ],
+      "shutters": [
+        "rulourile"
+      ],
+      "temperature": [
+        "temperatura"
+      ],
+      "humidity": [
+        "umiditatea"
+      ],
+      "power": [
+        "puterea",
+        "cât consum"
+      ],
+      "state": [
+        "starea {x}",
+        "este {x} aprinsă",
+        "{x} este aprinsă",
+        "este {x} pornit"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Lumini aprinse",
+      "lightsOff": "Lumini stinse",
+      "on": "Pornit",
+      "off": "Oprit",
+      "open": "Deschis",
+      "closed": "Închis",
+      "missing": "Date indisponibile",
+      "noTarget": "Niciun dispozitiv găsit.",
+      "ambiguous": "Mai multe rezultate.",
+      "unknownCount": "Stare necunoscută",
+      "position": "Deschidere",
+      "active": "Pornit",
+      "inactive": "Oprit",
+      "lights": "Luminile",
+      "shutters": "Rulourile",
+      "temperature": "Temperatura",
+      "humidity": "Umiditatea",
+      "power": "Puterea"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "în",
+      "din",
+      "la",
+      "de la",
+      "pentru"
+    ],
+    "Types": {
+      "Shutter": [
+        "ruloul"
+      ],
+      "Thermostat": [
+        "termostat",
+        "termostatului"
+      ],
+      "Sensor": [
+        "senzor"
+      ],
+      "Light": [
+        "lumina",
+        "lampa"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Exemple de comenzi",
+    "replace": "Înlocuiești ciorna cu acest exemplu?",
+    "on": "Aprinde {name}",
+    "off": "Stinge {name}",
+    "level": "Setează {name} la 40%",
+    "color": "Setează {name} în roșu",
+    "open": "Deschide {name}",
+    "close": "Închide {name}",
+    "stop": "Oprește {name}",
+    "increase": "Crește {name} cu 10%"
+  }
 }

@@ -36,6 +36,35 @@ public class AiGenieHistoryTest {
   new Func<string,object,object>((route,input)=>{Assert.That(route,Is.EqualTo("System.Utility/ChatHistory/GetContext"));var scope=(JObject)input;Assert.That((string)scope["StoreId"],Is.EqualTo("940"));return store.GetMethod("GetContext").Invoke(null,new object[]{messages,(string)scope["ContextProfileKey"]});})});
  JArray Project(JArray messages,string projection="text")=>(JArray)history.GetMethod("Project").Invoke(null,new object[]{new JObject{["version"]=1,["messages"]=messages,["projection"]=projection}});
  JObject Message(string role,string text,string id,string outcome,string profile="profile")=>new(){["role"]=role,["parts"]=new JArray(new JObject{["text"]=text}),["metadata"]=new JObject{["requestId"]=id,["outcome"]=outcome,["contextProfileKey"]=profile}};
+ [TestCase("text")] [TestCase("structured")] public void NotesFollowTheOriginalUserMessage(string projection) {
+  var rows=new JArray();
+  void Add(string id,string text,string entry) {
+   var user=Message("user",text,id,"submitted");
+   var answer=Message("model","OK",id,"completed");
+   var hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text)));
+   answer["metadata"]["semanticMemory"]=new JObject{["version"]=1,["source"]=hash,["entries"]=JArray.Parse(entry)};
+   rows.Add(user);rows.Add(answer);
+  }
+  Add("1","Relax 20%","[{name:'Relax',level:20}]");
+  Add("2","Relax 40%","[{name:'relax',level:40}]");
+  Assert.That((int)Read(rows,projection)["notes"].Single()["level"],Is.EqualTo(40));
+  Assert.That(Read(rows,projection,"other")["notes"],Is.Null);
+  rows[2]["parts"][0]["text"]="edited";
+  Assert.That((int)Read(rows,projection)["notes"].Single()["level"],Is.EqualTo(20));
+  rows.RemoveAt(0);
+  Assert.That(Read(rows,projection)["notes"],Is.Null);
+  Add("3","Forget relax","[{name:'Relax',forget:true}]");
+  Assert.That((bool)Read(rows,projection)["notes"].Single()["forget"],Is.True);
+ }
+ [TestCase("text")] [TestCase("structured")] public void MemoryIsScopedAndOutsideMessages(string projection) {
+  var raw=new JArray(Message("model","first","a","completed"),Message("model","last","b","completed"),
+      Message("model","cancel","c","cancelled"),Message("model","other","d","completed","other"));
+  for(int i=0;i<4;i++)raw[i]["metadata"]["deviceMemory"]=new JObject{["version"]=1,["ids"]=new JArray("Hue/"+i,"Hue/0")};
+  var result=Read(raw,projection);
+  Assert.That(result["deviceIds"].Values<string>(),Is.EqualTo(new[]{"Hue/1","Hue/0"}));
+  Assert.That(result["messages"].ToString(),Does.Not.Contain("Hue/"));
+  Assert.That(Read(new JArray(),projection)["deviceIds"],Is.Null);
+ }
  [TestCase("text")] [TestCase("structured")] public void OnlyCompletedTurnsWithCompatibleRepliesReachProvider(string projection) {
   var raw=new JArray(Message("user","ok question","ok","submitted"),Message("model","ok answer","ok","completed"),
    Message("user","failed question","error","submitted"),Message("model","failed answer","error","error"),

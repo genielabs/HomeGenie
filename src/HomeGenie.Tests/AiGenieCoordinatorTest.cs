@@ -30,6 +30,8 @@ public class AiGenieCoordinatorTest {
         XElement Program(string pkg,string id)=>XDocument.Load(Path.Combine(root.FullName,"assets/build/all/data/packages/homegenie",pkg,"programs.xml")).Root.Elements().Single(n=>(string)n.Element("Address")==id);
         string Class(XElement p,string name)=>CSharpSyntaxTree.ParseText("class Holder {"+(string)p.Element("ScriptContext")+"}").GetRoot().DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n=>n.Identifier.Text==name).ToFullString();
         string code="using System;using System.IO;using System.Net;using System.Linq;using System.Text;using System.Threading;using System.Collections.Generic;using System.Security.Cryptography;using Newtonsoft.Json;using Newtonsoft.Json.Linq;using HomeGenie.Automation.Scripting;"+
+            Class(Program("homegenie-base","577"),"MessagePart")+Class(Program("homegenie-base","577"),"ChatMessage")+
+            Class(Program("homegenie-base","577"),"HistoryStore")+
             (string)Program("homegenie-base","583").Element("ScriptContext")+Class(Program("homegenie-base","581"),"GenieResponseContract")+Class(Program("homegenie-ml-ai","933"),"ChatRequestMetrics");
         var paths=((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Where(p=>Path.GetDirectoryName(p)==Path.GetDirectoryName(typeof(object).Assembly.Location)).Append(typeof(JsonConvert).Assembly.Location).Append(typeof(SixLabors.ImageSharp.Image).Assembly.Location).Append(typeof(HomeGenie.Automation.Scripting.ProgramHelper).Assembly.Location).Append(typeof(MIG.Interfaces.HomeAutomation.Commons.ModuleTypes).Assembly.Location);
         var compilation=CSharpCompilation.Create("AiCoordinator"+Guid.NewGuid().ToString("N"),new[]{CSharpSyntaxTree.ParseText(code)},paths.Select(p=>MetadataReference.CreateFromFile(p)),new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
@@ -70,6 +72,14 @@ public class AiGenieCoordinatorTest {
         if(route=="System.Utility/ContextEngine/Render")return "device directory";
         if(route.StartsWith("HomeAutomation.HomeGenie/Config/Modules.Get/")&&route.EndsWith("/Schema")){reads++;return JObject.Parse("{'version':1,'module':{'domain':'Test.Lights','address':'1'},'properties':[],'features':[]}");}
         if(route=="HomeAutomation.HomeGenie/Automation/Programs.List")return JArray.Parse("[{'Address':'1001','Name':'test','ScriptSetup':'Program.Run();','ScriptSource':'old source','ScriptContext':''}]");
+        if(route=="HomeAutomation.HomeGenie/Config/Widgets.Parse") {
+            try {
+                new Esprima.JavaScriptParser().ParseScript((string)payload);
+                return new JObject{["Status"]="Ok"};
+            } catch(Esprima.ParserException e) {
+                return new JObject{["Status"]="Error",["Message"]=e.Message};
+            }
+        }
         if(route=="HomeAutomation.HomeGenie/Config/Widgets.List")return new JArray();
         if(route=="System.Utility/AiGenie/Device.Execute")return Invoke("AiGenieDeviceActions","Dispatch",payload,(Func<string,object,object>)Call,(Func<string,string,bool>)((d,a)=>true));
         if(route=="System.Utility/AiGenie/Program.Execute")return Invoke("AiGenieProgramActions","Dispatch",payload,(Func<string,object,object>)Call);
@@ -138,6 +148,83 @@ public class AiGenieCoordinatorTest {
     }
     [Test] public void ProgramRepairLimitTriggersSameIdentityRecoveryOnce() {
         compileFailures=5;for(int i=0;i<5;i++)outputs.Enqueue(Program());var result=Run();Assert.That(deployments,Is.EqualTo(5));Assert.That(recoveries,Is.EqualTo(1));Assert.That((int)result["metrics"]["actionCount"],Is.EqualTo(6));Assert.That((string)result["outcome"],Is.EqualTo("error"));
+    }
+    [Test] public void WidgetRepairPersistsOnlyOnceAgainstTheExactLatestMessage() {
+        var history=compiled.GetType("HistoryStore");
+        var store=Guid.NewGuid().ToString("N");
+        var rows=(System.Collections.IList)history.GetMethod("GetStore").Invoke(null,new object[]{folder,store});
+        var message=compiled.GetType("ChatMessage");
+        var row=message.GetMethod("Create").Invoke(null,new object[]{"model","original"});
+        message.GetProperty("Id").SetValue(row,"id");
+        rows.Add(row);
+        string Apply(string expected,string replacement)=>JObject.FromObject(history.GetMethod("RepairWidget")
+            .Invoke(null,new object[]{folder,store,rows,Tuple.Create(store,"id",expected,replacement)}))["Status"].ToString();
+        Assert.That(Apply("changed","wrong"),Is.EqualTo("Error"));
+        Assert.That(Apply("original","corrected"),Is.EqualTo("Ok"));
+        Assert.That(Apply("corrected","again"),Is.EqualTo("Error"));
+        var result=JObject.Parse(File.ReadAllText(Path.Combine(folder,"history_"+store+".json")))["messages"][0];
+        Assert.That((string)result["parts"][0]["text"],Is.EqualTo("corrected"));
+        Assert.That((bool)result["metadata"]["runtimeRepair"],Is.True);
+    }
+
+    [Test] public void RuntimeRepairUsesOnlyTextGenerationAndChecksTheLatestPreview() {
+        string js="class Counter { click(){this.increment()} }", fixedJs="class Counter { click(){this.count++} }";
+        var row=JObject.Parse("{'role':'model','id':'latest','parts':[{}],'metadata':{}}");
+        row["parts"][0]["text"]="Test\n\x60\x60\x60javascript\n"+js+"\n\x60\x60\x60";
+        var request=new JObject{["version"]=1,["providerId"]="933",["messageId"]="latest",["javascript"]=js,["diagnostic"]="TypeError: this.increment is not a function"};
+        int calls=0,writes=0;
+        object Api(string route,object payload) {
+            if(route.Contains("Programs.Implements"))return JArray.Parse("[{'Program':{'Address':'933','IsEnabled':true},'ImplementedInterface':{'Options':{'chat':{'feedback':true}},'ApiUrl':'AI.Genies/Test'}}]");
+            if(route=="System.Utility/ChatHistory/Get")return new JArray(row.DeepClone());
+            if(route=="AI.Genies/Test/Provider.Text.Generate") {
+                calls++;
+                var args=(IDictionary<string,object>)payload;
+                return new JObject{["requestId"]=(string)args["requestId"],["state"]="completed",["text"]=fixedJs};
+            }
+            if(route=="HomeAutomation.HomeGenie/Config/Widgets.Parse"){
+                new Esprima.JavaScriptParser().ParseScript((string)payload);
+                return new JObject{["Status"]="Ok"};
+            }
+            if(route=="System.Utility/ChatHistory/WidgetRepair"){
+                var patch=(Tuple<string,string,string,string>)payload;
+                if(patch.Item4!=patch.Item3.Replace(js,fixedJs))throw new Exception("Unexpected change");
+                writes++;return new JObject{["Status"]="Ok"};
+            }
+            throw new Exception("Unexpected API "+route);
+        }
+        JObject Repair()=>(JObject)compiled.GetType("AiGenieChatFeedback").GetMethod("RepairWidget")
+            .Invoke(null,new object[]{request,(Func<string,object,object>)Api});
+        Assert.That((string)Repair()["Status"],Is.EqualTo("Ok"));
+        row["metadata"]["runtimeRepair"]=true;
+        Assert.That((string)Repair()["Status"],Is.EqualTo("Error"));
+        row["metadata"]=new JObject{["savedWidget"]=new JObject()};
+        Assert.That((string)Repair()["Status"],Is.EqualTo("Error"));
+        row["metadata"]=new JObject();request["messageId"]="older";
+        Assert.That((string)Repair()["Status"],Is.EqualTo("Error"));
+        Assert.That(calls,Is.EqualTo(1));Assert.That(writes,Is.EqualTo(1));
+    }
+
+    [Test] public void WidgetSyntaxRepairPrecedesPresentation() {
+        var widget = JObject.Parse("{'version':1,'kind':'widget','explanation':'widget','widget':{'html':'<div>original</div>','css':''}}");
+        widget["widget"]["javascript"] = "class Game { camera = 'DALL'ALTO'; }";
+        outputs.Enqueue(widget.ToString());
+        widget["widget"]["javascript"] = "class Game { camera = \"DALL'ALTO\"; }";
+        widget["widget"]["html"] = "<div>changed</div>";
+        outputs.Enqueue(widget.ToString());
+        var reply = (string)Run()["reply"];
+        Assert.That(reply,Does.Contain("<div>original</div>").And.Contain("camera = \"DALL'ALTO\""));
+        Assert.That(observedMessages[1].ToString(),Does.Contain("syntax error"));
+        Assert.That(generations,Is.EqualTo(2));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+    [Test] public void InvalidCompositeNeverDeploys() {
+        var invalid = JObject.Parse(Composite());
+        invalid["widget"]["javascript"] = "class Game {";
+        outputs.Enqueue(invalid.ToString());
+        outputs.Enqueue(invalid.ToString());
+        Assert.That((string)Run()["error"],Does.Contain("Widget JavaScript"));
+        Assert.That(generations,Is.EqualTo(2));
+        Assert.That(executions+deployments,Is.Zero);
     }
     [Test] public void CompositeRepairKeepsBindingAndWaitingWidget() {
         compileFailures=1;outputs.Enqueue(Composite());outputs.Enqueue(Composite());var result=Run();var solution=JObject.Parse((string)result["reply"])["ai_solution"];Assert.That((string)solution["widget"]["state"],Is.EqualTo("waiting"));Assert.That((string)solution["program"]["id"],Is.EqualTo("1001"));Assert.That(observedMessages[1].ToString(),Does.Contain("kind=composite"));

@@ -4,24 +4,24 @@
       "Command": "Control.On",
       "Aliases": [
         "nyalakan",
+        "buka",
         "hidupkan",
-        "aktifkan",
-        "buka"
+        "aktifkan"
       ]
     },
     {
       "Command": "Control.Off",
       "Aliases": [
         "matikan",
-        "nonaktifkan",
-        "tutup"
+        "tutup",
+        "nonaktifkan"
       ]
     },
     {
       "Command": "Control.Level",
       "Aliases": [
-        "tingkat",
         "atur",
+        "tingkat",
         "setel"
       ],
       "ExpectsValue": "number"
@@ -29,8 +29,7 @@
     {
       "Command": "Control.Toggle",
       "Aliases": [
-        "ubah",
-        "ganti",
+        "balikkan",
         "toggle"
       ]
     },
@@ -49,6 +48,26 @@
         "berhenti",
         "batalkan"
       ]
+    },
+    {
+      "Command": "Level.Up",
+      "Aliases": [
+        "naikkan",
+        "tingkatkan"
+      ]
+    },
+    {
+      "Command": "Level.Down",
+      "Aliases": [
+        "turunkan",
+        "kurangi"
+      ]
+    },
+    {
+      "Command": "Color.Set",
+      "Aliases": [
+        "ubah warna"
+      ]
     }
   ],
   "Types": [
@@ -56,6 +75,7 @@
       "Type": "Light,Dimmer,Color",
       "Aliases": [
         "semua lampu",
+        "lampu",
         "lampu-lampu",
         "setiap lampu",
         "pencahayaan"
@@ -64,6 +84,8 @@
     {
       "Type": "Switch",
       "Aliases": [
+        "sakelar",
+        "stopkontak",
         "semua sakelar",
         "sakelar-sakelar",
         "setiap sakelar",
@@ -71,6 +93,326 @@
         "stopkontak-stopkontak",
         "setiap stopkontak"
       ]
+    },
+    {
+      "Type": "Shutter",
+      "Aliases": [
+        "tirai",
+        "semua tirai"
+      ]
     }
-  ]
+  ],
+  "Grammar": {
+    "CurrentGroup": ["di sini", "dasbor ini"],
+    "Polite": [
+      "tolong",
+      "mohon"
+    ],
+    "Negations": [
+      "jangan",
+      "tidak",
+      "tanpa"
+    ],
+    "Exclusions": [
+      "kecuali"
+    ],
+    "Articles": [],
+    "GroupMarkers": [
+      "di",
+      "di ruang",
+      "dari",
+      "untuk"
+    ],
+    "ValueMarkers": [
+      "ke",
+      "menjadi",
+      "pada"
+    ],
+    "DeltaMarkers": [
+      "sebesar"
+    ],
+    "ColorMarkers": [
+      "menjadi",
+      "ke"
+    ],
+    "Percent": [
+      "persen"
+    ],
+    "Join": [
+      "dan",
+      "lalu"
+    ],
+    "ColorPrefixes": [
+      "warna"
+    ],
+    "DevicePrefixes": [
+      "lampu",
+      "stopkontak"
+    ],
+    "ShutterPrefixes": [
+      "tirai"
+    ],
+    "ProgramPrefixes": [
+      "program"
+    ],
+    "LevelPrefixes": [
+      "kecerahan"
+    ],
+    "LevelSuffixes": [
+      "kecerahan"
+    ]
+  },
+  "Numbers": [
+    "nol",
+    "satu",
+    "dua",
+    "tiga",
+    "empat",
+    "lima",
+    "enam",
+    "tujuh",
+    "delapan",
+    "sembilan",
+    "sepuluh",
+    "sebelas",
+    "dua belas",
+    "tiga belas",
+    "empat belas",
+    "lima belas",
+    "enam belas",
+    "tujuh belas",
+    "delapan belas",
+    "sembilan belas",
+    "dua puluh",
+    "dua puluh satu",
+    "dua puluh dua",
+    "dua puluh tiga",
+    "dua puluh empat",
+    "dua puluh lima",
+    "dua puluh enam",
+    "dua puluh tujuh",
+    "dua puluh delapan",
+    "dua puluh sembilan",
+    "tiga puluh",
+    "tiga puluh satu",
+    "tiga puluh dua",
+    "tiga puluh tiga",
+    "tiga puluh empat",
+    "tiga puluh lima",
+    "tiga puluh enam",
+    "tiga puluh tujuh",
+    "tiga puluh delapan",
+    "tiga puluh sembilan",
+    "empat puluh",
+    "empat puluh satu",
+    "empat puluh dua",
+    "empat puluh tiga",
+    "empat puluh empat",
+    "empat puluh lima",
+    "empat puluh enam",
+    "empat puluh tujuh",
+    "empat puluh delapan",
+    "empat puluh sembilan",
+    "lima puluh",
+    "lima puluh satu",
+    "lima puluh dua",
+    "lima puluh tiga",
+    "lima puluh empat",
+    "lima puluh lima",
+    "lima puluh enam",
+    "lima puluh tujuh",
+    "lima puluh delapan",
+    "lima puluh sembilan",
+    "enam puluh",
+    "enam puluh satu",
+    "enam puluh dua",
+    "enam puluh tiga",
+    "enam puluh empat",
+    "enam puluh lima",
+    "enam puluh enam",
+    "enam puluh tujuh",
+    "enam puluh delapan",
+    "enam puluh sembilan",
+    "tujuh puluh",
+    "tujuh puluh satu",
+    "tujuh puluh dua",
+    "tujuh puluh tiga",
+    "tujuh puluh empat",
+    "tujuh puluh lima",
+    "tujuh puluh enam",
+    "tujuh puluh tujuh",
+    "tujuh puluh delapan",
+    "tujuh puluh sembilan",
+    "delapan puluh",
+    "delapan puluh satu",
+    "delapan puluh dua",
+    "delapan puluh tiga",
+    "delapan puluh empat",
+    "delapan puluh lima",
+    "delapan puluh enam",
+    "delapan puluh tujuh",
+    "delapan puluh delapan",
+    "delapan puluh sembilan",
+    "sembilan puluh",
+    "sembilan puluh satu",
+    "sembilan puluh dua",
+    "sembilan puluh tiga",
+    "sembilan puluh empat",
+    "sembilan puluh lima",
+    "sembilan puluh enam",
+    "sembilan puluh tujuh",
+    "sembilan puluh delapan",
+    "sembilan puluh sembilan",
+    "seratus"
+  ],
+  "NumberAliases": {},
+  "Colors": {
+    "merah": "0,1",
+    "merah terang": "0.041667,1",
+    "oranye": "0.083333,1",
+    "ambar": "0.125,1",
+    "emas": "0.141667,1",
+    "kuning": "0.166667,1",
+    "hijau limau": "0.25,1",
+    "hijau": "0.333333,1",
+    "zamrud": "0.402778,1",
+    "mint": "0.444444,0.5",
+    "pirus": "0.483333,0.71",
+    "sian": "0.5,1",
+    "biru langit": "0.541667,0.6",
+    "biru muda": "0.569444,0.75",
+    "biru": "0.666667,1",
+    "nila": "0.708333,0.85",
+    "ungu": "0.75,1",
+    "lavender": "0.75,0.35",
+    "lilac": "0.791667,0.45",
+    "magenta": "0.833333,1",
+    "merah muda": "0.916667,0.45",
+    "merah muda cerah": "0.944444,0.9",
+    "koral": "0.033333,0.7",
+    "putih": "0,0",
+    "putih hangat": "0.105556,0.4",
+    "putih dingin": "0.583333,0.15"
+  },
+  "Queries": {
+    "Language": "id",
+    "Examples": {
+      "lightsOn": [
+        "lampu apa yang menyala"
+      ],
+      "temperature": [
+        "berapa suhu"
+      ],
+      "humidity": [
+        "berapa kelembapan"
+      ],
+      "power": [
+        "berapa konsumsi daya"
+      ]
+    },
+    "Keywords": {
+      "lightsOn": [
+        "lampu menyala"
+      ],
+      "lightsOff": [
+        "lampu mati"
+      ],
+      "lights": [
+        "daftar lampu",
+        "lampu mana"
+      ],
+      "shutters": [
+        "posisi tirai"
+      ],
+      "temperature": [
+        "berapa suhu"
+      ],
+      "humidity": [
+        "berapa kelembapan"
+      ],
+      "power": [
+        "berapa daya"
+      ]
+    },
+    "TimePhrases": [
+      "sekarang",
+      "saat ini"
+    ],
+    "Patterns": {
+      "lights": [
+        "tampilkan lampu"
+      ],
+      "shutters": [
+        "posisi tirai"
+      ],
+      "temperature": [
+        "suhu"
+      ],
+      "humidity": [
+        "kelembapan"
+      ],
+      "power": [
+        "daya",
+        "berapa konsumsi daya"
+      ],
+      "state": [
+        "status {x}",
+        "apakah {x} menyala",
+        "apakah {x} terbuka"
+      ]
+    },
+    "Labels": {
+      "lightsOn": "Lampu menyala",
+      "lightsOff": "Lampu mati",
+      "on": "Menyala",
+      "off": "Mati",
+      "open": "Terbuka",
+      "closed": "Tertutup",
+      "missing": "Data tidak tersedia",
+      "noTarget": "Perangkat tidak ditemukan.",
+      "ambiguous": "Beberapa hasil.",
+      "unknownCount": "Status tidak diketahui",
+      "position": "Bukaan",
+      "active": "Menyala",
+      "inactive": "Mati",
+      "lights": "Daftar lampu",
+      "shutters": "Posisi tirai",
+      "temperature": "Suhu",
+      "humidity": "Kelembapan",
+      "power": "Daya"
+    },
+    "Introductions": [],
+    "Qualifiers": [
+      "di",
+      "di ruang",
+      "dari",
+      "untuk"
+    ],
+    "Types": {
+      "Shutter": [
+        "tirai"
+      ],
+      "Thermostat": [
+        "termostat"
+      ],
+      "Sensor": [
+        "sensor"
+      ],
+      "Light": [
+        "lampu"
+      ]
+    }
+  },
+  "Examples": {
+    "title": "Contoh perintah",
+    "replace": "Ganti draf dengan contoh ini?",
+    "on": "Nyalakan {name}",
+    "off": "Matikan {name}",
+    "level": "Atur {name} ke 40%",
+    "color": "Atur {name} menjadi merah",
+    "open": "Buka {name}",
+    "close": "Tutup {name}",
+    "stop": "Hentikan {name}",
+    "increase": "Naikkan {name} 10%"
+  }
 }
