@@ -1,6 +1,6 @@
 # AI Genie knowledge in HomeGenie Server
 
-Server ships `data/ai/ai-genie-0.2.3.zip`. The Context Engine verifies its SHA-256 before using it. It reads the ZIP in memory and reuses the parsed catalog for the verified digest. No separate checkout, network request or extraction is needed.
+Server ships `data/ai/ai-genie-0.2.5.zip`. The Context Engine verifies its SHA-256 before using it. It reads the ZIP in memory and reuses the parsed catalog for the verified digest. No separate checkout, network request or extraction is needed.
 
 Deploy the ZIP and skills together with Context Engine 1.0.14 (578), AI Genie service 0.27.64 (583) and Gemini Genie 1.0.44 (933). Update existing installations through the usual program update flow. Check local overrides before replacing modified files. User prompt files are left in place.
 
@@ -18,7 +18,7 @@ Use a directive on its own line outside a code fence, alongside `#use-skill` and
 }
 ```
 
-Expect `knowledgeVersion` equal to `0.2.3` and `topics` equal to `["core.identity","core.behavior","widgets.fundamentals"]`. Without a topic, the old response shape and fingerprint algorithm are preserved. A custom template opts in by referencing a topic or a skill that uses one.
+Expect `knowledgeVersion` equal to `0.2.5` and `topics` equal to `["core.identity","core.behavior","widgets.fundamentals"]`. Without a topic, the old response shape and fingerprint algorithm are preserved. A custom template opts in by referencing a topic or a skill that uses one.
 
 Dependencies come first. IDs are included once, across all inclusion methods. Only Server and YoT topics are available. Topic bodies are literal Markdown. Missing IDs, cycles, unsupported targets and integrity failures return an error. The existing 64-inclusion and 512 KiB composition limits apply.
 

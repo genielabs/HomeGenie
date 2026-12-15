@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-12-12. This roadmap covers HomeGenie Server, YoT and HomeGenie Panel. Commit references below belong to the named project. See the [server changelog](../CHANGELOG.md).
+Updated 2026-12-14. This roadmap covers HomeGenie Server, YoT and HomeGenie Panel. Commit references below belong to the named project. See the [server changelog](../CHANGELOG.md).
 
 This is the active task list. Detailed stage-by-stage decisions, earlier API names, test counts and acceptance evidence are preserved in [implementation history](roadmap-history.md); they do not override this status. Completed work is not reopened merely because an earlier checkpoint still says pending.
 
@@ -20,7 +20,9 @@ Keep AI Genie's knowledge and behavior consistent across HomeGenie Server, stand
 - [x] Inventory Server skills, provider templates, compact Lailama instructions, Panel's Java prompts and its widget environment guide. Separate common behavior, reference material, environment-specific APIs and model transport. Preserve user-edited prompts and existing chat behavior.
 - [x] Establish [ai-genie](https://github.com/genielabs/ai-genie) as the shared source. Bundle the 0.2.0 catalog with Server and integrate topic selection into the [Context Engine](ai-genie-knowledge.md). Test the common core and widget fundamentals with the cloud and compact prompt builders.
 - [ ] Verify live responses with cloud and Lailama models at different context sizes before extending coverage.
-- [ ] Bundle a pinned snapshot with Panel, including the manifest, compatibility information and content hashes. Keep each product buildable offline with its own bundle.
+- [x] Pin AI Genie 0.2.5 in Server and Panel. Check both hosts against the shared tool definitions and keep the knowledge bundles available offline.
+- [x] Test Gemini, OpenAI and Claude request formats and the local Lailama prompt path offline. Check group filtering, device command receipts and automatic widget repairs for syntax and runtime errors.
+- [x] After ten Server tool rounds, request a final answer with the previous results and no tools. Reject further calls before dispatch. Panel uses its own configurable call budget.
 - [ ] Define how both hosts select the same core rules and relevant topics using available capabilities, target runtime and context budget. Keep device state, permissions, conversation history and personal knowledge outside the distributed bundle. Let adapters handle model-specific formatting. A reference never grants permission to run an action.
 - [ ] Pilot one shared topic using the existing widget guides without changing the widget or dashboard UI. Compare the selected rules and references on Server, Lailama and standalone Panel. Check a small context window, missing topics, custom prompts and a provider change. Verify that each host describes only its available APIs. Expand to automation and the API catalog after review.
 
@@ -40,6 +42,8 @@ Keep AI Genie's knowledge and behavior consistent across HomeGenie Server, stand
 
 - [x] HomeGenie 2.0.48 includes the YoT dashboard layout fixes, native color picker, persistent widget preferences and offline city search with time zones (Server `439e951b`).
 - [x] Browse and install widgets from the YoT dashboard editor, configure module bindings and create full-screen dashboards. Preserve Energy Monitor row breaks when reloading a dashboard (YoT `81b3bf64`, `9626f5a2`).
+- [x] Show newer widget versions in the YoT repository and update the installed component in place. Keep dashboard placement, settings and bindings. Compare installed files with the receipt, ask before replacing local edits and preserve unrelated files.
+- [ ] Verify a repository update on Vulkan with an existing dashboard. Check cancellation and confirmation after editing a widget, then reopen the dashboard and verify its layout, settings and module bindings.
 - [x] Update the Widgets Repository after 2.0.48. Daylight 1.0.7 uses server solar schedules in YoT. Industrial Console 1.0.1 counts bound lights when the meter lacks a light count. Cyberpunk and Industrial Console now fit shorter landscape tablet screens (Server `cdcb953e`, `a9f1b75f`).
 
 ## ZigBee remote controls
@@ -81,12 +85,32 @@ Keep AI Genie's knowledge and behavior consistent across HomeGenie Server, stand
 
 ## HomeGenie Panel
 
+### Panel 2.0.14 (362)
+
+- [x] Switch dashboards from the side drawer. Show the current title, Edit and Home above the other dashboards. Refresh previews on switch and hide floating controls during capture (`098571a5`, `757a502d`).
+- [x] Start new installations with two localized demo dashboards, Studio and Living Room. Open AI Genie from Home or a dashboard, expand the sheet to full screen and pass the current dashboard context to supported requests (`2069ad05`, `757a502d`).
+- [x] Keep a pinned Default chat for everyday use and voice commands. In a selected chat, tap the microphone to send or hold it to dictate. Allow local commands without an AI provider (`bf8fb787`, `68fc4d97`).
+- [x] Extend Lingo to 42 dictionaries with device-aware examples, local questions, keyword matching and multiple requests per message. Validate the sequence before dispatching device actions (`ca9a373a`, `a3b730d2`).
+- [x] Configure tool calls per response, the overall response timeout and chat transparency. Request one final reply without tools when the call budget is exhausted (`757a502d`).
+- [ ] Verify the signed 2.0.14 build and record Google Play availability. See `_stuff_to_check/panel-2.0.14.md` in the Panel repository.
+- [ ] Evaluate porting Panel’s local queries, multilingual dictionaries and command validation to HomeGenie Server. Check how each platform identifies modules and control groups.
+
+### Earlier releases and follow-up
+
 - [x] Refresh the Security preview in the Widgets Library and include two offline demo cameras in Panel 2.0.0 (`a66ab8a5`).
 - [x] Add visual dashboard editing, offline creation, library templates and virtual devices in Panel 2.0.11 (`0e13969b`).
 - [x] Publish Panel 2.0.12 (360) on Google Play with the updated Store listing. The maintainer confirmed availability on 2026-12-08. The release includes the new launcher icon, expanded localization, translated switch controls and circular module previews (`7109f218`).
+- [x] Prepare HomeGenie Panel 2.0.13 (361, `b6936dc4`) with the shared AI Genie 0.2.4 knowledge package. The chat shows tool calls, results and elapsed time, supports control groups and device commands, and follows new replies unless the user scrolls up.
+- [x] Configure and test bound widgets in chat. Request one syntax correction when needed and show the result in the chat and its JSON export. Allow one runtime correction for a newly generated preview. Set the chat read timeout to 15 minutes per request.
+- [x] Reconnect re-enabled servers and refresh the current light color when binding a dashboard widget. Keep the current color separate from the three presets.
+- [ ] Complete the 2.0.13 upgrade and device checks in the Panel repository (`_stuff_to_check/panel-2.0.13.md`). Verify the signed distribution build and record publication after the Google Play rollout.
 - [x] Import and export AI Genie chats as JSON. Default to dashboards for new games unless the user requests a widget. The maintainer verified tilt controls in chat previews and game continuity across screen rotation on the emulator.
 - [x] Suspend HomeGenie connections after 60 seconds in the background. Defer WebSocket retries until the app returns to the foreground. The maintainer verified timeout cancellation, suspension and reconnection on the emulator.
 - [ ] Offer **Lailama** as a generation provider alongside the existing providers in Preferences > AI Genie. Let the user select a configured HomeGenie Server connection with Lailama enabled and route generation requests through that connector.
+- [ ] Log Gemini `usageMetadata` in debug Logcat for each AI Genie chat round, including input, output and thinking token counts when available.
+- [ ] Show a specific message for Gemini `MAX_TOKENS` explaining that the response reached the model output limit. Distinguish it from a timeout or an invalid response.
+- [ ] Preserve partial output when available and let AI Genie resume a truncated widget generation without starting over or replaying device commands. Validate the complete result before previewing it.
+- [ ] In Panel **Preferences**, let users choose between Android system text-to-speech and the speech synthesis services available on configured HomeGenie servers. Identify each server by its connection name.
 - [ ] Refresh the built-in **DLNA browser and player** in Panel using **HomeFlix** in HomeGenie Server as the reference. Show cover art and metadata while browsing the media library, and let users choose between local playback and a DLNA renderer.
 - [ ] Review obsolete Panel screens, navigation paths, resources and unused code after the 2.0 redesign. Verify upgrades preserve access to saved data.
 - [ ] In HomeGenie Panel, add **Remote Access** (working title) after **Preferences** in the Home screen's **Manage** section. Rework the existing **MQTT Network** screen so users can find and manage access to their home devices over the internet.
