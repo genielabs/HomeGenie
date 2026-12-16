@@ -1,19 +1,19 @@
 # AI Genie knowledge in HomeGenie Server
 
-Server ships `data/ai/ai-genie-0.2.8.zip`. The Context Engine verifies its SHA-256 before using it. It reads the ZIP in memory and reuses the parsed catalog for the verified digest. No separate checkout, network request or extraction is needed.
+Server ships `data/ai/ai-genie-0.2.9.zip`. The Context Engine verifies its SHA-256 before using it. It reads the ZIP in memory and reuses the parsed catalog for the verified digest. No separate checkout, network request or extraction is needed.
 
-Deploy the ZIP and skills together with Context Engine 1.0.18 (578), AI Action Executor 1.2.21 (581), AI Genie service 0.27.78 (583) and Gemini Genie 1.0.44 (933). Update existing installations through the usual program update flow. Check local overrides before replacing modified files. User prompt files are left in place.
+Deploy the ZIP and skills together with Context Engine 1.0.19 (578), AI Action Executor 1.2.21 (581), AI Genie service 0.27.81 (583) and Gemini Genie 1.0.44 (933). Update existing installations through the usual program update flow. Check local overrides before replacing modified files. User prompt files are left in place.
 
 ### Checking the release
 
-The 0.2.8 archive has SHA-256 `7ea85fa913eb99f35cd4cdc32c4cadab177f0728b9797be0b4d3afa1a56a3912`. Run the following in the AI Genie repository with the two host checkouts alongside it.
+The 0.2.9 archive has SHA-256 `9af37972daba05ac43c7cd1653e4734a90c318c0ff8c6560060ec2821a8097e4`. Run the following in the AI Genie repository with the two host checkouts alongside it.
 
 ~~~sh
-python3 tools/kb.py --pack --tag 0.2.8 --check-server ../HomeGenie --check-panel ../homegenie-panel
+python3 tools/kb.py --pack --tag 0.2.9 --check-server ../HomeGenie
 python3 tools/contracts.py --check-server ../HomeGenie --check-panel ../homegenie-panel
 ~~~
 
-The checks compare the bundled archives, Panel checksum, tool definitions and default prompts. For a runtime check, unset the development override before starting Server. Ask about an automatic shutoff timer or a camera snapshot. See [camera permissions and image handling](guides/chat-attachments.md).
+The checks compare the Server archive, tool definitions and default prompts. For a runtime check, unset the development override before starting Server. Ask about an automatic shutoff timer or a camera snapshot. See [camera permissions and image handling](guides/chat-attachments.md).
 
 ## Selection
 
@@ -29,7 +29,7 @@ Use a directive on its own line outside a code fence, alongside `#use-skill` and
 }
 ```
 
-Expect `knowledgeVersion` equal to `0.2.8` and `topics` equal to `["core.identity","core.behavior","widgets.fundamentals"]`. Without a topic, the old response shape and fingerprint algorithm are preserved. A custom template opts in by referencing a topic or a skill that uses one.
+Expect `knowledgeVersion` equal to `0.2.9` and `topics` equal to `["core.identity","core.behavior","widgets.fundamentals"]`. Without a topic, the old response shape and fingerprint algorithm are preserved. A custom template opts in by referencing a topic or a skill that uses one.
 
 Dependencies come first. IDs are included once, across all inclusion methods. Only Server and YoT topics are available. Topic bodies are literal Markdown. Missing IDs, cycles, unsupported targets and integrity failures return an error. The existing 64-inclusion and 512 KiB composition limits apply.
 
@@ -48,3 +48,27 @@ Start separate conversations on a cloud model and Lailama. Record the model and 
 1. Ask how to turn off a light without doing it. Verify no action is sent.
 2. Ask for the temperature of a room without a reading. Expect an explicit unknown or a clarification.
 3. Request only a label color change on an existing widget. Compare role IDs, module bindings, settings and size with the original. Previewing it must leave the device unchanged.
+
+## Scheduler topics
+
+Search for `automation.enhanced-crontab`, `automation.scheduler-actions` and `server.scheduling` with the development override unset. Ask how to turn on a porch light every day half an hour after sunset. Expect `@SolarTimes.Sunset+30` and a bound Turn on action. Without a recurring scheduling tool this is a proposal only. The existing one-time command suffixes remain available. No change to device permissions is required to read the documentation.
+
+### Recurring schedules in interactive chat
+
+Share automation programs to expose `list_schedules`, `get_schedule` and `list_schedule_occurrences`. The latter previews a saved name or an arbitrary expression via `Scheduling.ListOccurrences`. Supply a server-local `start` (yyyy-MM-dd HH:mm) and `hours` for sparse rules. The default window is a week. Results include the count, first 16 occurrences and last occurrence.
+
+Allow automation to expose `save_schedule`, `set_schedule_enabled` and `delete_schedule`. Saving or enabling bound actions also requires sharing devices and allowing device control. Scripts are automation code. Only grant automation to trusted providers. Create and update use distinct modes. New events start enabled. Read the event before editing, omit unchanged fields, and use full domain/address IDs for bindings. Simple five-field rules use the visual selectors. Solar events, references, exclusions and other composite expressions use the advanced cron editor. Use actions to replace a preset sequence or script for custom JavaScript. One-time definitions keep their existing editing flow.
+
+### YoT Wizard
+
+For `list_schedule_occurrences` and `save_schedule`, combine a standard calendar expression such as `* * * * 1-5` with `times` (an array of HH:mm or HH:mm-HH:mm strings). Optional `date_from` and `date_to` delimit an annual range, e.g. 2026-12-01 through 2027-01-06. Supply the entire timing rule when changing it. The preview window is independent of these dates.
+
+Pass an ordered `actions` array instead of `script` for the Wizard. The tool schema lists the installed presets and their config keys. Omitting `when` selects `each` (isolated times and interior minutes). Example for a night slot:
+
+~~~json
+{"name":"Night","mode":"create","cron":"* * * * *","times":["23:50-00:09"],"modules":["Hue/1"],"actions":[{"when":"start","id":"command_turn_on"},{"when":"end","id":"command_turn_off"}]}
+~~~
+
+`get_schedule` returns the Wizard state alongside the effective cron and script. Keep the existing action by omitting both action fields. A new sequence replaces all three branches. The host generates the JavaScript from the installed YoT catalog rather than accepting separate code for the same preset. If the catalog is unavailable, the script editor remains available.
+
+For a smoke test, preview `@SolarTimes.Sunset+30` and compare the server-local times with the Scheduler. Use a test device, verify the script and bindings in YoT, disable the event, change the offset and check that it stays disabled. Delete the test event and verify its absence. Test read-only access separately.

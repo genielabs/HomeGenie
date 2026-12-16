@@ -288,10 +288,29 @@ namespace HomeGenie.Automation.Scheduler
         public List<DateTime> GetScheduling(DateTime dateStart, DateTime dateEnd, string cronExpression,
             int recursionCount = 0)
         {
-            // align time
-            dateStart = dateStart.AddSeconds(-dateStart.Second).AddMilliseconds(-dateStart.Millisecond);
-            dateEnd = dateEnd.AddSeconds(-dateEnd.Second).AddMilliseconds(-dateEnd.Millisecond)
-                .AddSeconds(59).AddMilliseconds(999);
+            // The range operator joins two times within one local calendar day.
+            // Evaluate full days first, then clip to the requested preview.
+            if (cronExpression.Contains('>'))
+            {
+                var first = TruncateDate(dateStart.ToLocalTime());
+                var last = TruncateDate(dateEnd.ToLocalTime());
+                var result = new List<DateTime>();
+                for (var day = first.Date; day <= last; day = day.AddDays(1))
+                {
+                    var hits = Evaluate(day, day.AddDays(1).AddMinutes(-1), cronExpression, recursionCount);
+                    foreach (var hit in hits)
+                        if (hit >= first && hit <= last) result.Add(hit);
+                }
+                result.Sort();
+                return result;
+            }
+            return Evaluate(dateStart, dateEnd, cronExpression, recursionCount);
+        }
+
+        private List<DateTime> Evaluate(DateTime dateStart, DateTime dateEnd, string cronExpression, int recursionCount)
+        {
+            dateStart = TruncateDate(dateStart);
+            dateEnd = TruncateDate(dateEnd).AddMinutes(1).AddMilliseconds(-1);
             // '[' and ']' are just aesthetic alias for '(' and ')'
             cronExpression = cronExpression.Replace("[", "(").Replace("]", ")");
 
@@ -537,23 +556,13 @@ namespace HomeGenie.Automation.Scheduler
                     {
                         var start = occurs.Last();
                         var end = matchList.First();
-                        var inc = TruncateDate(start.AddMinutes(1));
-                        while (end.ToUniversalTime().ToString(FORMAT_DATETIME) !=
-                               inc.ToUniversalTime().ToString(FORMAT_DATETIME)
-                               &&
-                               start.ToUniversalTime().ToString(FORMAT_DATETIME) !=
-                               inc.ToUniversalTime().ToString(FORMAT_DATETIME))
+                        var inc = start;
+                        while (true)
                         {
+                            inc = inc.AddMinutes(1);
+                            if (inc.Date != start.Date) inc = start.Date;
+                            if (inc == end || inc == start) break;
                             occurs.Add(inc);
-                            if (inc.Hour == 23 && inc.Minute == 59)
-                            {
-                                inc = inc.AddHours(-23);
-                                inc = inc.AddMinutes(-59);
-                            }
-                            else
-                            {
-                                inc = inc.AddMinutes(1);
-                            }
                         }
                         occurs.AddRange(matchList);
                     }

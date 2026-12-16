@@ -3,7 +3,7 @@ name: homegenie-genie
 description: Assist with HomeGenie device control, automation lifecycle and interactive widget/composite solutions.
 compatibility: HomeGenie unified action coordinator and version-1 response contract.
 metadata:
-  version: "1.0.20"
+  version: "1.0.21"
   homegenie-handler: unified
   homegenie-legacy-program: "933"
 ---

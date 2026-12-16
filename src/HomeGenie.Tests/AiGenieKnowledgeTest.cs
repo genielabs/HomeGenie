@@ -1237,6 +1237,185 @@ public class AiGenieKnowledgeTest
     }
 
     [Test]
+    public void SchedulerChatRoundTrip()
+    {
+        var tools = service.GetTypes().Single(t => t.Name == "AiGenieSchedules");
+        var scope = JObject.Parse("{context:{automationPrograms:true,devices:true},capabilities:{automation:true,deviceControl:true}}");
+        var scheduler = new HomeGenie.Automation.Scheduler.SchedulerService(null);
+        var presets = (JArray)tools.GetMethod("Presets").Invoke(null, new object[] { Path.Combine(data,"..") });
+        int writes = 0;
+        bool revoke = false, ignore = false;
+        object Api(string route, object body)
+        {
+            const string root = "HomeAutomation.HomeGenie/Automation/Scheduling.";
+            var p = route.Substring(root.Length).Split('/').Select(Uri.UnescapeDataString).ToArray();
+            if (p[0] == "List") return Newtonsoft.Json.JsonConvert.SerializeObject(scheduler.Items);
+            if (p[0] == "ListOccurrences")
+            {
+                var command = new MIG.MigInterfaceCommand(route, body);
+                if (command.GetOption(2) != p[3]) throw new InvalidOperationException("Bad cron encoding");
+                var start = DateTime.Parse(p[2], System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.AssumeLocal).ToUniversalTime();
+                var hits = scheduler.GetScheduling(start, start.AddHours(int.Parse(p[1])).AddSeconds(-1), p[3]);
+                if (revoke) scope["capabilities"]["automation"] = false;
+                return hits.Count == 0 ? new JArray() : new JArray(new JObject {
+                    ["CronExpression"] = p[3],
+                    ["Occurrences"] = new JArray(hits.Select(t => (double)new DateTimeOffset(t).ToUnixTimeMilliseconds()))
+                });
+            }
+            writes++;
+            if (ignore) return null;
+            switch (p[0])
+            {
+                case "Update":
+                    var input = Newtonsoft.Json.JsonConvert.DeserializeObject<HomeGenie.Automation.Scheduler.SchedulerItem>((string)body);
+                    var item = scheduler.AddOrUpdate(input.Name, input.CronExpression, input.Data, input.Description, input.Script);
+                    item.BoundDevices = input.BoundDevices;
+                    item.BoundModules = input.BoundModules;
+                    break;
+                case "Enable": scheduler.Enable(p[1]); break;
+                case "Disable": scheduler.Disable(p[1]); break;
+                case "Delete": scheduler.Remove(p[1]); break;
+                default: throw new InvalidOperationException(route);
+            }
+            return null;
+        }
+        JObject Call(string tool, string args) => (JObject)tools.GetMethod("Run").Invoke(null, new object[] {
+            tool, JObject.Parse(args), (Func<JObject>)(() => scope), (Func<string,object,object>)Api,
+            (Func<string,string>)(id => id == "Hue/1" ? "Light" : null), presets
+        });
+        int CountTools()
+        {
+            var definitions = new JArray();
+            tools.GetMethod("Register").Invoke(null, new object[] { definitions, scope, presets });
+            var save = definitions.SingleOrDefault(f => (string)f["function"]["name"] == "save_schedule");
+            if (save != null)
+                Assert.That((string)save["function"]["parameters"]["properties"]["actions"]["description"], Does.Contain("command_turn_on"));
+            return definitions.Count;
+        }
+        Assert.That(CountTools(), Is.EqualTo(6));
+        const string create = "{mode:'create',name:'Porch light',cron:'*/5 * * * *',modules:['Hue/1'],script:'$$.boundModules.on();'}";
+        const string name = "{name:'Porch light'}";
+        var preview = Call("list_schedule_occurrences", "{cron:'*/5 * * * *',start:'2026-01-12 12:00',hours:1}");
+        Assert.That((int?)preview["count"], Is.EqualTo(12), preview.ToString());
+        Assert.That((string)preview["first_occurrences"][0], Is.EqualTo("2026-01-12 12:00"));
+        Assert.That(Call("save_schedule", "{mode:'create',name:'bad',cron:'* * * * *',script:'if ('}")["error"], Is.Not.Null);
+        Assert.That(Call("save_schedule", "{mode:'create',name:'bad',cron:'0 0 1 1 *',start:'2026-06-01 00:00'}")["error"], Is.Not.Null);
+        Assert.That(Call("save_schedule", "{mode:'create',name:'bad',cron:'@bad'}")["error"], Is.Not.Null);
+        scope["capabilities"]["deviceControl"] = false;
+        Assert.That(Call("save_schedule", create)["error"], Is.Not.Null);
+        scope["capabilities"]["deviceControl"] = true;
+        revoke = true;
+        Assert.That(Call("save_schedule", create)["error"], Is.Not.Null);
+        Assert.That(CountTools(), Is.EqualTo(3));
+        Assert.That(writes, Is.Zero);
+        revoke = false;
+        scope["capabilities"]["automation"] = true;
+        var created = Call("save_schedule", create);
+        Assert.That((bool?)created["enabled"], Is.True, created.ToString());
+        Assert.That(Call("save_schedule", create)["error"], Is.Not.Null);
+        Assert.That(writes, Is.EqualTo(1));
+        Assert.That(Call("list_schedules", "{terms:'porch'}")["schedules"].Count(), Is.EqualTo(1));
+        Assert.That((bool?)Call("set_schedule_enabled", "{name:'Porch light',enabled:false}")["enabled"], Is.False);
+        var update = Call("save_schedule", "{mode:'update',name:'Porch light',cron:'0 19 * * 0'}");
+        Assert.That((bool?)update["enabled"], Is.False, update.ToString());
+        var details = Call("get_schedule", name);
+        Assert.That((string)details["device_types"][0], Is.EqualTo("Light"));
+        Assert.That((string)details["modules"][0]["Address"], Is.EqualTo("1"));
+        Assert.That((string)details["script"], Is.EqualTo("$$.boundModules.on();"));
+        Assert.That((int)details["item_type"], Is.EqualTo(1));
+        Assert.That((string)JObject.Parse(scheduler.Get("Porch light").Data)["action"]["type"], Is.EqualTo("script"));
+        Assert.That((int?)Call("list_schedule_occurrences", name)["count"], Is.GreaterThan(0));
+        Assert.That((bool?)Call("set_schedule_enabled", "{name:'Porch light',enabled:true}")["enabled"], Is.True);
+        var slot = Call("save_schedule", "{mode:'update',name:'Porch light',cron:'* * * * *',times:['23:50-00:09']," +
+            "start:'2026-12-16 00:00',hours:24,actions:[{when:'start',id:'command_turn_on'}," +
+            "{when:'start',id:'command_set_level',config:{level:0.4}},{when:'end',id:'command_turn_off'}]}");
+        Assert.That((int?)slot["preview"]?["count"], Is.EqualTo(20), slot.ToString());
+        var visual = Call("get_schedule", name);
+        var wizard = visual["wizard"];
+        Assert.That((string)wizard["time"][0]["end"], Is.EqualTo("00:09"));
+        Assert.That((string)wizard["action"]["template"]["forStart"]["commands"][1]["id"], Is.EqualTo("command_set_level"));
+        Assert.That((bool)wizard["action"]["template"]["forEach"]["enabled"], Is.False);
+        using (var engine = new Jint.Engine())
+        {
+            engine.Execute("var hits=[], prev=false, next=true, $$={onPrevious:()=>prev,onNext:()=>next," +
+                "boundModules:{on:()=>hits.push('on'),off:()=>hits.push('off'),set level(v){hits.push(v)}}};");
+            var code = (string)visual["script"];
+            engine.Execute(code);
+            engine.Execute("prev=true;").Execute(code);
+            engine.Execute("next=false;").Execute(code);
+            Assert.That(engine.Evaluate("hits.join(',')").ToString(), Is.EqualTo("on,0.4,off"));
+        }
+        var annual = Call("save_schedule", "{mode:'update',name:'Porch light',cron:'* * * * 1-5',times:['07:30','19:00']," +
+            "date_from:'2026-12-18',date_to:'2027-01-06',start:'2026-12-17 00:00',hours:96}");
+        Assert.That((int?)annual["preview"]?["count"], Is.EqualTo(2), annual.ToString());
+        var changed = Call("get_schedule", name);
+        Assert.That((int)changed["item_type"], Is.EqualTo(2));
+        Assert.That(changed["wizard"]["occur_dayow_sel"].Values<string>(), Is.EqualTo(new[]{"1","2","3","4","5"}));
+        Assert.That((string)changed["script"], Is.EqualTo((string)visual["script"]));
+        Assert.That(JToken.DeepEquals(changed["wizard"]["action"],wizard["action"]), Is.True);
+        var sequence = JArray.Parse(@"[
+          {id:'command_turn_on'}, {id:'command_turn_off'}, {id:'command_set_level',config:{level:0.25}},
+          {id:'command_set_color',config:{color:'#ff0000'}}, {id:'command_thermostat_mode',config:{mode:'Heat'}},
+          {id:'command_remote_control',config:{data:'a\nb'}}, {id:'command_video_record_start'},
+          {id:'command_video_record_stop'}, {id:'program_run',config:{program:'50',options:'a'}},
+          {id:'program_notify_panel',config:{message:'Hello'}}, {id:'program_say',config:{message:'Hi'}},
+          {id:'net_http_call',config:{url:'https://example.org'}}, {id:'pause',config:{seconds:0.2}},
+          {id:'genie_command',config:{provider:'934',wish:'Read state'}}
+        ]");
+        var presetSave = Call("save_schedule", new JObject {
+            ["mode"]="update", ["name"]="Porch light", ["actions"]=sequence,
+            ["start"]="2026-12-18 00:00", ["hours"]=24
+        }.ToString());
+        Assert.That((string)presetSave["action_type"], Is.EqualTo("template"), presetSave.ToString());
+        var stored = scheduler.Get("Porch light");
+        Assert.That(stored.Script, Does.Contain("0,1,1,0.4"));
+        Assert.That(stored.Script, Does.Contain("\"providerId\":\"934\""));
+        Assert.That((int)JObject.Parse(stored.Data)["itemType"], Is.EqualTo(2));
+        int before = writes;
+        foreach (var bad in new[]{"actions:[{id:'unknown'}]", "actions:[{id:'command_set_level',config:{level:2}}]",
+                     "actions:[{id:'command_turn_on'}],script:'send()'", "cron:'* * * * *',times:['25:00']"})
+            Assert.That(Call("save_schedule", "{mode:'update',name:'Porch light',"+bad+"}")["error"], Is.Not.Null);
+        Assert.That(writes, Is.EqualTo(before));
+        var advanced = Call("save_schedule", "{mode:'update',name:'Porch light',cron:'(0 10 * * *) ; (* * * * 1-5)'," +
+            "actions:[{id:'program_say',config:{message:'$message$'}},{id:'genie_command',config:{wish:'Hello'}}]}");
+        Assert.That((int?)advanced["item_type"], Is.EqualTo(3), advanced.ToString());
+        Assert.That((string)advanced["action_type"], Is.EqualTo("template"));
+        Assert.That(scheduler.Get("Porch light").Script, Does.Contain("$$.program.say(\"$message$\")"));
+        ignore = true;
+        Assert.That(Call("delete_schedule", name)["error"], Is.Not.Null);
+        ignore = false;
+        Assert.That((bool?)Call("delete_schedule", name)["deleted"], Is.True);
+        Assert.That(scheduler.Items, Is.Empty);
+        scope["context"]["automationPrograms"] = false;
+        Assert.That(CountTools(), Is.Zero);
+        Assert.That(Call("list_schedules", "{}")["error"], Is.Not.Null);
+    }
+
+
+    [TestCase(false, false, "")]
+    [TestCase(false, true, "on")]
+    [TestCase(true, true, "")]
+    [TestCase(true, false, "off")]
+    public void DocumentedSlotActionOnlySwitchesAtBoundaries(bool previous, bool next, string expected)
+    {
+        using var archive = System.IO.Compression.ZipFile.OpenRead(Path.Combine(data, "ai", "ai-genie-0.2.9.zip"));
+        using var reader = new StreamReader(archive.GetEntry("knowledge/automation/scheduler-actions.md").Open());
+        var script = reader.ReadToEnd().Split("~~~js")[1].Split("~~~")[0];
+        using var engine = new Jint.Engine();
+        engine.SetValue("previousMatch", previous).SetValue("nextMatch", next);
+        engine.Execute("""
+            var result = "";
+            var $$ = {
+                onPrevious: () => previousMatch, onNext: () => nextMatch,
+                boundModules: {on: () => result += "on", off: () => result += "off"}
+            };
+            """);
+        engine.Execute(script);
+        Assert.That(engine.GetValue("result").ToString(), Is.EqualTo(expected));
+    }
+
+    [Test]
     public void LocalKnowledgeToolBrowsesSearchesAndReadsTheInstalledServerBundle()
     {
         var tool = service.GetTypes().Single(t => t.Name == "AiGenieToolKnowledge");
@@ -1264,6 +1443,9 @@ public class AiGenieKnowledgeTest
         }
         Assert.That((string)Query("homegenie.commands")["text"],Does.Contain("list_module_features").And.Contain("Camera.GetPicture"));
         Assert.That((string)Query("Camera.GetPicture")["matches"].First["topic"],Is.EqualTo("homegenie.commands"));
+        Assert.That((string)Query("automation.enhanced-crontab")["text"], Does.Contain("@SolarTimes.Sunset+30"));
+        Assert.That((string)Query("automation.scheduler-actions")["text"], Does.Contain("$$.boundModules.on()"));
+        Assert.That(Query("Scheduling.ListOccurrences")["matches"].Values<string>("topic"), Does.Contain("server.scheduling"));
         var hit = Query("update parameter without event")["matches"].First;
         Assert.That((string)hit["text"],Does.Contain("Program.Parameter("));
         foreach(string other in new[]{"automation-events","unknown.topic","../manifest.json"})
@@ -1279,7 +1461,7 @@ public class AiGenieKnowledgeTest
             if(query==null)break;
             Assert.That(query,Is.EqualTo(id+"#"+text.Length));
         }
-        using var archive=System.IO.Compression.ZipFile.OpenRead(Path.Combine(data,"ai","ai-genie-0.2.8.zip"));
+        using var archive=System.IO.Compression.ZipFile.OpenRead(Path.Combine(data,"ai","ai-genie-0.2.9.zip"));
         using var reader=new StreamReader(archive.GetEntry("knowledge/api/automation.md").Open());
         Assert.That(text,Is.EqualTo(reader.ReadToEnd().Replace("\r\n","\n").TrimEnd('\n')+"\n"));
     }
@@ -1319,7 +1501,7 @@ public class AiGenieKnowledgeTest
         var text = (string)result["prompt"];
         TestContext.Out.WriteLine($"compact={compact}, widgets={widgets}: {Encoding.UTF8.GetByteCount(text)} bytes");
         if (compact) Assert.That(Encoding.UTF8.GetByteCount(text), Is.LessThanOrEqualTo(widgets ? 16384 : 8192));
-        Assert.That((string)result["knowledgeVersion"], Is.EqualTo("0.2.8"));
+        Assert.That((string)result["knowledgeVersion"], Is.EqualTo("0.2.9"));
         Assert.That(result["topics"].Values<string>(), Is.EqualTo(widgets
             ? new[] { "core.identity", "core.behavior", "widgets.fundamentals" }
             : new[] { "core.identity", "core.behavior" }));
@@ -1396,7 +1578,7 @@ public class AiGenieKnowledgeTest
             var error = Assert.Throws<TargetInvocationException>(() => Compose(request, root));
             Assert.That(error.InnerException.Message, Does.Contain("Circular"));
             Directory.CreateDirectory(Path.Combine(root, "ai"));
-            File.WriteAllText(Path.Combine(root, "ai/ai-genie-0.2.8.zip"), "damaged");
+            File.WriteAllText(Path.Combine(root, "ai/ai-genie-0.2.9.zip"), "damaged");
             error = Assert.Throws<TargetInvocationException>(() => Compose(request, null, root));
             Assert.That(error.InnerException.Message, Does.Contain("checksum"));
         }

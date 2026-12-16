@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using NUnit.Framework;
 
@@ -43,6 +44,48 @@ namespace HomeGenie.Tests
             Assert.That(occurrences.Count, Is.EqualTo(expectedOccurrences));
         }
 
+        private const string Night = "(20 23 * * *) > (15 3 * * *)";
+        private static readonly DateTime Sunday = new(2026, 12, 20, 0, 0, 0, DateTimeKind.Local);
+
+        [TestCase(0, 24, 236)]
+        [TestCase(0, 48, 472)]
+        [TestCase(1, 1, 60)]
+        [TestCase(12, 1, 0)]
+        [TestCase(23, 2, 100)]
+        public void CronExpressionWithOvernightSpan(int startHour, int hours, int expectedCount)
+        {
+            var first = Sunday.AddHours(startHour);
+            var last = first.AddHours(hours).AddSeconds(-1);
+            var occurrences = _scheduler.GetScheduling(first.ToUniversalTime(), last.ToUniversalTime(), Night);
+
+            var expected = Enumerable.Range(0, hours * 60)
+                .Select(minute => first.AddMinutes(minute))
+                .Where(t => t.TimeOfDay >= new TimeSpan(23, 20, 0) || t.TimeOfDay <= new TimeSpan(3, 15, 0));
+            Assert.That(occurrences.Count, Is.EqualTo(expectedCount));
+            Assert.That(occurrences, Is.EquivalentTo(expected));
+        }
+
+        [TestCase("(59 23 * * *) > (1 0 * * *)", 6)]
+        [TestCase("(0 8 * * *) > (15 8 * * *)", 32)]
+        [TestCase("(" + Night + ") % (* * * * 0)", 236)]
+        [TestCase("(" + Night + ") % (* * * 5,9 *)", 472)]
+        public void CronExpressionWithSpanAcrossTwoDays(string expression, int expectedCount)
+        {
+            var occurrences = _scheduler.GetScheduling(Sunday, Sunday.AddDays(2).AddSeconds(-1), expression);
+            Assert.That(occurrences.Count, Is.EqualTo(expectedCount));
+            Assert.That(occurrences.Distinct().Count(), Is.EqualTo(expectedCount));
+        }
+
+        [Test]
+        public void CronExpressionWithOvernightSpanAndTimeFilter()
+        {
+            // The old range evaluation returned both 01:00 and noon on Monday.
+            var expression = "(" + Night + ") ; (0 1,12 * * *)";
+            var occurrences = _scheduler.GetScheduling(Sunday, Sunday.AddDays(2).AddSeconds(-1), expression);
+            Assert.That(occurrences, Is.EquivalentTo(new[] { Sunday.AddHours(1), Sunday.AddHours(25) }));
+        }
+
+
         [Test]
         [TestCase("(30 * * * *) ; (* 22,23 * * *)")]
         [TestCase("(30 * * * *) & (* 22,23 * * *)")]
@@ -83,6 +126,34 @@ namespace HomeGenie.Tests
             var occurrences = _scheduler.GetScheduling(new DateTime(2018, 6, 1), new DateTime(2019, 6, 30), expression);
             //DisplayOccurrences(expression, occurrences);
             Assert.That(occurrences.Count, Is.EqualTo((30+31+15)*1440));
+        }
+
+        [TestCase("3/20 * * * *", 0, 72, 0, 3, 23, 43)]
+        [TestCase("*/5 8-16 * * 1-5", 1, 108, 8, 0, 16, 55)]
+        [TestCase("0 19 * * 0", 0, 1, 19, 0, 19, 0)]
+        [TestCase("((20 23 * * *) : (15 3 * * *)) ; (* * * 1,12 0,2)", 0, 2, 3, 15, 23, 20)]
+        public void DocumentedCronExamples(string expression, int dayOffset, int count, int firstHour, int firstMinute,
+            int lastHour, int lastMinute)
+        {
+            var day = Sunday.AddDays(dayOffset);
+            var hits = _scheduler.GetScheduling(day, day.AddDays(1).AddSeconds(-1), expression);
+            Assert.That(hits.Count, Is.EqualTo(count));
+            Assert.That(hits.Min(), Is.EqualTo(day.AddHours(firstHour).AddMinutes(firstMinute)));
+            Assert.That(hits.Max(), Is.EqualTo(day.AddHours(lastHour).AddMinutes(lastMinute)));
+        }
+
+        [Test]
+        public void NamedScheduleOffsetsAndExclusions()
+        {
+            var scheduler = new SchedulerService(null);
+            var end = Sunday.AddDays(2).AddSeconds(-1);
+            scheduler.AddOrUpdate("Evening", "0 19 * * *");
+            scheduler.AddOrUpdate("Holidays.Winter", "* * * * 0");
+            var evening = "@Evening+15 % @Holidays.Winter";
+            Assert.That(scheduler.GetScheduling(Sunday, end, evening),
+                Is.EqualTo(new[] { Sunday.AddDays(1).AddHours(19).AddMinutes(15) }));
+            scheduler.Disable("Evening");
+            Assert.That(scheduler.GetScheduling(Sunday, end, evening), Is.Empty);
         }
 
         [Test]

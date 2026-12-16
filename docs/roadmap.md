@@ -4,6 +4,16 @@ Updated 2026-12-16. This roadmap covers HomeGenie Server, YoT and HomeGenie Pane
 
 This is the active task list. Detailed stage-by-stage decisions, earlier API names, test counts and acceptance evidence are preserved in [implementation history](roadmap-history.md); they do not override this status. Completed work is not reopened merely because an earlier checkpoint still says pending.
 
+## Portable content and automated previews (2026-12-16)
+
+Next work, in parallel. See the [news edition pilot and acceptance criteria](portable-content.md) and the existing [widget and automation package phases](#portable-widgets-and-automation-packages-2026-12-08). These are plans, not shipped features.
+
+- [ ] **PK1 — Offline edition.** Freeze one four-track bulletin as a portable widget folder with a player, text, relative audio files and a sample visual timeline. Prove export, import and offline playback in YoT and repository installation on Panel before adding a generator.
+- [ ] **PK2 — Managed packages.** Extend the existing server package lifecycle to own widget trees and assets. Deliver a live edition producer with optional programs and explicit service bindings. Test safe updates, rollback, removal and client compatibility. Keep program activation separate from installation.
+- [ ] **PV1 — Repository.** Automate repeatable preview capture for ordinary widgets, animated scenes and WebGL. Use fixture data, a selected frame and visual review. Retain manual artwork. Run across the catalog, including dashboards.
+- [ ] **PV2 — Personal dashboards.** Capture the last usable dashboard view without overlays, cache per local profile and show it in a YoT dashboard drawer. Never publish personal captures to the catalog.
+- [ ] **Future AI generation.** Coordinate with the AI Genie roadmap. Let the Master Control Program compose, validate and package illustrated briefings and narrated animated comics. Separate generating an edition, activating an automation and publishing a package. Start with a human-reviewed draft.
+
 ## HomeGenie 2.0.52 and Panel 2.0.15 (364) — release preparation
 
 ### Verified scope
