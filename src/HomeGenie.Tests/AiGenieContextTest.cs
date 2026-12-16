@@ -54,12 +54,20 @@ public class AiGenieContextTest {
         var input=Request();
         input["context"]["devices"]=true;
         input["resources"]=JObject.Parse("{'moduleIds':['Test.Media/4']}");
-        var data=Prepare(input,(route,_)=>JObject.Parse(@"{
+        var data=Prepare(input,(route,_)=>route.Contains("Modules.FeaturesGet")?(object)JArray.Parse(@"[
+            {id:'145',name:'Smart Device',items:[
+              {field:{key:'Test.Timeout',value:'PRIVATE'},type:{id:'slider',options:['30','3600','30','30']},description:'Idle time (seconds)'},
+              {field:{key:'Hidden',value:'PRIVATE'},type:{id:'password'}},
+              {field:{key:'ConfigureOptions.City'},type:{id:'text'}}]}]"):JObject.Parse(@"{
             'Domain':'Test.Media','Address':'4','Properties':[
               {'Name':'ConfigureOptions.City'},{'Name':'条件.説明','Value':'PRIVATE'},
               {'Name':'User.Choice','FieldType':'checkbox','Value':'PRIVATE'},
               {'Name':'VideoInput.Password','FieldType':'password'}]
         }"),lookupOnly:true);
+        var feature=data["moduleDescriptions"][0]["features"].Single();
+        Assert.That((string)feature["key"],Is.EqualTo("Test.Timeout"));
+        Assert.That((string)feature["step"],Is.EqualTo("30"));
+        Assert.That((string)feature["program"],Is.EqualTo("Smart Device"));
         Assert.That(data.ToString(),Does.Contain("条件.説明").And.Contain("User.Choice").And.Not.Contain("VideoInput.Password").And.Not.Contain("ConfigureOptions.").And.Not.Contain("PRIVATE"));
     }
     [TestCase(false)]
@@ -73,7 +81,7 @@ public class AiGenieContextTest {
             {Name:'Conditions.Summary',Value:'Clear'},
             {Name:'Other',Value:'PRIVATE'}]}";
         int calls=0;
-        var data=Prepare(input,(route,_)=>{ calls++;return parsed?(object)JObject.Parse(module):module; },lookupOnly:true);
+        var data=Prepare(input,(route,_)=>{ if(route.Contains("Modules.FeaturesGet"))return new JArray(); calls++;return parsed?(object)JObject.Parse(module):module; },lookupOnly:true);
         Assert.That(calls,Is.EqualTo(1));
         Assert.That(data.ToString(),Does.Not.Contain("PRIVATE"));
         Assert.That(data["moduleParameters"][0]["value"].Type,Is.EqualTo(JTokenType.String));

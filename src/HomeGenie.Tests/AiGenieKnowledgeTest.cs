@@ -56,6 +56,8 @@ public class AiGenieKnowledgeTest
     [TestCase("changedCapabilities")]
     [TestCase("explicitContext")]
     [TestCase("defaults")]
+    [TestCase("correlated")]
+    [TestCase("correlatedError")]
     public void SubmitUsesTheSelectedHistoryProfile(string scenario)
     {
         var storedContext = JObject.Parse("{'devices':true,'widgets':true,'automationPrograms':true}");
@@ -65,6 +67,9 @@ public class AiGenieKnowledgeTest
         if (scenario=="changedContext") storedContext["devices"]=false;
         if (scenario=="changedCapabilities") capabilities["widgets"]=false;
         var previousProfile = "context-v1:11100|cap-v1:111";
+        string requestId=scenario.StartsWith("correlated")?Guid.NewGuid().ToString("N"):null;
+        if(requestId!=null)envelope=new JObject{["requestId"]=requestId,["prompt"]=envelope};
+        var savedIds=new List<string>();
         var feedback = scenario.StartsWith("changed") || scenario=="feedback"
             ? new JObject { ["contextProfileKey"]=previousProfile, ["sourceRequestId"]="source", ["eventId"]="event" } : null;
         var saved = new List<string>();
@@ -82,11 +87,19 @@ public class AiGenieKnowledgeTest
                 historyProfile=(string)((JObject)body)["ContextProfileKey"];
                 return new JObject{["contextProfileKey"]=historyProfile,["messages"]=new JArray()};
             }
-            if(route.EndsWith("/Add")) { saved.Add((string)JObject.FromObject(body)["Message"]["role"]);return null; }
+            if(route.EndsWith("/Add")) {
+                var entry=JObject.FromObject(body);
+                saved.Add((string)entry["Message"]["role"]);
+                savedIds.Add((string)entry["Metadata"]["requestId"]);
+                return null;
+            }
             if(route.EndsWith("Conversation.Tools.Run")) {
                 var turn=(IDictionary<string,object>)body;
                 Assert.That((string)((JArray)turn["messages"]).Single()["parts"][0]["text"],Is.EqualTo("ciao"));
-                ++generations;return new JObject{["answer"]="ciao!"};
+                ++generations;
+                if(requestId!=null)Assert.That(turn["requestId"],Is.EqualTo(requestId));
+                if(scenario=="correlatedError")throw new InvalidOperationException("test failure");
+                return new JObject{["answer"]="ciao!"};
             }
             throw new InvalidOperationException(route);
         }
@@ -105,7 +118,13 @@ public class AiGenieKnowledgeTest
             Assert.That(generations,Is.Zero);
             Assert.That(saved,Is.Empty);
         } else {
-            Assert.That((string)result["answer"],Is.EqualTo("ciao!"));
+            if(scenario=="correlatedError")Assert.That((string)result["answer"],Does.Contain("test failure"));
+            else Assert.That((string)result["answer"],Is.EqualTo("ciao!"));
+            if(requestId!=null) {
+                Assert.That(savedIds,Is.EqualTo(new[]{requestId,requestId}));
+                var status=(Func<string,bool,object>)session["status"];
+                Assert.That((string)JObject.FromObject(status(requestId,false))["state"],Is.EqualTo("completed"));
+            }
             Assert.That(generations,Is.EqualTo(1));
             Assert.That(saved,Is.EqualTo(feedback==null?new[]{"user","model"}:new[]{"model"}));
             Assert.That(historyProfile,Is.EqualTo(scenario=="defaults"?"context-v1:10000|cap-v1:111":
@@ -145,7 +164,7 @@ public class AiGenieKnowledgeTest
         JArray Calls(object wire,string text)=>(JArray)format.GetMethod("Calls").Invoke(wire,new object[]{text});
         Assert.That(JToken.DeepEquals(Calls(xml,call),Calls(json,jsonCall)),Is.True);
         Func<string,string,JObject> list=(t,g)=>new JObject{["requested"]=t,["group"]=g};
-        var result=(JObject)tools.GetMethod("Dispatch").Invoke(null,new object[]{Calls(xml,call)[0],null,null,list,null,null,null,null});
+        var result=(JObject)tools.GetMethod("Dispatch").Invoke(null,new object[]{Calls(xml,call)[0],null,null,list,null,null,null,null,null});
         Assert.That((string)result["requested"],Is.EqualTo("thermostat"));
         var two=Calls(xml,call+"\n<function name=\"search_knowledge\"><param name=\"query\"><![CDATA[A & B </function>]]></param></function>");
         Assert.That((string)two[1]["arguments"]["query"],Is.EqualTo("A & B </function>"));
@@ -204,8 +223,9 @@ public class AiGenieKnowledgeTest
         Assert.That((string)saved["Message"]["parts"][0]["text"],Is.EqualTo("Done"));
     }
 
-    [Test]
-    public void LocalDeviceToolUsesSharedDispatcherAndReturnsItsReceipt()
+    [TestCase("Hue/1/Control.On")]
+    [TestCase("HomeAutomation.HomeGenie/Config/Modules.ParameterSet/Hue/1/HomeGenie.SmartLights.SwitchOffTimeout/30")]
+    public void LocalDeviceToolUsesSharedDispatcherAndReturnsItsReceipt(string route)
     {
         var local=service.GetTypes().Single(t=>t.Name=="AiGenieChatTools");
         var device=service.GetTypes().Single(t=>t.Name=="AiGenieDeviceActions").GetMethod("Dispatch");
@@ -217,7 +237,7 @@ public class AiGenieKnowledgeTest
         Assert.That(Tools(false,true).Select(f=>(string)f["function"]["name"]),Does.Not.Contain("api_call"));
 
         var scope=JObject.Parse("{context:{devices:true},capabilities:{deviceControl:true}}");
-        const string id="test-2",route="Hue/1/Control.On";
+        const string id="test-2";
         int requests=0,executions=0;
         bool success=true;
         Func<string,object,object> executor=(endpoint,payload)=>{
@@ -238,7 +258,7 @@ public class AiGenieKnowledgeTest
         };
         Func<string,JObject> execute=command=>(JObject)local.GetMethod("ExecuteDevice").Invoke(null,new object[]{command,id,DateTime.UtcNow,scope,bridge});
         var call=new JObject{["name"]="api_call",["arguments"]=new JObject{["command"]=route}};
-        JObject Run()=>(JObject)local.GetMethod("Dispatch").Invoke(null,new object[]{call,null,null,null,null,null,execute,null});
+        JObject Run()=>(JObject)local.GetMethod("Dispatch").Invoke(null,new object[]{call,null,null,null,null,null,execute,null,null});
         Assert.That((string)Run()["outcome"],Is.EqualTo("completed"));
         success=false;
         var failure=Run();
@@ -346,7 +366,7 @@ public class AiGenieKnowledgeTest
             Assert.That(prompt.Contains("\"name\":\"read_parameter\""),Is.EqualTo(shareDevices));
         }
         var definitions=(JArray)Run("Definitions",promptSettings,true,true,false);
-        Assert.That(definitions.Select(d=>(string)d["function"]["name"]),Is.EqualTo(new[]{"search_modules_by_type","search_modules","search_parameter","read_parameter","search_knowledge","list_groups","get_system_snapshot"}));
+        Assert.That(definitions.Select(d=>(string)d["function"]["name"]),Is.EqualTo(new[]{"search_modules_by_type","search_modules","search_parameter","read_parameter","search_knowledge","list_module_features","list_groups","get_system_snapshot"}));
         var parameterTool=definitions.Single(d=>(string)d["function"]["name"]=="search_parameter")["function"]["parameters"];
         Assert.That(parameterTool["required"].Values<string>(),Is.EqualTo(new[]{"id"}));
         var readSchema=definitions.Single(d=>(string)d["function"]["name"]=="read_parameter")["function"]["parameters"];
@@ -369,7 +389,7 @@ public class AiGenieKnowledgeTest
         Func<string,JObject> knowledge=query=>new JObject{["received"]=query};
         var docsOnly=(JArray)Run("Definitions",promptSettings,false,false,false);
         Assert.That(docsOnly.Select(d=>(string)d["function"]["name"]),Is.EqualTo(new[]{"search_knowledge"}));
-        JObject Discover(string name,string args)=>(JObject)Run("Dispatch",new JObject{["name"]=name,["arguments"]=JObject.Parse(args)},search,read,list,discoverParameters,knowledge,null,null);
+        JObject Discover(string name,string args)=>(JObject)Run("Dispatch",new JObject{["name"]=name,["arguments"]=JObject.Parse(args)},search,read,list,discoverParameters,knowledge,null,null,null);
         Assert.Throws<TargetInvocationException>(()=>Discover("get_system_snapshot","{id:'Hue/1'}"));
         Assert.Throws<TargetInvocationException>(()=>Discover("list_groups","{group:'Home'}"));
         var kbSchema=docsOnly.Single()["function"]["parameters"];
@@ -418,12 +438,12 @@ public class AiGenieKnowledgeTest
         var modulePage=(JObject)discovery.GetMethod("WithParameterNotes").Invoke(null,new object[]{
             new JObject(),new[]{"Status.Level","Status.ColorHsb","Status.Level","Status.MemoryLevel"}});
         Assert.That(modulePage["notes"],Is.EqualTo(new JArray(levelNotes[0],colorNotes[0])));
-        var hit=(JObject)Run("Dispatch",calls[0],search,read,list,discoverParameters,knowledge,null,null);
+        var hit=(JObject)Run("Dispatch",calls[0],search,read,list,discoverParameters,knowledge,null,null,null);
         messages.Add(Run("Message","tool",hit.ToString()));
         Assert.That(Render(),Does.Contain("<tool_response>").And.Contain("Desk Lamp"));
         var next=(JArray)Wire("Calls","<tool_call>{\"name\":\"read_parameter\",\"arguments\":{\"module_id\":\"Hue/1\",\"parameter\":\"Status.Level\"}}</tool_call>");
-        Assert.That((int)((JObject)Run("Dispatch",next[0],search,read,list,discoverParameters,knowledge,null,null))["value"],Is.Zero);
-        JObject ListWith(string args)=>(JObject)Run("Dispatch",new JObject{["name"]="search_modules_by_type",["arguments"]=JObject.Parse(args)},search,read,list,discoverParameters,knowledge,null,null);
+        Assert.That((int)((JObject)Run("Dispatch",next[0],search,read,list,discoverParameters,knowledge,null,null,null))["value"],Is.Zero);
+        JObject ListWith(string args)=>(JObject)Run("Dispatch",new JObject{["name"]="search_modules_by_type",["arguments"]=JObject.Parse(args)},search,read,list,discoverParameters,knowledge,null,null,null);
         Assert.That((string)ListWith("{type:'light',group:'Studio'}")["group"],Is.EqualTo("Studio"));
         Assert.Throws<TargetInvocationException>(()=>ListWith("{type:'light',room:'Studio'}"));
         Assert.Throws<TargetInvocationException>(()=>ListWith("{type:'light',group:' '}"));
@@ -431,7 +451,7 @@ public class AiGenieKnowledgeTest
         foreach(var invalid in new[]{"{}","{type:'*'}","{type:'switch,sensor'}","{type:1}","{type:'color',limit:4}"})
             Assert.Throws<TargetInvocationException>(()=>ListWith(invalid));
         Assert.Throws<TargetInvocationException>(()=>Wire("Calls","<tool_call>{"));
-        Assert.Throws<TargetInvocationException>(()=>Run("Dispatch",JObject.Parse("{name:'Control.On',arguments:{}}"),search,read,list,discoverParameters,knowledge,null,null));
+        Assert.Throws<TargetInvocationException>(()=>Run("Dispatch",JObject.Parse("{name:'Control.On',arguments:{}}"),search,read,list,discoverParameters,knowledge,null,null,null));
         Assert.That((string)Wire("Render",messages,new JArray()),Does.Not.Contain("<tools>"));
         var alternate=Activator.CreateInstance(format,"invoke","result");
         string alternatePrompt=(string)format.GetMethod("Render").Invoke(alternate,new object[]{messages,definitions});
@@ -594,6 +614,246 @@ public class AiGenieKnowledgeTest
         foreach (var e in fixture["events"])
             remember.Invoke(null,new object[]{ids,(string)e["name"],e["args"],e["result"]});
         Assert.That(JToken.DeepEquals(ids,fixture["ids"]),Is.True,ids.ToString());
+    }
+
+    [TestCase("camera")]
+    [TestCase("parameter")]
+    [TestCase("password")]
+    [TestCase("empty")]
+    [TestCase("disabled")]
+    [TestCase("unshared")]
+    [TestCase("noAutomation")]
+    [TestCase("moduleOnly")]
+    [TestCase("moduleText")]
+    [TestCase("blockedScript")]
+    [TestCase("blockedFile")]
+    [TestCase("moduleScript")]
+    [TestCase("revokedScript")]
+    [TestCase("revokedDevice")]
+    [TestCase("unrequested")]
+    [TestCase("pdf")]
+    [TestCase("forged")]
+    [TestCase("file")]
+    [TestCase("text")]
+    [TestCase("parallel")]
+    public void ChatResourceReads(string scenario)
+    {
+        const string image="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+        var scope=JObject.Parse("{version:1,message:'Video 2',context:{devices:true,automationPrograms:false,widgets:false},capabilities:{deviceControl:false,automation:true,widgets:false}}");
+        var module=new HomeGenie.Data.Module{Domain="Test.Media",Address="2",Name="Video 2",
+            DeviceType=MIG.Interfaces.HomeAutomation.Commons.ModuleTypes.VideoInput};
+        var routes=new List<string>();
+        var calls=JArray.Parse("[{id:'one',name:'read_module_resource',arguments:{id:'Test.Media/2'}}]");
+        bool file=scenario is "blockedFile" or "file" or "text" or "parallel" or "pdf" or "unrequested";
+        string path=Path.Combine(TestContext.CurrentContext.WorkDirectory,"genie-"+Guid.NewGuid().ToString("N")+(scenario=="text"?".txt":scenario=="pdf"?".pdf":".png"));
+        if(file) {
+            if(scenario=="text")File.WriteAllText(path,"Example text");
+            else if(scenario=="pdf")File.WriteAllText(path,"%PDF-1.4\n%%EOF");
+            else File.WriteAllBytes(path,Convert.FromBase64String(image));
+            if(scenario!="unrequested")scope["message"]="Read "+path;
+            if(scenario!="parallel")calls.Clear();
+            var args=new JObject{["source"]=path};
+            if(scenario=="text")args["script"]="return {content:input.toUpperCase(),label:'Read'}";
+            calls.Add(new JObject{["id"]="two",["name"]="read_source",["arguments"]=args});
+        }
+        if(scenario is "parameter" or "password" or "moduleOnly" or "moduleText" or "moduleScript" or "blockedScript" or "revokedScript") {
+            module.DeviceType=MIG.Interfaces.HomeAutomation.Commons.ModuleTypes.Sensor;
+            calls[0]["arguments"]["parameter"]="Image.Current";
+        }
+        if(scenario=="forged")calls[0]["arguments"]["source"]="/api/Test.Media/2/Control.Off";
+        if(scenario=="unshared")scope["context"]["devices"]=false;
+        bool automation=scenario is not ("noAutomation" or "moduleOnly" or "moduleText" or "blockedScript" or "blockedFile");
+        scope["capabilities"]["automation"]=automation;
+        if(scenario is "blockedScript" or "moduleScript" or "revokedScript")
+            calls[0]["arguments"]["script"]="return {content:input.toUpperCase(),label:'Read'}";
+        var turn=new Dictionary<string,object> {
+            ["requestId"]="source",["receivedAtUtc"]=DateTime.UtcNow,["scope"]=scope,
+            ["sourceOptions"]=new JObject{["folders"]=Path.GetDirectoryName(path),["size"]=scenario=="disabled"?"0":"0.5"},
+            ["prompt"]=JObject.Parse(File.ReadAllText(Path.Combine(data,"programs","940","chat_prompt.json"))),
+            ["token"]=System.Threading.CancellationToken.None,
+            ["messages"]=new JArray(new JObject{["role"]="user",["content"]=scope["message"]}),
+            ["liveScope"]=(Func<bool,JObject>)(_=>scope),
+            ["generate"]=(Func<int,JArray,JArray,JObject>)((round,messages,functions)=>{
+                if(round==0) {
+                    var names=functions.Select(f=>(string)f["function"]["name"]);
+                    Assert.That(names.Contains("read_source"),Is.EqualTo(automation && scenario!="disabled"));
+                    bool shared=scenario!="disabled" && scenario!="unshared";
+                    Assert.That(names.Contains("read_module_resource"),Is.EqualTo(shared));
+                    if(shared) {
+                        var tool=functions.Single(f=>(string)f["function"]["name"]=="read_module_resource")["function"];
+                        Assert.That(tool["parameters"]["properties"]["script"]!=null,Is.EqualTo(automation));
+                    }
+                    if(scenario=="revokedScript")scope["capabilities"]["automation"]=false;
+                    if(scenario=="revokedDevice")scope["context"]["devices"]=false;
+                    return new JObject{["assistant"]=JObject.Parse("{role:'assistant'}"),["calls"]=calls};
+                }
+                var results=messages.Where(m=>(string)m["role"]=="tool").ToArray();
+                Assert.That(results.Length,Is.EqualTo(calls.Count));
+                foreach(var receipt in results)Assert.That(receipt.ToString(),Does.Not.Contain(image));
+                if(scenario is "password" or "empty" or "disabled" or "unshared" or "forged" or "unrequested" or "blockedFile" or "blockedScript" or "revokedScript") {
+                    Assert.That((string)messages.Last["content"],Does.Contain("error"));
+                    Assert.That(messages.ToString(),Does.Not.Contain(image));
+                } else if(scenario is "text" or "moduleScript")Assert.That(messages.Last.ToString(),Does.Contain("EXAMPLE TEXT"));
+                else if(scenario=="moduleText")Assert.That(messages.Last.ToString(),Does.Contain("Example text"));
+                else if(scenario=="pdf")Assert.That((string)messages.Last["parts"][1]["inlineData"]["mimeType"],Is.EqualTo("application/pdf"));
+                else {
+                    Assert.That((string)messages.Last["parts"][1]["inlineData"]["data"],Is.EqualTo(image),messages.ToString());
+                    var wire=service.GetTypes().Single(t=>t.Name=="AiGenieCloudWire").GetMethod("Request");
+                    foreach(var format in new[]{"generateContent","messages","responses"}) {
+                        var body=(JObject)wire.Invoke(null,new object[]{format,messages,functions});
+                        Assert.That(body.ToString().Split(image).Length-1,Is.EqualTo(calls.Count));
+                    }
+                }
+                return JObject.Parse("{answer:'ok',calls:[]}");
+            })
+        };
+        Func<string,object,object> api=(route,body)=>{
+            routes.Add(route);
+            if(route.EndsWith("/Modules.Get/Test.Media/2"))
+                return new JObject{["Domain"]="Test.Media",["Address"]="2",["Properties"]=new JArray(
+                    new JObject{["Name"]="Image.Current",["Value"]="/api/Test.Media/2/Read",["FieldType"]=scenario=="password"?"password":"text"})};
+            if(scenario is "moduleText" or "moduleScript")return "Example text";
+            return scenario=="empty"?Array.Empty<byte>():Convert.FromBase64String(image);
+        };
+        Func<string,string,IEnumerable<HomeGenie.Data.Module>> find=(domain,address)=>new[]{module};
+        var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Run");
+        try {
+            if(scenario=="revokedDevice") {
+                var error=Assert.Throws<TargetInvocationException>(()=>loop.Invoke(null,new object[]{turn,api,null,find,null}));
+                Assert.That(error.InnerException,Is.TypeOf<InvalidOperationException>());
+            } else Assert.That(loop.Invoke(null,new object[]{turn,api,null,find,null}),Is.EqualTo("ok"));
+            var expected=new List<string>();
+            if(scenario is "parameter" or "password" or "moduleOnly" or "moduleText" or "moduleScript")expected.Add("HomeAutomation.HomeGenie/Config/Modules.Get/Test.Media/2");
+            if(scenario is "parameter" or "moduleOnly" or "moduleText" or "moduleScript")expected.Add("Test.Media/2/Read");
+            if(scenario is "camera" or "empty" or "parallel" or "noAutomation")expected.Add("Test.Media/2/Camera.GetPicture");
+            Assert.That(routes,Is.EqualTo(expected));
+        } finally { if(file)File.Delete(path); }
+    }
+
+
+    [TestCase("program")]
+    [TestCase("widget")]
+    [TestCase("disabled")]
+    [TestCase("revoked")]
+    [TestCase("unknown")]
+    [TestCase("mixed")]
+    public void SharedChatSources(string scenario)
+    {
+        bool widget=scenario=="widget",mixed=scenario=="mixed";
+        var scope=JObject.Parse("{version:1,message:'Explain this',context:{devices:false,automationPrograms:false,widgets:false,dashboards:false,deepKnowledge:false},capabilities:{deviceControl:false,automation:false,widgets:false}}");
+        string key=widget?"widgets":"automationPrograms",name=widget?"read_widget_source":"read_program_source";
+        scope["context"][key]=scenario!="disabled";
+        scope["capabilities"]["widgets"]=mixed || scenario=="disabled";
+        string path=Path.Combine(TestContext.CurrentContext.WorkDirectory,"genie-"+Guid.NewGuid().ToString("N"));
+        var receipts=new JArray();
+        const string image="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+        if(mixed)scope["context"]["devices"]=true;
+        var camera=new HomeGenie.Data.Module{Domain="Test.Media",Address="2",Name="Video 2",
+            DeviceType=MIG.Interfaces.HomeAutomation.Commons.ModuleTypes.VideoInput};
+        Func<string,string,IEnumerable<HomeGenie.Data.Module>> find=(domain,address)=>new[]{camera};
+        int reads=0;
+        bool delegated=false;
+        Func<string,object,object> api=(route,body)=>{
+            if(route.EndsWith("/Context.Policy"))return new JObject{["context"]=scope["context"],["profileKey"]="test"};
+            if(route.EndsWith("/Prompt.Compose"))return JObject.Parse("{prompt:'Test'}");
+            if(route.EndsWith("/Response.Normalize"))return body;
+            if(mixed && route.Contains("Camera.GetPicture"))return Convert.FromBase64String(image);
+            ++reads;
+            if(widget && route.EndsWith("/Widgets.List"))return new JArray("test/demo");
+            if(!widget && route.EndsWith("/Programs.List"))return JArray.Parse("[{Address:17,Name:'Example',ScriptSource:'example_code'},{Address:18,ScriptSource:'private_other'}]");
+            throw new Exception("Unexpected route "+route);
+        };
+        var user=JObject.Parse("{role:'user',content:'Explain this'}");
+        var turn=new Dictionary<string,object> {
+            ["requestId"]="source",["receivedAtUtc"]=DateTime.UtcNow,["scope"]=scope,["widgetsFolder"]=path,["receipts"]=receipts,
+            ["sourceOptions"]=JObject.Parse("{size:'0.5'}"),
+            ["actionsCompleted"]=(Action<long,int,int>)((elapsed,count,failed)=>Assert.That(count,Is.Zero)),
+            ["actionResults"]=(Action<JArray>)(actions=>Assert.That(actions?.Count??0,Is.Zero)),
+            ["prompt"]=JObject.Parse(File.ReadAllText(Path.Combine(data,"programs","940","chat_prompt.json"))),
+            ["token"]=System.Threading.CancellationToken.None,["messages"]=new JArray(user),
+            ["liveScope"]=(Func<bool,JObject>)(_=>scope),
+            ["generate"]=(Func<int,JArray,JArray,JObject>)((round,messages,functions)=>{
+                JObject Call(string tool,JObject args)=>new JObject{["assistant"]=JObject.Parse("{role:'assistant'}"),
+                    ["calls"]=new JArray(new JObject{["id"]="c"+round,["name"]=tool,["arguments"]=args})};
+                if(mixed && functions.Count==0) {
+                    delegated=true;
+                    Assert.That(messages.Last.ToString(),Does.Contain("Explain this").And.Contain("example_code").And.Not.Contain("private_other"));
+                    Assert.That(messages.Last.ToString(),Does.Contain(image));
+                    return new JObject{["answer"]=JObject.Parse("{version:1,kind:'reply',explanation:'Explanation'}").ToString(),["calls"]=new JArray()};
+                }
+                var names=functions.Select(v=>(string)v["function"]["name"]).ToArray();
+                Assert.That(names.Contains(name),Is.EqualTo(scenario!="disabled"));
+                Assert.That(names,Does.Not.Contain(widget?"read_program_source":"read_widget_source"));
+                if(round==0)return Call(name,new JObject());
+                if(mixed && round==3)return Call("author_artifact",new JObject());
+                string payload=(string)messages.Last["content"];
+                if(scenario=="disabled" || round==2 && scenario=="unknown")Assert.That(payload,Does.Contain("error"));
+                else if(round==1) {
+                    Assert.That(payload,Does.Contain(widget?"test/demo":"Example").And.Not.Contain("example_code"));
+                    if(scenario=="revoked")scope["context"][key]=false;
+                    return Call(name,new JObject{["id"]=widget?"test/demo":scenario=="unknown"?"19":"17"});
+                } else {
+                    Assert.That(payload,Does.Contain("example_code").And.Not.Contain("private_other"));
+                    if(mixed)return Call("read_module_resource",JObject.Parse("{id:'Test.Media/2'}"));
+                }
+                return JObject.Parse("{answer:'ok',calls:[]}");
+            })
+        };
+        var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Run");
+        try {
+            if(widget) {
+                Directory.CreateDirectory(Path.Combine(path,"test"));
+                foreach(string ext in new[]{"html","css","js"})File.WriteAllText(Path.Combine(path,"test","demo."+ext),"example_code");
+            }
+            object Run()=>loop.Invoke(null,new object[]{turn,api,null,find,null});
+            if(scenario=="revoked") {
+                var ex=Assert.Throws<System.Reflection.TargetInvocationException>(()=>Run());
+                Assert.That(ex.InnerException.Message,Does.Contain("sharing was disabled"));
+            } else Assert.That(((string)Run()).TrimEnd(),Is.EqualTo(mixed?"Explanation":"ok"));
+            Assert.That(delegated,Is.EqualTo(mixed));
+            Assert.That(reads,Is.EqualTo(scenario=="disabled"?0:scenario=="revoked"?1:2));
+            Assert.That(receipts.ToString(),Does.Not.Contain("example_code").And.Not.Contain(image));
+            Assert.That(user["parts"],Is.Null);
+        } finally { if(widget)Directory.Delete(path,true); }
+    }
+
+
+    [Test]
+    public void ChatDiscoversActiveSettingsWithoutReturningValuesOrPrivateFields()
+    {
+        var scope=JObject.Parse("{version:1,message:'Configure',context:{devices:true,automationPrograms:false,widgets:false},capabilities:{deviceControl:true,automation:false,widgets:false}}");
+        var module=new HomeGenie.Data.Module{Domain="Hue",Address="1",Name="Porch"};
+        var turn=new Dictionary<string,object> {
+            ["requestId"]="feature", ["receivedAtUtc"]=DateTime.UtcNow, ["scope"]=scope,
+            ["prompt"]=JObject.Parse(File.ReadAllText(Path.Combine(data,"programs","940","chat_prompt.json"))),
+            ["token"]=System.Threading.CancellationToken.None,
+            ["messages"]=JArray.Parse("[{role:'user',content:'Configure'}]"),
+            ["liveScope"]=(Func<bool,JObject>)(_=>scope),
+            ["generate"]=(Func<int,JArray,JArray,JObject>)((round,messages,functions)=>{
+                if(round==0) {
+                    var action=functions.Single(f=>(string)f["function"]["name"]=="api_call");
+                    Assert.That(action.ToString(),Does.Contain("Modules.ParameterSet"));
+                    return JObject.Parse("{assistant:{role:'assistant'},calls:[{id:'one',name:'list_module_features',arguments:{id:'Hue/1'}}]}");
+                }
+                var result=JObject.Parse((string)messages.Last["content"]);
+                var field=result["features"].Single();
+                Assert.That((string)field["key"],Is.EqualTo("HomeGenie.SmartLights.SwitchOffTimeout"));
+                Assert.That((string)field["min"],Is.EqualTo("30"));
+                Assert.That((string)field["max"],Is.EqualTo("3600"));
+                Assert.That(result.ToString(),Does.Not.Contain("PRIVATE"));
+                return JObject.Parse("{answer:'ok',calls:[]}");
+            })
+        };
+        Func<string,object,object> api=(route,body)=>{
+            Assert.That(route,Is.EqualTo("HomeAutomation.HomeGenie/Config/Modules.FeaturesGet/Hue/1"));
+            return @"[{id:'145',name:'Smart Device',items:[
+              {field:{key:'HomeGenie.SmartLights.SwitchOffTimeout',value:'PRIVATE'},type:{id:'slider',options:['30','3600','30','30']},description:'Turn off after inactivity timeout (seconds)'},
+              {field:{key:'PrivateField'},type:{id:'PASSWORD'}},
+              {field:{key:'ConfigureOptions.City'},type:{id:'text'}}]}]";
+        };
+        Func<string,string,IEnumerable<HomeGenie.Data.Module>> find=(domain,address)=>new[]{module};
+        var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Run");
+        Assert.That(loop.Invoke(null,new object[]{turn,api,null,find,null}),Is.EqualTo("ok"));
     }
 
     [Test]
@@ -997,6 +1257,13 @@ public class AiGenieKnowledgeTest
         Assert.That((string)Query("goals.widget")["text"],Does.Contain("class Counter extends ControllerInstance"));
         Assert.That((string)Query("goals.program")["text"],Does.Contain("Program.Run(false)"));
         Assert.That((string)Query("goals.dashboard")["text"],Does.Contain("defaultSize:'dashboard'"));
+        foreach(var terms in new[]{"auto off","set module auto off timeout seconds parameter configure automatic turn off light API command"}) {
+            var match=Query(terms)["matches"].First;
+            Assert.That((string)match["topic"],Is.EqualTo("homegenie.commands"));
+            Assert.That((string)match["text"],Does.Contain("list_module_features").And.Contain("Modules.ParameterSet"));
+        }
+        Assert.That((string)Query("homegenie.commands")["text"],Does.Contain("list_module_features").And.Contain("Camera.GetPicture"));
+        Assert.That((string)Query("Camera.GetPicture")["matches"].First["topic"],Is.EqualTo("homegenie.commands"));
         var hit = Query("update parameter without event")["matches"].First;
         Assert.That((string)hit["text"],Does.Contain("Program.Parameter("));
         foreach(string other in new[]{"automation-events","unknown.topic","../manifest.json"})
@@ -1012,7 +1279,7 @@ public class AiGenieKnowledgeTest
             if(query==null)break;
             Assert.That(query,Is.EqualTo(id+"#"+text.Length));
         }
-        using var archive=System.IO.Compression.ZipFile.OpenRead(Path.Combine(data,"ai","ai-genie-0.2.6.zip"));
+        using var archive=System.IO.Compression.ZipFile.OpenRead(Path.Combine(data,"ai","ai-genie-0.2.8.zip"));
         using var reader=new StreamReader(archive.GetEntry("knowledge/api/automation.md").Open());
         Assert.That(text,Is.EqualTo(reader.ReadToEnd().Replace("\r\n","\n").TrimEnd('\n')+"\n"));
     }
@@ -1052,7 +1319,7 @@ public class AiGenieKnowledgeTest
         var text = (string)result["prompt"];
         TestContext.Out.WriteLine($"compact={compact}, widgets={widgets}: {Encoding.UTF8.GetByteCount(text)} bytes");
         if (compact) Assert.That(Encoding.UTF8.GetByteCount(text), Is.LessThanOrEqualTo(widgets ? 16384 : 8192));
-        Assert.That((string)result["knowledgeVersion"], Is.EqualTo("0.2.6"));
+        Assert.That((string)result["knowledgeVersion"], Is.EqualTo("0.2.8"));
         Assert.That(result["topics"].Values<string>(), Is.EqualTo(widgets
             ? new[] { "core.identity", "core.behavior", "widgets.fundamentals" }
             : new[] { "core.identity", "core.behavior" }));
@@ -1129,7 +1396,7 @@ public class AiGenieKnowledgeTest
             var error = Assert.Throws<TargetInvocationException>(() => Compose(request, root));
             Assert.That(error.InnerException.Message, Does.Contain("Circular"));
             Directory.CreateDirectory(Path.Combine(root, "ai"));
-            File.WriteAllText(Path.Combine(root, "ai/ai-genie-0.2.6.zip"), "damaged");
+            File.WriteAllText(Path.Combine(root, "ai/ai-genie-0.2.8.zip"), "damaged");
             error = Assert.Throws<TargetInvocationException>(() => Compose(request, null, root));
             Assert.That(error.InnerException.Message, Does.Contain("checksum"));
         }

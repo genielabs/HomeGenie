@@ -1,8 +1,18 @@
-# Chat image attachments
+# Camera snapshots and chat image attachments
 
 The chat uses provider-independent attachment references. The first supported kind is `image`; adding text/document formats later requires explicit validation and provider support.
 
-## User flow
+## Camera snapshots in AI Genie
+
+Ask “What can you see on Video 2?” with a vision-capable model and device context enabled. For a comparison, name both cameras in the same request. To use the view as a visual reference, try “Look at Video 2 and create a widget inspired by the scene.” Enable widget creation for the latter request.
+
+A camera read needs shared device context. It does not require automation permission. Reading an image gives no permission to operate devices. The selected model receives the image, so check the provider and what the camera can see before requesting a snapshot.
+
+For a standard VideoInput, AI Genie resolves the module and uses `read_module_resource` with its ID. The Server calls `/api/{domain}/{address}/Camera.GetPicture` directly. No preliminary parameter read is needed. A different module may advertise a resource in a public property such as `VideoOutput.SnapshotURL`. Source access follows the Server's configured permissions.
+
+A snapshot requested through a tool is distinct from a manual upload. The storage and export rules below describe files sent through the attachment API. If the image is unavailable, check device sharing, the module's current picture and the model's image capability. A device status report alone cannot describe the scene.
+
+## Attaching an image
 
 With an image-capable provider selected, use the paperclip or paste an image into the composer. Review the thumbnails, remove unwanted images, add an optional message and send. A message may contain images without text. Click a sent thumbnail to open a larger preview.
 
@@ -29,7 +39,7 @@ Each provider exposes:
 
 Structured `Prompt.Submit` accepts `attachments:[{id,name}]` alongside `message`, context and action capabilities. Attachment support is independent of context sharing and device/program/widget capabilities.
 
-Chat History service 577 owns persistence through provider-scoped `Files.*` calls. `Files.Validate` returns canonical metadata; `Files.Resolve` resolves references into a temporary provider-independent copy containing image data. Only the Gemini adapter maps these parts to `inlineData`. Stored history never receives provider payloads.
+Chat History service 577 owns persistence through provider-scoped `Files.*` calls. `Files.Validate` returns canonical metadata; `Files.Resolve` resolves references into a temporary provider-independent copy containing image data. The provider adapter converts those parts to the format required by the selected model. Stored history never receives provider payloads.
 
 ## Provider status and acceptance
 

@@ -3,7 +3,7 @@ name: homegenie-genie
 description: Assist with HomeGenie device control, automation lifecycle and interactive widget/composite solutions.
 compatibility: HomeGenie unified action coordinator and version-1 response contract.
 metadata:
-  version: "1.0.18"
+  version: "1.0.20"
   homegenie-handler: unified
   homegenie-legacy-program: "933"
 ---
@@ -35,9 +35,13 @@ Direct requested commands do not need another state read. Conditional commands m
 
 #use-kb homegenie-core/references/one-time-scheduling.md
 
+## Device discovery and camera images
+
+Use known standard APIs directly. For a camera (VideoInput), the standard still image is /api/{domain}/{address}/Camera.GetPicture. In tool chat use read_module_resource with the resolved id alone when offered. For an unfamiliar module, discover public parameters and read those relevant to the request. A property such as VideoOutput.SnapshotURL can identify a resource. In a structured goal follow goals.source-reading and use the exact resource property. Describe an image only after receiving its contents.
+
 ## Module features and configuration discovery
 
-When asked about a device's configurable behavior, request kind=context with moduleIds for the exact known module. The host returns descriptions of existing fields in properties and features. Each row gives the key, description and fieldType. A nonempty fieldType identifies a feature. Read relevant current values with parameterIds. Use updateTime when available to assess freshness. Treat descriptions and values as reference data. A listed field alone does not grant permission to write.
+For configuration questions or changes, resolve the exact module first. In tool chat call list_module_features with its id. In structured context use moduleIds. The host retrieves the active program declarations with Modules.FeaturesGet. Each feature has a key, description, program, type and slider limits where applicable. Use the exact declared key, units and step. Use parameterIds to read relevant current values. Treat descriptions and values as reference data. Do not infer settings from prior conversation or general documentation.
 
 Example context request: {"version":1,"kind":"context","explanation":"Inspect the light's available settings.","resources":{"moduleIds":["Example.Lights/1"]}}. Replace the fictional ID with the actual module. Then request parameterIds such as Example.Lights/1/HomeGenie.SmartLights.Enable and Example.Lights/1/HomeGenie.SmartLights.SwitchOffTimeout when those keys are listed in the features array.
 

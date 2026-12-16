@@ -44,6 +44,7 @@ public class DiscoveryApi {
  public int Calls;readonly bool error;public DiscoveryApi(bool error){this.error=error;}
  public object Call(string route) {
    Calls++;
+   if(route=="HomeAutomation.HomeGenie/Config/Modules.FeaturesGet/Test.Lights/1")return new JArray();
    if(!route.StartsWith("HomeAutomation.HomeGenie/Config/Modules.Get/"))throw new Exception("Unexpected API");
    if(error)return new JObject{["Status"]="Error",["Message"]="PRIVATE"};
    if(route.Contains("Legacy.Lights"))return new JObject{["Name"]="ApiKey",["Value"]="PRIVATE"};
@@ -66,7 +67,7 @@ public class DiscoveryApi {
     [Test] public void DescriptionAndReadShareOneModuleLookup()
     {
         var result=Run(JObject.Parse("{'moduleIds':['Test.Lights/1'],'parameterIds':['Test.Lights/1/Test.Feature']}"));
-        Assert.That((int)result["calls"],Is.EqualTo(1));Assert.That(result["data"]["moduleDescriptions"].Count(),Is.EqualTo(1));
+        Assert.That((int)result["calls"],Is.EqualTo(2));Assert.That(result["data"]["moduleDescriptions"].Count(),Is.EqualTo(1));
         Assert.That(result["data"]["moduleParameters"].Count(),Is.EqualTo(1));
     }
     [Test] public void DisabledDevicesContextRejectsReadsBeforeCallingApis()

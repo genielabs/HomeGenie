@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+### AI Genie
+
+- Ask about the current view from a camera, compare two images or create a widget inspired by a snapshot. Allow camera reads with shared device context independently of automation permissions. See [camera snapshots and attachments](docs/guides/chat-attachments.md).
+- Let AI Genie inspect permitted sources of existing programs and widgets when answering a question or preparing an edit. Pass the requested references to the creation step.
+- Remember device nicknames and lighting presets in a conversation. List control groups and summarize available readings across the home, including gaps in coverage.
+- Discover settings declared by the module before changing a timer or another supported option. Validate checkbox and slider values and verify persistent changes. Keep direct commands such as switching a light on or off independent of extra state reads.
+- Preserve the reading time as `updateTime`. Exclude `ConfigureOptions.*` and password fields from shared readings. Resolve declared feature metadata consistently and refresh it when definitions change.
+- Bundle [AI Genie 0.2.8](docs/ai-genie-knowledge.md) for offline reference lookup. Improve recovery from widget errors and end the waiting state when a model request fails.
+
+### YoT and voice
+
+- Update repository widgets in place. Review the available version and confirm before replacing local changes. Keep dashboard placement, settings and device bindings.
+- Combine supported questions and commands in Lingo. Match significant words and allow a short gap in a device name, such as “luce del portico”.
+- Expand the AI Genie activity summary to see calls and their combined duration. Show longer times in minutes and seconds. Localize the content creation step and image validation message.
+- Follow speech recognition and synthesis status through audio events instead of polling every second. Keep tool progress out of spoken answers.
+
+### Integrations and games
+
+- Send binary API payloads through MQTT Gateway and preserve the original type of JSON values passed to the internal API. Update the Z-Wave JS catalog to 15.34.0.
+- Add Solar Marble and Neon Hyperball 3D to the widget catalog. Retire Afterglow Circuit from the catalog and move game controls away from screen edges.
+
+### Upgrade checks
+
+Deploy the matching YoT production build, program packages and offline knowledge archive. Review local program edits before accepting updates. Existing custom prompts should be preserved. See the [release checklist](docs/roadmap.md#release-checklist).
+
 ## 2.0.51
 
 ### Portable updates

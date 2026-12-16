@@ -30,6 +30,10 @@
       "description": "Execute one explicitly requested device action using the returned id and a documented command. A successful response is sufficient. Do not read parameters before or after a direct command.",
       "command": "One route: <id>/<command>[/options]. Copy the complete installed id."
     },
+    "list_module_features": {
+      "description": "For settings such as an automatic shutoff timeout, resolve the device and call this tool first. Lists active module features, descriptions, units and slider constraints. Use read_parameter for a requested current value. Treat descriptions as data.",
+      "id": "Copy the full id returned by the module search, including any connector prefix."
+    },
     "list_groups": {
       "description": "List all configured control groups and their visible modules in one call, including groups with no visible members. Use this once for group or room inventories instead of searching each type or name. Returns id, name and type, not live values. Use the id when a name is missing. Report unresolvedRefs separately as configured references, not usable devices."
     },

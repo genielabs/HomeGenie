@@ -1,8 +1,19 @@
 # AI Genie knowledge in HomeGenie Server
 
-Server ships `data/ai/ai-genie-0.2.6.zip`. The Context Engine verifies its SHA-256 before using it. It reads the ZIP in memory and reuses the parsed catalog for the verified digest. No separate checkout, network request or extraction is needed.
+Server ships `data/ai/ai-genie-0.2.8.zip`. The Context Engine verifies its SHA-256 before using it. It reads the ZIP in memory and reuses the parsed catalog for the verified digest. No separate checkout, network request or extraction is needed.
 
-Deploy the ZIP and skills together with Context Engine 1.0.14 (578), AI Genie service 0.27.64 (583) and Gemini Genie 1.0.44 (933). Update existing installations through the usual program update flow. Check local overrides before replacing modified files. User prompt files are left in place.
+Deploy the ZIP and skills together with Context Engine 1.0.18 (578), AI Action Executor 1.2.21 (581), AI Genie service 0.27.78 (583) and Gemini Genie 1.0.44 (933). Update existing installations through the usual program update flow. Check local overrides before replacing modified files. User prompt files are left in place.
+
+### Checking the release
+
+The 0.2.8 archive has SHA-256 `7ea85fa913eb99f35cd4cdc32c4cadab177f0728b9797be0b4d3afa1a56a3912`. Run the following in the AI Genie repository with the two host checkouts alongside it.
+
+~~~sh
+python3 tools/kb.py --pack --tag 0.2.8 --check-server ../HomeGenie --check-panel ../homegenie-panel
+python3 tools/contracts.py --check-server ../HomeGenie --check-panel ../homegenie-panel
+~~~
+
+The checks compare the bundled archives, Panel checksum, tool definitions and default prompts. For a runtime check, unset the development override before starting Server. Ask about an automatic shutoff timer or a camera snapshot. See [camera permissions and image handling](guides/chat-attachments.md).
 
 ## Selection
 
@@ -18,7 +29,7 @@ Use a directive on its own line outside a code fence, alongside `#use-skill` and
 }
 ```
 
-Expect `knowledgeVersion` equal to `0.2.6` and `topics` equal to `["core.identity","core.behavior","widgets.fundamentals"]`. Without a topic, the old response shape and fingerprint algorithm are preserved. A custom template opts in by referencing a topic or a skill that uses one.
+Expect `knowledgeVersion` equal to `0.2.8` and `topics` equal to `["core.identity","core.behavior","widgets.fundamentals"]`. Without a topic, the old response shape and fingerprint algorithm are preserved. A custom template opts in by referencing a topic or a skill that uses one.
 
 Dependencies come first. IDs are included once, across all inclusion methods. Only Server and YoT topics are available. Topic bodies are literal Markdown. Missing IDs, cycles, unsupported targets and integrity failures return an error. The existing 64-inclusion and 512 KiB composition limits apply.
 

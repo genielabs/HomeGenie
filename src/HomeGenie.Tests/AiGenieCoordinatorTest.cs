@@ -70,6 +70,7 @@ public class AiGenieCoordinatorTest {
         if(route=="System.Utility/ContextEngine/Context.Policy")return new JObject{["context"]=((JObject)payload)["context"].DeepClone(),["profileKey"]="profile",["prompt"]="policy"};
         if(route=="System.Utility/ContextEngine/Prompt.Compose")return new JObject{["prompt"]="expanded prompt"};
         if(route=="System.Utility/ContextEngine/Render")return "device directory";
+        if(route=="HomeAutomation.HomeGenie/Config/Modules.FeaturesGet/Test.Lights/1")return new JArray();
         if(route=="HomeAutomation.HomeGenie/Config/Modules.Get/Test.Lights/1"){reads++;return JObject.Parse("{'Domain':'Test.Lights','Address':'1','Properties':[{'Name':'Sensor.Counter','Value':'90'}]}");}
         if(route=="HomeAutomation.HomeGenie/Automation/Programs.List")return JArray.Parse("[{'Address':'1001','Name':'test','ScriptSetup':'Program.Run();','ScriptSource':'old source','ScriptContext':''}]");
         if(route=="HomeAutomation.HomeGenie/Config/Widgets.Parse") {

@@ -1,5 +1,13 @@
 # Chat history and request metrics
 
+## Reading activity times
+
+In YoT, expand the activity summary to see individual tool calls. The total is the sum of the recorded durations before display rounding. It can include generation performed inside a tool such as `author_artifact`. Time spent waiting for the model outside these calls is excluded. If an older entry lacks a duration, YoT shows the count without a partial total.
+
+Panel records a separate generation entry on new AI replies. It includes provider and network time across the request, excluding the tool times already listed. A syntax correction, when needed, is timed separately. The two clients can therefore report different totals for similar requests.
+
+## Stored request metadata
+
 New messages receive `createdAt` in UTC when the centralized Chat History Service saves them. Existing and imported messages without a timestamp retain that absence. History Get, Export and Import preserve these optional fields.
 
 The Gemini Intent Handler, Widget Genie, Automan and Local AI attach an optional `metadata` object to user and model messages. A shared `requestId` links the two messages; Gemini Intent Handler logs use the same identifier. Metadata contains:
@@ -19,8 +27,6 @@ Durations use `Stopwatch`, independently of wall-clock changes. Preparation, mod
 
 User messages are persisted before provider generation. Failed, cancelled and pending request pairs remain in history but are omitted from `System.Utility/ChatHistory/GetContext`. This endpoint returns only `role` and `parts`, preventing diagnostic metadata from reaching providers. When a profile is supplied, it keeps user messages from completed turns and includes a previous reply only if all context options and capabilities enabled for that reply remain enabled. Unprofiled imported user messages are also kept. These rules apply to the provider view of history and do not modify saved messages. Nonchat Local AI requests using `noHistory` do not persist telemetry.
 
-The frontend retains metadata when loading history without adding visible timestamp labels. Updates should install Chat History Service 1.0.4 before the updated Genie programs. Packages: homegenie-base 1.0.9 and homegenie-ml-ai 1.0.14.
-
-Gemini Intent Handler and Local AI attach `metadata.actions` with recorded executor results. These include stable action IDs and outcomes; the context endpoint never includes this metadata. `failedActions` counts API actions without a confirmed successful outcome, including unknown results.
+The frontend retains metadata when loading history. Update the Chat History service alongside the Genie programs using the [matching program packages](../ai-genie-knowledge.md).
 
 Gemini Intent Handler and Local AI attach `metadata.actions` with recorded executor results. These include stable action IDs and outcomes; the context endpoint never includes this metadata. `failedActions` counts API actions without a confirmed successful outcome, including unknown results.
