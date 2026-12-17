@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-12-16. This roadmap covers HomeGenie Server, YoT and HomeGenie Panel. Commit references below belong to the named project. See the [server changelog](../CHANGELOG.md).
+Updated 2026-12-17. This roadmap covers HomeGenie Server, YoT and HomeGenie Panel. Commit references below belong to the named project. See the [server changelog](../CHANGELOG.md).
 
 This is the active task list. Detailed stage-by-stage decisions, earlier API names, test counts and acceptance evidence are preserved in [implementation history](roadmap-history.md); they do not override this status. Completed work is not reopened merely because an earlier checkpoint still says pending.
 
@@ -14,7 +14,21 @@ Next work, in parallel. See the [news edition pilot and acceptance criteria](por
 - [ ] **PV2 — Personal dashboards.** Capture the last usable dashboard view without overlays, cache per local profile and show it in a YoT dashboard drawer. Never publish personal captures to the catalog.
 - [ ] **Future AI generation.** Coordinate with the AI Genie roadmap. Let the Master Control Program compose, validate and package illustrated briefings and narrated animated comics. Separate generating an edition, activating an automation and publishing a package. Start with a human-reviewed draft.
 
-## HomeGenie 2.0.52 and Panel 2.0.15 (364) — release preparation
+## December suite release preparation
+
+- [x] Server and Panel use the same AI Genie 0.2.10 knowledge archive. Both support recurring schedules in chat, occurrence previews and visual editing of supported timing rules and actions. See the [Scheduler guide](ai-genie-knowledge.md#recurring-schedules-in-interactive-chat).
+- [x] Bundle YoT with localized calendars, Wizard changes and six schedule activity labels in 91 languages.
+- [x] Panel 2.0.17 (366) sends time zone rules to Mini 1.2.71. The device handles seasonal changes locally. Older firmware continues to receive a fixed offset.
+- [x] Verify location and schedule persistence after a normal PlatformIO upload on Matrix32.
+- [ ] Maintainer release checks. Verify the signed Panel upgrade from 2.0.16, Mini images for supported boards and the packaged Server UI after updating from 2.0.52. Check the installed AI programs and reopen a schedule created in chat in the Wizard.
+- [ ] Record publication separately for Server, Mini and Google Play.
+
+### Follow-up
+
+- [ ] Compare the spring transition collision on Server and Mini when a rule matches both a skipped minute and its destination. Server returned two entries for the same instant in the preview.
+- [ ] Investigate memory guards for dense schedule previews and script execution on ESP32-C3. Keep the documented limitation visible until verified on hardware.
+
+## Previous release preparation (HomeGenie 2.0.52 and Panel 2.0.15)
 
 ### Verified scope
 
@@ -23,7 +37,7 @@ Next work, in parallel. See the [news edition pilot and acceptance criteria](por
 - [x] R3. The maintainer completed HG and YoT functional checks, including widget updates, camera access, voice and activity summaries. The checks below apply to the actual distribution files.
 - [x] R4. Prepared the [Server changelog](../CHANGELOG.md), [camera guide](guides/chat-attachments.md), [knowledge guide](ai-genie-knowledge.md), Panel release notes and Google Play copy in 32 locales.
 
-### Release checklist
+### Previous release checklist (historical)
 
 - [ ] **Panel on Vulkan.** Test Lailama with a normal conversation, a read-only device query, cancellation and an unavailable server. Check that the selected provider remains unchanged.
 - [ ] **AI Genie.** Commit the shared contracts and validation tools. Tag the reviewed commit `0.2.8` and compare the published archive checksum with the pinned copies. See [knowledge deployment](ai-genie-knowledge.md).

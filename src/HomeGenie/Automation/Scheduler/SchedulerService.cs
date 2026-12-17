@@ -392,7 +392,6 @@ namespace HomeGenie.Automation.Scheduler
                 else if (currentExpression.StartsWith("@"))
                 {
                     // example: @SolarTimes.Sunset + 30
-                    var start = dateStart;
                     var addMinutes = 0;
                     if (currentExpression.IndexOf('+') > 0)
                     {
@@ -415,15 +414,9 @@ namespace HomeGenie.Automation.Scheduler
                         #region Built-in events
 
                         case "SolarTimes.Sunrise":
-                            HandleSunrise(evalNode, start, dateEnd, addMinutes);
-                            break;
-
                         case "SolarTimes.Sunset":
-                            HandleSunset(evalNode, start, dateEnd, addMinutes);
-                            break;
-
                         case "SolarTimes.SolarNoon":
-                            HandleSolarNoon(evalNode, start, dateEnd, addMinutes);
+                            HandleSolarEvent(evalNode, eventName, dateStart, dateEnd, addMinutes);
                             break;
 
                         #endregion Built-in events
@@ -499,7 +492,7 @@ namespace HomeGenie.Automation.Scheduler
         {
             get
             {
-                var homeGenieConfig = masterControlProgram.HomeGenie.SystemConfiguration.HomeGenie;
+                var homeGenieConfig = masterControlProgram?.HomeGenie.SystemConfiguration.HomeGenie;
                 dynamic location = "{ name: 'Rome, RM, Italy', latitude: 41.90278349999999, longitude: 12.496365500000024 }";
                 if (masterControlProgram != null && (String.IsNullOrWhiteSpace(homeGenieConfig.Location) || homeGenieConfig.Location == "{}")) {
                     homeGenieConfig.Location = location;
@@ -588,69 +581,28 @@ namespace HomeGenie.Automation.Scheduler
             }
         }
 
-        private bool IsBetween(DateTime date, DateTime dateStart, DateTime dateEnd)
+        private void HandleSolarEvent(EvalNode node, string eventName, DateTime first, DateTime last, int offset)
         {
-            var dsr = String.CompareOrdinal(date.ToUniversalTime().ToString(FORMAT_DATETIME),
-                          dateStart.ToUniversalTime().ToString(FORMAT_DATETIME)) >= 0;
-            var der = String.CompareOrdinal(date.ToUniversalTime().ToString(FORMAT_DATETIME),
-                          dateEnd.ToUniversalTime().ToString(FORMAT_DATETIME)) <= 0;
-            return (dsr && der);
-        }
-
-        private void HandleSunrise(EvalNode evalNode, DateTime start, DateTime dateEnd, double addMinutes)
-        {
-            if (evalNode.Occurrences == null)
-                evalNode.Occurrences = new List<DateTime>();
-            while (start.Ticks < dateEnd.Ticks)
+            node.Occurrences ??= new List<DateTime>();
+            first = first.ToLocalTime();
+            last = last.ToLocalTime();
+            // Select source days before applying the offset. Keep the requested bounds fixed.
+            var firstDay = first.AddMinutes(-(double)offset).Date;
+            var lastDay = last.AddMinutes(-(double)offset).Date;
+            var location = Location;
+            double latitude = location["latitude"].Value;
+            double longitude = location["longitude"].Value;
+            for (var day = firstDay; day <= lastDay; day = day.AddDays(1))
             {
-                var solarTimes = new SolarTimes(start.ToLocalTime(), Location["latitude"].Value,
-                    Location["longitude"].Value);
-                var sunrise = solarTimes.Sunrise;
-                sunrise = sunrise.AddMinutes(addMinutes);
-                if (IsBetween(sunrise, start, dateEnd))
+                var solar = new SolarTimes(day, latitude, longitude);
+                var time = eventName switch
                 {
-                    sunrise = TruncateDate(sunrise);
-                    evalNode.Occurrences.Add(sunrise);
-                }
-                start = start.AddHours(24);
-            }
-        }
-
-        private void HandleSunset(EvalNode evalNode, DateTime start, DateTime dateEnd, double addMinutes)
-        {
-            if (evalNode.Occurrences == null)
-                evalNode.Occurrences = new List<DateTime>();
-            while (start.Ticks < dateEnd.Ticks)
-            {
-                var solarTimes = new SolarTimes(start.ToLocalTime(), Location["latitude"].Value,
-                    Location["longitude"].Value);
-                var sunset = solarTimes.Sunset;
-                sunset = sunset.AddMinutes(addMinutes);
-                if (IsBetween(sunset, start, dateEnd))
-                {
-                    sunset = TruncateDate(sunset);
-                    evalNode.Occurrences.Add(sunset);
-                }
-                start = start.AddHours(24);
-            }
-        }
-
-        private void HandleSolarNoon(EvalNode evalNode, DateTime start, DateTime dateEnd, double addMinutes)
-        {
-            if (evalNode.Occurrences == null)
-                evalNode.Occurrences = new List<DateTime>();
-            while (start.Ticks < dateEnd.Ticks)
-            {
-                var solarTimes = new SolarTimes(start.ToLocalTime(), Location["latitude"].Value,
-                    Location["longitude"].Value);
-                var solarNoon = solarTimes.SolarNoon;
-                solarNoon = solarNoon.AddMinutes(addMinutes);
-                if (IsBetween(solarNoon, start, dateEnd))
-                {
-                    solarNoon = TruncateDate(solarNoon);
-                    evalNode.Occurrences.Add(solarNoon);
-                }
-                start = start.AddHours(24);
+                    "SolarTimes.Sunrise" => solar.Sunrise,
+                    "SolarTimes.Sunset" => solar.Sunset,
+                    _ => solar.SolarNoon
+                };
+                var hit = DateTime.SpecifyKind(TruncateDate(time.AddMinutes(offset)), DateTimeKind.Local);
+                if (hit >= first && hit <= last) node.Occurrences.Add(hit);
             }
         }
 

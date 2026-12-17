@@ -796,7 +796,7 @@ public static class ConversationTasks {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>chat-history-service</Id>
       <Version>1.0.22</Version>
       <Required>true</Required>
@@ -1198,7 +1198,7 @@ public class ClientPresetStore
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>client-configs</Id>
       <Version>1.0.11</Version>
       <Required>true</Required>
@@ -1569,7 +1569,7 @@ void SaveConfig(string filePath, YamlConfig config)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>daily-energy-report</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -1847,7 +1847,7 @@ List&lt;StatValue&gt; ApplyFilter(string storageDomain, NWaves.Filters.Base.IFil
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>stats-data-monitor</Id>
       <Version>1.0.5</Version>
       <Required>true</Required>
@@ -2495,7 +2495,7 @@ public class DownloadManager : IDisposable
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>download-manager</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -2538,7 +2538,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>e-mail-account</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -2866,7 +2866,7 @@ string GetDbName()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>energy-use-statistics</Id>
       <Version>1.0.9</Version>
       <Required>false</Required>
@@ -3041,7 +3041,7 @@ void InsertData(LiteDatabase db, LoggerEvent data) {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>events-logging</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -3196,7 +3196,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>file-manager</Id>
       <Version>1.0.0</Version>
       <Required>true</Required>
@@ -3518,7 +3518,7 @@ public static class HttpHelper {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>homegenie-panel-notifications</Id>
       <Version>1.0.5</Version>
       <Required>true</Required>
@@ -3594,7 +3594,7 @@ public string[] GetHourLabels()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>hourly-energy-use-chart</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -4085,7 +4085,7 @@ class MqttCommand: MigInterfaceCommand {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>mqtt-network</Id>
       <Version>1.0.11</Version>
       <Required>true</Required>
@@ -4344,7 +4344,7 @@ while (Program.IsRunning)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>openweathermap</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -4436,7 +4436,7 @@ const string dataApiUrl = "DataProcessing.Statistics/MyStat";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>pie-chart-stats-example</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -4528,7 +4528,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>remote-control</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -4600,7 +4600,7 @@ while (Program.IsRunning)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>sine-wave-signal</Id>
       <Version>1.0.3</Version>
       <Required>false</Required>
@@ -5593,7 +5593,7 @@ public sealed class FfmpegInstallation
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>video-input</Id>
       <Version>1.0.10</Version>
       <Required>true</Required>
@@ -6923,7 +6923,7 @@ public static class RecordingFfmpeg
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>video-recorder</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -7004,7 +7004,7 @@ public string[] GetDayLabels()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>weekly-energy-use-chart</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -7906,7 +7906,7 @@ public static class ModuleSettingAction
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>ai-action-executor</Id>
       <Version>1.2.21</Version>
       <Required>true</Required>
@@ -8283,7 +8283,7 @@ public static class ProgramUpdateNotification {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.167</PackageVersion>
+      <PackageVersion>1.0.168</PackageVersion>
       <Id>notification-archive</Id>
       <Version>1.2.0</Version>
       <Required>true</Required>
@@ -12821,6 +12821,22 @@ public static class AiGenieSchedules {
             return cron;
         }
         data["itemType"]=1;
+        // A list of exact clocks is editable by both Panel and YoT. Keep the
+        // original expression for execution and avoid expanding dense schedules.
+        if(times==null &amp;&amp; controls["occur_hour_sel"] is JArray hours &amp;&amp;
+           controls["occur_min_sel"] is JArray minutes &amp;&amp; hours.Count*minutes.Count&lt;=24) {
+            var clocks=new JArray();
+            foreach(int hour in hours.Values&lt;int&gt;().OrderBy(v=&gt;v))
+                foreach(int minute in minutes.Values&lt;int&gt;().OrderBy(v=&gt;v)) {
+                    string time=hour.ToString("D2",Invariant)+":"+minute.ToString("D2",Invariant);
+                    clocks.Add(new JObject{["start"]=time,["end"]=time});
+                }
+            data["time"]=clocks;
+            foreach(string field in new[]{"hour","min"}) {
+                controls.Remove("occur_"+field+"_sel");
+                controls.Remove("occur_"+field+"_type");
+            }
+        }
         foreach(var p in controls.Properties())data[p.Name]=p.Value;
         if(!range &amp;&amp; times==null)return cron;
         var expression="("+cron.Trim('(',')',' ')+")";
@@ -12844,6 +12860,11 @@ public static class AiGenieSchedules {
             rules.Add(start==end?"("+start+")":"(("+start+") &gt; ("+end+"))");
         }
         data["time"]=slots;
+        // A single clock can use the calendar directly without a minute-by-minute intersection.
+        if(!range &amp;&amp; slots.Count==1 &amp;&amp; (string)slots[0]["start"]==(string)slots[0]["end"]) {
+            var clock=Clock((string)slots[0]["start"]).Split(' ');
+            return string.Join(" ",clock[0],clock[1],fields[2],fields[3],fields[4]);
+        }
         return expression+" ; [ "+string.Join(" : ",rules)+" ]";
     }
 
@@ -14170,11 +14191,11 @@ public sealed class AiGeniePromptLifetime : IDisposable {
   <PackageInfo>
     <Repository>homegenie</Repository>
     <PackageId>homegenie-base</PackageId>
-    <PackageVersion>1.0.167</PackageVersion>
+    <PackageVersion>1.0.168</PackageVersion>
     <Id>ai-genie-service</Id>
-    <Version>0.27.81</Version>
+    <Version>0.27.82</Version>
     <Required>true</Required>
-    <Checksum>7A476024BCBE1A622EAF48D88B61A53F</Checksum>
+    <Checksum>BE3D6051E305DED5AD50439253662CC3</Checksum>
   </PackageInfo>
   <Domain>HomeAutomation.HomeGenie.Automation</Domain>
   <Address>583</Address>

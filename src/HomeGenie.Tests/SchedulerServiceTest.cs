@@ -142,6 +142,30 @@ namespace HomeGenie.Tests
             Assert.That(hits.Max(), Is.EqualTo(day.AddHours(lastHour).AddMinutes(lastMinute)));
         }
 
+        [TestCase("@SolarTimes.Sunrise", -30)]
+        [TestCase("@SolarTimes.SolarNoon", 0)]
+        [TestCase("@SolarTimes.Sunset", 30)]
+        [TestCase("@SolarTimes.Sunset", 480)]
+        [TestCase("@SolarTimes.Sunrise", -600)]
+        public void SolarPreviewClipsOnlyTheRequestedWindow(string solar, int offset)
+        {
+            var expression = solar + (offset == 0 ? "" : offset > 0 ? "+" + offset : offset.ToString());
+            var start = Sunday.AddHours(17).AddMinutes(49);
+            var end = start.AddDays(5).AddMinutes(-1);
+            // Independent full-day lookups also cover offsets crossing midnight.
+            var expected = Enumerable.Range(-1, 8).SelectMany(i =>
+                GetOccurrencesForDate(_scheduler, Sunday.AddDays(i), solar))
+                .Select(hit => hit.AddMinutes(offset))
+                .Where(hit => hit >= start && hit <= end).ToList();
+            Assert.That(expected.Count, Is.EqualTo(5));
+            Assert.That(_scheduler.GetScheduling(start, end, expression), Is.EqualTo(expected));
+            Assert.That(_scheduler.GetScheduling(start.ToUniversalTime(), end.ToUniversalTime(), expression),
+                Is.EqualTo(expected));
+            var minute = expected[0];
+            Assert.That(_scheduler.GetScheduling(minute, minute, expression), Is.EqualTo(new[] { minute }));
+            Assert.That(_scheduler.GetScheduling(minute.AddMinutes(1), minute.AddHours(1), expression), Is.Empty);
+        }
+
         [Test]
         public void NamedScheduleOffsetsAndExclusions()
         {

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Scheduling with AI Genie
+
+- Ask which schedules control a light, preview upcoming times or change a recurring schedule in the same conversation. For example, ask “Turn on the porch light 30 minutes after sunset every weekday.” The server runs the saved action even after the chat closes.
+- Reopen supported schedules in the [YoT Wizard](docs/ai-genie-knowledge.md#yot-wizard) with their days, time slots, actions and device bindings intact. Advanced expressions remain available in the cron editor.
+- Improve how the Scheduler evaluates combined rules and solar offsets. Calendars follow the selected locale for weekday labels and the first day of the week. AI Genie shows translated scheduling steps in 91 languages.
+- Use Lailama from HomeGenie Panel without a separate PanelInference switch. Update the installed AI programs to use the bundled [AI Genie 0.2.10](docs/ai-genie-knowledge.md) catalog and scheduling tools.
+- Update the Z-Wave JS device catalog to 15.34.1.
+
+## 2.0.52
+
 ### AI Genie
 
 - Ask about the current view from a camera, compare two images or create a widget inspired by a snapshot. Allow camera reads with shared device context independently of automation permissions. See [camera snapshots and attachments](docs/guides/chat-attachments.md).

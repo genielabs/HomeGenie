@@ -1327,6 +1327,25 @@ public class AiGenieKnowledgeTest
         Assert.That((string)JObject.Parse(scheduler.Get("Porch light").Data)["action"]["type"], Is.EqualTo("script"));
         Assert.That((int?)Call("list_schedule_occurrences", name)["count"], Is.GreaterThan(0));
         Assert.That((bool?)Call("set_schedule_enabled", "{name:'Porch light',enabled:true}")["enabled"], Is.True);
+        Assert.That((string)details["wizard"]["time"][0]["start"], Is.EqualTo("19:00"));
+        Assert.That(details["wizard"]["occur_dayow_sel"].Values<string>(), Is.EqualTo(new[]{"0"}));
+        var weekdays = Call("save_schedule", "{mode:'update',name:'Porch light',cron:'0 15 * * 1-5',start:'2026-12-21 00:00',hours:168}");
+        Assert.That((int?)weekdays["preview"]?["count"], Is.EqualTo(5), weekdays.ToString());
+        Assert.That(Call("save_schedule", "{mode:'update',name:'Porch light',cron:'* * * * 1-5',times:['15:00'],start:'2026-12-21 00:00',hours:168}")["error"], Is.Null);
+        var clocks = Call("get_schedule", name)["wizard"];
+        Assert.That((int)clocks["itemType"], Is.EqualTo(1));
+        Assert.That((int)clocks["occur_dayom_type"], Is.EqualTo(3));
+        Assert.That(clocks["occur_dayow_sel"].Values<string>(), Is.EqualTo(new[]{"1","2","3","4","5"}));
+        Assert.That((string)clocks["time"][0]["start"], Is.EqualTo("15:00"));
+        Assert.That((string)clocks["time"][0]["end"], Is.EqualTo("15:00"));
+        Assert.That((int)clocks["occur_hour_type"], Is.EqualTo(1));
+        Assert.That((int)clocks["occur_min_type"], Is.EqualTo(1));
+        Assert.That(scheduler.Get("Porch light").CronExpression, Is.EqualTo("0 15 * * 1-5"));
+        Assert.That(Call("save_schedule", "{mode:'update',name:'Porch light',cron:'0,30 7,19 1,15 1-3 *',start:'2027-01-01 00:00',hours:24}")["error"], Is.Null);
+        var monthly = Call("get_schedule", name)["wizard"];
+        Assert.That(monthly["time"].Select(t => (string)t["start"]), Is.EqualTo(new[]{"07:00","07:30","19:00","19:30"}));
+        Assert.That(monthly["occur_month_sel"].Values<string>(), Is.EqualTo(new[]{"1","2","3"}));
+        Assert.That(monthly["occur_dayom_sel"].Values<string>(), Is.EqualTo(new[]{"1","15"}));
         var slot = Call("save_schedule", "{mode:'update',name:'Porch light',cron:'* * * * *',times:['23:50-00:09']," +
             "start:'2026-12-16 00:00',hours:24,actions:[{when:'start',id:'command_turn_on'}," +
             "{when:'start',id:'command_set_level',config:{level:0.4}},{when:'end',id:'command_turn_off'}]}");
@@ -1399,7 +1418,7 @@ public class AiGenieKnowledgeTest
     [TestCase(true, false, "off")]
     public void DocumentedSlotActionOnlySwitchesAtBoundaries(bool previous, bool next, string expected)
     {
-        using var archive = System.IO.Compression.ZipFile.OpenRead(Path.Combine(data, "ai", "ai-genie-0.2.9.zip"));
+        using var archive = System.IO.Compression.ZipFile.OpenRead(Path.Combine(data, "ai", "ai-genie-0.2.10.zip"));
         using var reader = new StreamReader(archive.GetEntry("knowledge/automation/scheduler-actions.md").Open());
         var script = reader.ReadToEnd().Split("~~~js")[1].Split("~~~")[0];
         using var engine = new Jint.Engine();
@@ -1461,7 +1480,7 @@ public class AiGenieKnowledgeTest
             if(query==null)break;
             Assert.That(query,Is.EqualTo(id+"#"+text.Length));
         }
-        using var archive=System.IO.Compression.ZipFile.OpenRead(Path.Combine(data,"ai","ai-genie-0.2.9.zip"));
+        using var archive=System.IO.Compression.ZipFile.OpenRead(Path.Combine(data,"ai","ai-genie-0.2.10.zip"));
         using var reader=new StreamReader(archive.GetEntry("knowledge/api/automation.md").Open());
         Assert.That(text,Is.EqualTo(reader.ReadToEnd().Replace("\r\n","\n").TrimEnd('\n')+"\n"));
     }
@@ -1501,7 +1520,7 @@ public class AiGenieKnowledgeTest
         var text = (string)result["prompt"];
         TestContext.Out.WriteLine($"compact={compact}, widgets={widgets}: {Encoding.UTF8.GetByteCount(text)} bytes");
         if (compact) Assert.That(Encoding.UTF8.GetByteCount(text), Is.LessThanOrEqualTo(widgets ? 16384 : 8192));
-        Assert.That((string)result["knowledgeVersion"], Is.EqualTo("0.2.9"));
+        Assert.That((string)result["knowledgeVersion"], Is.EqualTo("0.2.10"));
         Assert.That(result["topics"].Values<string>(), Is.EqualTo(widgets
             ? new[] { "core.identity", "core.behavior", "widgets.fundamentals" }
             : new[] { "core.identity", "core.behavior" }));
@@ -1578,7 +1597,7 @@ public class AiGenieKnowledgeTest
             var error = Assert.Throws<TargetInvocationException>(() => Compose(request, root));
             Assert.That(error.InnerException.Message, Does.Contain("Circular"));
             Directory.CreateDirectory(Path.Combine(root, "ai"));
-            File.WriteAllText(Path.Combine(root, "ai/ai-genie-0.2.9.zip"), "damaged");
+            File.WriteAllText(Path.Combine(root, "ai/ai-genie-0.2.10.zip"), "damaged");
             error = Assert.Throws<TargetInvocationException>(() => Compose(request, null, root));
             Assert.That(error.InnerException.Message, Does.Contain("checksum"));
         }
