@@ -3141,7 +3141,7 @@
     },
     {
       "id": "neon-district",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Neon District",
       "description": {
         "af": "Jou ligte, klimaat en krag op een konsole.",
@@ -3238,7 +3238,7 @@
       },
       "category": "home",
       "dashboard": true,
-      "base": "neon-district/1.0.0/",
+      "base": "neon-district/1.0.1/",
       "path": "dashboard",
       "preview": "preview.svg",
       "files": [
@@ -3263,11 +3263,11 @@
         "power-history.js"
       ],
       "archive": "package.zip",
-      "sha256": "4516e4aa7429ed688d069ba6df65ec88b8ffbd4486a6d8bb643fc4e40b3f5b07"
+      "sha256": "6d12ba3f8cbee91f9c0edf587c2e573d550acc1696b8f2eda60e23da175b50ad"
     },
     {
       "id": "isometric-room",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "name": "Isometric Room",
       "description": {
         "en": "Explore a 3D room with an interactive lamp, LED matrix, climate readings and power history.",
@@ -3364,7 +3364,7 @@
       },
       "category": "home",
       "dashboard": true,
-      "base": "isometric-room/1.0.2/",
+      "base": "isometric-room/1.0.3/",
       "path": "isometric-room",
       "preview": "preview.png",
       "files": [
@@ -3403,7 +3403,7 @@
         "power.module.js"
       ],
       "archive": "package.zip",
-      "sha256": "ae7716b7e6b14052b45aa71c36eb37079f66e97100d8c7bc0a33fa8d749f9c90"
+      "sha256": "8b88c55d2bc17616dac15165ec01ab6707326fc25b541d307451bf0ff781de14"
     },
     {
       "id": "industrial-console",
