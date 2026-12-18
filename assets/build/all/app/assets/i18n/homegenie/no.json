@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API-nøkkel",
       "ConfigureOptions.ResponsesEndpoint": "URL til Responses-API-et i Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Valgfrie innstillinger for dashbordet «Neon District».",
-      "ConfigureOptions.Title": "Dashbordtittel",
-      "ConfigureOptions.Subtitle": "Undertittel på dashbordet",
-      "ConfigureOptions.RoadSpeed": "Hastighet på veianimasjonen",
-      "ConfigureOptions.Message": "Melding for bydelen",
-      "ConfigureOptions.DisableAnimations": "Deaktiver animasjoner"
-    },
-    "652": {
-      "Title": "Isometrisk rom",
-      "Description": "Valgfrie innstillinger for dashbordet «Isometrisk rom».",
-      "ConfigureOptions.Eyebrow": "Tekst over tittelen",
-      "ConfigureOptions.Title": "Dashbordtittel",
-      "ConfigureOptions.Subtitle": "Undertittel på dashbordet",
-      "ConfigureOptions.DisableAnimations": "Deaktiver animasjoner"
-    },
 
     "6": {
       "Title": "Slå på gruppens lys",

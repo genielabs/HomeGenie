@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API-lykill",
       "ConfigureOptions.ResponsesEndpoint": "Slóð að Responses API í Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Valfrjálsar stillingar fyrir stjórnborðið Neon District.",
-      "ConfigureOptions.Title": "Titill stjórnborðs",
-      "ConfigureOptions.Subtitle": "Undirtitill stjórnborðs",
-      "ConfigureOptions.RoadSpeed": "Hraði hreyfimyndar vegarins",
-      "ConfigureOptions.Message": "Skilaboð hverfisins",
-      "ConfigureOptions.DisableAnimations": "Slökkva á hreyfimyndum"
-    },
-    "652": {
-      "Title": "Jafnmælt herbergi",
-      "Description": "Valfrjálsar stillingar fyrir stjórnborðið Jafnmælt herbergi.",
-      "ConfigureOptions.Eyebrow": "Texti fyrir ofan titil",
-      "ConfigureOptions.Title": "Titill stjórnborðs",
-      "ConfigureOptions.Subtitle": "Undirtitill stjórnborðs",
-      "ConfigureOptions.DisableAnimations": "Slökkva á hreyfimyndum"
-    },
 
     "6": {
       "Title": "Kveikja á ljósum hóps",

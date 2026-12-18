@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API යතුර",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio හි Responses API URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Neon District උපකරණ පුවරුව සඳහා විකල්ප සැකසුම්.",
-      "ConfigureOptions.Title": "උපකරණ පුවරුවේ මාතෘකාව",
-      "ConfigureOptions.Subtitle": "උපකරණ පුවරුවේ උපමාතෘකාව",
-      "ConfigureOptions.RoadSpeed": "මාර්ග සජීවීකරණයේ වේගය",
-      "ConfigureOptions.Message": "ප්‍රදේශයේ පණිවිඩය",
-      "ConfigureOptions.DisableAnimations": "සජීවීකරණ අක්‍රිය කරන්න"
-    },
-    "652": {
-      "Title": "සමමිතික කාමරය",
-      "Description": "සමමිතික කාමරය උපකරණ පුවරුව සඳහා විකල්ප සැකසුම්.",
-      "ConfigureOptions.Eyebrow": "මාතෘකාවට ඉහළින් ඇති පෙළ",
-      "ConfigureOptions.Title": "උපකරණ පුවරුවේ මාතෘකාව",
-      "ConfigureOptions.Subtitle": "උපකරණ පුවරුවේ උපමාතෘකාව",
-      "ConfigureOptions.DisableAnimations": "සජීවීකරණ අක්‍රිය කරන්න"
-    },
 
     "6": {
       "Title": "කණ්ඩායමේ විදුලි පහන් දල්වන්න",

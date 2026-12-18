@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "ລະຫັດ API ຂອງ Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL ຂອງ Responses API ໃນ Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "ການຕັ້ງຄ່າເສີມສຳລັບແຜງຄວບຄຸມ Neon District.",
-      "ConfigureOptions.Title": "ຊື່ແຜງຄວບຄຸມ",
-      "ConfigureOptions.Subtitle": "ຊື່ຮອງຂອງແຜງຄວບຄຸມ",
-      "ConfigureOptions.RoadSpeed": "ຄວາມໄວຂອງພາບເຄື່ອນໄຫວຖະໜົນ",
-      "ConfigureOptions.Message": "ຂໍ້ຄວາມປະຈຳເຂດ",
-      "ConfigureOptions.DisableAnimations": "ປິດພາບເຄື່ອນໄຫວ"
-    },
-    "652": {
-      "Title": "ຫ້ອງໄອໂຊເມຕຣິກ",
-      "Description": "ການຕັ້ງຄ່າເສີມສຳລັບແຜງຄວບຄຸມ ຫ້ອງໄອໂຊເມຕຣິກ.",
-      "ConfigureOptions.Eyebrow": "ຂໍ້ຄວາມຢູ່ເທິງຫົວຂໍ້",
-      "ConfigureOptions.Title": "ຊື່ແຜງຄວບຄຸມ",
-      "ConfigureOptions.Subtitle": "ຊື່ຮອງຂອງແຜງຄວບຄຸມ",
-      "ConfigureOptions.DisableAnimations": "ປິດພາບເຄື່ອນໄຫວ"
-    },
 
     "6": {
       "Title": "ເປີດໄຟໃນກຸ່ມ",

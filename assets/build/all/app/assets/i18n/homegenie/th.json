@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "คีย์ API ของ Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL ของ Responses API ใน Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "การตั้งค่าเสริมสำหรับแดชบอร์ด Neon District",
-      "ConfigureOptions.Title": "ชื่อแดชบอร์ด",
-      "ConfigureOptions.Subtitle": "ชื่อรองของแดชบอร์ด",
-      "ConfigureOptions.RoadSpeed": "ความเร็วของภาพเคลื่อนไหวบนถนน",
-      "ConfigureOptions.Message": "ข้อความประจำย่าน",
-      "ConfigureOptions.DisableAnimations": "ปิดภาพเคลื่อนไหว"
-    },
-    "652": {
-      "Title": "ห้องไอโซเมตริก",
-      "Description": "การตั้งค่าเสริมสำหรับแดชบอร์ด ห้องไอโซเมตริก",
-      "ConfigureOptions.Eyebrow": "ข้อความเหนือชื่อเรื่อง",
-      "ConfigureOptions.Title": "ชื่อแดชบอร์ด",
-      "ConfigureOptions.Subtitle": "ชื่อรองของแดชบอร์ด",
-      "ConfigureOptions.DisableAnimations": "ปิดภาพเคลื่อนไหว"
-    },
 
     "6": {
       "Title": "เปิดไฟในกลุ่ม",

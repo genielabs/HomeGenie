@@ -34,6 +34,27 @@ public class WidgetRepositoryTest
             => Task.FromResult(respond(request.RequestUri));
     }
 
+    [Test]
+    public async Task RepositoryArchiveRequiresReviewAndVerifiedBytes()
+    {
+        var bytes = Encoding.UTF8.GetBytes("archive");
+        var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
+        var index = JsonSerializer.Serialize(new { schemaVersion = 1, widgets = new[] {
+            new { id = "room", version = "1.0", @base = "room/1.0/", archive = "package.zip", sha256 = hash } } });
+        using var client = new HttpClient(new Files(uri =>
+        {
+            if (uri.AbsolutePath.EndsWith("/index.json"))
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(index) };
+            Assert.That(uri.AbsolutePath, Is.EqualTo("/HomeGenie/widgets/room/1.0/package.zip"));
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) };
+        }));
+        Assert.That(await WidgetRepository.DownloadArchive("room", "1.0", client), Is.EqualTo(bytes));
+        _ = Assert.ThrowsAsync<InvalidDataException>(() => WidgetRepository.Install(widgets, "room", "1.0", client));
+        bytes[0]++;
+        _ = Assert.ThrowsAsync<InvalidDataException>(() => WidgetRepository.DownloadArchive("room", "1.0", client));
+        Assert.That(Directory.Exists(Path.Combine(widgets, "repository", "room")), Is.False);
+    }
+
     private HttpClient Catalog(string[] assets, bool missing = false, string version = "1.0")
     {
         object Item(string id) => new { id, version, path = "game", @base = id + "/" + version + "/", files = assets };

@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API-Schlëssel",
       "ConfigureOptions.ResponsesEndpoint": "URL vun der Responses-API am Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Optional Astellunge fir den Dashboard „Neon District“.",
-      "ConfigureOptions.Title": "Titel vum Dashboard",
-      "ConfigureOptions.Subtitle": "Ënnertitel vum Dashboard",
-      "ConfigureOptions.RoadSpeed": "Vitesse vun der Stroossenanimatioun",
-      "ConfigureOptions.Message": "Noriicht aus dem Quartier",
-      "ConfigureOptions.DisableAnimations": "Animatiounen deaktivéieren"
-    },
-    "652": {
-      "Title": "Isometresche Raum",
-      "Description": "Optional Astellunge fir den Dashboard „Isometresche Raum“.",
-      "ConfigureOptions.Eyebrow": "Text iwwer dem Titel",
-      "ConfigureOptions.Title": "Titel vum Dashboard",
-      "ConfigureOptions.Subtitle": "Ënnertitel vum Dashboard",
-      "ConfigureOptions.DisableAnimations": "Animatiounen deaktivéieren"
-    },
 
     "6": {
       "Title": "Gruppeluuchten aschalten",

@@ -1,14 +1,27 @@
 <section class="ai-genie-setup">
-  <h2>AI Genie</h2>
+  <header>
+    <h2>AI Genie</h2>
+    <button #advanced type="button" class="gear" disabled>
+      <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+    </button>
+  </header>
   <p #intro></p>
-
-  <button #configure class="setup-primary" type="button" hidden></button>
-  <h3 #cloud></h3>
-  <ul #providers class="setup-providers"></ul>
-
-  <h3 #local></h3>
-  <ul #localproviders class="setup-providers"></ul>
-
-  <p #feedback role="status" aria-live="polite" hidden></p>
-  <button #retry class="setup-primary" type="button" hidden></button>
+  <p #guide></p>
+  <label class="picker">
+    <strong #label></strong>
+    <select #provider disabled></select>
+  </label>
+  <div #details class="details" hidden>
+    <p #about></p>
+    <div class="config">
+      <button #configure type="button" class="action"></button>
+      <p class="state" role="status">
+        <span #icon class="material-symbols-outlined" aria-hidden="true"></span>
+        <strong #status></strong>
+      </p>
+    </div>
+  </div>
+  <p #feedback role="status" hidden></p>
+  <button #retry type="button" class="action" hidden></button>
+  <p #optional class="optional"></p>
 </section>

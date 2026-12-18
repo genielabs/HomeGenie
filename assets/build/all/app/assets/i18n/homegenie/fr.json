@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Clé API Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL de l’API Responses de Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Paramètres facultatifs du tableau de bord « Neon District ».",
-      "ConfigureOptions.Title": "Titre du tableau de bord",
-      "ConfigureOptions.Subtitle": "Sous-titre du tableau de bord",
-      "ConfigureOptions.RoadSpeed": "Vitesse de l’animation de la route",
-      "ConfigureOptions.Message": "Message du quartier",
-      "ConfigureOptions.DisableAnimations": "Désactiver les animations"
-    },
-    "652": {
-      "Title": "Pièce isométrique",
-      "Description": "Paramètres facultatifs du tableau de bord « Pièce isométrique ».",
-      "ConfigureOptions.Eyebrow": "Texte au-dessus du titre",
-      "ConfigureOptions.Title": "Titre du tableau de bord",
-      "ConfigureOptions.Subtitle": "Sous-titre du tableau de bord",
-      "ConfigureOptions.DisableAnimations": "Désactiver les animations"
-    },
 
     "6": {
       "Title": "Allumer les lumières du groupe",

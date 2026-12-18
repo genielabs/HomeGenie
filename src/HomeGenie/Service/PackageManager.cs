@@ -99,21 +99,27 @@ namespace HomeGenie.Service
 
         #region New Methods
 
+        internal static bool WidgetRepositoryId(string repository) =>
+            string.Equals(repository?.Trim(), WidgetPackageIdentity.Repository, StringComparison.OrdinalIgnoreCase);
+
+        // Incremental builds can leave empty directories after a package is retired.
+        internal static IEnumerable<string> ProgramPackageFolders(string root) =>
+            Directory.EnumerateDirectories(root)
+                .Where(repo => !WidgetRepositoryId(Path.GetFileName(repo)))
+                .SelectMany(repo => Directory.EnumerateDirectories(repo))
+                .Where(folder => Directory.EnumerateFileSystemEntries(folder).Any())
+                .OrderBy(folder => folder, StringComparer.Ordinal);
+
         public List<PackageData> GetPackagesList()
         {
             var packagesList = new List<PackageData>();
-            // create PackageData by scanning all ./data/packages folders
-            string packagesFolder = Path.Combine(Utility.GetDataFolder(), "packages");
-            string[] repositories = Directory.GetDirectories(packagesFolder);
-            foreach (string repository in repositories)
+            var packagesFolder = Path.Combine(Utility.GetDataFolder(), "packages");
+            foreach (var folder in ProgramPackageFolders(packagesFolder))
             {
-                string[] packages = Directory.GetDirectories(repository);
-                foreach (string package in packages)
-                {
-                    string packageFile = Path.Combine(package, "package.json");
-                    var pd = JsonConvert.DeserializeObject<PackageData>(File.ReadAllText(packageFile));
-                    packagesList.Add(pd);
-                }
+                var packageFile = Path.Combine(folder, "package.json");
+                if (!File.Exists(packageFile)) continue;
+                var pd = JsonConvert.DeserializeObject<PackageData>(File.ReadAllText(packageFile));
+                if (pd != null) packagesList.Add(pd);
             }
             // sort list by repository / package /
             packagesList.Sort((a, b) =>
@@ -191,9 +197,9 @@ namespace HomeGenie.Service
                     Issue("catalogUnavailable", "", "The local package catalog is unavailable.");
                 else
                 {
-                    foreach (var repository in Directory.GetDirectories(packagesFolder).OrderBy(p => p, StringComparer.Ordinal))
-                    foreach (var folder in Directory.GetDirectories(repository).OrderBy(p => p, StringComparer.Ordinal))
+                    foreach (var folder in ProgramPackageFolders(packagesFolder))
                     {
+                        var repository = Path.GetDirectoryName(folder);
                         string identity = Path.GetFileName(repository) + "/" + Path.GetFileName(folder);
                         try
                         {
@@ -253,6 +259,8 @@ namespace HomeGenie.Service
 
         public bool InstallPackage(string repository, string package, List<string> installList = null)
         {
+            if (WidgetRepositoryId(PackagePathGuard.Segment(repository))) return false;
+            PackagePathGuard.Segment(package);
             lock (updateOperationGate)
             {
                 if (programUpdates?.IsRunning == true) throw new InvalidOperationException("A program-only update job is running. Wait before installing a package.");
@@ -454,6 +462,8 @@ namespace HomeGenie.Service
 
         public bool UninstallPackage(string repository, string package)
         {
+            if (WidgetRepositoryId(PackagePathGuard.Segment(repository))) return false;
+            PackagePathGuard.Segment(package);
             lock (updateOperationGate)
             {
                 if (programUpdates?.IsRunning == true)
@@ -488,6 +498,9 @@ namespace HomeGenie.Service
 
         public string CreatePackage(PackageData package)
         {
+            if (WidgetRepositoryId(PackagePathGuard.Segment(package.Repository)))
+                throw new InvalidDataException("Reserved widget repository.");
+            PackagePathGuard.Segment(package.Id);
             string programsFile = Path.Combine(Utility.GetTmpFolder(), "programs.xml");
             string modulesFile = Path.Combine(Utility.GetTmpFolder(), "modules.xml");
             string groupsFile = Path.Combine(Utility.GetTmpFolder(), "groups.xml");
@@ -515,32 +528,7 @@ namespace HomeGenie.Service
                     if (program != null)
                     {
                         saveProgramsRequired = true;
-                        //if (program.PackageInfo.Repository == null)
-                        {
-                            program.PackageInfo.Repository = package.Repository;
-                        }
-                        //if (program.PackageInfo.PackageId == null)
-                        {
-                            program.PackageInfo.PackageId = package.Id;
-                        }
-                        // update package version only if repository/package id match
-                        if (program.PackageInfo.Repository  == package.Repository && program.PackageInfo.PackageId == package.Id)
-                        {
-                            program.PackageInfo.PackageVersion = package.Version;
-                        }
-                        if (program.PackageInfo.Id == null)
-                        {
-                            program.PackageInfo.Id = item.Id;
-                        }
-                        program.PackageInfo.Version = item.Version;
-                        program.PackageInfo.Required = item.Required;
-                        item.Checksum = program.PackageInfo.Checksum = Utility.GetObjectChecksum(new
-                        {
-                            setup = program.ScriptSetup,
-                            source = program.ScriptSource,
-                            context = program.ScriptContext,
-                            data = program.Data
-                        });
+                        PackageProgramExport.Assign(program, package, item);
                         packagePrograms.Add(program);
                         // lookup for modules belonging to this program
                         packageModules.AddRange(homegenie.Modules.FindAll((m) =>
@@ -660,10 +648,13 @@ namespace HomeGenie.Service
             try
             {
                 Utility.UncompressZip(archiveFileName, tempFolder);
+                if (File.Exists(Path.Combine(tempFolder, "widget.info")))
+                    throw new InvalidDataException("Use widget import to review bundled programs.");
                 string packageJson = File.ReadAllText(Path.Combine(tempFolder, "package.json"));
                 var packageData = JsonConvert.DeserializeObject<PackageData>(packageJson);
                 if (packageData == null) throw new InvalidDataException("Invalid package manifest.");
-                PackagePathGuard.Segment(packageData.Repository);
+                if (WidgetRepositoryId(PackagePathGuard.Segment(packageData.Repository)))
+                    throw new InvalidDataException("Reserved widget repository.");
                 PackagePathGuard.Segment(packageData.Id);
                 string packagesRoot = PackagePathGuard.Contained(Utility.GetDataFolder(), "packages");
                 string repositoryFolder = PackagePathGuard.Contained(packagesRoot, packageData.Repository);
@@ -1052,6 +1043,27 @@ namespace HomeGenie.Service
             return iface;
         }
 
+
+        internal void ExportWidgetBundle(string root, string target, bool folder, string destination,
+            string[] selected, JObject metadata, JToken automation)
+        {
+            lock (updateOperationGate)
+                WidgetPackageIdentity.Export(root, target, folder, destination, selected, metadata,
+                    automation, homegenie.ProgramManager.ProgramGet, store: new WidgetProgramStore(homegenie));
+        }
+
+        internal JObject DeleteWidgetBundle(string root, string target, bool folder, string packageId, string confirmation)
+        {
+            lock (updateOperationGate)
+                return new WidgetProgramStore(homegenie).DeletePackage(root, target, folder, packageId, confirmation);
+        }
+
+        internal WidgetArchive.Review ReviewWidgetBundle(string root, string archive, string stage, bool preview, string token, string selection)
+        {
+            lock (updateOperationGate)
+                return WidgetArchive.ImportBundle(root, archive, stage, preview, token,
+                    new WidgetProgramStore(homegenie), selection);
+        }
 
         public bool WidgetImport(string archiveFile, string importPath)
         {

@@ -83,8 +83,7 @@ public partial class PackageManager
         }
         private static string PackageFolder(string repository, string package) =>
             Path.Combine(Utility.GetDataFolder(), "packages", Segment(repository), Segment(package));
-        public IReadOnlyList<PackageData> Catalog() => Directory.GetDirectories(Path.Combine(Utility.GetDataFolder(), "packages"))
-            .SelectMany(repository => Directory.GetDirectories(repository))
+        public IReadOnlyList<PackageData> Catalog() => ProgramPackageFolders(Path.Combine(Utility.GetDataFolder(), "packages"))
             .Select(folder => JsonConvert.DeserializeObject<PackageData>(File.ReadAllText(Path.Combine(folder, "package.json")))).ToList();
 
         private sealed class Artifact { public ProgramBlock Program; public bool Enabled; }
@@ -122,15 +121,7 @@ public partial class PackageManager
             to.ScriptContext = from.ScriptContext; to.Data = from.Data; to.Cloneable = from.Cloneable;
             to.PackageInfo = JsonConvert.DeserializeObject<ProgramPackageInfo>(JsonConvert.SerializeObject(from.PackageInfo));
         }
-        private void Compile(ProgramBlock program)
-        {
-            var errors = HG.ProgramManager.ProgramCompile(program);
-            if (errors?.Count > 0) throw new InvalidOperationException("Compilation failed: " + string.Join("; ", errors.Take(8).Select(e => e.ErrorMessage)));
-            // CSharpEngine can log file-promotion errors without returning them.
-            if ((program.Type.Equals("csharp", StringComparison.OrdinalIgnoreCase) || program.Type.Equals("visual", StringComparison.OrdinalIgnoreCase)) &&
-                !File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "programs", program.Address + ".dll")))
-                throw new IOException("Compiled assembly was not installed.");
-        }
+        private void Compile(ProgramBlock program) => WidgetProgramStore.CompileChecked(HG, program);
 
         private static bool ManagedBinary(ProgramBlock program) => program.Type.Equals("csharp", StringComparison.OrdinalIgnoreCase) || program.Type.Equals("visual", StringComparison.OrdinalIgnoreCase);
         private static string AssemblyPath(ProgramBlock program) => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "programs", program.Address + ".dll");

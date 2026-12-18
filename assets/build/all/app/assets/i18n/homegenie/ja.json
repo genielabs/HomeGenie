@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API キー",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio の Responses API URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "「Neon District」ダッシュボードのオプション設定。",
-      "ConfigureOptions.Title": "ダッシュボードのタイトル",
-      "ConfigureOptions.Subtitle": "ダッシュボードのサブタイトル",
-      "ConfigureOptions.RoadSpeed": "道路アニメーションの速度",
-      "ConfigureOptions.Message": "地区のメッセージ",
-      "ConfigureOptions.DisableAnimations": "アニメーションを無効にする"
-    },
-    "652": {
-      "Title": "アイソメトリックルーム",
-      "Description": "「アイソメトリックルーム」ダッシュボードのオプション設定。",
-      "ConfigureOptions.Eyebrow": "タイトルの上に表示するテキスト",
-      "ConfigureOptions.Title": "ダッシュボードのタイトル",
-      "ConfigureOptions.Subtitle": "ダッシュボードのサブタイトル",
-      "ConfigureOptions.DisableAnimations": "アニメーションを無効にする"
-    },
 
     "6": {
       "Title": "グループの照明を点灯",

@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API ачкычы",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio Responses API дареги"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "«Neon District» башкаруу тактасынын кошумча жөндөөлөрү.",
-      "ConfigureOptions.Title": "Башкаруу тактасынын аталышы",
-      "ConfigureOptions.Subtitle": "Башкаруу тактасынын кошумча аталышы",
-      "ConfigureOptions.RoadSpeed": "Жол анимациясынын ылдамдыгы",
-      "ConfigureOptions.Message": "Райондун билдирүүсү",
-      "ConfigureOptions.DisableAnimations": "Анимацияларды өчүрүү"
-    },
-    "652": {
-      "Title": "Изометриялык бөлмө",
-      "Description": "«Изометриялык бөлмө» башкаруу тактасынын кошумча жөндөөлөрү.",
-      "ConfigureOptions.Eyebrow": "Аталыштын үстүндөгү текст",
-      "ConfigureOptions.Title": "Башкаруу тактасынын аталышы",
-      "ConfigureOptions.Subtitle": "Башкаруу тактасынын кошумча аталышы",
-      "ConfigureOptions.DisableAnimations": "Анимацияларды өчүрүү"
-    },
 
     "6": {
       "Title": "Топтун жарыктарын күйгүзүү",

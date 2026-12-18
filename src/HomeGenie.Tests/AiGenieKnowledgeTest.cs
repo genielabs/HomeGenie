@@ -1418,7 +1418,7 @@ public class AiGenieKnowledgeTest
     [TestCase(true, false, "off")]
     public void DocumentedSlotActionOnlySwitchesAtBoundaries(bool previous, bool next, string expected)
     {
-        using var archive = System.IO.Compression.ZipFile.OpenRead(Path.Combine(data, "ai", "ai-genie-0.2.10.zip"));
+        using var archive = System.IO.Compression.ZipFile.OpenRead(Path.Combine(data, "ai", "ai-genie-0.2.11.zip"));
         using var reader = new StreamReader(archive.GetEntry("knowledge/automation/scheduler-actions.md").Open());
         var script = reader.ReadToEnd().Split("~~~js")[1].Split("~~~")[0];
         using var engine = new Jint.Engine();
@@ -1451,7 +1451,7 @@ public class AiGenieKnowledgeTest
         Assert.That(topics.All(t => !string.IsNullOrWhiteSpace((string)t["title"])),Is.True);
         Assert.That(topics.Values<string>("id"),Does.Contain("widgets.composition"));
         Assert.That((string)Query("widgets.composition")["text"],Does.Contain("await import("));
-        Assert.That((string)Query("widgets.fundamentals")["text"],Does.Contain("zuix.js").And.Contain("ControllerInstance"));
+        Assert.That((string)Query("widgets.fundamentals")["text"],Does.Contain("zuix.js").And.Contain("ControllerInstance").And.Contain("this.resource("));
         Assert.That((string)Query("goals.widget")["text"],Does.Contain("class Counter extends ControllerInstance"));
         Assert.That((string)Query("goals.program")["text"],Does.Contain("Program.Run(false)"));
         Assert.That((string)Query("goals.dashboard")["text"],Does.Contain("defaultSize:'dashboard'"));
@@ -1480,7 +1480,7 @@ public class AiGenieKnowledgeTest
             if(query==null)break;
             Assert.That(query,Is.EqualTo(id+"#"+text.Length));
         }
-        using var archive=System.IO.Compression.ZipFile.OpenRead(Path.Combine(data,"ai","ai-genie-0.2.10.zip"));
+        using var archive=System.IO.Compression.ZipFile.OpenRead(Path.Combine(data,"ai","ai-genie-0.2.11.zip"));
         using var reader=new StreamReader(archive.GetEntry("knowledge/api/automation.md").Open());
         Assert.That(text,Is.EqualTo(reader.ReadToEnd().Replace("\r\n","\n").TrimEnd('\n')+"\n"));
     }
@@ -1520,7 +1520,7 @@ public class AiGenieKnowledgeTest
         var text = (string)result["prompt"];
         TestContext.Out.WriteLine($"compact={compact}, widgets={widgets}: {Encoding.UTF8.GetByteCount(text)} bytes");
         if (compact) Assert.That(Encoding.UTF8.GetByteCount(text), Is.LessThanOrEqualTo(widgets ? 16384 : 8192));
-        Assert.That((string)result["knowledgeVersion"], Is.EqualTo("0.2.10"));
+        Assert.That((string)result["knowledgeVersion"], Is.EqualTo("0.2.11"));
         Assert.That(result["topics"].Values<string>(), Is.EqualTo(widgets
             ? new[] { "core.identity", "core.behavior", "widgets.fundamentals" }
             : new[] { "core.identity", "core.behavior" }));
@@ -1597,7 +1597,7 @@ public class AiGenieKnowledgeTest
             var error = Assert.Throws<TargetInvocationException>(() => Compose(request, root));
             Assert.That(error.InnerException.Message, Does.Contain("Circular"));
             Directory.CreateDirectory(Path.Combine(root, "ai"));
-            File.WriteAllText(Path.Combine(root, "ai/ai-genie-0.2.10.zip"), "damaged");
+            File.WriteAllText(Path.Combine(root, "ai/ai-genie-0.2.11.zip"), "damaged");
             error = Assert.Throws<TargetInvocationException>(() => Compose(request, null, root));
             Assert.That(error.InnerException.Message, Does.Contain("checksum"));
         }

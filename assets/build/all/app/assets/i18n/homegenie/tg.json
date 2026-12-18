@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Калиди API-и Qwen",
       "ConfigureOptions.ResponsesEndpoint": "Нишонии Responses API дар Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Танзимоти ихтиёрии лавҳаи идоракунии «Neon District».",
-      "ConfigureOptions.Title": "Унвони лавҳаи идоракунӣ",
-      "ConfigureOptions.Subtitle": "Зерунвони лавҳаи идоракунӣ",
-      "ConfigureOptions.RoadSpeed": "Суръати аниматсияи роҳ",
-      "ConfigureOptions.Message": "Паёми ноҳия",
-      "ConfigureOptions.DisableAnimations": "Аниматсияҳоро хомӯш кунед"
-    },
-    "652": {
-      "Title": "Ҳуҷраи изометрӣ",
-      "Description": "Танзимоти ихтиёрии лавҳаи идоракунии «Ҳуҷраи изометрӣ».",
-      "ConfigureOptions.Eyebrow": "Матн дар болои сарлавҳа",
-      "ConfigureOptions.Title": "Унвони лавҳаи идоракунӣ",
-      "ConfigureOptions.Subtitle": "Зерунвони лавҳаи идоракунӣ",
-      "ConfigureOptions.DisableAnimations": "Аниматсияҳоро хомӯш кунед"
-    },
 
     "6": {
       "Title": "Фурӯзон кардани чароғҳои гурӯҳ",

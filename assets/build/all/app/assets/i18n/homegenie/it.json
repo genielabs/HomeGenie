@@ -330,23 +330,6 @@
         "ConfigureOptions.ApiKey": "Chiave API Qwen",
         "ConfigureOptions.ResponsesEndpoint": "URL dell’API Responses di Model Studio"
       },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Impostazioni facoltative della dashboard «Neon District».",
-      "ConfigureOptions.Title": "Titolo della dashboard",
-      "ConfigureOptions.Subtitle": "Sottotitolo della dashboard",
-      "ConfigureOptions.RoadSpeed": "Velocità di scorrimento della strada",
-      "ConfigureOptions.Message": "Messaggio del quartiere",
-      "ConfigureOptions.DisableAnimations": "Disattiva animazioni"
-    },
-    "652": {
-      "Title": "Stanza isometrica",
-      "Description": "Impostazioni facoltative della dashboard «Stanza isometrica».",
-      "ConfigureOptions.Eyebrow": "Testo sopra il titolo",
-      "ConfigureOptions.Title": "Titolo della dashboard",
-      "ConfigureOptions.Subtitle": "Sottotitolo della dashboard",
-      "ConfigureOptions.DisableAnimations": "Disattiva animazioni"
-    },
 
 
     "6": {

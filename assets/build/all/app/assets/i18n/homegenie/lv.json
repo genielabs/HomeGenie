@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API atslēga",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio Responses API URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Informācijas paneļa “Neon District” papildu iestatījumi.",
-      "ConfigureOptions.Title": "Informācijas paneļa virsraksts",
-      "ConfigureOptions.Subtitle": "Informācijas paneļa apakšvirsraksts",
-      "ConfigureOptions.RoadSpeed": "Ceļa animācijas ātrums",
-      "ConfigureOptions.Message": "Rajona ziņojums",
-      "ConfigureOptions.DisableAnimations": "Atspējot animācijas"
-    },
-    "652": {
-      "Title": "Izometriskā istaba",
-      "Description": "Informācijas paneļa “Izometriskā istaba” papildu iestatījumi.",
-      "ConfigureOptions.Eyebrow": "Teksts virs virsraksta",
-      "ConfigureOptions.Title": "Informācijas paneļa virsraksts",
-      "ConfigureOptions.Subtitle": "Informācijas paneļa apakšvirsraksts",
-      "ConfigureOptions.DisableAnimations": "Atspējot animācijas"
-    },
 
     "6": {
       "Title": "Ieslēgt grupas apgaismojumu",

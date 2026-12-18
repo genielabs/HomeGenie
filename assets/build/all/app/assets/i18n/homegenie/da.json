@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API-nøgle",
       "ConfigureOptions.ResponsesEndpoint": "URL til Responses-API’et i Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Valgfrie indstillinger for kontrolpanelet Neon District.",
-      "ConfigureOptions.Title": "Kontrolpanelets titel",
-      "ConfigureOptions.Subtitle": "Kontrolpanelets undertitel",
-      "ConfigureOptions.RoadSpeed": "Vejanimationens hastighed",
-      "ConfigureOptions.Message": "Bydelsbesked",
-      "ConfigureOptions.DisableAnimations": "Deaktiver animationer"
-    },
-    "652": {
-      "Title": "Isometrisk rum",
-      "Description": "Valgfrie indstillinger for kontrolpanelet Isometrisk rum.",
-      "ConfigureOptions.Eyebrow": "Tekst over titlen",
-      "ConfigureOptions.Title": "Kontrolpanelets titel",
-      "ConfigureOptions.Subtitle": "Kontrolpanelets undertitel",
-      "ConfigureOptions.DisableAnimations": "Deaktiver animationer"
-    },
 
     "6": {
       "Title": "TÆND gruppens lys",

@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Kľúč API pre Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL rozhrania Responses v Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Voliteľné nastavenia ovládacieho panela „Neon District“.",
-      "ConfigureOptions.Title": "Názov ovládacieho panela",
-      "ConfigureOptions.Subtitle": "Podnadpis ovládacieho panela",
-      "ConfigureOptions.RoadSpeed": "Rýchlosť animácie cesty",
-      "ConfigureOptions.Message": "Správa mestskej štvrte",
-      "ConfigureOptions.DisableAnimations": "Vypnúť animácie"
-    },
-    "652": {
-      "Title": "Izometrická izba",
-      "Description": "Voliteľné nastavenia ovládacieho panela „Izometrická izba“.",
-      "ConfigureOptions.Eyebrow": "Text nad nadpisom",
-      "ConfigureOptions.Title": "Názov ovládacieho panela",
-      "ConfigureOptions.Subtitle": "Podnadpis ovládacieho panela",
-      "ConfigureOptions.DisableAnimations": "Vypnúť animácie"
-    },
 
     "6": {
       "Title": "Zapnúť svetlá skupiny",

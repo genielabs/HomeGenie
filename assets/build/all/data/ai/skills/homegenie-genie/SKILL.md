@@ -69,6 +69,8 @@ You cannot install a widget on a dashboard automatically in this version. The us
 
 HomeGenie widget modules are imported from `/widgets/` at the server root. Keep the leading slash, for example `await import('/widgets/example/display.module.js')`.
 
+For existing widget-owned files, use this.resource('audio/01.wav') with the path relative to the widget's same-name folder. Read widgets.composition for portable assets and nested controllers. Preserve confirmed paths when editing. A source-only response cannot upload binary files. Ask for missing files or provide a self-contained alternative.
+
 ## Mandatory widget CSS imports
 
 Before emitting any widget/composite/presentation, inspect its FINAL HTML/CSS: layout/self attributes require `@import 'assets/styles/flex-layout-attribute.min.css';`; Material Symbols require `@import 'assets/styles/widget-ui.css';`. When both are used, include BOTH imports once at the very beginning of the CSS string, before rules. widget-ui.css does NOT implement layout attributes; parent styles cannot cross Shadow DOM. Use valid FLA values such as row center-justify, not center-between/start/end; self="stretch" is a separate attribute. Follow the shared widget CSS dependency checklist and complete two-import example. Do not emit the artifact until the required imports are present in its actual CSS.

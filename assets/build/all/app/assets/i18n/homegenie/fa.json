@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "کلید API مربوط به Qwen",
       "ConfigureOptions.ResponsesEndpoint": "نشانی API ‏Responses در Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "تنظیمات اختیاری برای داشبورد «Neon District».",
-      "ConfigureOptions.Title": "عنوان داشبورد",
-      "ConfigureOptions.Subtitle": "زیرعنوان داشبورد",
-      "ConfigureOptions.RoadSpeed": "سرعت پویانمایی جاده",
-      "ConfigureOptions.Message": "پیام محله",
-      "ConfigureOptions.DisableAnimations": "غیرفعال کردن پویانمایی‌ها"
-    },
-    "652": {
-      "Title": "اتاق ایزومتریک",
-      "Description": "تنظیمات اختیاری برای داشبورد «اتاق ایزومتریک».",
-      "ConfigureOptions.Eyebrow": "متن بالای عنوان",
-      "ConfigureOptions.Title": "عنوان داشبورد",
-      "ConfigureOptions.Subtitle": "زیرعنوان داشبورد",
-      "ConfigureOptions.DisableAnimations": "غیرفعال کردن پویانمایی‌ها"
-    },
 
     "6": {
       "Title": "روشن کردن چراغ‌های گروه",

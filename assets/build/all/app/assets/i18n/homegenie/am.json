@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "የQwen ኤፒአይ ቁልፍ",
       "ConfigureOptions.ResponsesEndpoint": "የModel Studio Responses API ዩአርኤል"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "ለNeon District ዳሽቦርድ አማራጭ ቅንብሮች።",
-      "ConfigureOptions.Title": "የዳሽቦርድ ርዕስ",
-      "ConfigureOptions.Subtitle": "የዳሽቦርድ ንዑስ ርዕስ",
-      "ConfigureOptions.RoadSpeed": "የመንገድ እንቅስቃሴ ፍጥነት",
-      "ConfigureOptions.Message": "የሰፈር መልዕክት",
-      "ConfigureOptions.DisableAnimations": "እነማዎችን አሰናክል"
-    },
-    "652": {
-      "Title": "አይሶሜትሪክ ክፍል",
-      "Description": "ለአይሶሜትሪክ ክፍል ዳሽቦርድ አማራጭ ቅንብሮች።",
-      "ConfigureOptions.Eyebrow": "ከርዕሱ በላይ ያለው ጽሑፍ",
-      "ConfigureOptions.Title": "የዳሽቦርድ ርዕስ",
-      "ConfigureOptions.Subtitle": "የዳሽቦርድ ንዑስ ርዕስ",
-      "ConfigureOptions.DisableAnimations": "እነማዎችን አሰናክል"
-    },
 
     "6": {
       "Title": "የቡድኑን መብራቶች አብራ",

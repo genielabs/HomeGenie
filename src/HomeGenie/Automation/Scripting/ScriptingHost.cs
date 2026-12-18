@@ -49,6 +49,7 @@ namespace HomeGenie.Automation.Scripting
             Net = new NetHelper(hgService);
             Program = new ProgramHelper(hgService, programId);
             Data = new DataHelper(hgService, programId);
+            Widgets = new WidgetsHelper(System.IO.Path.Combine(Utility.GetDataFolder(), "widgets"));
             Api = new ApiHelper(hgService, programId);
             When = new EventsHelper(hgService, programId);
             SerialPort = new SerialPortHelper();
@@ -80,6 +81,9 @@ namespace HomeGenie.Automation.Scripting
         public ProgramHelper Program { get; private set; }
 
         public DataHelper Data { get; private set; }
+
+        /// <summary>Access installed widget resources using Widgets.WithName(componentId).</summary>
+        public WidgetsHelper Widgets { get; private set; }
 
         public ApiHelper Api { get; private set; }
 

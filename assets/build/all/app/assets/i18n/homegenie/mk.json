@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API клуч",
       "ConfigureOptions.ResponsesEndpoint": "URL на Responses API во Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Изборни поставки за контролната табла „Neon District“.",
-      "ConfigureOptions.Title": "Наслов на контролната табла",
-      "ConfigureOptions.Subtitle": "Поднаслов на контролната табла",
-      "ConfigureOptions.RoadSpeed": "Брзина на анимацијата на патот",
-      "ConfigureOptions.Message": "Порака од населбата",
-      "ConfigureOptions.DisableAnimations": "Исклучи анимации"
-    },
-    "652": {
-      "Title": "Изометриска соба",
-      "Description": "Изборни поставки за контролната табла „Изометриска соба“.",
-      "ConfigureOptions.Eyebrow": "Текст над насловот",
-      "ConfigureOptions.Title": "Наслов на контролната табла",
-      "ConfigureOptions.Subtitle": "Поднаслов на контролната табла",
-      "ConfigureOptions.DisableAnimations": "Исклучи анимации"
-    },
 
     "6": {
       "Title": "Вклучи ги светлата во групата",

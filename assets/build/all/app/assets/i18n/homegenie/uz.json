@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API kaliti",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio Responses API manzili"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Neon District boshqaruv paneli uchun ixtiyoriy sozlamalar.",
-      "ConfigureOptions.Title": "Boshqaruv paneli sarlavhasi",
-      "ConfigureOptions.Subtitle": "Boshqaruv paneli kichik sarlavhasi",
-      "ConfigureOptions.RoadSpeed": "Yo‘l animatsiyasi tezligi",
-      "ConfigureOptions.Message": "Mahalla xabari",
-      "ConfigureOptions.DisableAnimations": "Animatsiyalarni o‘chirish"
-    },
-    "652": {
-      "Title": "Izometrik xona",
-      "Description": "Izometrik xona boshqaruv paneli uchun ixtiyoriy sozlamalar.",
-      "ConfigureOptions.Eyebrow": "Sarlavha ustidagi matn",
-      "ConfigureOptions.Title": "Boshqaruv paneli sarlavhasi",
-      "ConfigureOptions.Subtitle": "Boshqaruv paneli kichik sarlavhasi",
-      "ConfigureOptions.DisableAnimations": "Animatsiyalarni o‘chirish"
-    },
 
     "6": {
       "Title": "Guruh chiroqlarini yoqish",

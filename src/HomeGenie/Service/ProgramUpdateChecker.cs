@@ -92,7 +92,9 @@ namespace HomeGenie.Service
             var report = new ProgramUpdateReport();
             void Issue(string code, string identity, string message) => report.Issues.Add(
                 new ProgramUpdateIssue { Code = code, Identity = identity, Message = message });
-            var programs = (installedPrograms ?? Array.Empty<InstalledProgramSnapshot>()).Where(p => p != null)
+            // Widget programs are updated with their owning ZIP, outside this catalog.
+            var programs = (installedPrograms ?? Array.Empty<InstalledProgramSnapshot>())
+                .Where(p => p != null && !PackageManager.WidgetRepositoryId(p.Repository))
                 .Select(p => new InstalledProgramSnapshot {
                     Repository = p.Repository, PackageId = p.PackageId, Id = p.Id, Address = p.Address,
                     Name = p.Name, Version = p.Version, Enabled = p.Enabled,
@@ -128,7 +130,8 @@ namespace HomeGenie.Service
                 .ToDictionary(g => g.Key, g => g.OrderBy(p => p.Address).ToList(), StringComparer.Ordinal);
             var active = new HashSet<string>(programs.Where(p => Valid(p.Repository) && Valid(p.PackageId))
                 .Select(p => Key(p.Repository, p.PackageId)), StringComparer.Ordinal);
-            foreach (var pkg in installedPackages ?? Array.Empty<InstalledPackageIdentity>())
+            foreach (var pkg in (installedPackages ?? Array.Empty<InstalledPackageIdentity>())
+                         .Where(p => !PackageManager.WidgetRepositoryId(p?.Repository)))
                 if (pkg != null && Valid(pkg.Repository) && Valid(pkg.Id)) active.Add(Key(pkg.Repository, pkg.Id));
                 else Issue("invalidInstalledPackage", "", "Installed package identity is invalid.");
 

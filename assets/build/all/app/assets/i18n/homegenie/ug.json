@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API ئاچقۇچى",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio دىكى Responses API ئادرېسى"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Neon District باشقۇرۇش تاختىسىنىڭ ئىختىيارىي تەڭشەكلىرى.",
-      "ConfigureOptions.Title": "باشقۇرۇش تاختىسىنىڭ ماۋزۇسى",
-      "ConfigureOptions.Subtitle": "باشقۇرۇش تاختىسىنىڭ تارماق ماۋزۇسى",
-      "ConfigureOptions.RoadSpeed": "يول ھەرىكىتىنىڭ سۈرئىتى",
-      "ConfigureOptions.Message": "رايون ئۇچۇرى",
-      "ConfigureOptions.DisableAnimations": "ھەرىكەتلىك كۆرۈنۈشلەرنى چەكلەش"
-    },
-    "652": {
-      "Title": "ئىزومېتىرىك ئۆي",
-      "Description": "ئىزومېتىرىك ئۆي باشقۇرۇش تاختىسىنىڭ ئىختىيارىي تەڭشەكلىرى.",
-      "ConfigureOptions.Eyebrow": "ماۋزۇنىڭ ئۈستىدىكى تېكىست",
-      "ConfigureOptions.Title": "باشقۇرۇش تاختىسىنىڭ ماۋزۇسى",
-      "ConfigureOptions.Subtitle": "باشقۇرۇش تاختىسىنىڭ تارماق ماۋزۇسى",
-      "ConfigureOptions.DisableAnimations": "ھەرىكەتلىك كۆرۈنۈشلەرنى چەكلەش"
-    },
 
     "6": {
       "Title": "گۇرۇپپا چىراغلىرىنى ياندۇرۇش",

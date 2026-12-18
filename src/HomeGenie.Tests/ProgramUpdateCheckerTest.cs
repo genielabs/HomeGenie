@@ -27,6 +27,34 @@ namespace HomeGenie.Tests
 
 
         [Test]
+        public void WidgetPackagesDoNotBlockProgramUpdates()
+        {
+            var widget = Installed("settings");
+            widget.Repository = "widgets";
+            var report = ProgramUpdateChecker.Check(new[] { Package("base", Entry("light")) },
+                new[] { widget, Installed("light") },
+                new[] { new InstalledPackageIdentity { Repository = "widgets", Id = "dashboard" } });
+            Assert.That(report.Complete, Is.True);
+            Assert.That(report.Items.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void CatalogIgnoresEmptyDirectoriesButKeepsIncompletePackagesForDiagnostics()
+        {
+            var root = System.IO.Directory.CreateTempSubdirectory();
+            try
+            {
+                root.CreateSubdirectory("example/empty");
+                var partial = root.CreateSubdirectory("example/partial");
+                System.IO.File.WriteAllText(System.IO.Path.Combine(partial.FullName, "programs.xml"), "");
+                var widget = root.CreateSubdirectory("widgets/dashboard");
+                System.IO.File.WriteAllText(System.IO.Path.Combine(widget.FullName, "package.json"), "{}");
+                Assert.That(PackageManager.ProgramPackageFolders(root.FullName), Is.EqualTo(new[] { partial.FullName }));
+            }
+            finally { root.Delete(true); }
+        }
+
+        [Test]
         public void RetiredGeniesAndTheirClonesRemainUntouchedWhenRemovedFromCatalog()
         {
             var retired = new[] {

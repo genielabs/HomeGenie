@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Maɓallin API na Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL na Responses API na Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Saitunan zaɓi don allon sarrafa Neon District.",
-      "ConfigureOptions.Title": "Taken allon sarrafawa",
-      "ConfigureOptions.Subtitle": "Ƙaramin taken allon sarrafawa",
-      "ConfigureOptions.RoadSpeed": "Saurin motsin hanyar",
-      "ConfigureOptions.Message": "Saƙon unguwa",
-      "ConfigureOptions.DisableAnimations": "Kashe motsin hotuna"
-    },
-    "652": {
-      "Title": "Ɗaki mai hangen isometric",
-      "Description": "Saitunan zaɓi don allon sarrafa Ɗaki mai hangen isometric.",
-      "ConfigureOptions.Eyebrow": "Rubutu a saman taken",
-      "ConfigureOptions.Title": "Taken allon sarrafawa",
-      "ConfigureOptions.Subtitle": "Ƙaramin taken allon sarrafawa",
-      "ConfigureOptions.DisableAnimations": "Kashe motsin hotuna"
-    },
 
     "6": {
       "Title": "Kunna fitilun rukuni",

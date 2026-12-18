@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API 金鑰",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio 的 Responses API 網址"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "「Neon District」儀表板的選用設定。",
-      "ConfigureOptions.Title": "儀表板標題",
-      "ConfigureOptions.Subtitle": "儀表板副標題",
-      "ConfigureOptions.RoadSpeed": "道路動畫速度",
-      "ConfigureOptions.Message": "街區訊息",
-      "ConfigureOptions.DisableAnimations": "停用動畫"
-    },
-    "652": {
-      "Title": "等角房間",
-      "Description": "「等角房間」儀表板的選用設定。",
-      "ConfigureOptions.Eyebrow": "標題上方的文字",
-      "ConfigureOptions.Title": "儀表板標題",
-      "ConfigureOptions.Subtitle": "儀表板副標題",
-      "ConfigureOptions.DisableAnimations": "停用動畫"
-    },
 
     "6": {
       "Title": "開啟群組燈光",

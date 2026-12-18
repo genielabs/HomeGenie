@@ -103,16 +103,35 @@ public static class WidgetCatalog
     static string Key(Node node) => node is Identifier identifier ? identifier.Name :
         node is Literal { Value: string text } ? text : null;
 
+    // A complete component owns the directory with its exact base name.
+    // Skip that subtree during discovery, while keeping direct component URLs usable.
+    internal static IEnumerable<string> ListWidgets(string root)
+    {
+        if (!Directory.Exists(root)) yield break;
+        var options = new EnumerationOptions { IgnoreInaccessible = true,
+            AttributesToSkip = FileAttributes.ReparsePoint };
+        var pending = new Stack<string>();
+        pending.Push(root);
+        while (pending.Count > 0)
+        {
+            var folder = pending.Pop();
+            foreach (var file in Directory.EnumerateFiles(folder, "*.html", options))
+            {
+                if (Path.GetFileName(file).StartsWith(".template.", StringComparison.Ordinal)) continue;
+                yield return Path.GetRelativePath(root, file)[..^5].Replace(Path.DirectorySeparatorChar, '/');
+            }
+            foreach (var dir in Directory.EnumerateDirectories(folder, "*", options))
+                if (!(File.Exists(dir + ".html") && File.Exists(dir + ".css") && File.Exists(dir + ".js")))
+                    pending.Push(dir);
+        }
+    }
+
     public static string[] ListDashboardWidgets(string root)
     {
         if (!Directory.Exists(root)) return Array.Empty<string>();
         var result = new List<string>();
-        var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true,
-            AttributesToSkip = FileAttributes.ReparsePoint };
-        foreach (string file in Directory.EnumerateFiles(root, "*.html", options))
+        foreach (var id in ListWidgets(root))
         {
-            string id = Path.GetRelativePath(root, file)[..^5].Replace('\\', '/');
-            if (Path.GetFileName(file).StartsWith(".template.", StringComparison.Ordinal)) continue;
             try
             {
                 PackagePathGuard.Contained(root, id + ".html");

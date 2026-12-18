@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API-võti",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio Responses API URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Töölaua „Neon District“ valikulised seaded.",
-      "ConfigureOptions.Title": "Töölaua pealkiri",
-      "ConfigureOptions.Subtitle": "Töölaua alapealkiri",
-      "ConfigureOptions.RoadSpeed": "Teeanimatsiooni kiirus",
-      "ConfigureOptions.Message": "Linnaosa sõnum",
-      "ConfigureOptions.DisableAnimations": "Lülita animatsioonid välja"
-    },
-    "652": {
-      "Title": "Isomeetriline tuba",
-      "Description": "Töölaua „Isomeetriline tuba“ valikulised seaded.",
-      "ConfigureOptions.Eyebrow": "Tekst pealkirja kohal",
-      "ConfigureOptions.Title": "Töölaua pealkiri",
-      "ConfigureOptions.Subtitle": "Töölaua alapealkiri",
-      "ConfigureOptions.DisableAnimations": "Lülita animatsioonid välja"
-    },
 
     "6": {
       "Title": "LÜLITA grupi tuled SISSE",

@@ -9,10 +9,52 @@ This is the active task list. Detailed stage-by-stage decisions, earlier API nam
 Next work, in parallel. See the [news edition pilot and acceptance criteria](portable-content.md) and the existing [widget and automation package phases](#portable-widgets-and-automation-packages-2026-12-08). These are plans, not shipped features.
 
 - [ ] **PK1 — Offline edition.** Freeze one four-track bulletin as a portable widget folder with a player, text, relative audio files and a sample visual timeline. Prove export, import and offline playback in YoT and repository installation on Panel before adding a generator.
+  - [x] **PK1.1a–c** — Document component resources, include the matching subtree in single-widget archives, hide internal components from discovery and review local asset deletion. Resolve resource paths in YoT and Panel. See [component resources](widget-archives.md#component-resources).
+  - [x] **PK1.1d** — Manage component files in the YoT editor. Upload by relative path, replace, copy a resource expression, download and delete.
+  - [x] **PK1.1e** — Run the Panel repository fixture with Radio Vulkan, interrupted download, retry and offline file reads. The fixture covers the store, not WebView playback.
+  - [x] **PK1.1f** — Ship the AI Genie 0.2.11 resource guidance in both hosts.
+  - [ ] **PK1.1g** — Exercise the editor against the updated Server and verify disconnected playback after a cold start on Panel.
 - [ ] **PK2 — Managed packages.** Extend the existing server package lifecycle to own widget trees and assets. Deliver a live edition producer with optional programs and explicit service bindings. Test safe updates, rollback, removal and client compatibility. Keep program activation separate from installation.
+  - [x] **PK2.1** — [Combined ZIP design and reuse audit](widget-program-packages.md). Verified the widget-only projection and the identities and checksums of two program records in an isolated fixture.
+  - [x] **PK2.2** — Export zero, one or several HG programs from YoT without changing the source installation.
+  - [x] **PK2.3** — Review the combined archive and confirm installation separately from activation.
+  - [x] **PK2.3a–d** — Summary and Files tabs, per-item review, one complete installation, then source inspection and optional activation.
+  - [x] **PK2.4a** — Reserve `widgets` and persist package and program GUIDs independently of runtime addresses.
+  - [x] **PK2.4b–d** — Preserve and verify the original ZIP, track installed and exported content separately, show local changes and enforce export versions in HG and YoT.
+  - [ ] **PK2.4e** — Check incoming versions and offer the appropriate installation or upgrade action.
+  - [ ] **PK2.4f** — Restore from a verified original while preserving configuration and generated content.
+  - [ ] **PK2.4g** — Exercise upgrades, rollback and removal across both inventories on an isolated server.
+  - [ ] **PK2.5–6** — Verify Panel offline compatibility and document the confirmed workflow for AI Genie.
+- [ ] **Remote program repositories.** Associate a local repository ID with an HTTPS base URL. Fetch and verify the catalog and package contents before installation, cache the last valid catalog, and reuse the package manager for review and updates. Keep the reserved `widgets` namespace separate. Evaluate integration with the HomeGenie portal.
 - [ ] **PV1 — Repository.** Automate repeatable preview capture for ordinary widgets, animated scenes and WebGL. Use fixture data, a selected frame and visual review. Retain manual artwork. Run across the catalog, including dashboards.
 - [ ] **PV2 — Personal dashboards.** Capture the last usable dashboard view without overlays, cache per local profile and show it in a YoT dashboard drawer. Never publish personal captures to the catalog.
 - [ ] **Future AI generation.** Coordinate with the AI Genie roadmap. Let the Master Control Program compose, validate and package illustrated briefings and narrated animated comics. Separate generating an edition, activating an automation and publishing a package. Start with a human-reviewed draft.
+
+## HG program setup audit (2026-12-17)
+
+- [x] **PK3.1–2** — Reserve the programs directory in widget ZIPs. Include program.i18n.json automatically and remap it with its program at install time. Track translation changes across exports and review conflicts before replacing files.
+- [x] **PK3.3** — Resolve missing program labels in YoT through ngx-translate and FileManager. Invalidate affected PIDs on package changes and dictionary edits.
+- [x] **PK3.4** — Move the 91 translations for programs 651 and 652 into Neon District 1.0.1 and Isometric Room 1.0.3.
+- [x] **PK3.5** — Test installation and language fallback, document program dictionaries for contributors and AI Genie.
+- [x] **PK3.6** — Separate installation, optional program activation and completion. Offer dashboard creation, widget placement and direct navigation. Retire the legacy theme catalog from new HG builds.
+- [ ] Simplify dashboard and widget management in YoT using Panel as a reference. Keep creation and placement accessible from the dashboard toolbar.
+- [ ] **PK4 — Program file manager.** Reuse the File Tree in the program editor. Let authors explicitly select individual data files for distribution, persist relative paths in local program.info and reconstruct the selection from the installed inventory. Never include new runtime files or program.info automatically. Keep backup selection independent. Review locally edited files on update.
+- [ ] **Reconcile configuration options.** Review the 13 C# programs declaring options outside the single `Program.Setup` callback. Keep run conditions outside it. Check removal of obsolete options after recompilation, new defaults, field metadata and preservation of configured values.
+  - `homegenie-base` — 34 OpenWeatherMap, 142 E-Mail Account, 505 Remote Control, 583 AI Genie. Preserve the runtime refresh of the DefaultProvider selector in 583.
+  - `homegenie-home` — 26 Color Lights, 27 KNX client, 78 Smart Thermostat.
+  - `homegenie-ml-ai` — 910 Object Detection, 911 Pose estimation, 912 Instance Segmentation.
+  - `homegenie-zwave` — 39 Level Poll, 40 Meter Watt Poll, 92 Z-Wave Thermostat Poll.
+- [ ] **Review related lifecycle cases separately.** Check AddFeature in home (20, 82, 145), X10 (16) and Z-Wave (91), and UseWidget in base (900) and home-demo (401, 402). Verify each runtime's behavior before changing declarations.
+- [ ] Check package upgrades and clean installs, including packages absent from the test server. Keep the AI Genie program examples and setup guidance aligned.
+
+## HomeGenie ecosystem portal
+
+After PK1, reuse its portable folder and the PV1 previews to replace the redirect at https://genielabs.github.io/HomeGenie/ with a visual storefront. Keep homegenie.it as the official documentation site. Retain the redirect until the portal is ready.
+
+- [ ] Introduce Server, Mini, Panel and AI Genie with screenshots and direct links to the latest Server and Mini releases, downloads and official guides.
+- [ ] Browse the existing widget catalog by category and search. Show preview cards, screenshots, requirements and a browser demo on each detail page. Reuse catalog metadata and assets without maintaining a second widget library.
+- [ ] Run demos in an isolated browser environment with local module fixtures and simulated events and commands. Label simulated data, keep real devices and credentials out of demos and explain any live services needed for full functionality.
+- [ ] Link to contribution instructions for Server, Mini, AI Genie and its knowledge base, widget authoring, review and publication.
 
 ## December suite release preparation
 
@@ -123,12 +165,13 @@ Keep AI Genie's knowledge and behavior consistent across HomeGenie Server, stand
 
 ## Dashboard theme packages
 
-- [x] Ship Isometric Room, Neon District, Serra, and Radio Casa with related reusable widgets. A clean Vulkan install confirmed the theme selection workflow and Cyberpunk weather configuration. On the upgraded Raspberry Pi, the maintainer installed `homegenie-themes` manually and confirmed its programs work. The setup wizard installs this package on new installations for the Neon District and Isometric Room theme programs (651 and 652).
+- [x] Distribute Neon District and Isometric Room with their settings programs through the Widgets Repository. Use the standard ZIP review for repository installs and updates.
+- [x] Ship Isometric Room, Neon District, Serra, and Radio Casa with related reusable widgets. Existing installations retain their local theme programs.
 
 ### Portable widgets and automation packages (2026-12-08)
 
 - [x] **Phase 1 — Widget archives.** YoT exports the selected files with a user-selected entry component and optional editorial metadata in the ZIP only. Import legacy and versioned archives as local files, skip identical content and require confirmation for replacements. Keep the Widgets Repository workflow separate. See [archive format](widget-archives.md).
-- [ ] **Phase 2 — Server packages.** Extend `PackageData` and `package.json` with optional widget files. Keep the installed version, file paths and SHA-256 checksums of the actual installed bytes in the local package record, independent of the incoming manifest. Skip identical files. On first install ask before replacing unrelated files. On upgrade replace unchanged managed files automatically and ask before overwriting local edits or conflicting files. Preserve modified and shared files on removal. Test upgrade, partial selection, cancellation, rollback and uninstall with `homegenie-themes` (Neon District and Isometric Room). Keep existing packages compatible. No global widget registry.
+- [ ] **Phase 2 — Server packages.** Extend `PackageData` and `package.json` with optional widget files. Keep the installed version, file paths and SHA-256 checksums of the actual installed bytes in the local package record, independent of the incoming manifest. Skip identical files. On first install ask before replacing unrelated files. On upgrade replace unchanged managed files automatically and ask before overwriting local edits or conflicting files. Preserve modified and shared files on removal. Test upgrade, partial selection, cancellation, rollback and uninstall with a test package. Keep existing packages compatible. No global widget registry.
 
 - [ ] **Phase 3 — Automation dependencies.** Support required and optional programs bundled as HGX, installed locally or available from a repository. Resolve by repository, package and logical program ID. Prefer stable API contracts for services and named module bindings for instance properties and events. Resolve local PIDs for options and actions, prompt on ambiguous instances and test occupied IDs, clones, missing dependencies and upgrades. Review dependencies before installation, require explicit consent for code and keep new programs disabled until activation.
 - [ ] **Phase 4 — Scheduling and distribution.** Resolve schedule references through the same local bindings, avoid name collisions and require explicit activation. Share the manifest model with Panel, distinguish offline features from those requiring an authorized server connection, and generate the Widgets Repository index from manifests. Include previews, translations, compatibility, license and release information. Validate upgrades, rollback and removal across clients.

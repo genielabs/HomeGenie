@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Kunci API Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL API Responses di Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Pengaturan opsional untuk dasbor Neon District.",
-      "ConfigureOptions.Title": "Judul dasbor",
-      "ConfigureOptions.Subtitle": "Subjudul dasbor",
-      "ConfigureOptions.RoadSpeed": "Kecepatan animasi jalan",
-      "ConfigureOptions.Message": "Pesan distrik",
-      "ConfigureOptions.DisableAnimations": "Nonaktifkan animasi"
-    },
-    "652": {
-      "Title": "Ruang Isometrik",
-      "Description": "Pengaturan opsional untuk dasbor Ruang Isometrik.",
-      "ConfigureOptions.Eyebrow": "Teks di atas judul",
-      "ConfigureOptions.Title": "Judul dasbor",
-      "ConfigureOptions.Subtitle": "Subjudul dasbor",
-      "ConfigureOptions.DisableAnimations": "Nonaktifkan animasi"
-    },
 
     "6": {
       "Title": "Nyalakan lampu grup",

@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Ključ API za Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL vmesnika Responses API v Model Studiu"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Izbirne nastavitve za nadzorno ploščo »Neon District«.",
-      "ConfigureOptions.Title": "Naslov nadzorne plošče",
-      "ConfigureOptions.Subtitle": "Podnaslov nadzorne plošče",
-      "ConfigureOptions.RoadSpeed": "Hitrost animacije ceste",
-      "ConfigureOptions.Message": "Sporočilo četrti",
-      "ConfigureOptions.DisableAnimations": "Izklopi animacije"
-    },
-    "652": {
-      "Title": "Izometrična soba",
-      "Description": "Izbirne nastavitve za nadzorno ploščo »Izometrična soba«.",
-      "ConfigureOptions.Eyebrow": "Besedilo nad naslovom",
-      "ConfigureOptions.Title": "Naslov nadzorne plošče",
-      "ConfigureOptions.Subtitle": "Podnaslov nadzorne plošče",
-      "ConfigureOptions.DisableAnimations": "Izklopi animacije"
-    },
 
     "6": {
       "Title": "Vklopi luči skupine",

@@ -485,7 +485,7 @@ In chat, the editor and the widget list, the same widget uses a bounded, scrolla
 
 ### Embedded widgets and YoT context
 
-Import a saved widget from the HomeGenie server root, for example `await import('/widgets/cyberpunk/lighting.module.js')`, and use its registered custom tag `<cyberpunk-lighting>`. Keep the leading slash. The `document.baseURI` pattern in the library examples applies to YoT's `assets/` paths. In YoT the generated loader delegates to `ZxWidget`, providing `apiCall`, `subscribe`, translation and the enclosing widget's context. Outside YoT it loads as an ordinary zUIx Web Component; autonomous widgets remain usable without HomeGenie.
+Import a saved widget from the HomeGenie server root, for example `await import('/widgets/repository/neon-district/lighting.module.js')`, and use its registered custom tag `<repository-neon-district-lighting>`. Keep the leading slash. The `document.baseURI` pattern in the library examples applies to YoT's `assets/` paths. In YoT the generated loader delegates to `ZxWidget`, providing `apiCall`, `subscribe`, translation and the enclosing widget's context. Outside YoT it loads as an ordinary zUIx Web Component; autonomous widgets remain usable without HomeGenie.
 
 Use native zUIx option attributes (their values are JavaScript expressions evaluated in the parent component):
 

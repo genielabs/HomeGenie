@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Mifteya API-yê ya Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL ya Responses API li Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Mîhengên vebijarkî ji bo panela Neon District.",
-      "ConfigureOptions.Title": "Sernavê panelê",
-      "ConfigureOptions.Subtitle": "Binnavê panelê",
-      "ConfigureOptions.RoadSpeed": "Leza anîmasyona rê",
-      "ConfigureOptions.Message": "Peyama taxê",
-      "ConfigureOptions.DisableAnimations": "Anîmasyonan neçalak bike"
-    },
-    "652": {
-      "Title": "Odeya îzometrîk",
-      "Description": "Mîhengên vebijarkî ji bo panela Odeya îzometrîk.",
-      "ConfigureOptions.Eyebrow": "Nivîsa li ser sernavê",
-      "ConfigureOptions.Title": "Sernavê panelê",
-      "ConfigureOptions.Subtitle": "Binnavê panelê",
-      "ConfigureOptions.DisableAnimations": "Anîmasyonan neçalak bike"
-    },
 
     "6": {
       "Title": "Ronahiyên komê pê bixe",

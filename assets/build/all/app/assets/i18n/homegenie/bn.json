@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API কী",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio Responses API-এর URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Neon District ড্যাশবোর্ডের ঐচ্ছিক সেটিংস।",
-      "ConfigureOptions.Title": "ড্যাশবোর্ডের শিরোনাম",
-      "ConfigureOptions.Subtitle": "ড্যাশবোর্ডের উপশিরোনাম",
-      "ConfigureOptions.RoadSpeed": "রাস্তার অ্যানিমেশনের গতি",
-      "ConfigureOptions.Message": "এলাকার বার্তা",
-      "ConfigureOptions.DisableAnimations": "অ্যানিমেশন বন্ধ করুন"
-    },
-    "652": {
-      "Title": "আইসোমেট্রিক ঘর",
-      "Description": "আইসোমেট্রিক ঘর ড্যাশবোর্ডের ঐচ্ছিক সেটিংস।",
-      "ConfigureOptions.Eyebrow": "শিরোনামের ওপরের লেখা",
-      "ConfigureOptions.Title": "ড্যাশবোর্ডের শিরোনাম",
-      "ConfigureOptions.Subtitle": "ড্যাশবোর্ডের উপশিরোনাম",
-      "ConfigureOptions.DisableAnimations": "অ্যানিমেশন বন্ধ করুন"
-    },
 
     "6": {
       "Title": "গ্রুপের আলো চালু করুন",

@@ -10,16 +10,19 @@ using Newtonsoft.Json.Linq;
 
 namespace HomeGenie.Service;
 
-/// <summary>Portable widget archives. All payload names are relative to data/widgets.</summary>
+/// <summary>Portable widget archives. Widget payloads are separate from program data.</summary>
 internal static class WidgetArchive
 {
     private const int MaxFiles = 2048;
     private const int MaxInfo = 1024 * 1024;
-    private const long MaxBytes = 128L * 1024 * 1024;
+    internal const long MaxBytes = 128L * 1024 * 1024;
     private static readonly string[] Extensions = { ".html", ".css", ".js", ".module.js", ".i18n.json" };
     private static readonly object Gate = WidgetRepository.WriteGate;
 
-    private static string Relative(string name)
+    internal static bool IsComponentFile(string path, string component) =>
+        Extensions.Any(ext => path == component + ext);
+
+    internal static string Relative(string name)
     {
         if (string.IsNullOrWhiteSpace(name) || name.Length > 1024 || name.Any(char.IsControl))
             throw new InvalidDataException("Invalid widget path.");
@@ -50,7 +53,7 @@ internal static class WidgetArchive
         }
     }
 
-    private static string[] Components(IEnumerable<string> names)
+    internal static string[] Components(IEnumerable<string> names)
     {
         var files = names.ToHashSet(StringComparer.Ordinal);
         return files.Where(f => f.EndsWith(".html", StringComparison.Ordinal))
@@ -65,7 +68,7 @@ internal static class WidgetArchive
             return controller.Length <= MaxInfo && WidgetCatalog.IsDashboard(File.ReadAllText(controller.FullName));
         }).ToArray();
 
-    private static JObject ReadInfo(string path)
+    internal static JObject ReadInfo(string path)
     {
         var file = new FileInfo(path);
         if (!file.Exists || file.Length == 0) return new JObject();
@@ -76,7 +79,7 @@ internal static class WidgetArchive
         return value;
     }
 
-    private static byte[] Encode(JObject value)
+    internal static byte[] Encode(JObject value)
     {
         var json = JsonConvert.SerializeObject(value, new JsonSerializerSettings { StringEscapeHandling = StringEscapeHandling.EscapeHtml });
         if (Encoding.UTF8.GetByteCount(json) > MaxInfo) throw new InvalidDataException("Oversized widget.info.");
@@ -95,6 +98,8 @@ internal static class WidgetArchive
                 throw new InvalidDataException("Invalid " + key);
             return value.Trim();
         }
+        // A nested controller is an implementation detail of a single widget.
+        if (!folder) components = new[] { target };
         var descriptions = data["description"] ?? new JObject();
         if (descriptions is not JObject translations || translations.Properties().Any(p =>
                 string.IsNullOrWhiteSpace(p.Name) || p.Name.Length > 40 || p.Value.Type != JTokenType.String ||
@@ -125,11 +130,79 @@ internal static class WidgetArchive
         return info;
     }
 
-    private static string[] Inventory(string root, string target, bool folder, out long[] sizes)
+    private static IEnumerable<string> WidgetFiles(string root, string target)
+    {
+        foreach (var ext in Extensions)
+            if (File.Exists(PackagePathGuard.Contained(root, target + ext)))
+                yield return target + ext;
+
+        if (Directory.Exists(PackagePathGuard.Contained(root, target)))
+            foreach (var file in Walk(root, target)) yield return file;
+    }
+
+    // A legacy delete never implies consent to remove a pre-existing directory.
+    // Only delete the inventory reviewed by the editor. Never recursively delete a directory.
+    internal static bool DeleteLocal(string root, string target, string[] reviewedAssets)
     {
         Relative(target);
-        var names = folder ? Walk(root, target) : Extensions.Select(ext => target + ext)
-            .Where(file => File.Exists(PackagePathGuard.Contained(root, file)));
+        var files = Extensions.Select(ext => PackagePathGuard.Contained(root, target + ext))
+            .Where(File.Exists).ToList();
+        if (files.Count == 0) return false;
+        var dirs = new HashSet<string>();
+        if (reviewedAssets is { Length: > 0 })
+        {
+            var inventory = Inventory(root, target, false, out _);
+            var assets = inventory.Where(f => f.StartsWith(target + "/", StringComparison.Ordinal)).ToArray();
+            if (!inventory.Contains(target + ".html") || !inventory.Contains(target + ".css") ||
+                !inventory.Contains(target + ".js") || !assets.SequenceEqual(reviewedAssets))
+                throw new InvalidDataException("Widget files changed. Review the widget again.");
+            foreach (var asset in assets)
+            {
+                files.Add(PackagePathGuard.Contained(root, asset));
+                var dir = asset[..asset.LastIndexOf('/')];
+                while (dirs.Add(dir) && dir != target)
+                    dir = dir[..dir.LastIndexOf('/')];
+            }
+        }
+        // Also check the immediate container, never the widget library root.
+        int separator = target.LastIndexOf('/');
+        if (separator > 0) dirs.Add(target[..separator]);
+        foreach (var file in files) File.Delete(file);
+        foreach (var dir in dirs.OrderByDescending(d => d.Length))
+        {
+            var path = PackagePathGuard.Contained(root, dir);
+            if (Directory.Exists(path) && !Directory.EnumerateFileSystemEntries(path).Any())
+                Directory.Delete(path);
+        }
+        return true;
+    }
+
+    internal static void PruneEmpty(string root, string[] files, string target)
+    {
+        var directories = new HashSet<string>();
+        foreach (var file in files)
+        {
+            var dir = Path.GetDirectoryName(file);
+            while (!string.IsNullOrEmpty(dir) && directories.Add(dir) && dir.Length >= target.Length)
+                dir = Path.GetDirectoryName(dir);
+        }
+        foreach (var dir in directories.OrderByDescending(d => d.Length))
+        {
+            try
+            {
+                var path = PackagePathGuard.Contained(root, dir);
+                if (Directory.Exists(path) && !Directory.EnumerateFileSystemEntries(path).Any()) Directory.Delete(path);
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+    }
+
+    internal static string[] Inventory(string root, string target, bool folder, out long[] sizes)
+    {
+        Relative(target);
+        WidgetProgramFiles.CheckWidgetPath(target);
+        var names = folder ? Walk(root, target) : WidgetFiles(root, target);
         var files = names.Take(MaxFiles + 1).OrderBy(f => f, StringComparer.Ordinal).ToArray();
         sizes = files.Select(f => new FileInfo(PackagePathGuard.Contained(root, f)).Length).ToArray();
         if (files.Length > MaxFiles || files.Distinct(StringComparer.OrdinalIgnoreCase).Count() != files.Length ||
@@ -138,30 +211,156 @@ internal static class WidgetArchive
         return files;
     }
 
-    internal static JObject Info(string root, string target, bool folder)
+    internal static JObject Info(string root, string target, bool folder, JObject defaults = null)
     {
         lock (Gate)
         {
             var files = Inventory(root, target, folder, out var sizes);
-            var info = Describe(root, target, folder, files, new JObject(), false);
+            var info = Describe(root, target, folder, files, defaults ?? new JObject(), false);
+            if (defaults?["files"] is JArray installed)
+            {
+                var original = installed.Values<string>().ToHashSet(StringComparer.Ordinal);
+                info["selectedFiles"] = new JArray(files.Where(original.Contains));
+            }
             info["sizes"] = new JArray(sizes);
+            info["assetRevisions"] = new JObject(files.Where(path => path.StartsWith(target + "/", StringComparison.Ordinal))
+                .Select(path => new JProperty(path, Revision(PackagePathGuard.Contained(root, path)))));
             info["requiresEntryPoint"] = true;
+            info["supportsPrograms"] = true;
             return info;
         }
     }
 
-    internal static void Export(string root, string target, bool folder, string destination,
-        string[] selection = null, JObject metadata = null)
+    // Optimistic editor concurrency without hashing every media file on each listing.
+    private static string Revision(string path)
+    {
+        var file = new FileInfo(path);
+        return file.Exists ? $"{file.LastWriteTimeUtc.Ticks}-{file.Length}" : "new";
+    }
+
+    private static string AssetName(string target, string relative)
+    {
+        Relative(target);
+        Relative(relative);
+        if (relative.Split('/').Any(Metadata))
+            throw new InvalidDataException("Invalid widget asset.");
+        return Relative(target + "/" + relative);
+    }
+
+    private static void RequireWidget(string root, string target)
+    {
+        Relative(target);
+        foreach (var ext in new[] { ".html", ".css", ".js" })
+            if (!File.Exists(PackagePathGuard.Contained(root, target + ext)))
+                throw new InvalidDataException("Save the widget before accessing its files.");
+    }
+
+    internal static string[] ListAssets(string root, string target)
     {
         lock (Gate)
         {
-            var files = Inventory(root, target, folder, out _);
+            RequireWidget(root, target);
+            return Inventory(root, target, false, out _)
+                .Where(name => name.StartsWith(target + "/", StringComparison.Ordinal))
+                .Select(name => name[(target.Length + 1)..]).ToArray();
+        }
+    }
+
+    internal static T ReadAsset<T>(string root, string target, string relative, Func<string, T> read)
+    {
+        lock (Gate)
+        {
+            RequireWidget(root, target);
+            return read(PackagePathGuard.Contained(root, AssetName(target, relative)));
+        }
+    }
+
+    internal static void EditAsset(string root, string target, string relative, string revision, string upload, string folderDataRoot = null)
+    {
+        if (string.IsNullOrWhiteSpace(revision)) throw new InvalidDataException("Invalid widget asset.");
+        ChangeAsset(root, target, relative, revision, upload, null, folderDataRoot);
+    }
+
+    // Only the in-process scripting helper can write without an editor revision.
+    internal static void WriteAsset(string root, string target, string relative, byte[] content) =>
+        ChangeAsset(root, target, relative, null, null, content ?? throw new ArgumentNullException(nameof(content)));
+
+    internal static void DeleteAsset(string root, string target, string relative) =>
+        ChangeAsset(root, target, relative, null, null, null);
+
+    private static void ChangeAsset(string root, string target, string relative, string revision, string upload, byte[] content, string folderDataRoot = null)
+    {
+        lock (Gate)
+        {
+            var name = AssetName(target, relative);
+            bool folder = folderDataRoot != null;
+            if (folder)
+            {
+                var record = WidgetPackageIdentity.Load(folderDataRoot, target, true).Manifest(folderDataRoot, target, true);
+                if (record == null) throw new InvalidDataException("This folder is not a managed package.");
+                if (upload == null && record["path"]?.Value<string>() is string entry &&
+                    (name == entry + ".html" || name == entry + ".css" || name == entry + ".js"))
+                    throw new InvalidDataException("Select another entry point before deleting this file.");
+            }
+            var files = Inventory(root, target, folder, out var sizes);
+            if (!folder && !Components(files).Contains(target))
+                throw new InvalidDataException("Save the widget before editing its files.");
+            var path = PackagePathGuard.Contained(root, name);
+            int index = Array.IndexOf(files, name);
+            if (revision != null && (Revision(path) != revision || (index < 0) != (revision == "new")))
+                throw new InvalidDataException("Widget file changed. Refresh the list.");
+            if (upload == null && content == null)
+            {
+                if (index < 0) throw new FileNotFoundException(name);
+                File.Delete(path);
+                return;
+            }
+            if (index < 0 && (files.Length >= MaxFiles || files.Contains(name, StringComparer.OrdinalIgnoreCase)))
+                throw new InvalidDataException("Too many files or ambiguous name.");
+            var remaining = MaxBytes - sizes.Sum() + (index < 0 ? 0 : sizes[index]);
+            if ((content?.LongLength ?? new FileInfo(upload).Length) > remaining)
+                throw new InvalidDataException("Widget size limit exceeded.");
+            var dir = Path.GetDirectoryName(path)!;
+            Directory.CreateDirectory(dir);
+            var temp = Path.Combine(dir, "." + Guid.NewGuid().ToString("N"));
+            try
+            {
+                if (content == null) File.Copy(upload, temp);
+                else File.WriteAllBytes(temp, content);
+                ValidateTranslation(temp, name);
+                if (new FileInfo(temp).Length > remaining)
+                    throw new InvalidDataException("Widget size limit exceeded.");
+                File.Move(temp, path, index >= 0);
+            }
+            finally { if (File.Exists(temp)) File.Delete(temp); }
+        }
+    }
+
+    internal static void Export(string root, string target, bool folder, string destination,
+        string[] selection = null, JObject metadata = null) =>
+        ExportBundle(root, target, folder, destination, selection, metadata, null);
+
+    internal static JObject ExportBundle(string root, string target, bool folder, string destination,
+        string[] selection, JObject metadata, IReadOnlyDictionary<string, byte[]> package, JObject programFiles = null)
+    {
+        lock (Gate)
+        {
+            var files = Inventory(root, target, folder, out var sizes);
+            long bytes = sizes.Sum();
             if (selection != null)
             {
                 var selected = selection.ToHashSet(StringComparer.Ordinal);
                 if (selected.Count != selection.Length || !selected.IsSubsetOf(files))
                     throw new InvalidDataException("Unknown or duplicate widget file.");
+                bytes = sizes.Where((_, i) => selected.Contains(files[i])).Sum();
                 files = files.Where(selected.Contains).ToArray();
+            }
+            if (package != null)
+            {
+                if (package.Count != 2 + (programFiles?.Count ?? 0) || !package.ContainsKey("package.json") || !package.ContainsKey("programs.xml") ||
+                    files.Intersect(package.Keys, StringComparer.OrdinalIgnoreCase).Any() ||
+                    files.Length + package.Count > MaxFiles || bytes + package.Values.Sum(value => value.LongLength) > MaxBytes)
+                    throw new InvalidDataException("Invalid or oversized widget package.");
             }
             // The original single-widget GET already names the exact component.
             if (metadata == null && !folder && selection == null)
@@ -169,12 +368,36 @@ internal static class WidgetArchive
             var info = Describe(root, target, folder, files, metadata ?? new JObject(), true);
             if (info["path"] == null)
                 throw new InvalidDataException("Select a complete component in the archive.");
+            if (programFiles?.Count > 0) info["programFiles"] = programFiles;
             var manifest = Encode(info);
             using var zip = ZipFile.Open(destination, ZipArchiveMode.Create);
+            var hashes = new JObject();
+            var buffer = new byte[81920];
             foreach (string file in info["files"])
-                zip.CreateEntryFromFile(PackagePathGuard.Contained(root, file), file);
+            {
+                using var input = File.OpenRead(PackagePathGuard.Contained(root, file));
+                using var output = zip.CreateEntry(file).Open();
+                using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+                int count;
+                while ((count = input.Read(buffer, 0, buffer.Length)) > 0)
+                {
+                    output.Write(buffer, 0, count);
+                    hash.AppendData(buffer, 0, count);
+                }
+                hashes[file] = Convert.ToHexString(hash.GetHashAndReset());
+            }
+            if (package != null)
+            {
+                foreach (var entry in package)
+                {
+                    using var stream = zip.CreateEntry(entry.Key).Open();
+                    stream.Write(entry.Value);
+                }
+            }
             using var marker = zip.CreateEntry("widget.info").Open();
             marker.Write(manifest);
+            info["checksums"] = hashes;
+            return info;
         }
     }
 
@@ -244,43 +467,76 @@ internal static class WidgetArchive
             data["scope"]?.ToString() is not ("folder" or "widget"))
             throw new InvalidDataException("Invalid widget manifest.");
         var target = Relative((string)data["target"]);
+        WidgetProgramFiles.CheckWidgetPath(target);
         var folder = (string)data["scope"] == "folder";
-        if (files.Any(f => folder ? !f.StartsWith(target + "/", StringComparison.Ordinal)
-                                  : !Extensions.Any(ext => f == target + ext)))
+        if (files.Any(f => f.StartsWith(target + "/", StringComparison.Ordinal)
+                ? !folder && Metadata(f)
+                : folder || !Extensions.Any(ext => f == target + ext)))
             throw new InvalidDataException("File outside widget scope.");
-        return Describe(stage, target, folder, files.ToArray(), data, true);
+        var manifest = Describe(stage, target, folder, files.ToArray(), data, true);
+        if (data["programFiles"] != null)
+            manifest["programFiles"] = data["programFiles"] as JObject
+                ?? throw new InvalidDataException("Invalid program file inventory.");
+        return manifest;
     }
 
-    private static string Digest(string file)
+    private static void ValidateTranslation(string path, string name)
+    {
+        if (!name.EndsWith(".i18n.json", StringComparison.Ordinal)) return;
+        if (new FileInfo(path).Length > WidgetCatalog.TranslationCatalogMaxBytes)
+            throw new InvalidDataException("Translation catalog too large.");
+        var raw = File.ReadAllText(path);
+        var catalog = WidgetCatalog.EscapeTranslationCatalogMarkup(raw);
+        if (!WidgetCatalog.IsTranslationCatalog(catalog)) throw new InvalidDataException("Invalid translations.");
+        if (catalog != raw) File.WriteAllText(path, catalog);
+    }
+
+    internal static string Digest(string file)
     {
         using var stream = File.OpenRead(file);
         return Convert.ToHexString(SHA256.HashData(stream));
     }
 
-    internal sealed record Review(JObject manifest, string[] files, string[] conflicts, string[] unchanged, string token, bool installed);
+    internal sealed record Review(JObject manifest, string[] files, string[] conflicts, string[] unchanged, string token, bool installed)
+    {
+        public bool sameVersion { get; init; }
+        public long[] sizes { get; init; }
+        public string previewData { get; init; }
+        public WidgetProgramImport.Choice[] programs { get; init; }
+        public WidgetProgramImport.Installed[] installedPrograms { get; init; }
+    }
 
-    // Re-open the upload and recompute the review on confirmation. No server-side ticket or retained upload.
-    internal static Review Import(string root, string archive, string stage, bool preview, string token = null)
+    // Recompute the review from the upload on confirmation. A preview never changes the reference.
+    internal static Review Import(string root, string archive, string stage, bool preview, string token = null) =>
+        ImportBundle(root, archive, stage, preview, token, null, null);
+
+    internal static Review ImportBundle(string root, string archive, string stage, bool preview, string token,
+        IWidgetProgramStore store, string selection)
     {
         Directory.CreateDirectory(stage);
         var files = Extract(archive, stage).ToList();
+        bool mixed = files.Remove("package.json");
+        if (files.Remove("programs.xml") != mixed ||
+            files.Any(f => f.Equals("package.json", StringComparison.OrdinalIgnoreCase) ||
+                f.Equals("programs.xml", StringComparison.OrdinalIgnoreCase)) ||
+            (mixed && (store == null || (!preview && string.IsNullOrEmpty(token)))) ||
+            (!string.IsNullOrEmpty(selection) && (preview || !mixed)))
+            throw new InvalidDataException("Invalid widget program package or confirmation.");
+        var programFiles = files.Where(WidgetProgramFiles.Reserved).ToArray();
+        files.RemoveAll(WidgetProgramFiles.Reserved);
+        if (programFiles.Length > 0 && !mixed) throw new InvalidDataException("Missing program package.");
         if (files.Any(Metadata)) throw new InvalidDataException("Reserved metadata file.");
         foreach (var name in files.Where(n => n.EndsWith(".i18n.json", StringComparison.Ordinal)))
-        {
-            var path = PackagePathGuard.Contained(stage, name);
-            if (new FileInfo(path).Length > WidgetCatalog.TranslationCatalogMaxBytes)
-                throw new InvalidDataException("Translation catalog too large.");
-            var raw = File.ReadAllText(path);
-            var catalog = WidgetCatalog.EscapeTranslationCatalogMarkup(raw);
-            if (!WidgetCatalog.IsTranslationCatalog(catalog)) throw new InvalidDataException("Invalid translations.");
-            if (catalog != raw) File.WriteAllText(path, catalog);
-        }
+            ValidateTranslation(PackagePathGuard.Contained(stage, name), name);
         var manifest = Prepare(stage, files);
+        var bundle = mixed ? WidgetProgramImport.Read(stage, manifest) : null;
         lock (Gate)
         {
             var conflicts = new List<string>();
             var unchanged = new HashSet<string>(StringComparer.Ordinal);
-            var snapshot = new StringBuilder(Digest(archive));
+            var archiveHash = Digest(archive);
+            var snapshot = new StringBuilder(archiveHash);
+            var hashes = new JObject();
             foreach (var name in files)
             {
                 var dest = PackagePathGuard.Contained(root, name);
@@ -288,14 +544,30 @@ internal static class WidgetArchive
                 for (var parent = Path.GetDirectoryName(name); !string.IsNullOrEmpty(parent); parent = Path.GetDirectoryName(parent))
                     if (File.Exists(PackagePathGuard.Contained(root, parent)))
                         throw new InvalidDataException("A file occupies a folder path.");
+                string incoming = null;
+                if (!preview || File.Exists(dest))
+                {
+                    incoming = Digest(PackagePathGuard.Contained(stage, name));
+                    hashes[name] = incoming;
+                }
                 if (File.Exists(dest))
                 {
                     string current = Digest(dest);
-                    if (current == Digest(PackagePathGuard.Contained(stage, name))) unchanged.Add(name);
+                    if (current == incoming) unchanged.Add(name);
                     else conflicts.Add(name);
                     snapshot.Append('\n').Append(name).Append(':').Append(current);
                 }
             }
+            if (store?.DataRoot != null && (int?)manifest["schemaVersion"] == 1)
+                WidgetPackageIdentity.CheckOwnership(store.DataRoot, (string)manifest["target"],
+                    (string)manifest["scope"] == "folder", files, root);
+            var sameVersion = WidgetPackageIdentity.SameVersion(store?.DataRoot, manifest);
+            if (!preview && sameVersion) throw new InvalidDataException("This version is already installed.");
+            var choices = bundle?.Review(store);
+            var widgetConflicts = conflicts.ToList();
+            WidgetProgramFiles.Inspect(stage, store?.DataRoot, programFiles, (JObject)manifest["programFiles"],
+                choices, conflicts, unchanged, snapshot);
+            if (mixed) snapshot.Append('\n').Append(JsonConvert.SerializeObject(choices));
             var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(snapshot.ToString())));
             if (!preview)
             {
@@ -303,13 +575,42 @@ internal static class WidgetArchive
                 if (token == null && conflicts.Count != 0)
                     throw new InvalidDataException("Confirm the conflicting files before importing.");
                 var changes = files.Where(name => !unchanged.Contains(name)).ToList();
-                if (changes.Count > 0) Publish(root, stage, changes, conflicts);
+                Action commit = null;
+                if (store != null && (int?)manifest["schemaVersion"] == 1)
+                {
+                    var baseline = (JObject)manifest.DeepClone();
+                    baseline["checksums"] = hashes;
+                    baseline["archiveHash"] = archiveHash;
+                    commit = mixed ? bundle.Select(store, choices, selection, baseline, archive)
+                        : store is WidgetProgramStore local
+                            ? () => local.Install(null, new(), Array.Empty<WidgetProgramImport.Choice>(), manifest, baseline, archive)
+                            : () => WidgetPackageIdentity.InstallWidget(store.DataRoot, baseline, archive);
+                }
+                if (changes.Count > 0) Publish(root, stage, changes, widgetConflicts, commit);
+                else commit?.Invoke();
             }
-            return new Review(manifest, files.ToArray(), conflicts.ToArray(), unchanged.ToArray(), hash, !preview);
+            files.AddRange(programFiles);
+            return new Review(manifest, files.ToArray(), conflicts.ToArray(), unchanged.ToArray(), hash, !preview) {
+                sizes = files.Select(n => new FileInfo(PackagePathGuard.Contained(stage, n)).Length).ToArray(),
+                previewData = preview ? PreviewData(stage, (string)manifest["preview"]) : null,
+                sameVersion = sameVersion, programs = choices, installedPrograms = bundle?.InstalledPrograms
+            };
         }
     }
 
-    private static void Publish(string root, string stage, List<string> files, List<string> conflicts)
+    private static string PreviewData(string stage, string preview)
+    {
+        if (string.IsNullOrEmpty(preview)) return null;
+        var mime = Path.GetExtension(preview).ToLowerInvariant() switch {
+            ".jpg" or ".jpeg" => "image/jpeg", ".png" => "image/png", ".webp" => "image/webp",
+            ".gif" => "image/gif", _ => null
+        };
+        var file = PackagePathGuard.Contained(stage, preview);
+        return mime == null || new FileInfo(file).Length > 4 * MaxInfo ? null :
+            "data:" + mime + ";base64," + Convert.ToBase64String(File.ReadAllBytes(file));
+    }
+
+    private static void Publish(string root, string stage, List<string> files, List<string> conflicts, Action commit = null)
     {
         var backup = PackagePathGuard.CreateWorkspace(Path.GetDirectoryName(stage)!);
         var written = new Stack<string>();
@@ -334,6 +635,7 @@ internal static class WidgetArchive
                 }
                 finally { if (File.Exists(temp)) File.Delete(temp); }
             }
+            commit?.Invoke();
         }
         catch
         {

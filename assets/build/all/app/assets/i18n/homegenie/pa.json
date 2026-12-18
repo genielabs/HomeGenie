@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API ਕੁੰਜੀ",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio Responses API ਦਾ URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Neon District ਡੈਸ਼ਬੋਰਡ ਲਈ ਵਿਕਲਪਿਕ ਸੈਟਿੰਗਾਂ।",
-      "ConfigureOptions.Title": "ਡੈਸ਼ਬੋਰਡ ਦਾ ਸਿਰਲੇਖ",
-      "ConfigureOptions.Subtitle": "ਡੈਸ਼ਬੋਰਡ ਦਾ ਉਪਸਿਰਲੇਖ",
-      "ConfigureOptions.RoadSpeed": "ਸੜਕ ਦੀ ਐਨੀਮੇਸ਼ਨ ਦੀ ਰਫ਼ਤਾਰ",
-      "ConfigureOptions.Message": "ਇਲਾਕੇ ਦਾ ਸੁਨੇਹਾ",
-      "ConfigureOptions.DisableAnimations": "ਐਨੀਮੇਸ਼ਨਾਂ ਬੰਦ ਕਰੋ"
-    },
-    "652": {
-      "Title": "ਆਇਸੋਮੈਟ੍ਰਿਕ ਕਮਰਾ",
-      "Description": "ਆਇਸੋਮੈਟ੍ਰਿਕ ਕਮਰਾ ਡੈਸ਼ਬੋਰਡ ਲਈ ਵਿਕਲਪਿਕ ਸੈਟਿੰਗਾਂ।",
-      "ConfigureOptions.Eyebrow": "ਸਿਰਲੇਖ ਦੇ ਉੱਪਰਲਾ ਟੈਕਸਟ",
-      "ConfigureOptions.Title": "ਡੈਸ਼ਬੋਰਡ ਦਾ ਸਿਰਲੇਖ",
-      "ConfigureOptions.Subtitle": "ਡੈਸ਼ਬੋਰਡ ਦਾ ਉਪਸਿਰਲੇਖ",
-      "ConfigureOptions.DisableAnimations": "ਐਨੀਮੇਸ਼ਨਾਂ ਬੰਦ ਕਰੋ"
-    },
 
     "6": {
       "Title": "ਗਰੁੱਪ ਦੀਆਂ ਬੱਤੀਆਂ ਚਾਲੂ ਕਰੋ",

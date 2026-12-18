@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API چاٻي",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio ۾ Responses API جو URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Neon District ڊيش بورڊ لاءِ اختياري سيٽنگون.",
-      "ConfigureOptions.Title": "ڊيش بورڊ جو عنوان",
-      "ConfigureOptions.Subtitle": "ڊيش بورڊ جو ذيلي عنوان",
-      "ConfigureOptions.RoadSpeed": "رستي جي اينيميشن جي رفتار",
-      "ConfigureOptions.Message": "علائقي جو پيغام",
-      "ConfigureOptions.DisableAnimations": "اينيميشنون بند ڪريو"
-    },
-    "652": {
-      "Title": "آئسوميٽرڪ ڪمرو",
-      "Description": "آئسوميٽرڪ ڪمرو ڊيش بورڊ لاءِ اختياري سيٽنگون.",
-      "ConfigureOptions.Eyebrow": "عنوان جي مٿان متن",
-      "ConfigureOptions.Title": "ڊيش بورڊ جو عنوان",
-      "ConfigureOptions.Subtitle": "ڊيش بورڊ جو ذيلي عنوان",
-      "ConfigureOptions.DisableAnimations": "اينيميشنون بند ڪريو"
-    },
 
     "6": {
       "Title": "گروپ جون بتيون ٻاريو",

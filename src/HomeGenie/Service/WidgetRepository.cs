@@ -19,7 +19,7 @@ internal static class WidgetRepository
     {
         MaxResponseContentBufferSize = 16 * 1024 * 1024
     };
-    private const string Receipt = ".repository-install.json";
+    internal const string Receipt = ".repository-install.json";
     private sealed record Installation(string Id, string Version, string Path, Dictionary<string, string> Files);
 
     internal static readonly object WriteGate = new();
@@ -57,13 +57,10 @@ internal static class WidgetRepository
         return Publish(widgetRoot, id, version, installed, confirmation, client);
     }
 
-    private static async Task<Result> Publish(string widgetRoot, string id, string version, string installed, string confirmation, HttpClient client)
+    private static async Task<JsonElement> Resolve(string id, string version, HttpClient client, CancellationToken cancel)
     {
         if (id == null || !Regex.IsMatch(id, @"\A[a-z0-9][a-z0-9-]*\z") || string.IsNullOrWhiteSpace(version))
             throw new InvalidDataException("Invalid widget selection.");
-        client ??= Client;
-        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
-        var cancel = deadline.Token;
         var index = await client.GetByteArrayAsync(new Uri(Root, "index.json"), cancel).ConfigureAwait(false);
         using var catalog = JsonDocument.Parse(index);
         var root = catalog.RootElement;
@@ -72,6 +69,33 @@ internal static class WidgetRepository
         var item = root.GetProperty("widgets").EnumerateArray().SingleOrDefault(w => w.GetProperty("id").GetString() == id);
         if (item.ValueKind != JsonValueKind.Object || item.GetProperty("version").GetString() != version)
             throw new InvalidDataException("The catalog has changed. Refresh the repository.");
+        return item.Clone();
+    }
+
+    // Download only. Installation requires the same review and confirmation as a local ZIP.
+    internal static async Task<byte[]> DownloadArchive(string id, string version, HttpClient client = null)
+    {
+        client ??= Client;
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        var cancel = deadline.Token;
+        var item = await Resolve(id, version, client, cancel).ConfigureAwait(false);
+        var directory = RepositoryPath(item.GetProperty("base").GetString()?.TrimEnd('/'));
+        var archive = RepositoryPath(item.GetProperty("archive").GetString());
+        var bytes = await client.GetByteArrayAsync(new Uri(Root, directory + "/" + archive), cancel).ConfigureAwait(false);
+        if (!string.Equals(Convert.ToHexString(SHA256.HashData(bytes)), item.GetProperty("sha256").GetString(),
+                StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("Widget archive checksum mismatch.");
+        return bytes;
+    }
+
+    private static async Task<Result> Publish(string widgetRoot, string id, string version, string installed, string confirmation, HttpClient client)
+    {
+        client ??= Client;
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+        var cancel = deadline.Token;
+        var item = await Resolve(id, version, client, cancel).ConfigureAwait(false);
+        if (item.TryGetProperty("archive", out _))
+            throw new InvalidDataException("Open the widget archive for review before installation.");
 
         var name = PackagePathGuard.Segment(item.GetProperty("path").GetString());
         var component = $"repository/{id}/{name}";

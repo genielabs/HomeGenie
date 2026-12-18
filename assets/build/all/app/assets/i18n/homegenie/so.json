@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Furaha API ee Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL-ka Responses API ee Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Dejimaha ikhtiyaariga ah ee guddiga Neon District.",
-      "ConfigureOptions.Title": "Cinwaanka guddiga",
-      "ConfigureOptions.Subtitle": "Cinwaan-hoosaadka guddiga",
-      "ConfigureOptions.RoadSpeed": "Xawaaraha dhaqdhaqaaqa waddada",
-      "ConfigureOptions.Message": "Farriinta xaafadda",
-      "ConfigureOptions.DisableAnimations": "Dami sawirrada dhaqaaqa"
-    },
-    "652": {
-      "Title": "Qol isoometri ah",
-      "Description": "Dejimaha ikhtiyaariga ah ee guddiga Qol isoometri ah.",
-      "ConfigureOptions.Eyebrow": "Qoraalka ka sarreeya cinwaanka",
-      "ConfigureOptions.Title": "Cinwaanka guddiga",
-      "ConfigureOptions.Subtitle": "Cinwaan-hoosaadka guddiga",
-      "ConfigureOptions.DisableAnimations": "Dami sawirrada dhaqaaqa"
-    },
 
     "6": {
       "Title": "Shid nalalka kooxda",

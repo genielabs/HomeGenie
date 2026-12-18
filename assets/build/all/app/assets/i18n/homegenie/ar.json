@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "مفتاح API لـ Qwen",
       "ConfigureOptions.ResponsesEndpoint": "عنوان URL لواجهة Responses في Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "إعدادات اختيارية للوحة معلومات Neon District.",
-      "ConfigureOptions.Title": "عنوان لوحة المعلومات",
-      "ConfigureOptions.Subtitle": "العنوان الفرعي للوحة المعلومات",
-      "ConfigureOptions.RoadSpeed": "سرعة حركة الطريق",
-      "ConfigureOptions.Message": "رسالة الحي",
-      "ConfigureOptions.DisableAnimations": "تعطيل الرسوم المتحركة"
-    },
-    "652": {
-      "Title": "الغرفة متساوية القياس",
-      "Description": "إعدادات اختيارية للوحة معلومات الغرفة متساوية القياس.",
-      "ConfigureOptions.Eyebrow": "النص فوق العنوان",
-      "ConfigureOptions.Title": "عنوان لوحة المعلومات",
-      "ConfigureOptions.Subtitle": "العنوان الفرعي للوحة المعلومات",
-      "ConfigureOptions.DisableAnimations": "تعطيل الرسوم المتحركة"
-    },
 
     "6": {
       "Title": "تشغيل أضواء المجموعة",

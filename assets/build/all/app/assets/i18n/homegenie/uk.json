@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Ключ API Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL інтерфейсу Responses API в Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Додаткові налаштування панелі керування «Neon District».",
-      "ConfigureOptions.Title": "Заголовок панелі керування",
-      "ConfigureOptions.Subtitle": "Підзаголовок панелі керування",
-      "ConfigureOptions.RoadSpeed": "Швидкість анімації дороги",
-      "ConfigureOptions.Message": "Повідомлення району",
-      "ConfigureOptions.DisableAnimations": "Вимкнути анімації"
-    },
-    "652": {
-      "Title": "Ізометрична кімната",
-      "Description": "Додаткові налаштування панелі керування «Ізометрична кімната».",
-      "ConfigureOptions.Eyebrow": "Текст над заголовком",
-      "ConfigureOptions.Title": "Заголовок панелі керування",
-      "ConfigureOptions.Subtitle": "Підзаголовок панелі керування",
-      "ConfigureOptions.DisableAnimations": "Вимкнути анімації"
-    },
 
     "6": {
       "Title": "Увімкнути освітлення групи",

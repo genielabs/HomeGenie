@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen-ի API բանալի",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio-ի Responses API-ի URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "«Neon District» կառավարման վահանակի կամընտիր կարգավորումներ։",
-      "ConfigureOptions.Title": "Կառավարման վահանակի վերնագիր",
-      "ConfigureOptions.Subtitle": "Կառավարման վահանակի ենթավերնագիր",
-      "ConfigureOptions.RoadSpeed": "Ճանապարհի անիմացիայի արագություն",
-      "ConfigureOptions.Message": "Թաղամասի հաղորդագրություն",
-      "ConfigureOptions.DisableAnimations": "Անջատել անիմացիաները"
-    },
-    "652": {
-      "Title": "Իզոմետրիկ սենյակ",
-      "Description": "«Իզոմետրիկ սենյակ» կառավարման վահանակի կամընտիր կարգավորումներ։",
-      "ConfigureOptions.Eyebrow": "Վերնագրից վերևի տեքստը",
-      "ConfigureOptions.Title": "Կառավարման վահանակի վերնագիր",
-      "ConfigureOptions.Subtitle": "Կառավարման վահանակի ենթավերնագիր",
-      "ConfigureOptions.DisableAnimations": "Անջատել անիմացիաները"
-    },
 
     "6": {
       "Title": "Միացնել խմբի լույսերը",

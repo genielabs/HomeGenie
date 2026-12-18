@@ -44,6 +44,8 @@ namespace HomeGenie.Automation.Engines
           net: hg.net,
           // ProgramHelper
           program: hg.program,
+          // WidgetsHelper
+          widgets: hg.widgets,
           // ApiHelper
           api: hg.api,
           // EventsHelper

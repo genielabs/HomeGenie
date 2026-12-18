@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Eochair API Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL API Responses in Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Socruithe roghnacha do dheais Neon District.",
-      "ConfigureOptions.Title": "Teideal na deaise",
-      "ConfigureOptions.Subtitle": "Fotheideal na deaise",
-      "ConfigureOptions.RoadSpeed": "Luas bheochan an bhóthair",
-      "ConfigureOptions.Message": "Teachtaireacht an cheantair",
-      "ConfigureOptions.DisableAnimations": "Díchumasaigh beochana"
-    },
-    "652": {
-      "Title": "Seomra isiméadrach",
-      "Description": "Socruithe roghnacha do dheais Seomra isiméadrach.",
-      "ConfigureOptions.Eyebrow": "Téacs os cionn an teidil",
-      "ConfigureOptions.Title": "Teideal na deaise",
-      "ConfigureOptions.Subtitle": "Fotheideal na deaise",
-      "ConfigureOptions.DisableAnimations": "Díchumasaigh beochana"
-    },
 
     "6": {
       "Title": "Cuir soilse an ghrúpa ar siúl",

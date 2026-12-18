@@ -35,6 +35,18 @@ Build two deliverables from the same player.
 - Reinstall in a clean HG library and test a staged Panel catalog entry. Check relative path resolution, audio MIME types, seeking, nested assets, offline start, missing files and preview rendering. Panel currently budgets 16 MiB including the preview. HG repository installation allows 128 files and 64 MiB total with a 16 MiB response limit. Folder ZIP import has separate limits. Measure actual package size before considering alternative audio encodings or streaming. Keep the four WAVs as the initial baseline.
 - Pass when the player survives a server shutdown and edition rotation, contains no live routes or private configuration, and reproduces all four sections after transfer. A narrated comic should use the same player with different scenes and cues. A separate component per scene is optional.
 
+### PK1 verification, 2026-12-17
+
+A local test froze a different four-track edition after checking it had not rotated during capture. The WAVs totalled 7,528,684 bytes. The pilot adapted a copy of the player to use relative files resolved from the loaded zuix component, removed the live program binding and host stylesheet import, and added two test SVG cues per track. The host supplied zuix locally.
+
+- Server archive test using the existing WidgetArchive implementation. Exporting just the component included zero WAVs. Exporting the folder produced a 6,706,056-byte ZIP with widget.info and 18 payload files. Review and import into a clean library preserved all 18 SHA-256 hashes. Always select the folder for this pilot.
+- Local browser test with external resources blocked. Both the custom element and direct zuix loading started each imported track, paused and sought to five seconds, and displayed the second cue. Track changes were manual. The live producer was untouched.
+- The 7,553,003-byte payload fits Panel's 16 MiB budget before adding the catalog preview. Still verify YoT import and playback, staged Panel catalog installation and offline restart, automatic transitions, missing audio and preview capture. Keep PK1 open until these checks pass. The local sample is private and is not part of the public catalog.
+
+### PK1.1 — Component resources
+
+Single-widget archives now include the matching [component resource directory](widget-archives.md#component-resources). Prefer this layout for new editions. The earlier experiment used a shared folder beside the component and still requires folder export. Test the updated pilot on both hosts before closing PK1.
+
 ## PK2 — One definition of contents, different installation targets
 
 Reuse `widget.info` for component identity and selection, `package.json` for HG-managed dependencies and lifecycle, and the repository index for discovery. Generate catalog data from validated contents. Keep plain widget ZIPs and existing catalog entries compatible. Do not silently run an embedded program on import.

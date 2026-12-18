@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Kọ́kọ́rọ́ API Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL Responses API nínú Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Àwọn ètò àṣàyàn fún pátákó ìṣàkóso Neon District.",
-      "ConfigureOptions.Title": "Àkọlé pátákó ìṣàkóso",
-      "ConfigureOptions.Subtitle": "Àkọlé kékeré pátákó ìṣàkóso",
-      "ConfigureOptions.RoadSpeed": "Ìyára ìṣípòpadà ojú ọ̀nà",
-      "ConfigureOptions.Message": "Ìránṣẹ́ àdúgbò",
-      "ConfigureOptions.DisableAnimations": "Pa àwọn àwòrán oníṣípòpadà"
-    },
-    "652": {
-      "Title": "Yàrá oníwòye isometric",
-      "Description": "Àwọn ètò àṣàyàn fún pátákó ìṣàkóso Yàrá oníwòye isometric.",
-      "ConfigureOptions.Eyebrow": "Ọ̀rọ̀ lókè àkọlé",
-      "ConfigureOptions.Title": "Àkọlé pátákó ìṣàkóso",
-      "ConfigureOptions.Subtitle": "Àkọlé kékeré pátákó ìṣàkóso",
-      "ConfigureOptions.DisableAnimations": "Pa àwọn àwòrán oníṣípòpadà"
-    },
 
     "6": {
       "Title": "Tan àwọn iná ẹgbẹ́",

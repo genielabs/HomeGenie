@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API விசை",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio Responses API-இன் URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Neon District கட்டுப்பாட்டுப் பலகைக்கான விருப்ப அமைப்புகள்.",
-      "ConfigureOptions.Title": "கட்டுப்பாட்டுப் பலகையின் தலைப்பு",
-      "ConfigureOptions.Subtitle": "கட்டுப்பாட்டுப் பலகையின் துணைத்தலைப்பு",
-      "ConfigureOptions.RoadSpeed": "சாலை அசைவூட்டத்தின் வேகம்",
-      "ConfigureOptions.Message": "பகுதியின் செய்தி",
-      "ConfigureOptions.DisableAnimations": "அசைவூட்டங்களை முடக்கு"
-    },
-    "652": {
-      "Title": "ஐசோமெட்ரிக் அறை",
-      "Description": "ஐசோமெட்ரிக் அறை கட்டுப்பாட்டுப் பலகைக்கான விருப்ப அமைப்புகள்.",
-      "ConfigureOptions.Eyebrow": "தலைப்புக்கு மேலுள்ள உரை",
-      "ConfigureOptions.Title": "கட்டுப்பாட்டுப் பலகையின் தலைப்பு",
-      "ConfigureOptions.Subtitle": "கட்டுப்பாட்டுப் பலகையின் துணைத்தலைப்பு",
-      "ConfigureOptions.DisableAnimations": "அசைவூட்டங்களை முடக்கு"
-    },
 
     "6": {
       "Title": "குழுவின் விளக்குகளை இயக்கு",

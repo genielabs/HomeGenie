@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Cheie API Qwen",
       "ConfigureOptions.ResponsesEndpoint": "Adresa URL a API-ului Responses din Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Setări opționale pentru panoul de control „Neon District”.",
-      "ConfigureOptions.Title": "Titlul panoului de control",
-      "ConfigureOptions.Subtitle": "Subtitlul panoului de control",
-      "ConfigureOptions.RoadSpeed": "Viteza animației drumului",
-      "ConfigureOptions.Message": "Mesajul cartierului",
-      "ConfigureOptions.DisableAnimations": "Dezactivează animațiile"
-    },
-    "652": {
-      "Title": "Cameră izometrică",
-      "Description": "Setări opționale pentru panoul de control „Cameră izometrică”.",
-      "ConfigureOptions.Eyebrow": "Text deasupra titlului",
-      "ConfigureOptions.Title": "Titlul panoului de control",
-      "ConfigureOptions.Subtitle": "Subtitlul panoului de control",
-      "ConfigureOptions.DisableAnimations": "Dezactivează animațiile"
-    },
 
     "6": {
       "Title": "Aprinde luminile grupului",

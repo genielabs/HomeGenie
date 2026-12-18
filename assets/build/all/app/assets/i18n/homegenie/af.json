@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen-API-sleutel",
       "ConfigureOptions.ResponsesEndpoint": "URL van die Model Studio Responses-API"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Opsionele instellings vir die Neon District-kontroleskerm.",
-      "ConfigureOptions.Title": "Titel van die kontroleskerm",
-      "ConfigureOptions.Subtitle": "Subtitel van die kontroleskerm",
-      "ConfigureOptions.RoadSpeed": "Spoed van die padanimasie",
-      "ConfigureOptions.Message": "Boodskap vir die buurt",
-      "ConfigureOptions.DisableAnimations": "Deaktiveer animasies"
-    },
-    "652": {
-      "Title": "Isometriese kamer",
-      "Description": "Opsionele instellings vir die Isometriese kamer-kontroleskerm.",
-      "ConfigureOptions.Eyebrow": "Teks bo die titel",
-      "ConfigureOptions.Title": "Titel van die kontroleskerm",
-      "ConfigureOptions.Subtitle": "Subtitel van die kontroleskerm",
-      "ConfigureOptions.DisableAnimations": "Deaktiveer animasies"
-    },
 
     "6": {
       "Title": "Skakel groepligte AAN",

@@ -4,13 +4,13 @@
 
 ## Try it
 
-Install **Isometric Room** from the Widgets Repository and choose **Create dashboard**. Use **Bound Modules** in the dashboard toolbar to select the room devices:
+Install **Isometric Room** from the Widgets Repository and choose **Create dashboard**. Starting with 1.0.2 the ZIP includes the room settings program. Review and enable it on HomeGenie Server, then select it under **Bound Modules**. The dashboard identifies compatible programs by the `Dashboard.Theme.Isometric` field. Use **Bound Modules** in the dashboard toolbar to select the room devices:
 
 - **Light / Luce**: a Light, Dimmer or Color device exposing `Status.Level` and `Control.On` / `Control.Off`.
 - **Climate / Clima**: a sensor exposing temperature and/or humidity.
 - **Power / Potenza**: a device exposing `Meter.Watts`.
 
-On Vulkan, the separate `three-room-demo` client preset contains **Stanza 3D**, preconfigured with simulated Light 2, Multi Sensor and Light 2 power. Select this preset from Preferences to try the prototype. Existing presets were not replaced. The preset is a local test fixture, not a bundled installation default. Without an explicit selection, the widget uses compatible defaults from the demo. The setup wizard installs the `homegenie-themes` package, which enables the program gear. Isometric Room (652) is selected by default when available. Its **Disable animations** option applies to all dashboards that use that program.
+On Vulkan, the separate `three-room-demo` client preset contains **Stanza 3D**, preconfigured with simulated Light 2, Multi Sensor and Light 2 power. Select this preset from Preferences to try the prototype. Existing presets were not replaced. The preset is a local test fixture, not a bundled installation default. Without an explicit selection, the widget uses compatible defaults from the demo. Install Isometric Room from the Widgets Repository and enable its settings program. YoT selects a single compatible program automatically unless you explicitly cleared the binding. If multiple programs match, select one in the dashboard bindings. Its **Disable animations** option applies to all dashboards that use that program.
 
 Drag the scene horizontally to rotate the room. Zoom with the mouse wheel or pinch with two fingers. On a touchscreen, swipe outside the scene to scroll the dashboard.
 
@@ -44,3 +44,5 @@ Initial Vulkan browser verification confirmed the room, named bindings, reactive
 References: [Three.js responsive rendering](https://threejs.org/manual/pages/responsive.html) and [resource cleanup](https://threejs.org/manual/pages/cleanup.html).
 
 The repository package includes the Light, Climate and Power widgets used by the dashboard. The room dashboard embeds those widgets and passes its module selections down to them. When you add a card by itself, select its module in the card settings.
+
+Starting with version 1.0.3, the widget package includes the settings program’s translations in 91 languages. Install the updated package to use them in YoT. If the older theme program is still installed, bind the dashboard to the program from the widget package.

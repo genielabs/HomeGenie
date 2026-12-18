@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API түлхүүр",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio дахь Responses API-ийн URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "«Neon District» хяналтын самбарын нэмэлт тохиргоо.",
-      "ConfigureOptions.Title": "Хяналтын самбарын гарчиг",
-      "ConfigureOptions.Subtitle": "Хяналтын самбарын дэд гарчиг",
-      "ConfigureOptions.RoadSpeed": "Замын хөдөлгөөнт дүрсний хурд",
-      "ConfigureOptions.Message": "Дүүргийн зурвас",
-      "ConfigureOptions.DisableAnimations": "Хөдөлгөөнт дүрсийг унтраах"
-    },
-    "652": {
-      "Title": "Изометр өрөө",
-      "Description": "«Изометр өрөө» хяналтын самбарын нэмэлт тохиргоо.",
-      "ConfigureOptions.Eyebrow": "Гарчгийн дээрх бичвэр",
-      "ConfigureOptions.Title": "Хяналтын самбарын гарчиг",
-      "ConfigureOptions.Subtitle": "Хяналтын самбарын дэд гарчиг",
-      "ConfigureOptions.DisableAnimations": "Хөдөлгөөнт дүрсийг унтраах"
-    },
 
     "6": {
       "Title": "Бүлгийн гэрлүүдийг асаах",

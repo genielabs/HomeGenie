@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen-ren API gakoa",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio-ko Responses APIaren URLa"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "«Neon District» aginte-panelaren aukerako ezarpenak.",
-      "ConfigureOptions.Title": "Aginte-panelaren izenburua",
-      "ConfigureOptions.Subtitle": "Aginte-panelaren azpititulua",
-      "ConfigureOptions.RoadSpeed": "Errepideko animazioaren abiadura",
-      "ConfigureOptions.Message": "Auzoko mezua",
-      "ConfigureOptions.DisableAnimations": "Desgaitu animazioak"
-    },
-    "652": {
-      "Title": "Gela isometrikoa",
-      "Description": "«Gela isometrikoa» aginte-panelaren aukerako ezarpenak.",
-      "ConfigureOptions.Eyebrow": "Izenburuaren gaineko testua",
-      "ConfigureOptions.Title": "Aginte-panelaren izenburua",
-      "ConfigureOptions.Subtitle": "Aginte-panelaren azpititulua",
-      "ConfigureOptions.DisableAnimations": "Desgaitu animazioak"
-    },
 
     "6": {
       "Title": "PIZTU taldeko argiak",

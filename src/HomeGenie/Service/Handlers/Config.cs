@@ -1473,6 +1473,19 @@ namespace HomeGenie.Service.Handlers
                 catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
                 break;
 
+            case "Widgets.RepositoryArchive":
+                try
+                {
+                    var selection = JObject.Parse(request.RequestText ?? "");
+                    var archiveBytes = WidgetRepository.DownloadArchive((string)selection["id"], (string)selection["version"])
+                        .GetAwaiter().GetResult();
+                    var archiveResponse = ((HttpListenerContext)request.Context.Data).Response;
+                    archiveResponse.ContentType = "application/zip";
+                    archiveResponse.OutputStream.Write(archiveBytes, 0, archiveBytes.Length);
+                }
+                catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                break;
+
             case "Widgets.RepositoryUpdate":
                 try
                 {
@@ -1525,19 +1538,16 @@ namespace HomeGenie.Service.Handlers
                 break;
 
             case "Widgets.List":
-                List<string> widgetsList = new List<string>();
-                var directoryFiles = Directory.EnumerateFiles(widgetBasePath, "*", SearchOption.AllDirectories);
-                foreach (string file in directoryFiles)
-                {
-                    string widgetName = file.Substring(widgetBasePath.Length + 1);
-                    if (widgetName.EndsWith(".html") && !widgetName.StartsWith(".template."))
-                    {
-                        widgetName = widgetName.Substring(0, widgetName.Length - 5).Replace(Path.DirectorySeparatorChar, '/');
-                        widgetsList.Add(widgetName);
-                    }
-                }
+                var widgetsList = WidgetCatalog.ListWidgets(widgetBasePath).ToList();
                 widgetsList.Sort((w1, w2) => String.Compare(w1, w2, StringComparison.Ordinal) + (w1.IndexOf("/", StringComparison.Ordinal) - w2.IndexOf("/", StringComparison.Ordinal)));
-                request.ResponseData = widgetsList;
+                if (migCommand.GetOption(0) == "packages")
+                {
+                    request.ResponseData = new {
+                        widgets = widgetsList,
+                        packages = WidgetPackageIdentity.FolderPackages(Utility.GetDataFolder(), widgetsList)
+                    };
+                }
+                else request.ResponseData = widgetsList;
                 /*
                 var groups = Directory.GetDirectories(widgetBasePath);
                 for (int d = 0; d < groups.Length; d++)
@@ -1564,6 +1574,7 @@ namespace HomeGenie.Service.Handlers
                     string widgetId = migCommand.GetOption(0); // eg. homegenie/generic/dimmer
                     if (!String.IsNullOrWhiteSpace(widgetId))
                     {
+                        WidgetProgramFiles.CheckWidgetPath(widgetId.Replace('\\', '/'));
                         // Validate all destinations before creating directories.
                         var htmlFile = GetWidgetFilePath(widgetId, "html");
                         var cssFile = GetWidgetFilePath(widgetId, "css");
@@ -1662,40 +1673,94 @@ namespace HomeGenie.Service.Handlers
             case "Widgets.Delete":
                 lock (WidgetRepository.WriteGate)
                 {
-                    var status = Status.Error;
-                    string widgetId = migCommand.GetOption(0);
-                    if (WidgetRepository.DeleteIfInstalled(widgetBasePath, widgetId))
+                    try
                     {
-                        request.ResponseData = new ResponseStatus(Status.Ok);
-                        break;
+                        string widgetId = migCommand.GetOption(0);
+                        if (WidgetPackageIdentity.Owner(Utility.GetDataFolder(), widgetId).HasValues)
+                            throw new InvalidDataException("Remove this widget from package management.");
+                        var reviewedAssets = string.IsNullOrWhiteSpace(request.RequestText) ? null :
+                            JObject.Parse(request.RequestText)["assets"]?.ToObject<string[]>();
+                        bool deleted = WidgetRepository.DeleteIfInstalled(widgetBasePath, widgetId) ||
+                            WidgetArchive.DeleteLocal(widgetBasePath, widgetId, reviewedAssets);
+                        request.ResponseData = new ResponseStatus(deleted ? Status.Ok : Status.Error);
                     }
-                    string[] extensions = { "html", "css", "js", "module.js", "i18n.json" };
-
-                    // Validate every destination before deleting the first file.
-                    foreach (string extension in extensions)
-                    {
-                        GetWidgetFilePath(widgetId, extension);
-                    }
-
-                    foreach (string extension in extensions)
-                    {
-                        string filePath = GetWidgetFilePath(widgetId, extension);
-                        if (File.Exists(filePath))
-                        {
-                            File.Delete(filePath);
-                            status = Status.Ok;
-                        }
-                    }
-
-                    request.ResponseData = new ResponseStatus(status);
+                    catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
                 }
                 break;
+            case "Widgets.AssetUpload":
+            case "Widgets.AssetDelete":
+                {
+                    string workspace = null;
+                    try
+                    {
+                        string upload = null;
+                        if (migCommand.Command == "Widgets.AssetUpload")
+                        {
+                            workspace = PackagePathGuard.CreateWorkspace(tempFolderPath);
+                            upload = PackagePathGuard.Contained(workspace, "asset.bin");
+                            WebServiceUtility.SaveFile(request.RequestData, upload);
+                        }
+                        else
+                        {
+                            var confirm = JObject.Parse(request.RequestText ?? "{}")["confirm"];
+                            if (confirm?.Type != JTokenType.Boolean || !(bool)confirm)
+                                throw new InvalidDataException("Missing delete confirmation.");
+                        }
+                        WidgetArchive.EditAsset(widgetBasePath, migCommand.GetOption(0), migCommand.GetOption(1),
+                            migCommand.GetOption(2), upload, migCommand.GetOption(3) == "folder" ? Utility.GetDataFolder() : null);
+                        request.ResponseData = new ResponseStatus(Status.Ok);
+                    }
+                    catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                    finally
+                    {
+                        if (workspace != null) PackagePathGuard.RemoveWorkspace(tempFolderPath, workspace);
+                    }
+                }
+                break;
+            case "Widgets.DownloadOriginal":
+                try
+                {
+                    var input = JObject.Parse(request.RequestText ?? "");
+                    using var original = WidgetPackageIdentity.OpenOriginal(Utility.GetDataFolder(),
+                        (string)input["target"], (bool?)input["folder"] == true);
+                    var archiveResponse = ((HttpListenerContext)request.Context.Data).Response;
+                    archiveResponse.ContentType = "application/zip";
+                    archiveResponse.AddHeader("Content-Disposition", "attachment; filename=original.zip");
+                    original.CopyTo(archiveResponse.OutputStream);
+                }
+                catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                break;
+
+            case "Widgets.PackageOwner":
+            case "Widgets.DeletePackage":
+                try
+                {
+                    var input = JObject.Parse(request.RequestText ?? "");
+                    var target = (string)input["target"];
+                    if (migCommand.Command == "Widgets.PackageOwner")
+                        request.ResponseData = WidgetPackageIdentity.Owner(Utility.GetDataFolder(), target);
+                    else
+                        request.ResponseData = homegenie.PackageManager.DeleteWidgetBundle(widgetBasePath, target,
+                            (bool?)input["folder"] == true, (string)input["packageId"], (string)input["confirmation"]);
+                }
+                catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                break;
+
+            case "Widgets.PackageInfo":
+                try
+                {
+                    request.ResponseData = WidgetProgramStore.WidgetLink(Utility.GetDataFolder(),
+                        migCommand.GetOption(0), migCommand.GetOption(1));
+                }
+                catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                break;
+
             case "Widgets.ArchiveInfo":
                 try
                 {
                     var input = JObject.Parse(request.RequestText ?? "");
-                    request.ResponseData = WidgetArchive.Info(widgetBasePath, (string)input["target"],
-                        (bool?)input["folder"] == true);
+                    request.ResponseData = WidgetPackageIdentity.Info(widgetBasePath, (string)input["target"],
+                        (bool?)input["folder"] == true, homegenie.ProgramManager.ProgramGet);
                 }
                 catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
                 break;
@@ -1710,6 +1775,7 @@ namespace HomeGenie.Service.Handlers
                         string widgetId;
                         string[] selected = null;
                         JObject metadata = null;
+                        JToken widgetAutomation = null;
                         bool folder = migCommand.Command == "Widgets.ExportFolder";
                         if (migCommand.Command == "Widgets.ExportSelection")
                         {
@@ -1719,6 +1785,7 @@ namespace HomeGenie.Service.Handlers
                             if (input["files"] is not JArray files || files.Any(f => f.Type != JTokenType.String))
                                 throw new InvalidDataException("Invalid widget selection.");
                             selected = files.Values<string>().ToArray();
+                            widgetAutomation = input["automation"];
                             metadata = input["metadata"] as JObject ?? throw new InvalidDataException("Missing entry point.");
                         }
                         else
@@ -1727,7 +1794,8 @@ namespace HomeGenie.Service.Handlers
                             if (folder) metadata = new JObject { ["path"] = migCommand.GetOption(1) };
                         }
                         string widgetBundle = PackagePathGuard.Contained(workspace, "widget.zip");
-                        WidgetArchive.Export(widgetBasePath, widgetId, folder, widgetBundle, selected, metadata);
+                        homegenie.PackageManager.ExportWidgetBundle(widgetBasePath, widgetId, folder, widgetBundle,
+                            selected, metadata, widgetAutomation);
                         byte[] bundleData = File.ReadAllBytes(widgetBundle);
                         var httpContext = request.Context.Data as HttpListenerContext;
 
@@ -1780,7 +1848,13 @@ namespace HomeGenie.Service.Handlers
                             var reviewToken = preview ? null : migCommand.GetOption(0);
                             if (!preview && string.IsNullOrEmpty(reviewToken))
                                 throw new InvalidDataException("Missing import confirmation.");
-                            request.ResponseData = WidgetArchive.Import(widgetBasePath, archiveFile, importPath, preview, reviewToken);
+                            var install = preview ? null : migCommand.GetOption(1);
+                            var selectedPrograms = preview ? null : migCommand.GetOption(2);
+                            if ((!string.IsNullOrEmpty(install) || !string.IsNullOrEmpty(selectedPrograms)) &&
+                                (install != "install" || string.IsNullOrEmpty(selectedPrograms)))
+                                throw new InvalidDataException("Missing program installation confirmation.");
+                            request.ResponseData = homegenie.PackageManager.ReviewWidgetBundle(
+                                widgetBasePath, archiveFile, importPath, preview, reviewToken, selectedPrograms);
                         }
                     }
                     catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }

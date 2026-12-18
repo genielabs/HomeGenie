@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "API key ng Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL ng Responses API sa Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Mga opsyonal na setting para sa dashboard na Neon District.",
-      "ConfigureOptions.Title": "Pamagat ng dashboard",
-      "ConfigureOptions.Subtitle": "Pangalawang pamagat ng dashboard",
-      "ConfigureOptions.RoadSpeed": "Bilis ng animasyon ng kalsada",
-      "ConfigureOptions.Message": "Mensahe ng distrito",
-      "ConfigureOptions.DisableAnimations": "I-off ang mga animasyon"
-    },
-    "652": {
-      "Title": "Isometrikong Silid",
-      "Description": "Mga opsyonal na setting para sa dashboard na Isometrikong Silid.",
-      "ConfigureOptions.Eyebrow": "Teksto sa itaas ng pamagat",
-      "ConfigureOptions.Title": "Pamagat ng dashboard",
-      "ConfigureOptions.Subtitle": "Pangalawang pamagat ng dashboard",
-      "ConfigureOptions.DisableAnimations": "I-off ang mga animasyon"
-    },
 
     "6": {
       "Title": "Buksan ang mga ilaw ng grupo",

@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API की",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio Responses API चा URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Neon District डॅशबोर्डसाठी ऐच्छिक सेटिंग्ज.",
-      "ConfigureOptions.Title": "डॅशबोर्डचे शीर्षक",
-      "ConfigureOptions.Subtitle": "डॅशबोर्डचे उपशीर्षक",
-      "ConfigureOptions.RoadSpeed": "रस्त्याच्या अ‍ॅनिमेशनचा वेग",
-      "ConfigureOptions.Message": "परिसराचा संदेश",
-      "ConfigureOptions.DisableAnimations": "अ‍ॅनिमेशन बंद करा"
-    },
-    "652": {
-      "Title": "आयसोमेट्रिक खोली",
-      "Description": "आयसोमेट्रिक खोली डॅशबोर्डसाठी ऐच्छिक सेटिंग्ज.",
-      "ConfigureOptions.Eyebrow": "शीर्षकाच्या वरचा मजकूर",
-      "ConfigureOptions.Title": "डॅशबोर्डचे शीर्षक",
-      "ConfigureOptions.Subtitle": "डॅशबोर्डचे उपशीर्षक",
-      "ConfigureOptions.DisableAnimations": "अ‍ॅनिमेशन बंद करा"
-    },
 
     "6": {
       "Title": "गटातील दिवे चालू करा",

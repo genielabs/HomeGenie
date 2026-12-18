@@ -198,7 +198,7 @@ In chat, the editor and the widget list, the same widget uses a bounded, scrolla
 
 ### Embedded widgets and YoT context
 
-Import a saved widget from the HomeGenie server root, for example `await import('/widgets/cyberpunk/lighting.module.js')`, and use its registered custom tag `<cyberpunk-lighting>`. Keep the leading slash. The `document.baseURI` pattern in the library examples applies to YoT's `assets/` paths. In YoT the generated loader delegates to `ZxWidget`, providing `apiCall`, `subscribe`, translation and the enclosing widget's context. Outside YoT it loads as an ordinary zUIx Web Component; autonomous widgets remain usable without HomeGenie.
+Import a saved widget from the HomeGenie server root, for example `await import('/widgets/repository/neon-district/lighting.module.js')`, and use its registered custom tag `<repository-neon-district-lighting>`. Keep the leading slash. The `document.baseURI` pattern in the library examples applies to YoT's `assets/` paths. In YoT the generated loader delegates to `ZxWidget`, providing `apiCall`, `subscribe`, translation and the enclosing widget's context. Outside YoT it loads as an ordinary zUIx Web Component; autonomous widgets remain usable without HomeGenie.
 
 Use native zUIx option attributes (their values are JavaScript expressions evaluated in the parent component):
 
@@ -314,3 +314,7 @@ With flex-layout attributes, row alignment is cross-axis then main-axis; column 
 ### Applying a dashboard from an objective
 
 Saving a container alone does not change the dashboard. In a widget objective, when the user explicitly asks to create or apply a dashboard, first save every widget, then use the host action `apply_dashboard` with `name` (the owned container leaf), `dashboardName` (a short human name) and `mode` (`create` or `update`). The action prepares a dashboard result for the initiating YoT client. YoT creates or opens it through its normal dashboard flow and asks before replacing a different layout with the same name. In the final reply, say the dashboard is ready and briefly mention any widgets created or reused, in the user's language. Leave navigation and persistence to YoT. Revisions preserve the dashboard name, preset and container ID. The result includes an Open dashboard action in the chat.
+
+For HG widget packages, reserve the root directory `programs/` for the bundled automation programs. Keep widget UI strings in the widget dictionary. The program settings use a separate dictionary.
+
+For a portable HG program, keep translated labels in `program.i18n.json` inside `Data.GetFolder()`. Use a UTF-8 object keyed by locale with flat string keys, for example `{"en":{"Title":"News","Description":"Daily news","ConfigureOptions.Feed":"News feed"}}`. Match option names exactly. Keep usable defaults in the program source. Never key the dictionary by numeric program address or overwrite local edits during setup. Widget ZIP export includes this file automatically if present. Keep credentials and runtime data out of it.

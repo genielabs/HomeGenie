@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "„Qwen“ API raktas",
       "ConfigureOptions.ResponsesEndpoint": "„Model Studio“ Responses API URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Pasirinktiniai valdymo skydelio „Neon District“ nustatymai.",
-      "ConfigureOptions.Title": "Valdymo skydelio antraštė",
-      "ConfigureOptions.Subtitle": "Valdymo skydelio paantraštė",
-      "ConfigureOptions.RoadSpeed": "Kelio animacijos greitis",
-      "ConfigureOptions.Message": "Rajono žinutė",
-      "ConfigureOptions.DisableAnimations": "Išjungti animacijas"
-    },
-    "652": {
-      "Title": "Izometrinis kambarys",
-      "Description": "Pasirinktiniai valdymo skydelio „Izometrinis kambarys“ nustatymai.",
-      "ConfigureOptions.Eyebrow": "Tekstas virš pavadinimo",
-      "ConfigureOptions.Title": "Valdymo skydelio antraštė",
-      "ConfigureOptions.Subtitle": "Valdymo skydelio paantraštė",
-      "ConfigureOptions.DisableAnimations": "Išjungti animacijas"
-    },
 
     "6": {
       "Title": "Įjungti grupės šviesas",

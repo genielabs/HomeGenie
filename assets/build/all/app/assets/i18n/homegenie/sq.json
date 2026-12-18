@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Çelësi API i Qwen",
       "ConfigureOptions.ResponsesEndpoint": "URL-ja e Responses API në Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Cilësime opsionale për panelin e kontrollit «Neon District».",
-      "ConfigureOptions.Title": "Titulli i panelit",
-      "ConfigureOptions.Subtitle": "Nëntitulli i panelit",
-      "ConfigureOptions.RoadSpeed": "Shpejtësia e animacionit të rrugës",
-      "ConfigureOptions.Message": "Mesazhi i lagjes",
-      "ConfigureOptions.DisableAnimations": "Çaktivizo animacionet"
-    },
-    "652": {
-      "Title": "Dhomë izometrike",
-      "Description": "Cilësime opsionale për panelin e kontrollit «Dhomë izometrike».",
-      "ConfigureOptions.Eyebrow": "Teksti mbi titull",
-      "ConfigureOptions.Title": "Titulli i panelit",
-      "ConfigureOptions.Subtitle": "Nëntitulli i panelit",
-      "ConfigureOptions.DisableAnimations": "Çaktivizo animacionet"
-    },
 
     "6": {
       "Title": "Ndiz dritat e grupit",

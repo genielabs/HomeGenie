@@ -45,7 +45,7 @@ ProgramHelper.
 ```csharp
 ProgramHelper AddOption(string field, string defaultValue, string description, string type)
 ```
-Adds a configuration option for the program. The option field will be displayed in the program options dialog using the UI widget specified by the "type" field.
+Adds a configuration option for the program. Call Program.AddOption inside the Program.Setup callback with all other options, even when editing an existing program. A bare call in ScriptSetup bypasses cleanup of removed options. The option field will be displayed in the program options dialog using the UI widget specified by the "type" field.
 ProgramHelper
 - field: Name of this input field
 - defaultValue: Default value for this input field

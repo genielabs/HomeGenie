@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen API ключ",
       "ConfigureOptions.ResponsesEndpoint": "Адрес на Responses API в Model Studio"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "Незадължителни настройки за таблото „Neon District“.",
-      "ConfigureOptions.Title": "Заглавие на таблото",
-      "ConfigureOptions.Subtitle": "Подзаглавие на таблото",
-      "ConfigureOptions.RoadSpeed": "Скорост на анимацията на пътя",
-      "ConfigureOptions.Message": "Съобщение на квартала",
-      "ConfigureOptions.DisableAnimations": "Изключване на анимациите"
-    },
-    "652": {
-      "Title": "Изометрична стая",
-      "Description": "Незадължителни настройки за таблото „Изометрична стая“.",
-      "ConfigureOptions.Eyebrow": "Текст над заглавието",
-      "ConfigureOptions.Title": "Заглавие на таблото",
-      "ConfigureOptions.Subtitle": "Подзаглавие на таблото",
-      "ConfigureOptions.DisableAnimations": "Изключване на анимациите"
-    },
 
     "6": {
       "Title": "ВКЛЮЧВАНЕ на осветлението в групата",

@@ -168,23 +168,6 @@
       "ConfigureOptions.ApiKey": "Qwen-ს API გასაღები",
       "ConfigureOptions.ResponsesEndpoint": "Model Studio-ს Responses API-ის URL"
     },
-    "651": {
-      "Title": "Neon District",
-      "Description": "„Neon District“ მართვის პანელის დამატებითი პარამეტრები.",
-      "ConfigureOptions.Title": "მართვის პანელის სათაური",
-      "ConfigureOptions.Subtitle": "მართვის პანელის ქვესათაური",
-      "ConfigureOptions.RoadSpeed": "გზის ანიმაციის სიჩქარე",
-      "ConfigureOptions.Message": "უბნის შეტყობინება",
-      "ConfigureOptions.DisableAnimations": "ანიმაციების გამორთვა"
-    },
-    "652": {
-      "Title": "იზომეტრიული ოთახი",
-      "Description": "„იზომეტრიული ოთახი“ მართვის პანელის დამატებითი პარამეტრები.",
-      "ConfigureOptions.Eyebrow": "ტექსტი სათაურის ზემოთ",
-      "ConfigureOptions.Title": "მართვის პანელის სათაური",
-      "ConfigureOptions.Subtitle": "მართვის პანელის ქვესათაური",
-      "ConfigureOptions.DisableAnimations": "ანიმაციების გამორთვა"
-    },
 
     "6": {
       "Title": "ჯგუფის განათების ჩართვა",

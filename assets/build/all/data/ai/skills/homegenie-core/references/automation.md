@@ -6,7 +6,7 @@ Programs may run on resource-constrained systems such as Raspberry Pi. Keep CPU 
 
 ## Setup, Main and Context
 
-The scheduler evaluates Setup repeatedly. Put one-time configuration (`Program.AddOption`, `Program.AddFeature`, `Program.UseWidget`) inside `Program.Setup(() => { ... });`. Put execution conditions outside that callback.
+The scheduler evaluates Setup repeatedly. Put one-time configuration (`Program.AddOption`, `Program.AddFeature`, `Program.UseWidget`) inside `Program.Setup(() => { ... });`. Keep Program.Run(...) and execution conditions outside that callback. Declare every active option in the same callback. HG removes previously declared options omitted from that callback. When retiring the last option, retain an empty callback for cleanup.
 
 - Persistent polling: Setup calls `Program.Run()`. Main stays in `while (Program.IsRunning)` and includes `Pause(seconds)` on every iteration. Do not also call `Program.GoBackground()` for that loop.
 - Event listeners: Setup calls `Program.Run()`. Main registers handlers and calls `Program.GoBackground()` to keep them alive.
@@ -54,6 +54,8 @@ For a live widget, publish real values on change or at a suitable sampling inter
 ## Data, configuration and communication
 
 Expose configurable preferences and secrets with `Program.AddOption` inside `Program.Setup`. Resolve program files with `Path.Combine(Data.GetFolder(), "file.ext")`, including paths in `editor:file:<path>:markdown` options. The path belongs inside the FieldType, for example `Program.AddOption("ReportFile", "", "Report", $"editor:file:{reportPath}:markdown")`; `editor:file:text/markdown` is not a valid substitute. `Data.GetFolder()` is isolated per program; use a named shared folder only when communication between programs is required and explicitly agreed in the solution.
+For a portable HG program, keep translated labels in `program.i18n.json` inside `Data.GetFolder()`. Use a UTF-8 object keyed by locale with flat string keys, for example `{"en":{"Title":"News","Description":"Daily news","ConfigureOptions.Feed":"News feed"}}`. Match option names exactly. Keep usable defaults in the program source. Never key the dictionary by numeric program address or overwrite local edits during setup. Widget ZIP export includes this file automatically if present. Keep credentials and runtime data out of it.
+
 
 | Type | Control |
 | --- | --- |
@@ -72,7 +74,9 @@ Expose configurable preferences and secrets with `Program.AddOption` inside `Pro
 For a number, use a slider. This example accepts integers from 1 to 10 and defaults to 3. Read the value with `Program.Option("MaxItemsPerFeed").Value` and validate the range in the program if needed. YoT does not render `input:number` or `number` fields.
 
 ```csharp
-Program.AddOption("MaxItemsPerFeed", "3", "Maximum items per feed", "slider:1:10:1");
+Program.Setup(() => {
+    Program.AddOption("MaxItemsPerFeed", "3", "Maximum items per feed", "slider:1:10:1");
+});
 ```
 
 Backend code calls `Api.Call`; widgets call `this.apiCall` and unwrap `data.response`. Do not confuse these APIs. To publish live values on the program module, use `Program.Emit(propertyName, value)`. Keep property names, addresses, types and units consistent with dependent widgets and emit initial values promptly.
