@@ -3240,7 +3240,7 @@
       "dashboard": true,
       "base": "neon-district/1.0.1/",
       "path": "dashboard",
-      "preview": "preview.svg",
+      "preview": "preview.png",
       "files": [
         "dashboard.css",
         "dashboard.html",
@@ -3263,7 +3263,7 @@
         "power-history.js"
       ],
       "archive": "package.zip",
-      "sha256": "6d12ba3f8cbee91f9c0edf587c2e573d550acc1696b8f2eda60e23da175b50ad"
+      "sha256": "91f6179ff61433e67aad01abe09a77f33e8e57d523731bfdc474f1ee206e79cd"
     },
     {
       "id": "isometric-room",
