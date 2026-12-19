@@ -1,0 +1,56 @@
+<section class="rv">
+ <header>
+  <span class="brand">RADIO <b>VULKAN</b></span>
+  <select #edition hidden></select>
+  <button #info type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6h6m4 0h6M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="12" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button>
+ </header>
+ <div class="body">
+  <div #panel class="panel" role="status"><div class="signal" aria-hidden="true"></div><small #phase></small><h2 #heading></h2><p #detail></p><progress #initialBar max="5" hidden></progress><button #firstIssue type="button" class="issue" hidden></button><div class="first-actions">
+    <button #start type="button" class="cta" hidden></button>
+    <button #programOptions class="gear" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.39 8.94L19.79 10.19L22.48 10.42L22.48 13.58L19.79 13.81L19.39 15.06L18.79 16.23L20.53 18.30L18.30 20.53L16.23 18.79L15.06 19.39L13.81 19.79L13.58 22.48L10.42 22.48L10.19 19.79L8.94 19.39L7.77 18.79L5.70 20.53L3.47 18.30L5.21 16.23L4.61 15.06L4.21 13.81L1.52 13.58L1.52 10.42L4.21 10.19L4.61 8.94L5.21 7.77L3.47 5.70L5.70 3.47L7.77 5.21L8.94 4.61L10.19 4.21L10.42 1.52L13.58 1.52L13.81 4.21L15.06 4.61L16.23 5.21L18.30 3.47L20.53 5.70L18.79 7.77Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+    </button>
+   </div></div>
+  <div #player hidden>
+   <div class="scene">
+    <img #art alt="" hidden>
+    <div class="copy"><small #count></small><h2 #title></h2><p #deck></p></div>
+    <article tabindex="0" #words hidden></article>
+   </div>
+    <div #chapters class="chapters" role="group"></div>
+ <div class="progress"><time #now>0:00</time><input #seek type="range" min="0" max="1" value="0" step="0.05" disabled><time #end>0:00</time></div>
+ <footer>
+  <button #text disabled type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 10h18M3 15h18M3 20h10"/></svg></button>
+  <button #prev type="button" disabled><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7z"/></svg></button>
+  <button #play class="play" type="button" disabled><svg viewBox="0 0 24 24"><path #icon d="M6 3v18l15-9z"/></svg></button>
+  <button #next type="button" disabled><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button>
+  <button #mute type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q7 8 0 16"/></svg></button>
+ </footer>
+
+  </div>
+  <div #settings class="panel preferences" hidden>
+   <small #prefs></small><h2>Radio Vulkan</h2>
+   <div #sources></div>
+   <div class="checks" role="status">
+    <div #voiceCheck></div><div #aiCheck></div>
+   </div>
+   <div class="setup-actions"><button #aiSettings type="button" hidden></button><button #providerSettings type="button" hidden></button></div>
+   <div #actionsRow class="prefs-actions">
+    <button #prefsOptions class="configure" type="button"><span #configureLabel></span></button>
+    <button #generateNews type="button" class="cta"></button>
+   </div>
+   <div #replacePrompt class="replacement" role="group" hidden>
+    <p #replaceQuestion></p>
+    <div class="prefs-actions"><button #keepEdition type="button" class="configure"></button><button #replaceEdition type="button" class="cta"></button></div>
+   </div>
+   <div #jobProgress class="job-progress" role="status" hidden>
+    <progress #phaseBar max="5"></progress>
+    <div #phaseName></div>
+   </div>
+   <p #problem class="problem" role="status"></p>
+
+  </div>
+  <button #notice class="notice" type="button" hidden></button>
+ </div>
+ <audio #audio preload="metadata" hidden></audio>
+</section>
