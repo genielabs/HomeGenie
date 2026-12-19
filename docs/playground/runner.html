@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="assets/widget.css">
+  <title>Widget simulator</title>
+</head>
+<body class="dark-theme">
+  <div class="widget-container" #widget></div>
+  <div id="status" role="status">Loading widget…</div>
+  <script src="assets/zuix.min.js"></script>
+  <script src="assets/units-converter.min.js"></script>
+  <script src="assets/hg-utils.js" data-temperature-unit="C"></script>
+  <script src="simulation.js"></script>
+  <script src="assets/trial-bridge.js"></script>
+  <script src="runtime.js"></script>
+  <script src="runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+:root {
+    --panel-widget-reveal: opacity 100ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --panel-widget-reveal: none;
+    }
+}
+
+[z-ready="true"].visible-on-ready {
+    transition: var(--panel-widget-reveal);
+}
+
+body,
+html {
+	background-color: transparent !important;
+	color: var(--text-color);
+	margin: 0;
+	padding: 0;
+}
+
+div[z-loaded="true"] {
+	visibility: visible !important;
+}
+
+input[type=range], .slider, .level-slider {
+    touch-action: none !important;
+}
+
+.widget-container {
+	visibility: hidden;
+	background-color: transparent !important;
+	border-top-left-radius: 12px;
+	border-top-right-radius: 12px;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+/* The dashboard owns the viewport. Oversized widget content scrolls inside it. */
+body > .widget-container.dashboard-page {
+	position: fixed;
+	inset: 0;
+	width: 100% !important;
+	height: 100% !important;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	max-width: none !important;
+	max-height: none !important;
+	box-sizing: border-box;
+	margin: 0;
+	display: block;
+	border-radius: 0;
+	overflow: auto;
+	overscroll-behavior-y: none;
+	scroll-padding-bottom: var(--panel-navigation-inset, 0px);
+}
+
+body {
+	-webkit-user-select: none;
+	user-select: none;
+
+	-webkit-touch-callout: none;
+}
+
+*:focus,
+*:active,
+*:focus-visible {
+	outline: none !important;
+}
+
+* {
+	-webkit-tap-highlight-color: transparent !important;
+}
+
+
+/* --- MATERIAL SYMBOLS --- */
+
+/* Material Symbols Outlined */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 700;
+  src: url('material-symbols-outlined.woff2') format('woff2');
+  font-display: block;
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'liga';
+}
+
+:root {
+    color-scheme: dark;
+    font: 16px system-ui, sans-serif;
+    --text-color: #f0f3ff;
+    --primary-text-color: var(--text-color);
+    --secondary-text-color: #c1cbe1;
+    --card-color: #35415a;
+    --hover-color: #ffffff14;
+    --background-color: #151927;
+    --accent-color: #a6a0ff;
+}
+html, body { height: 100%; }
+body {
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at top, #34425e, #0b0e1b 80%) !important;
+    --primary-color: #9faeff;
+    --warn-color: #ff916b;
+    --divider-color: #ffffff33;
+}
+body > .widget-container:not(.dashboard-page) {
+    width: min(94vw, 760px);
+    max-height: 96vh;
+    margin: auto;
+}
+body > .widget-container[data-size="medium"] { width: min(94vw, 480px); max-height: min(96vh, 480px); }
+body > .widget-container[data-size="small"] { width: min(94vw, 350px); max-height: min(96vh, 350px); }
+
+#status { position: absolute; inset: 0; place-content: center; text-align: center; }
+.widget-container:not(.dashboard-page) { overflow: auto; }

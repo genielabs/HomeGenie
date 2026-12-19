@@ -1,0 +1,37 @@
+{
+  "day": "2026-12-19",
+  "tracks": [
+    {
+      "tab": "No ar",
+      "title": "Boas-vindas à Rádio Vulkan",
+      "deck": "Seu noticiário pessoal.",
+      "text": "Olá, você está ouvindo a Rádio Vulkan. Imagine acordar todas as manhãs com um noticiário preparado especialmente para você. As histórias que importam, os assuntos que despertam seu interesse e as vozes do mundo inteiro, tudo em um único programa. A Rádio Vulkan é a sua emissora pessoal. Ela funciona diretamente no HomeGenie, com a ajuda da inteligência artificial.",
+      "image": "01.svg",
+      "audio": "01.wav"
+    },
+    {
+      "tab": "Sinal recebido",
+      "title": "Sinal recebido",
+      "deck": "Das fontes ao noticiário.",
+      "text": "Nos bastidores, a Rádio Vulkan consulta várias fontes de notícias que você pode mudar a qualquer momento. A inteligência artificial percorre as manchetes, seleciona as notícias mais relevantes e transforma esse material em um podcast dividido em quatro blocos. Cada bloco tem sua própria narração e uma ilustração animada exclusiva, criada especialmente para as histórias que você ouve.",
+      "image": "02.svg",
+      "audio": "02.wav"
+    },
+    {
+      "tab": "Suas notícias",
+      "title": "Suas notícias",
+      "deck": "Suas fontes, seus interesses, seus horários.",
+      "text": "Você decide o que vai ao ar. Escolha seus assuntos favoritos, adicione as fontes em que confia e selecione o idioma. Programe um boletim diário, um resumo semanal ou um panorama do mês. Você também pode gerar uma nova edição quando quiser, ouvir episódios anteriores ou ler as transcrições no seu ritmo.",
+      "image": "03.svg",
+      "audio": "03.wav"
+    },
+    {
+      "tab": "O futuro",
+      "title": "O futuro já está no ar",
+      "deck": "Automação residencial e inteligência artificial.",
+      "text": "O que você acabou de ouvir é um exemplo do que acontece quando a automação residencial encontra a inteligência artificial. A Rádio Vulkan foi criada inteiramente com o HomeGenie. Ela combina programas de automação, AI Genie, síntese de voz e um widget interativo no seu painel. E esse é apenas um exemplo do que você pode criar. Obrigado por ouvir a Rádio Vulkan. O futuro já está no ar.",
+      "image": "04.svg",
+      "audio": "04.wav"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "day": "2026-12-19",
+  "tracks": [
+    {
+      "tab": "In onda",
+      "title": "Benvenuti su Radio Vulkan",
+      "deck": "Il tuo notiziario personale.",
+      "text": "Ciao e benvenuti su Radio Vulkan. Immagina di svegliarti ogni mattina con un notiziario preparato apposta per te. Le storie che ti stanno a cuore, gli argomenti che ti appassionano e le voci dal mondo, riuniti in un unico appuntamento da ascoltare. Radio Vulkan è la tua radio personale. Funziona direttamente in HomeGenie, grazie all’intelligenza artificiale.",
+      "image": "01.svg",
+      "audio": "01.wav"
+    },
+    {
+      "tab": "Segnale ricevuto",
+      "title": "Segnale ricevuto",
+      "deck": "Dalle fonti al notiziario.",
+      "text": "Dietro le quinte, Radio Vulkan consulta una serie di fonti di notizie che puoi cambiare in qualsiasi momento. L’intelligenza artificiale passa in rassegna i titoli, sceglie le notizie più importanti e le trasforma in un podcast articolato in quattro sezioni. Ogni sezione ha una narrazione e un’illustrazione animata originale, creata appositamente per le storie che racconta.",
+      "image": "02.svg",
+      "audio": "02.wav"
+    },
+    {
+      "tab": "Le tue notizie",
+      "title": "Le tue notizie",
+      "deck": "Le tue fonti, i tuoi interessi, i tuoi orari.",
+      "text": "Decidi tu cosa va in onda. Scegli i tuoi argomenti preferiti, aggiungi le fonti di cui ti fidi e seleziona la lingua. Puoi programmare un notiziario quotidiano, una rassegna settimanale o un riepilogo mensile. E quando vuoi, puoi creare una nuova edizione, riascoltare quelle precedenti o leggere con calma i testi delle notizie.",
+      "image": "03.svg",
+      "audio": "03.wav"
+    },
+    {
+      "tab": "Il futuro",
+      "title": "Il futuro è già in onda",
+      "deck": "La domotica incontra l’intelligenza artificiale.",
+      "text": "Quello che hai appena ascoltato è un esempio di cosa può nascere dall’incontro tra domotica e intelligenza artificiale. Radio Vulkan è realizzata interamente con HomeGenie. Combina programmi di automazione, AI Genie, sintesi vocale e un widget interattivo per la dashboard. Ed è solo una delle tante cose che puoi creare. Grazie per aver ascoltato Radio Vulkan. Il futuro è già in onda.",
+      "image": "04.svg",
+      "audio": "04.wav"
+    }
+  ]
+}

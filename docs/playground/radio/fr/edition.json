@@ -1,0 +1,37 @@
+{
+  "day": "2026-12-19",
+  "tracks": [
+    {
+      "tab": "À l’antenne",
+      "title": "Bienvenue sur Radio Vulkan",
+      "deck": "Votre journal personnel.",
+      "text": "Bonjour et bienvenue sur Radio Vulkan. Imaginez que chaque matin, vous vous réveilliez au son d’un journal préparé rien que pour vous. Les histoires qui vous tiennent à cœur, les sujets qui vous passionnent et les voix du monde entier se retrouvent dans une même émission. Radio Vulkan est votre station personnelle. Elle fonctionne directement dans HomeGenie grâce à l’intelligence artificielle.",
+      "image": "01.svg",
+      "audio": "01.wav"
+    },
+    {
+      "tab": "Signal reçu",
+      "title": "Signal reçu",
+      "deck": "Des sources au journal.",
+      "text": "En coulisses, Radio Vulkan consulte plusieurs fils d’actualité que vous pouvez modifier à tout moment. L’intelligence artificielle parcourt les titres, sélectionne les informations les plus pertinentes et en fait un podcast en quatre rubriques. Chacune a son propre récit et une illustration animée originale, créée spécialement pour les sujets abordés.",
+      "image": "02.svg",
+      "audio": "02.wav"
+    },
+    {
+      "tab": "Votre journal",
+      "title": "Votre journal",
+      "deck": "Vos sources, vos centres d’intérêt, votre rythme.",
+      "text": "C’est vous qui choisissez ce qui passe à l’antenne. Sélectionnez vos sujets préférés, ajoutez les sources auxquelles vous faites confiance et choisissez votre langue. Programmez un bulletin quotidien, une revue de la semaine ou un bilan mensuel. Vous pouvez aussi créer une édition à tout moment, réécouter les précédentes ou lire les transcriptions à votre rythme.",
+      "image": "03.svg",
+      "audio": "03.wav"
+    },
+    {
+      "tab": "L’avenir",
+      "title": "L’avenir est déjà à l’antenne",
+      "deck": "La domotique rencontre l’intelligence artificielle.",
+      "text": "Ce que vous venez d’écouter illustre les possibilités qu’offre la rencontre entre domotique et intelligence artificielle. Radio Vulkan a été entièrement réalisée avec HomeGenie. Elle associe des programmes d’automatisation, AI Genie, la synthèse vocale et un widget interactif sur votre tableau de bord. Et ce n’est qu’un exemple de ce que vous pouvez créer. Merci d’avoir écouté Radio Vulkan. L’avenir est déjà à l’antenne.",
+      "image": "04.svg",
+      "audio": "04.wav"
+    }
+  ]
+}

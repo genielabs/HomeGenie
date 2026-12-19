@@ -1,0 +1,37 @@
+{
+  "day": "2026-12-19",
+  "tracks": [
+    {
+      "tab": "Auf Sendung",
+      "title": "Willkommen bei Radio Vulkan",
+      "deck": "Deine persönliche Nachrichtensendung.",
+      "text": "Hallo und willkommen bei Radio Vulkan. Stell dir vor, du wachst jeden Morgen mit einer Nachrichtensendung auf, die eigens für dich zusammengestellt wurde. Geschichten, die dir am Herzen liegen, Themen, die dich begeistern, und Stimmen aus aller Welt kommen in einer Sendung zusammen. Radio Vulkan ist dein persönlicher Radiosender. Er läuft direkt in HomeGenie und nutzt künstliche Intelligenz.",
+      "image": "01.svg",
+      "audio": "01.wav"
+    },
+    {
+      "tab": "Empfang",
+      "title": "Signal empfangen",
+      "deck": "So entsteht die Sendung.",
+      "text": "Im Hintergrund durchsucht Radio Vulkan verschiedene Nachrichtenquellen, die du jederzeit ändern kannst. Die künstliche Intelligenz liest die Schlagzeilen, wählt die wichtigsten Meldungen aus und macht daraus einen zusammenhängenden Podcast in vier Teilen. Zu jedem Beitrag entsteht neben dem gesprochenen Text auch eine eigene animierte Illustration, passend zu den jeweiligen Geschichten.",
+      "image": "02.svg",
+      "audio": "02.wav"
+    },
+    {
+      "tab": "Deine Themen",
+      "title": "Deine Nachrichten",
+      "deck": "Deine Quellen, deine Interessen, dein Zeitplan.",
+      "text": "Du bestimmst, was auf Sendung geht. Wähle deine Lieblingsthemen, füge die Quellen hinzu, denen du vertraust, und lege die Sprache fest. Plane tägliche Nachrichten, einen Wochenrückblick oder eine monatliche Zusammenfassung. Du kannst auch jederzeit eine neue Ausgabe erstellen, frühere Folgen noch einmal hören oder die Texte in Ruhe nachlesen.",
+      "image": "03.svg",
+      "audio": "03.wav"
+    },
+    {
+      "tab": "Zukunft",
+      "title": "Die Zukunft ist schon auf Sendung",
+      "deck": "Hausautomation trifft auf künstliche Intelligenz.",
+      "text": "Was du gerade gehört hast, zeigt, was möglich wird, wenn Hausautomation und künstliche Intelligenz zusammenkommen. Radio Vulkan wurde vollständig mit HomeGenie entwickelt. Es verbindet Automatisierungsprogramme, AI Genie, Sprachsynthese und ein interaktives Widget auf deinem Dashboard. Und das ist nur ein Beispiel dafür, was du selbst gestalten kannst. Danke fürs Zuhören bei Radio Vulkan. Die Zukunft ist schon auf Sendung.",
+      "image": "04.svg",
+      "audio": "04.wav"
+    }
+  ]
+}

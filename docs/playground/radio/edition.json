@@ -1,0 +1,37 @@
+{
+  "day": "2026-12-19",
+  "tracks": [
+    {
+      "tab": "On Air",
+      "title": "Welcome to Radio Vulkan",
+      "deck": "Your personal news station.",
+      "text": "Hello, and welcome to Radio Vulkan. Imagine waking up every morning to a news bulletin created especially for you. The stories you care about, the topics you're passionate about, and the voices of the world, all brought together in a single listening experience. Radio Vulkan is your personal, AI-powered news station, running right inside HomeGenie.",
+      "image": "01.svg",
+      "audio": "01.wav"
+    },
+    {
+      "tab": "Signal Acquired",
+      "title": "Signal acquired",
+      "deck": "From information to intelligence.",
+      "text": "Behind the scenes, Radio Vulkan scans a collection of news feeds that you can customize at any time. Artificial intelligence reads through the headlines, identifies the most relevant stories, and transforms them into a coherent podcast organized into four sections. Each section comes with its own narration and a unique animated illustration, generated specifically for the stories it tells.",
+      "image": "02.svg",
+      "audio": "02.wav"
+    },
+    {
+      "tab": "Your News",
+      "title": "Your news",
+      "deck": "Your sources. Your interests. Your schedule.",
+      "text": "You are in control of what goes on air. Choose your favorite topics, add your trusted news sources, and select your preferred language. Schedule a daily briefing, a weekly digest, or a monthly overview. You can also generate a fresh edition whenever you want, revisit earlier episodes, or simply read the transcripts at your own pace.",
+      "image": "03.svg",
+      "audio": "03.wav"
+    },
+    {
+      "tab": "The Future",
+      "title": "The future is already on air",
+      "deck": "Home automation meets artificial intelligence.",
+      "text": "What you've just experienced is more than a news player. It's an example of what becomes possible when home automation meets artificial intelligence. Radio Vulkan is built entirely with HomeGenie, combining automation programs, AI Genie, speech synthesis, and an interactive dashboard widget. And it's just one of the things you can create. Thanks for listening to Radio Vulkan. The future is already on air.",
+      "image": "04.svg",
+      "audio": "04.wav"
+    }
+  ]
+}
