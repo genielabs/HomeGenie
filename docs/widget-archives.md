@@ -198,6 +198,62 @@ It does not change installed widgets or access through a connected server.
 Use it when the widget requires a server program to function. A package
 that also works without its programs can stay visible on both platforms.
 
+### Standalone embedding
+
+Set `"standalone": true` in `docs/widgets/index.json` only after testing the
+published module on a separate origin with zuix.js alone. The Playground
+then offers **Embed it** next to **Try it**. False or omitted keeps the
+simulator available without offering an embed. This flag is independent
+of Panel visibility and does not change installation or ZIP contents.
+
+The HTML tag defaults to the catalog ID. Set `embedTag` if the module
+registers a different custom element. Optional `embedOptions` maps lowercase
+attribute names to public string literals. The Playground serializes each
+value as a quoted zuix.js option and escapes it for HTML. Never store
+credentials or executable expressions in these fields.
+
+For example, the Radio Vulkan entry includes these fields:
+
+```json
+{
+  "id": "radio-vulkan",
+  "standalone": true,
+  "embedTag": "multimedia-radio-vulkan",
+  "embedOptions": {
+    "source": "https://genielabs.github.io/radio-vulkan/"
+  }
+}
+```
+
+Standalone means the embedded widget works without a device, host API,
+simulator, or local asset directory. It can still use public network
+resources such as Radio Vulkan's published editions. Toggle Switch changes
+local state only. When testing, copy the generated HTML to an empty page,
+verify the main interaction and check for missing resources and CORS errors.
+Load zuix.js only once per page. The module URL uses the catalog version
+as its cache key.
+
+
+#### External dependencies
+
+List additional libraries loaded by the embedded widget in the optional
+`embedDependencies` array. The embed dialog displays this information.
+The widget controls loading. Keep the metadata in sync with its imports.
+
+```json
+"embedDependencies": [
+  {"name": "Three.js", "version": "0.186.0", "cdn": "cdn.jsdelivr.net", "global": "THREE"}
+]
+```
+
+The optional `global` field names a compatible library on `window` that
+the widget can reuse. The optional `addons` array lists extra modules.
+The 3D games use local assets when the host registers `zx-widget`.
+On external pages they reuse Three.js r186 when available or import
+the pinned ESM build from jsDelivr. Neon Hyperball 3D always imports
+the matching core and postprocessing modules together on external pages.
+These games require WebGL 2.
+
 ## Widgets Repository previews
 
 Publish a static **960 x 600 pixel PNG (16:10)** named `preview.png` in each

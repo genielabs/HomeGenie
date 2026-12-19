@@ -370,8 +370,15 @@ class NeonHyperball3D extends ControllerInstance {
   // THREE.JS SCENE SETUP
   // =========================================================================
   async _initScene() {
-    const fromApp = (p) => new URL('assets/js/' + p, document.baseURI).href;
-    const THREE = await import(fromApp('three/three.module.js'));
+    // Load the core and postprocessing passes from the same Three.js distribution.
+    const hosted = !!customElements.get('zx-widget');
+    // A standalone page may leave the game container without a height.
+    if (!hosted && !this._dom.root.clientHeight) {
+      this._dom.root.style.height = 'clamp(360px, 80vh, 760px)';
+    }
+    const local = new URL('assets/js/three/', document.baseURI);
+    const cdn = 'https://cdn.jsdelivr.net/npm/three@0.186.0/';
+    const THREE = await import(hosted ? new URL('three.module.js', local).href : cdn + '+esm');
     if (this._disposed) return;
     this._THREE = THREE;
 
@@ -403,11 +410,14 @@ class NeonHyperball3D extends ControllerInstance {
 
     // Optional Bloom Post-Processing (safe fallback to direct render)
     try {
+      const addon = name => import(hosted
+        ? new URL('addons/modules/' + name + '.js', local).href
+        : cdn + 'examples/jsm/postprocessing/' + name + '.js/+esm');
       const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
-        import(fromApp('three/addons/modules/EffectComposer.js')),
-        import(fromApp('three/addons/modules/RenderPass.js')),
-        import(fromApp('three/addons/modules/UnrealBloomPass.js')),
-        import(fromApp('three/addons/modules/OutputPass.js'))
+        addon('EffectComposer'),
+        addon('RenderPass'),
+        addon('UnrealBloomPass'),
+        addon('OutputPass')
       ]);
       if (this._disposed) {
         renderer.dispose();
@@ -1209,7 +1219,7 @@ class NeonHyperball3D extends ControllerInstance {
 
     on(this._dom.btnSound, 'click', () => {
       this._soundEnabled = !this._soundEnabled;
-      this._dom.soundIcon.textContent = this._soundEnabled ? 'volume_up' : 'volume_off';
+      this._dom.soundIcon.classList.toggle('alt', !this._soundEnabled);
       if (this._soundEnabled) this._unlockAudio();
     });
 
@@ -1411,7 +1421,7 @@ class NeonHyperball3D extends ControllerInstance {
 
     this._mode = 'playing';
     this._dom.overlay.classList.add('pb-hidden');
-    this._dom.pauseIcon.textContent = 'pause';
+    this._dom.pauseIcon.classList.remove('alt');
     this._dom.btnPlayText.textContent = this.ui.play;
     this._setActiveFlag(true);
     this._updateHud(true);
@@ -1423,7 +1433,7 @@ class NeonHyperball3D extends ControllerInstance {
     if (this._mode !== 'playing') return;
     this._mode = 'paused';
     this._setActiveFlag(false);
-    this._dom.pauseIcon.textContent = 'play_arrow';
+    this._dom.pauseIcon.classList.add('alt');
     this._dom.overlayBadge.textContent = 'NEON HYPERBALL';
     this._dom.overlayTitle.textContent = this.ui.pause;
     this._dom.overlaySub.textContent = this.ui.score + ' · ' + this._score.toLocaleString();
@@ -1437,7 +1447,7 @@ class NeonHyperball3D extends ControllerInstance {
     this._mode = 'playing';
     this._lastTime = performance.now();
     this._setActiveFlag(true);
-    this._dom.pauseIcon.textContent = 'pause';
+    this._dom.pauseIcon.classList.remove('alt');
     this._dom.overlay.classList.add('pb-hidden');
   }
 

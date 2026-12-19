@@ -31,16 +31,16 @@
 
     <div class="pb-hud-group pb-actions">
       <button #btnCam type="button" class="pb-icon-btn" title="CAMERA">
-        <span class="material-symbols-outlined" aria-hidden="true">videocam</span>
+        <span class="pb-glyph" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24"><path d="M2 5h13v14H2z M15 10l7-4v12l-7-4"/></svg></span>
       </button>
       <button #btnSound type="button" class="pb-icon-btn" title="Sound effects">
-        <span #soundIcon class="material-symbols-outlined" aria-hidden="true">volume_up</span>
+        <span #soundIcon class="pb-glyph" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg><svg width="1em" height="1em" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6"/></svg></span>
       </button>
       <button #btnPause type="button" class="pb-icon-btn" title="Pause or resume">
-        <span #pauseIcon class="material-symbols-outlined" aria-hidden="true">pause</span>
+        <span #pauseIcon class="pb-glyph" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24"><path d="M7 5v14h2V5z M15 5v14h2V5z"/></svg><svg width="1em" height="1em" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></svg></span>
       </button>
       <button #btnReset type="button" class="pb-icon-btn" title="Play Again">
-        <span class="material-symbols-outlined" aria-hidden="true">replay</span>
+        <span class="pb-glyph" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24"><path d="M10 1 5 6l5 4 M5 6h9a8 8 0 1 1-9 10"/></svg></span>
       </button>
     </div>
   </header>
@@ -76,7 +76,7 @@
         </div>
         <div #errorBox class="pb-error pb-hidden"></div>
         <button #btnPlay type="button" class="pb-play-btn">
-          <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+          <span class="pb-glyph" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></svg></span>
           <span #btnPlayText>Play</span>
         </button>
         <div class="pb-hints">
@@ -91,18 +91,18 @@
 
   <footer class="pb-controls">
     <button #btnLeft type="button" class="pb-ctrl pb-ctrl-flip pb-ctrl-left">
-      <span class="material-symbols-outlined" aria-hidden="true">keyboard_arrow_left</span>
+      <span class="pb-glyph" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></span>
       <span class="pb-ctrl-text">Left</span>
       <kbd class="pb-kbd">A</kbd>
     </button>
 
     <div class="pb-ctrl-mid">
       <button #btnNudge type="button" class="pb-ctrl pb-ctrl-nudge" title="Nudge">
-        <span class="material-symbols-outlined" aria-hidden="true">vibration</span>
+        <span class="pb-glyph" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24"><path d="M8 4h8v16H8z M5 7v10M2 10v4M19 7v10m3-7v4"/></svg></span>
         <span class="pb-ctrl-mini">Nudge</span>
       </button>
       <button #btnLaunch type="button" class="pb-ctrl pb-ctrl-launch" title="Hold, then release to launch">
-        <span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span>
+        <span class="pb-glyph" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24"><path d="M7 14Q10 3 22 2q-1 12-12 15z M10 8H5l-3 5 5 1M16 14v5l-5 3-1-5M6 18l-3 3M16 8h.1"/></svg></span>
         <span class="pb-ctrl-mini">Launch</span>
       </button>
     </div>
@@ -110,7 +110,7 @@
     <button #btnRight type="button" class="pb-ctrl pb-ctrl-flip pb-ctrl-right">
       <kbd class="pb-kbd">D</kbd>
       <span class="pb-ctrl-text">Right</span>
-      <span class="material-symbols-outlined" aria-hidden="true">keyboard_arrow_right</span>
+      <span class="pb-glyph" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></span>
     </button>
   </footer>
 </div>

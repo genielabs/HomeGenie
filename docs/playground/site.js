@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const repo = 'https://github.com/genielabs/HomeGenie';
 const catalogUrl = new URL('widgets/index.json', document.baseURI);
 const featured = [
-  'neon-district', 'radio-vulkan', 'rotary-dimmer', 'weather-station', 'mini-smart-light',
+  'neon-district', 'radio-vulkan', 'toggle-switch-3d', 'weather-station', 'mini-smart-light',
   'energy', 'botanical', 'radio-casa', 'solar-marble'
 ];
 const labels = {
@@ -135,16 +135,90 @@ function show(title, ...nodes) {
   $('modal').scrollTop = 0;
 }
 
+function embedHtml(item) {
+  const tag = item.embedTag ?? item.id;
+  if (item.standalone !== true || !/^[a-z][a-z0-9]*(-[a-z0-9]+)+$/.test(tag) ||
+      !/^[\w-]+$/.test(item.path)) return '';
+
+  const widget = document.createElement(tag);
+  for (const [name, value] of Object.entries(item.embedOptions ?? {})) {
+    if (!/^[a-z][a-z0-9-]*$/.test(name) || typeof value !== 'string') return '';
+    widget.setAttribute(':' + name, JSON.stringify(value));
+  }
+
+  // Copied HTML must also work outside the Playground and local preview server.
+  const moduleUrl = new URL(item.base + item.path + '.module.js', 'https://genielabs.github.io/HomeGenie/widgets/');
+  moduleUrl.searchParams.set('v', item.version);
+  return [
+    '<script src="https://cdn.jsdelivr.net/npm/zuix-dist@1.2.7/js/zuix.min.js"></script>',
+    widget.outerHTML,
+    '<script type="module" src="' + moduleUrl.href + '"></script>'
+  ].join('\n');
+}
+
+function showEmbed(item, html) {
+  const back = element('button', '← Details', 'embed-back');
+  back.onclick = () => {
+    showWidget(item);
+    $('details').querySelector('.embed-button').focus();
+  };
+  const snippet = element('textarea', '', 'embed-code');
+  snippet.readOnly = true;
+  snippet.spellcheck = false;
+  snippet.value = html;
+  snippet.setAttribute('aria-label', 'HTML to embed ' + text(item.name));
+  const copy = element('button', 'Copy code', 'pill dark');
+  const status = element('span', '', 'meta');
+  status.setAttribute('role', 'status');
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(html);
+      status.textContent = 'Copied!';
+    } catch {
+      snippet.focus();
+      snippet.select();
+      status.textContent = 'Copy the selected HTML manually.';
+    }
+  };
+  const dependencies = [];
+  if (item.embedDependencies?.length) {
+    dependencies.push(element('h3', 'External dependencies', 'embed-dependencies'));
+    for (const dep of item.embedDependencies) {
+      const library = dep.name + ' ' + dep.version;
+      const note = dep.global
+        ? 'The widget uses ' + library + ' from window.' + dep.global +
+          ' when available. Otherwise it loads the library from ' + dep.cdn + '.'
+        : 'The widget loads ' + library + ' from ' + dep.cdn + '.';
+      const addons = dep.addons?.length ? ' Included modules: ' + dep.addons.join(', ') + '.' : '';
+      dependencies.push(element('p', note + addons, 'meta'));
+    }
+  }
+  show(text(item.name), back,
+    element('p', 'Paste this HTML where you want the widget on your site. If your page already loads zuix.js, omit the first script.'),
+    snippet, copy, status, ...dependencies,
+    element('p', 'No HomeGenie Server or Panel required. Allow scripts from cdn.jsdelivr.net and genielabs.github.io, and content from genielabs.github.io.', 'meta'));
+  copy.focus();
+}
+
+
 function showWidget(item) {
   const platforms = item.panel === false ? 'HomeGenie Server' : 'HomeGenie Server · Panel';
   const launch = element('button', '▶ Try it', 'pill dark');
   launch.onclick = () => runWidget(item);
-  const actions = [launch];
+  const controls = element('div', '', 'widget-actions');
+  controls.append(launch);
+  const actions = [controls];
+  const html = embedHtml(item);
+  if (html) {
+    const embed = element('button', '</> Embed it', 'pill embed-button');
+    embed.onclick = () => showEmbed(item, html);
+    controls.append(embed);
+  }
   if (item.archive) {
     const download = link('Download ZIP ↓', asset(item, item.archive));
     download.download = item.id + '-' + item.version + '.zip';
     download.className = 'pill secondary';
-    actions.push(download);
+    controls.append(download);
   } else {
     actions.push(element('p', 'Install from the widget catalog in HomeGenie or Panel.', 'meta'));
   }

@@ -58,7 +58,12 @@ class Breakout3DWidget extends ControllerInstance {
       const rect=this.field('canvas_container').get().getBoundingClientRect();
       this.movePaddle({clientX:rect.left+(axis+1)*rect.width/2});
     });
-    import(new URL('assets/js/three/three.module.js', document.baseURI).href).then(three=>{
+    const threeModule = customElements.get('zx-widget')
+      ? import(new URL('assets/js/three/three.module.js', document.baseURI).href)
+      : window.THREE?.REVISION === '186'
+        ? Promise.resolve(window.THREE)
+        : import('https://cdn.jsdelivr.net/npm/three@0.186.0/+esm');
+    threeModule.then(three=>{
       if(this.closed)return;
       this.three=three;this.initThreeJS();this.buildLevel();
     }).catch(()=>{if(!this.closed)this.field('overlay_sub').get().textContent = this.ui.label_3d_graphics_unavailable;});

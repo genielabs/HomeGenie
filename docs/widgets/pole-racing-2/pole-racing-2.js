@@ -325,7 +325,12 @@ class PoleRacing2 extends ControllerInstance {
 
   async loadScene() {
     try {
-      const THREE = await import(new URL('assets/js/three/three.module.js', document.baseURI).href);
+      const threeModule = customElements.get('zx-widget')
+        ? import(new URL('assets/js/three/three.module.js', document.baseURI).href)
+        : window.THREE?.REVISION === '186'
+          ? Promise.resolve(window.THREE)
+          : import('https://cdn.jsdelivr.net/npm/three@0.186.0/+esm');
+      const THREE = await threeModule;
       if (this.disposed) return;
       this.T = THREE;
       this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });

@@ -59,7 +59,17 @@ class SolarMarble extends ControllerInstance {
         this.totalGems = 0;
         this.deaths = 0;
         try {
-            const T = await import(new URL('assets/js/three/three.module.js', document.baseURI).href);
+            const hosted = !!customElements.get('zx-widget');
+            // A standalone page may leave the game container without a height.
+            if (!hosted && !this.solarNodes.game.clientHeight) {
+              this.solarNodes.game.style.height = 'clamp(360px, 80vh, 760px)';
+            }
+            const threeModule = hosted
+              ? import(new URL('assets/js/three/three.module.js', document.baseURI).href)
+              : window.THREE?.REVISION === '186'
+                ? Promise.resolve(window.THREE)
+                : import('https://cdn.jsdelivr.net/npm/three@0.186.0/+esm');
+            const T = await threeModule;
             if (this.disposedGame)
                 return;
             this.T = T;

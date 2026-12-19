@@ -1,6 +1,20 @@
 // Browser adapter based on Panel's hg-widget.js. No native or network command transport.
 const bridge = window.demoBridge;
-const widgetLanguage = 'en';
+// The simulator follows the browser independently of the English catalog and audio picker.
+const preferredLanguages = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
+document.documentElement.lang = preferredLanguages[0];
+window.utils.preferences.ui.language = preferredLanguages[0];
+const widgetLocales = new Set();
+for (const tag of preferredLanguages) {
+    const widgetLanguage = tag.toLowerCase();
+    const language = widgetLanguage.split('-')[0];
+    widgetLocales.add(widgetLanguage).add(language);
+    if (language === 'zh') widgetLocales.add(/-(hant|tw|hk|mo)(-|$)/.test(widgetLanguage) ? 'zh-tw' : 'zh-cn');
+    if (language === 'nb' || language === 'nn') widgetLocales.add('no');
+    if (language === 'iw') widgetLocales.add('he');
+    if (language === 'fil') widgetLocales.add('tl');
+}
+widgetLocales.add('en');
 const standardRoleLabel = /^(light|scene)_[1-5]$/;
 const translationRequests = new Map();
 function loadTranslations(url) {
@@ -26,14 +40,7 @@ function widgetCatalog(component) {
 }
 
 function translatedString(catalog, key, fallback = key) {
-    const language = widgetLanguage.split('-')[0];
-    const locales = [widgetLanguage, language];
-    if (language === 'zh') locales.push(/-(hant|tw|hk|mo)(-|$)/.test(widgetLanguage) ? 'zh-tw' : 'zh-cn');
-    if (language === 'nb' || language === 'nn') locales.push('no');
-    if (language === 'iw') locales.push('he');
-    if (language === 'fil') locales.push('tl');
-    locales.push('en');
-    for (const locale of locales) {
+    for (const locale of widgetLocales) {
         const messages = catalog?.[locale];
         if (messages && Object.prototype.hasOwnProperty.call(messages, key) && typeof messages[key] === 'string') {
             return messages[key];

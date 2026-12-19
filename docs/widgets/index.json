@@ -564,6 +564,7 @@
     },
     {
       "id": "tilt-maze",
+      "standalone": true,
       "version": "1.2.2",
       "name": "Tilt Maze",
       "description": {
@@ -1008,7 +1009,11 @@
     },
     {
       "id": "break-out",
-      "version": "1.0.3",
+      "version": "1.0.4",
+      "standalone": true,
+      "embedDependencies": [
+        {"name": "Three.js", "version": "0.186.0", "cdn": "cdn.jsdelivr.net", "global": "THREE"}
+      ],
       "name": "Breakout",
       "description": {
         "en": "A 3D brick breaker with touch and tilt steering.",
@@ -1119,6 +1124,7 @@
     },
     {
       "id": "simon-says",
+      "standalone": true,
       "version": "1.0.3",
       "name": "Simon Says",
       "description": {
@@ -1574,6 +1580,7 @@
     },
     {
       "id": "moon-lander",
+      "standalone": true,
       "version": "1.0.4",
       "name": "Moon Lander",
       "description": {
@@ -1685,6 +1692,7 @@
     },
     {
       "id": "star-catcher",
+      "standalone": true,
       "version": "1.1.2",
       "name": "Star Catcher",
       "description": {
@@ -1795,7 +1803,11 @@
     },
     {
       "id": "space-invaders-3d",
-      "version": "1.0.6",
+      "version": "1.0.7",
+      "standalone": true,
+      "embedDependencies": [
+        {"name": "Three.js", "version": "0.186.0", "cdn": "cdn.jsdelivr.net", "global": "THREE"}
+      ],
       "name": "Space Invaders 3D",
       "description": {
         "en": "Defend the grid in a 3D arcade shooter with touch and tilt.",
@@ -1906,6 +1918,7 @@
     },
     {
       "id": "three-cards-game",
+      "standalone": true,
       "version": "1.0.2",
       "name": "Three Cards Game",
       "description": {
@@ -2597,7 +2610,11 @@
     },
     {
       "id": "neon-hyperball-3d",
-      "version": "1.0.2",
+      "version": "1.0.3",
+      "standalone": true,
+      "embedDependencies": [
+        {"name": "Three.js", "version": "0.186.0", "cdn": "cdn.jsdelivr.net", "addons": ["EffectComposer", "RenderPass", "UnrealBloomPass", "OutputPass"]}
+      ],
       "name": "Neon Hyperball 3D",
       "description": {
         "en": "A full-screen neon 3D pinball table with flippers, plunger and tilt. Play three balls with touch or keyboard.",
@@ -2708,7 +2725,11 @@
     },
     {
       "id": "solar-marble",
-      "version": "1.0.1",
+      "version": "1.0.2",
+      "standalone": true,
+      "embedDependencies": [
+        {"name": "Three.js", "version": "0.186.0", "cdn": "cdn.jsdelivr.net", "global": "THREE"}
+      ],
       "name": "Solar Marble",
       "description": {
         "en": "Guide a marble along a track suspended in space. Jump over obstacles and reach the portal before time runs out.",
@@ -2819,7 +2840,11 @@
     },
     {
       "id": "pole-racing-2",
-      "version": "1.1.4",
+      "version": "1.1.5",
+      "standalone": true,
+      "embedDependencies": [
+        {"name": "Three.js", "version": "0.186.0", "cdn": "cdn.jsdelivr.net", "global": "THREE"}
+      ],
       "name": "Pole Racing 2",
       "description": {
         "en": "Race on four circuits in practice or race mode. Complete three laps and finish in the top five to unlock the next circuit.",
@@ -3039,6 +3064,7 @@
     },
     {
       "id": "toggle-widget",
+      "standalone": true,
       "version": "1.0.5",
       "name": "Toggle Switch",
       "description": {
@@ -3702,6 +3728,9 @@
     },
     {
       "id": "radio-vulkan",
+      "standalone": true,
+      "embedTag": "multimedia-radio-vulkan",
+      "embedOptions": {"source":"https://genielabs.github.io/radio-vulkan/"},
       "version": "1.0.2",
       "name": "Radio Vulkan",
       "description": {
