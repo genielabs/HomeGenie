@@ -3702,7 +3702,7 @@
     },
     {
       "id": "radio-vulkan",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Radio Vulkan",
       "description": {
         "en": "Listen to your own news bulletin with animated illustrations. Choose your feeds and topics. Requires AI Genie and speech synthesis on HomeGenie Server.",
@@ -3811,7 +3811,7 @@
         "radio-vulkan.module.js"
       ],
       "archive": "package.zip",
-      "sha256": "7d8691d6205d0ff47dbf892b866e8e7d15c720a89c73f0b96e5acea20bcf5658"
+      "sha256": "0c5c7cf35bd6b82491cadf01a180e1a75f9e958cda0d2153f3acbcc5b9c5cd1c"
     }
   ]
 }
