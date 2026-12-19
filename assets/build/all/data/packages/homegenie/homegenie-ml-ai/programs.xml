@@ -496,7 +496,7 @@ readonly object indexLock = new object();
         }
 
         const string Release = "0.2.11";
-        const string Digest = "92b1529d31243039ee13fea754cc226d178cada51f72fa69cde55ac70a313f99";
+        const string Digest = "8bfb0bc9c01c9b7de2941d4c402a35af6d15da7b06a5591369cf8bda2db737f8";
         readonly Dictionary&lt;string,JObject&gt; topics = new Dictionary&lt;string,JObject&gt;(StringComparer.Ordinal);
         readonly Dictionary&lt;string,string&gt; files = new Dictionary&lt;string,string&gt;(StringComparer.Ordinal);
         readonly string directory;
@@ -746,11 +746,11 @@ readonly object indexLock = new object();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.163</PackageVersion>
+      <PackageVersion>1.0.165</PackageVersion>
       <Id>context-engine</Id>
-      <Version>1.0.21</Version>
+      <Version>1.0.22</Version>
       <Required>true</Required>
-      <Checksum>BF45FEA5539681241D207DCA4B0AFC0B</Checksum>
+      <Checksum>2A282DB8C521A2C41CC3D1EA06F4A245</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>578</Address>
@@ -1074,7 +1074,7 @@ private static List&lt;MaskPoint&gt; ExtractContourPointsInternal(BitmapBuffer r
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.163</PackageVersion>
+      <PackageVersion>1.0.165</PackageVersion>
       <Id>instance-segmentation</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -1157,7 +1157,7 @@ Program.Setup(() =&gt; {
     .AddOption(OPTION_SEND_CONTEXT_DATA, "On", "1. Share system and module context with the AI", "checkbox")
     .AddOption(OPTION_MODEL_TEMPERATURE, "0.4", "2. Creativity (0.0 = Precise, 2.0 = Creative)", "slider:0.0:2.0:0.05")
     .AddOption(OPTION_CONTEXT_SIZE, "8192", "3. AI Memory Capacity (Context Window)", "slider:1024:32768:1024")
-    .AddOption(OPTION_MAX_TURNS, "10", "4. Chat Memory (Max Turns) (0 = no limit)", "slider:0:20:1")
+    .AddOption(OPTION_MAX_TURNS, "0", "4. Chat Memory (Max Turns) (0 = no limit)", "slider:0:20:1")
     .AddOption(OPTION_SYSTEM_INSTRUCTIONS, "", "5. System prompt for background requests", $"editor:file:{systemPromptFile}:markdown")
     .AddOption(OPTION_MODEL_LIST, "", "6. AI Model List", $"editor:file:{modelsFile}:yaml")
     .AddOption("GoalDiagnostics", "Off", "7. Show objective diagnostics in chat", "checkbox")
@@ -1174,7 +1174,12 @@ Program.Setup(() =&gt; {
 // Trigger the transition to the MAIN block
 Program.Run();
 </ScriptSetup>
-    <ScriptSource>// Conversation/task transport stays available independently of native model initialization.
+    <ScriptSource>// Chat clients can join an ongoing turn before the first token. Zero means idle.
+const string inferenceStartedAt = "LLM.Inference.StartedAt";
+var transcript=new LailamaTranscript();
+Program.Emit(inferenceStartedAt, "0");
+
+// Conversation/task transport stays available independently of native model initialization.
 foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Update","Task.Cancel"}) {
     string operation=op;
     Api.Handle("AI.Genies/Lailama/"+operation, input =&gt; {
@@ -1183,7 +1188,13 @@ foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Up
             if(raw is byte[] bytes) raw=Encoding.UTF8.GetString(bytes);
             var data=raw is JObject value ? (JObject)value.DeepClone() : raw is string text ? (string.IsNullOrWhiteSpace(text) ? new JObject() : JObject.Parse(text)) : JObject.FromObject(raw??new{});
             data["StoreId"]="940";
-            return Api.Call("System.Utility/ChatHistory/"+operation,data);
+            bool includeInference=operation=="Conversation.Get" &amp;&amp; data["includeInference"]?.Type==JTokenType.Boolean &amp;&amp; (bool)data["includeInference"];
+            data.Remove("includeInference");
+            object result=Api.Call("System.Utility/ChatHistory/"+operation,data);
+            if(!includeInference || result==null)return result;
+            var snapshot=result as JObject ?? (result is string json ? JObject.Parse(json) : JObject.FromObject(result));
+            snapshot["inference"]=transcript.Snapshot();
+            return snapshot;
         } catch(Exception ex) { return (object)new ResponseStatus(Status.Error,ex.Message); }
     });
 }
@@ -1215,7 +1226,7 @@ Program.Emit("AI.Genie.Registered", API_URL);
 // --- 1. CONFIGURATION AND STATE INITIALIZATION ---
 
 var reconfigureRequired = false;
-int maxMessages = (int)Program.Option(OPTION_MAX_TURNS).DecimalValue * 2;
+int maxTurns = (int)Program.Option(OPTION_MAX_TURNS).DecimalValue;
 var modelsFile = Path.Combine(Data.GetFolder(), CONFIG_FILE_NAME);
 
 // Load model configurations and file paths
@@ -1283,38 +1294,38 @@ Program
 // --- 2. API: DOWNLOAD MANAGEMENT ---
 // These endpoints bridge the UI with the system's DownloadManager utility.
 
+// A saved selection can outlive its catalog entry. Keep settings available until a valid model is selected.
+modelsList.TryGetValue(selectedModel, out var downloadModel);
+var download = new LailamaModelDownload(Data.GetFolder(), selectedModel, downloadModel?.Url,
+    (route, payload) =&gt; Api.Call(route, payload), File.Exists,
+    (state, id, path, error, progress) =&gt; {
+        Program.Emit(FIELD_DOWNLOAD, state)
+            .Emit(FIELD_DOWNLOAD_ID, id)
+            .Emit(FIELD_DOWNLOAD_TASK, path)
+            .Emit(FIELD_DOWNLOAD_ERROR, error)
+            .Emit(FIELD_DOWNLOAD_PROGRESS, progress);
+    });
+Program.Emit(FIELD_DOWNLOAD_REPOSITORY, downloadModel?.Repository ?? "");
+
 Api.Handle($"{Program.Module.Domain}/{Program.Module.Address}/DownloadStart", (p) =&gt; {
-     var model = modelsList[selectedModel];
-     Program.Emit(FIELD_STATUS_INIT, "Download").Emit(FIELD_DOWNLOAD, "Requested");
-     var item = JsonConvert.SerializeObject(new {
-         Name = selectedModel,
-         Url = model.Url,
-         Path = Data.GetFolder()
-     });
-     Api.Call("System.Utility/DownloadManager/Enqueue", item);
-     return new ResponseStatus(Status.Ok);
-
-}).Handle($"{Program.Module.Domain}/{Program.Module.Address}/DownloadCancel", (p) =&gt; {
-     Program.Emit(FIELD_DOWNLOAD, "Pending");
-     var item = JsonConvert.SerializeObject(new { Id = Program.Parameter(FIELD_DOWNLOAD_ID)?.Value });
-     Api.Call("System.Utility/DownloadManager/Delete", item);
-     Program
-      .Emit(FIELD_DOWNLOAD_ID, "")
-      .Emit(Program.Option(OPTION_MODEL_FILE).Name, "");
-     return new ResponseStatus(Status.Ok);
-
-}).Handle($"{Program.Module.Domain}/{Program.Module.Address}/DownloadPause", (p) =&gt; {
-    Program.Emit(FIELD_DOWNLOAD, "Paused");
-    var item = JsonConvert.SerializeObject(new { Id = Program.Parameter(FIELD_DOWNLOAD_ID)?.Value });
-    Api.Call("System.Utility/DownloadManager/Pause", item);
+    if (downloadModel != null &amp;&amp; !reconfigureRequired) {
+        Program.Emit(FIELD_STATUS_INIT, "Download");
+        download.Start();
+    }
     return new ResponseStatus(Status.Ok);
-
+}).Handle($"{Program.Module.Domain}/{Program.Module.Address}/DownloadCancel", (p) =&gt; {
+    download.Control("Delete");
+    Program.Emit(FIELD_DOWNLOAD, "Pending")
+        .Emit(FIELD_DOWNLOAD_ID, "")
+        .Emit(Program.Option(OPTION_MODEL_FILE).Name, "");
+    return new ResponseStatus(Status.Ok);
+}).Handle($"{Program.Module.Domain}/{Program.Module.Address}/DownloadPause", (p) =&gt; {
+    download.Control("Pause");
+    return new ResponseStatus(Status.Ok);
 }).Handle($"{Program.Module.Domain}/{Program.Module.Address}/DownloadResume", (p) =&gt; {
-    var item = JsonConvert.SerializeObject(new { Id = Program.Parameter(FIELD_DOWNLOAD_ID)?.Value });
-    Api.Call("System.Utility/DownloadManager/Resume", item);
+    download.Control("Resume");
     return new ResponseStatus(Status.Ok);
 });
-
 
 // --- 2.1 INFERENCE POST-PROCESSING HELPER METHOD (shared for using by other programs)
 Api.Handle($"{Program.Module.Domain}/{Program.Module.Address}/Extract", (modelResponse) =&gt; {
@@ -1328,83 +1339,9 @@ Api.Handle($"{Program.Module.Domain}/{Program.Module.Address}/Extract", (modelRe
 
 // --- 3. MODEL FILE VERIFICATION &amp; MONITORING LOOP ---
 
-if (!File.Exists(localModelFile)) {
-  // Wait for finalization, not just 100% of bytes received into the .part file.
-  while (Program.IsRunning)
-  {
-    if (reconfigureRequired) return;
-    object response = Api.Call("System.Utility/DownloadManager/GetStatus", localModelFile);
-    // The service can be temporarily unregistered during startup or a package update.
-    // Keep the same polling loop alive; never restart the program or load a partial model.
-    dynamic fileStatus = null;
-    try {
-      if (response is string statusJson &amp;&amp; !string.IsNullOrWhiteSpace(statusJson))
-        fileStatus = JObject.Parse(statusJson);
-      else if (response is JObject statusObject) fileStatus = statusObject;
-    } catch (Newtonsoft.Json.JsonException) {
-      // An unavailable/incomplete status is transient. Pause below and try again.
-    }
-
-    if (fileStatus?.Success == true)
-    {
-      var task = fileStatus?.Data;
-      if (task != null)
-      {
-        // Update UI with real-time download progress
-        Program
-          .Emit(FIELD_DOWNLOAD, task.Status.ToString())
-          .Emit(FIELD_DOWNLOAD_ID, task.Id.ToString())
-          .Emit(FIELD_DOWNLOAD_TASK, task.DestinationFilePath.ToString())
-          .Emit(FIELD_DOWNLOAD_ERROR, task.ErrorMessage?.ToString() ?? "")
-          .Emit(FIELD_DOWNLOAD_PROGRESS, task.ProgressPercentage.ToString("F2", CultureInfo.InvariantCulture));
-
-        // The downloader closes and moves the file before reporting Completed.
-        // Paused/Error tasks may also have 100% progress: keep them recoverable.
-        if (string.Equals(task.Status?.ToString(), "Completed", StringComparison.OrdinalIgnoreCase)
-            &amp;&amp; File.Exists(localModelFile)) break;
-      }
-      else if (Program.Parameter(FIELD_DOWNLOAD_TASK)?.Value != localModelFile)
-      {
-        // No active task found for this file
-        Program
-          .Emit(FIELD_DOWNLOAD, "Pending")
-          .Emit(FIELD_DOWNLOAD_ID, String.IsNullOrEmpty(selectedModel) ? "Pending" : "")
-          .Emit(FIELD_DOWNLOAD_TASK, localModelFile)
-          .Emit(FIELD_DOWNLOAD_PROGRESS, "0");
-          if (modelsList.ContainsKey(selectedModel))
-          {
-            Program.Emit(FIELD_DOWNLOAD_REPOSITORY, modelsList[selectedModel].Repository);
-          }
-          else
-          {
-            Program.Emit(FIELD_DOWNLOAD_REPOSITORY, "");
-          }
-      }
-    }
-
-    if (reconfigureRequired) return;
-    Pause(2); // Poll status every 2 seconds
-  }
-
-  if (!Program.IsRunning || reconfigureRequired) return;
-
-  Program
-    .Emit(FIELD_STATUS_ERROR, "")
-    .Emit(FIELD_DOWNLOAD, "Complete")
-    .Emit(FIELD_DOWNLOAD_PROGRESS, "100");
-
-  // Continue into engine initialization in this run; no Setup/Main restart.
-}
-else if (Program.Parameter(FIELD_DOWNLOAD_TASK)?.Value != localModelFile)
-{
-  // File already exists; ensure UI state is consistent
-  Program
-    .Emit(FIELD_DOWNLOAD, "Complete")
-    .Emit(FIELD_DOWNLOAD_ID, "")
-    .Emit(FIELD_DOWNLOAD_PROGRESS, "100")
-    .Emit(FIELD_DOWNLOAD_TASK, localModelFile);
-}
-
+while (Program.IsRunning &amp;&amp; !reconfigureRequired &amp;&amp; !download.Tick())
+    Pause(2);
+if (!Program.IsRunning || reconfigureRequired) return;
 
 // --- 4. LLM ENGINE INITIALIZATION (LLamaSharp) ---
 
@@ -1426,12 +1363,14 @@ if (modelsList.ContainsKey(selectedModel)) {
     .Emit(Program.Option(OPTION_MODEL_FILE).Name, "");
 }
 
+LailamaInferenceParams.DecodeSpecialTokens = templateType == "qwen4-no-think";
 LailamaInferenceParams.AntiPrompts = LailamaStopPolicy.ForTemplate(templateType, LailamaInferenceParams.AntiPrompts);
 
 LLamaWeights model = null;
 LLamaContext context = null;
 ChatSession session = null;
 LLama.SessionState resetState = null;
+LailamaInteractiveExecutor executor = null;
 var nativeLifetime = new LailamaNativeLifetime();
 Action&lt;string&gt; lifecycleLog = message =&gt; { try { Program.Log.Info(message); } catch { } };
 
@@ -1440,6 +1379,7 @@ Action&lt;string&gt; lifecycleLog = message =&gt; { try { Program.Log.Info(messa
 var dispose = new Action(() =&gt; nativeLifetime.Stop(() =&gt; {
   session = null;
   try {
+    executor?.ClearPrefix();
     if (resetState?.ContextState != null) {
       lifecycleLog("Lailama shutdown: disposing saved context state.");
       resetState.ContextState.Dispose(); resetState = null;
@@ -1487,7 +1427,7 @@ else
 
     lifecycleLog("Lailama configuration: temperature=" +
         ((DefaultSamplingPipeline)LailamaInferenceParams.SamplingPipeline).Temperature.ToString(System.Globalization.CultureInfo.InvariantCulture) +
-        "; context=" + contextSize + "; history messages=" + maxMessages + ".");
+        "; context=" + contextSize + "; max history turns=" + maxTurns + ".");
     var parameters = GetOptimizedParams(modelPath, contextSize, modelsList.ContainsKey(selectedModel) ? modelsList[selectedModel] : null);
     lifecycleLog("Lailama initialization: loading weights; context=" + parameters.ContextSize +
         "; batch=" + parameters.BatchSize + "; microbatch=" + parameters.UBatchSize + "; GPU layers=" + parameters.GpuLayerCount + ".");
@@ -1501,9 +1441,10 @@ else
     initializationCts.Token.ThrowIfCancellationRequested();
 
     string trafficFolder=Data.GetFolder();
-    var executor = new LailamaInteractiveExecutor(context,trafficFolder,selectedModel) {LogBudget=lifecycleLog};
+    lifecycleLog("Lailama backend devices: "+LailamaTracedExecutor.BackendDevices());
+    executor = new LailamaInteractiveExecutor(context,trafficFolder,selectedModel) {LogBudget=lifecycleLog};
     var chatProfile = modelsList[selectedModel];
-    var chatFormat = new LailamaChatFormat(chatProfile.ChatFormat, chatProfile.ToolCallTag, chatProfile.ToolResponseTag);
+    var chatFormat = new LailamaChatFormat(chatProfile.ChatFormat, chatProfile.ToolCallTag, chatProfile.ToolResponseTag, templateType);
     // --- 5. EMPTY RESET STATE ---
     // Chat and background requests install their own scoped instructions/history.
     // Warm up only the native engine: replaying stored turns here is redundant,
@@ -1540,12 +1481,21 @@ else
     // Ready is emitted after chat APIs are registered.
 
 
-    JObject GenerateToolRound(string id,int round,JArray messages,JArray tools,CancellationToken token,Action&lt;string&gt; onChunk) {
+    JObject GenerateToolRound(string id,int round,JArray messages,JArray tools,CancellationToken token,Action&lt;string&gt; onChunk,int currentTurn=0) {
         executor.TraceLabel=selectedModel+" "+id+" round "+round;
-        string prompt=chatFormat.Render(messages,tools);
+        string prefix;
+        string prompt=currentTurn&gt;1
+            ? chatFormat.RenderWindow(messages,tools,currentTurn,checked((int)context.ContextSize),text=&gt;{
+                token.ThrowIfCancellationRequested();
+                return context.Tokenize(text,true,true).Length;
+            },out prefix)
+            : chatFormat.Render(messages,tools,out prefix);
         session.LoadSession(resetState);
+        // Panel supplies its own instructions. Keep the local checkpoint isolated.
+        executor.PreparePrefix(onChunk==null ? null : prefix);
         var output=new StringBuilder();
-        var inference=LailamaInferenceParams with { DecodeSpecialTokens=chatFormat.UsesXmlCalls };
+        // Reasoning markers can be control tokens regardless of the tool syntax.
+        var inference=LailamaInferenceParams with { DecodeSpecialTokens=true };
         ProcessAsync(executor.InferAsync(prompt,inference,cancellationToken:token),chunk=&gt;{
             output.Append(chunk); onChunk?.Invoke(chunk);
         }).GetAwaiter().GetResult();
@@ -1565,7 +1515,8 @@ else
         if(calls.Count&gt;0)assistant["tool_calls"]=calls.DeepClone();
         return new JObject{["answer"]=answer,["assistant"]=assistant,["calls"]=calls};
     }
-    var panelRound=new LailamaPanelRound(nativeLifetime,GenerateToolRound);
+    var panelRound=new LailamaPanelRound(nativeLifetime,(id,round,history,tools,token,chunk)=&gt;
+        GenerateToolRound(id,round,history,tools,token,chunk));
     Api.Handle(API_URL+"/Panel.Round", input =&gt; panelRound.Handle(Api.Parse(input).Data));
     Api.Handle(API_URL+"/Provider.Tools.Generate", input =&gt; Api.Call(API_URL+"/Provider.Text.Generate",Api.Parse(input).Data));
     Api.Handle(API_URL+"/Provider.Generate", input =&gt; Api.Call(API_URL+"/Provider.Text.Generate",Api.Parse(input).Data));
@@ -1701,7 +1652,7 @@ else
                     }
                     linked.Token.ThrowIfCancellationRequested();
                     if(executor.OutputLimitReached){result["state"]="output_limit";result["error"]="Local response budget exceeded.";return result;}
-                    result["state"]="completed";result["text"]=reply;return result;
+                    result["state"]="completed";result["text"]=templateType=="qwen4-no-think" ? LailamaChatFormat.AnswerText(reply) : reply;return result;
                 });
                 return Api.Call("System.Utility/AiGenie/Request.Run",request);
             }
@@ -1736,15 +1687,21 @@ else
 
         if(feedback!=null)telemetry.SetFeedback(feedback);
         string ProcessTurn() {
-            var transcript=new StringBuilder();
+            string streamId=null;
+            string replyText=null;
             void Display(string text) {
                 if(string.IsNullOrEmpty(text))return;
-                transcript.Append(text);
-                Program.Emit(FIELD_TOKENS_STREAM,text);
+                int offset=transcript.Append(text);
+                // Keep the value compatible with existing clients. Offsets are UTF-16 code units.
+                Program.Emit(FIELD_TOKENS_STREAM,text,streamId+":"+offset);
             }
             LailamaChatFormat.ChatRoundStream roundStream=null;
             try {
             requestCts.Token.ThrowIfCancellationRequested();
+            streamId=telemetry.RequestId;
+            long startedAt=new DateTimeOffset(receivedAtUtc).ToUnixTimeMilliseconds();
+            transcript.Begin(streamId,startedAt);
+            Program.Emit(inferenceStartedAt,startedAt.ToString(),streamId);
             // This accepted turn owns the operation lease; discard errors from prior turns.
             Program.Emit(FIELD_STATUS_ERROR, "");
             Func&lt;object,JObject&gt; readObject = value =&gt; value is string text ? JObject.Parse(text) : value == null ? null : JObject.FromObject(value);
@@ -1792,20 +1749,23 @@ else
             var past=entries.OfType&lt;JObject&gt;().ToList();
             string Text(JObject m)=&gt;string.Join("\n",(m["parts"] as JArray??new JArray()).Values&lt;string&gt;("text"));
             if(past.Count&gt;0 &amp;&amp; (string)past.Last()["role"]=="user" &amp;&amp; Text(past.Last())==rawInput)past.RemoveAt(past.Count-1);
-            foreach(var m in maxMessages&gt;0?past.TakeLast(maxMessages):past.AsEnumerable()) {
+            foreach(var m in past.Skip(LailamaChatFormat.HistoryStart(past,maxTurns))) {
                 if((string)m["role"] is not ("user" or "model" or "assistant"))continue;
                 bool user=(string)m["role"]=="user";
                 messages.Add(Message(user?"user":"assistant",user?Text(m):LailamaChatFormat.AnswerText(Text(m))));
             }
             messages.Add(Message("user",rawInput));
             try {
+                // Later tool rounds can append host references with role "user".
+                int currentTurn=0;
                 JObject GenerateRound(int round,JArray historyMessages,JArray functions) {
+                    if(currentTurn==0)currentTurn=historyMessages.Count-1;
                     roundStream=chatFormat.StartStream();
                     var reply=GenerateToolRound(telemetry.RequestId,round,historyMessages,functions,requestCts.Token,chunk=&gt;{
                         telemetry.FirstToken();
                         string display=roundStream.Push(chunk);
                         if(functions.Count&gt;0)Display(display);
-                    });
+                    },currentTurn);
                     string tail=roundStream.Finish();
                     if(functions.Count&gt;0)Display(tail);
                     roundStream=null;
@@ -1826,8 +1786,9 @@ else
                 if(response?["answer"]?.Type!=JTokenType.String)
                     throw new InvalidOperationException((string)response?["error"]??"AI Genie tool conversation unavailable.");
                 telemetry.GenerationComplete();
-                telemetry.SaveReply(ChatMessage.Create("model",transcript.ToString()));
-                Program.Emit(FIELD_TOKENS_STREAM,"");
+                replyText=transcript.Finish();
+                telemetry.SaveReply(ChatMessage.Create("model",replyText));
+                Program.Emit(FIELD_TOKENS_STREAM,"",streamId+":"+replyText.Length);
                 Program.Emit("Widget.Refresh","action_results");
                 return (string)response["answer"];
             } catch(Exception ex) {
@@ -1841,7 +1802,7 @@ else
                 if (!nativeLifetime.IsStopping) {
                     var recovery=RecoverFailedProgram(telemetry.RequestId);
                     if(recovery["attempted"]?.Value&lt;bool&gt;()==true)telemetry.ActionsCompleted(0,1,recovery["success"]?.Value&lt;bool&gt;()==true?0:1);
-                    telemetry.Error(transcript.ToString()+roundStream?.Finish()+"[STOPPED]\n"+(string)recovery["message"],"cancelled");
+                    telemetry.Error((replyText??transcript.Finish())+roundStream?.Finish()+"[STOPPED]\n"+(string)recovery["message"],"cancelled");
                 }
                 throw;
             } catch (ChatFeedbackProfileChangedException) {
@@ -1850,10 +1811,14 @@ else
                 if (!nativeLifetime.IsStopping) {
                     var recovery=RecoverFailedProgram(telemetry.RequestId);
                     if(recovery["attempted"]?.Value&lt;bool&gt;()==true)telemetry.ActionsCompleted(0,1,recovery["success"]?.Value&lt;bool&gt;()==true?0:1);
-                    telemetry.Error(transcript.ToString()+roundStream?.Finish()+"**Error:** "+ex.Message+"\n"+(string)recovery["message"]);
+                    telemetry.Error((replyText??transcript.Finish())+roundStream?.Finish()+"**Error:** "+ex.Message+"\n"+(string)recovery["message"]);
                 }
                 throw;
-            } finally { nativeLifetime.End(requestCts); }
+            } finally {
+                // Clear before releasing the lease so a subsequent turn cannot be reset by this one.
+                try { transcript.Clear(); Program.Emit(inferenceStartedAt, "0",streamId); }
+                finally { nativeLifetime.End(requestCts); }
+            }
         }
 
         // A synchronous API caller may be an automation thread interrupted by the host.
@@ -1914,6 +1879,7 @@ else
       var cleared=Api.Call("System.Utility/ChatHistory/Clear", new { StoreId = storeId });
       var clearReceipt=cleared as JObject ?? JObject.FromObject(cleared);
       if((string)clearReceipt["Status"]!="Cleared")return cleared;
+      executor?.ClearPrefix();
       if (session != null &amp;&amp; resetState != null)
       {
           session.LoadSession(resetState);
@@ -2027,6 +1993,170 @@ const string CONFIG_FILE_NAME = "models.yaml";
 public static string ModelSelectionLabel(ModelInfo model) {
     string label = string.IsNullOrWhiteSpace(model.Status) ? model.Name : $"[{model.Status}] {model.Name}";
     return label.Replace(',', ';').Replace('=', '-');
+}
+
+// A GGUF split set is one logical download. Only the first path is passed to llama.cpp.
+public sealed class LailamaModelDownload {
+    readonly string folder;
+    readonly string[] names, urls;
+    readonly Func&lt;string,string,object&gt; call;
+    readonly Func&lt;string,bool&gt; exists;
+    readonly Action&lt;string,string,string,string,string&gt; report;
+    readonly object gate = new object();
+    readonly List&lt;string&gt; started = new List&lt;string&gt;();
+    int index;
+    double lastPercent;
+    bool requested, cancelled, paused, ready, checking, pending;
+    string active = "";
+
+    public LailamaModelDownload(string folder, string name, string url, Func&lt;string,string,object&gt; call,
+        Func&lt;string,bool&gt; exists, Action&lt;string,string,string,string,string&gt; report) {
+        this.folder = folder;
+        this.call = call;
+        this.exists = exists;
+        this.report = report;
+        if (url == null) name = ""; // The saved model is absent from the current catalog.
+        var match = Regex.Match(name, @"-00001-of-([0-9]{5})\.gguf\z", RegexOptions.IgnoreCase);
+        int count = match.Success ? int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture) : 1;
+        if (count &lt; 1) throw new ArgumentException("Invalid GGUF split count.");
+        names = new string[count];
+        urls = new string[count];
+        names[0] = name;
+        urls[0] = url;
+        if (count == 1) return;
+        int end = url.IndexOfAny(new[] {'?', '#'});
+        if (end &lt; 0) end = url.Length;
+        int offset = end - match.Length;
+        if (offset &lt; 0 || !url.Substring(0, end).EndsWith(match.Value, StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("The GGUF URL must identify the first split.");
+        for (int i = 1; i &lt; count; i++) {
+            var number = (i + 1).ToString("D5", CultureInfo.InvariantCulture);
+            names[i] = name.Remove(match.Index + 1, 5).Insert(match.Index + 1, number);
+            urls[i] = url.Remove(offset + 1, 5).Insert(offset + 1, number);
+        }
+    }
+
+    JObject Request(string command, string payload) {
+        var result = call("System.Utility/DownloadManager/" + command, payload);
+        if (result is JObject obj) return obj;
+        try {
+            return result is string json &amp;&amp; !string.IsNullOrWhiteSpace(json) ? JObject.Parse(json) : null;
+        } catch (Newtonsoft.Json.JsonException) { return null; }
+    }
+
+    void Show(string status, double percent = 0, string error = "") {
+        // Equal shares: the manager knows the size only after each transfer starts.
+        var total = (100d * index + percent) / names.Length;
+        report(status, active, Path.Combine(folder, names[index]), error,
+            Math.Min(99.99, total).ToString("F2", CultureInfo.InvariantCulture));
+    }
+
+    public void Start() {
+        lock (gate) {
+            if (ready || cancelled) return;
+            if (active.Length &gt; 0) {
+                paused = false;
+                Request("Resume", JsonConvert.SerializeObject(new { Id = active }));
+                return;
+            }
+            if (requested) return;
+            requested = true;
+            paused = false;
+            Show("Requested");
+        }
+    }
+
+    public void Control(string command) {
+        lock (gate) {
+            if (ready || cancelled) return;
+            if (command == "Delete") {
+                cancelled = true;
+                // Never delete files that were already present before this download.
+                if (active.Length &gt; 0 &amp;&amp; !started.Contains(active)) started.Add(active);
+                foreach (var id in started)
+                    Request("Delete", JsonConvert.SerializeObject(new { Id = id }));
+                return;
+            }
+            paused = command == "Pause";
+            if (active.Length &gt; 0)
+                Request(command, JsonConvert.SerializeObject(new { Id = active }));
+            if (paused) Show("Paused", lastPercent);
+            else if (active.Length == 0) requested = true;
+        }
+    }
+
+    public bool Tick() {
+        lock (gate) {
+            if (cancelled || ready) return ready;
+            if (string.IsNullOrEmpty(names[0])) {
+                if (!pending) report("Pending", "Pending", folder, "", "0");
+                pending = true;
+                return false;
+            }
+            while (index &lt; names.Length) {
+                var path = Path.Combine(folder, names[index]);
+                if (!checking &amp;&amp; exists(path)) { index++; continue; }
+                checking = true;
+                var response = Request("GetStatus", path);
+                if ((bool?)response?["Success"] != true) return false;
+                var task = response["Data"] as JObject;
+                if (task == null) {
+                    active = "";
+                    if (paused) return false;
+                    if (exists(path)) {
+                        // A file can be copied into place while waiting for user input.
+                        index++;
+                        checking = false;
+                        continue;
+                    }
+                    if (!requested) {
+                        if (!pending) Show("Pending");
+                        pending = true;
+                        return false;
+                    }
+                    var result = Request("Enqueue", JsonConvert.SerializeObject(new {
+                        Name = names[index], Url = urls[index], Path = folder
+                    }));
+                    active = (string)result?["Data"]?["Id"] ?? "";
+                    if (active.Length == 0) {
+                        requested = false;
+                        Show("Error", 0, (string)result?["Data"]?["Error"] ?? "Download Manager unavailable");
+                    } else {
+                        started.Add(active);
+                        Show("Downloading");
+                    }
+                    return false;
+                }
+                pending = false;
+                active = (string)task["Id"] ?? "";
+                string status = (string)task["Status"];
+                lastPercent = (double?)task["ProgressPercentage"] ?? 0;
+                if (status == "Completed" &amp;&amp; exists(path)) {
+                    requested = true;
+                    index++;
+                    checking = false;
+                    active = "";
+                    lastPercent = 0;
+                    continue;
+                }
+                if (paused &amp;&amp; status == "Downloading")
+                    Request("Pause", JsonConvert.SerializeObject(new { Id = active }));
+                // Only the complete set may signal completion to the UI.
+                if (status == "Completed") status = "Downloading";
+                Show(paused ? "Paused" : status, lastPercent, (string)task["ErrorMessage"] ?? "");
+                return false;
+            }
+            // Recheck earlier parts in case one disappeared while downloading later parts.
+            for (int i = 0; i &lt; names.Length; i++) {
+                if (exists(Path.Combine(folder, names[i]))) continue;
+                index = i;
+                return false;
+            }
+            ready = true;
+            report("Complete", "", Path.Combine(folder, names[0]), "", "100");
+            return true;
+        }
+    }
 }
 
 public class ModelInfo {
@@ -2191,6 +2321,9 @@ string BuildUserPrompt(string templateType, string userInput) {
 
     case "deepseek":
       return $"User:{userInput}\n\nAssistant: ";
+
+    case "qwen4-no-think":
+      return $"&lt;|im_start|&gt;user\n{userInput}&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n{LailamaChatFormat.EmptyReasoning}";
 
     // Qwen3.5: an empty, closed reasoning block selects non-thinking output.
     case "qwen35-no-think":
@@ -2569,12 +2702,54 @@ public sealed class LailamaNativeLifetime
     }
 }
 
+// One active turn owns the native lease. Only explicit snapshot reads copy the preview.
+public sealed class LailamaTranscript {
+    readonly object gate=new object();
+    StringBuilder buffer;
+    string requestId;
+    long startedAt;
+    public void Begin(string id,long start) {
+        lock(gate) {
+            requestId=id;
+            startedAt=start;
+            buffer=new StringBuilder();
+        }
+    }
+    public int Append(string text) {
+        lock(gate) {
+            int offset=buffer.Length;
+            buffer.Append(text);
+            return offset;
+        }
+    }
+    public int Length { get { lock(gate)return buffer?.Length??0; } }
+    public JObject Snapshot() {
+        lock(gate) {
+            if(buffer==null)return null;
+            return new JObject {["requestId"]=requestId,["startedAt"]=startedAt,
+                ["offset"]=buffer.Length,["text"]=buffer.ToString()};
+        }
+    }
+    public string Finish() {
+        lock(gate) {
+            string text=buffer?.ToString()??"";
+            buffer=null;
+            return text;
+        }
+    }
+    public void Clear() { lock(gate)buffer=null; }
+}
+
 // Wire format only. Tool declarations, dispatch and the conversation loop are shared.
 public sealed class LailamaChatFormat {
     readonly string callOpen, callClose, resultOpen, resultClose;
     public bool UsesXmlCalls { get; }
     public LailamaChatFormat(string callTag, string resultTag) : this("chatml-json",callTag,resultTag) {}
-    public LailamaChatFormat(string format, string callTag, string resultTag) {
+    public const string EmptyReasoning = "&lt;think&gt;&lt;/think&gt;";
+    readonly bool qwen4;
+    public LailamaChatFormat(string format, string callTag, string resultTag) : this(format,callTag,resultTag,null) {}
+    public LailamaChatFormat(string format, string callTag, string resultTag, string template) {
+        qwen4 = template == "qwen4-no-think";
         UsesXmlCalls = format switch {
             "chatml-json" =&gt; false,
             "minicpm5-xml" =&gt; true,
@@ -2590,15 +2765,58 @@ public sealed class LailamaChatFormat {
     }
     // Keep literal ChatML delimiters in user text and tool data inside their message.
     static string Content(string text)=&gt;(text??"").Replace("&lt;|","&lt;\u200b|");
-    public string Render(JArray messages,JArray tools) {
+    public string Render(JArray messages,JArray tools) =&gt; Render(messages,tools,out _);
+    // A turn starts at a user message, not necessarily every two records.
+    public static int HistoryStart(List&lt;JObject&gt; past,int maxTurns) {
+        int start=past.Count;
+        for(int i=past.Count-1;i&gt;=0;i--) {
+            if((string)past[i]["role"]!="user")continue;
+            start=i;
+            if(maxTurns&gt;0 &amp;&amp; --maxTurns==0)break;
+        }
+        return start;
+    }
+
+    public string RenderWindow(JArray messages,JArray tools,int currentTurn,int contextSize,
+        Func&lt;string,int&gt; countTokens,out string prefix) {
+        // Reserve room only when choosing history. Native preprocessing still
+        // gives generation all remaining tokens, even for an oversized turn.
+        int budget=contextSize-Math.Min(1024,contextSize/4);
+        var starts=new List&lt;int&gt;{currentTurn};
+        for(int i=currentTurn-1;i&gt;0;i--)
+            if((string)messages[i]["role"]=="user")starts.Add(i);
+
+        // Probe recent turns first, then double and bisect. Avoid tokenizing
+        // an entire long archive or dropping messages one inference at a time.
+        int low=0, high=starts.Count, n=Math.Min(8,high-1);
+        string best=null;
+        prefix=null;
+        while(n&gt;low &amp;&amp; n&lt;high) {
+            string candidate=Render(messages,tools,out prefix,starts[n]);
+            if(countTokens(candidate)&lt;=budget) {
+                best=candidate;
+                low=n;
+                if(low==starts.Count-1)return best;
+            } else high=n;
+            n=high==starts.Count ? Math.Min(low*2,high-1) : low+(high-low)/2;
+        }
+        return best??Render(messages,tools,out prefix,currentTurn);
+    }
+
+    public string Render(JArray messages,JArray tools,out string prefix) =&gt; Render(messages,tools,out prefix,1);
+    string Render(JArray messages,JArray tools,out string prefix,int start) {
         var b=new StringBuilder();
         if(UsesXmlCalls)b.Append("&lt;s&gt;");
         b.Append("&lt;|im_start|&gt;system\n");
-        b.Append(Content((string)messages[0]["content"]));
+        if(qwen4)b.Append("Reasoning effort is set to off.");
+        else b.Append(Content((string)messages[0]["content"]));
         if(tools.Count&gt;0) {
             b.Append("\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within &lt;tools&gt;&lt;/tools&gt; XML tags:\n&lt;tools&gt;");
             foreach(var tool in tools)b.Append('\n').Append(tool.ToString(Formatting.None));
-            if(UsesXmlCalls) {
+            if(qwen4) {
+                b.Append("\n&lt;/tools&gt;\n\nIf you choose to call a function, use exactly this format:\n");
+                b.Append("&lt;tool_call&gt;\n&lt;function={function-name}&gt;\n&lt;parameter={parameter-name}&gt;\n{parameter-value}\n&lt;/parameter&gt;\n&lt;/function&gt;\n&lt;/tool_call&gt;");
+            } else if(UsesXmlCalls) {
                 b.Append("\n&lt;/tools&gt;\n\nWhen calling a tool, write an XML element for each call:\n");
                 b.Append("&lt;function name=\"function-name\"&gt;&lt;param name=\"param-name\"&gt;value&lt;/param&gt;&lt;/function&gt;\n");
                 b.Append("Use CDATA for values containing &lt;, &amp; or line breaks. Otherwise answer normally.");
@@ -2607,22 +2825,33 @@ public sealed class LailamaChatFormat {
             }
         }
         b.Append("&lt;|im_end|&gt;\n");
-        for(int i=1;i&lt;messages.Count;i++) {
+        // Qwen4 puts the application instructions after its own system header.
+        if(qwen4)b.Append("&lt;|im_start|&gt;system\n").Append(Content((string)messages[0]["content"])).Append("&lt;|im_end|&gt;\n");
+        prefix=b.ToString();
+        for(int i=start;i&lt;messages.Count;i++) {
             var m=messages[i];
             string role=(string)m["role"], content=Content((string)m["content"]);
-            if(role=="tool") {
+            if(qwen4 &amp;&amp; role=="tool") {
+                b.Append("&lt;|im_start|&gt;tool\n").Append(content).Append("\n&lt;|im_end|&gt;\n");
+            } else if(role=="tool") {
                 if((string)messages[i-1]["role"]!="tool")b.Append("&lt;|im_start|&gt;user");
                 b.Append('\n').Append(resultOpen).Append('\n').Append(content).Append('\n').Append(resultClose);
                 if(i+1==messages.Count || (string)messages[i+1]["role"]!="tool")b.Append("&lt;|im_end|&gt;\n");
             } else {
                 if(role!="user" &amp;&amp; role!="assistant")throw new ArgumentException("Unexpected chat role.");
                 b.Append("&lt;|im_start|&gt;").Append(role).Append('\n');
-                if(UsesXmlCalls &amp;&amp; role=="assistant" &amp;&amp; !content.Contains("&lt;think&gt;") &amp;&amp; !content.Contains("&lt;/think&gt;"))
+                if(qwen4 &amp;&amp; role=="assistant") {
+                    // GenerateToolRound retains the original native calls in content.
+                    // tool_calls is the parsed copy for dispatch, not a second prompt fragment.
+                    b.Append(EmptyReasoning);
+                    content=AnswerText(content);
+                } else if(UsesXmlCalls &amp;&amp; role=="assistant" &amp;&amp; !content.Contains("&lt;think&gt;") &amp;&amp; !content.Contains("&lt;/think&gt;"))
                     b.Append("&lt;think&gt;\n\n&lt;/think&gt;\n\n");
                 b.Append(content).Append("&lt;|im_end|&gt;\n");
             }
         }
         b.Append("&lt;|im_start|&gt;assistant\n");
+        if(qwen4)b.Append(EmptyReasoning);
         return b.ToString();
     }
     // Keep the complete assistant message for later rounds of this request.
@@ -2702,13 +2931,42 @@ public sealed class LailamaChatFormat {
         while(cursor&lt;reply.Length) {
             var m=Regex.Match(reply.Substring(cursor),@"\A"+Regex.Escape(callOpen)+@"\s*([\s\S]*?)\s*"+Regex.Escape(callClose)+@"\s*");
             if(!m.Success || result.Count&gt;=4)throw new FormatException("Invalid tool call sequence.");
-            var call=JObject.Parse(m.Groups[1].Value,new JsonLoadSettings{DuplicatePropertyNameHandling=DuplicatePropertyNameHandling.Error});
+            var call=qwen4 ? Qwen4Call(m.Groups[1].Value) :
+                JObject.Parse(m.Groups[1].Value,new JsonLoadSettings{DuplicatePropertyNameHandling=DuplicatePropertyNameHandling.Error});
             if(call.Count!=2 || call["name"]?.Type!=JTokenType.String || call["arguments"] is not JObject)
                 throw new FormatException("Expected a function name and arguments.");
             result.Add(call);
             cursor+=m.Length;
         }
         return result;
+    }
+
+    // Qwen4 uses &lt;function=name&gt;, not XML. Keep raw string values (including
+    // JSON text, newlines and device identifiers) for the existing tool validators.
+    static JObject Qwen4Call(string body) {
+        var function=Regex.Match(body,@"\A&lt;function=([A-Za-z0-9_-]+)&gt;\s*");
+        if(!function.Success)throw new FormatException("Invalid Qwen4 function.");
+        var args=new JObject();
+        int pos=function.Length;
+        var parameter=new Regex(@"\G&lt;parameter=([A-Za-z0-9_-]+)&gt;\r?\n?");
+        while(pos&lt;body.Length) {
+            var field=parameter.Match(body,pos);
+            if(!field.Success)break;
+            string name=field.Groups[1].Value;
+            pos+=field.Length;
+            int end=body.IndexOf("&lt;/parameter&gt;",pos,StringComparison.Ordinal);
+            if(end&lt;0 || args[name]!=null)throw new FormatException("Missing or duplicate Qwen4 parameter.");
+            string value=body.Substring(pos,end-pos);
+            if(value.Contains("&lt;parameter=") || value.Contains("&lt;function=") || value.Contains("&lt;/function&gt;"))
+                throw new FormatException("Nested Qwen4 tool markup.");
+            if(value.EndsWith("\r\n",StringComparison.Ordinal))value=value.Substring(0,value.Length-2);
+            else if(value.EndsWith("\n",StringComparison.Ordinal))value=value.Substring(0,value.Length-1);
+            args.Add(name,value);
+            pos=end+"&lt;/parameter&gt;".Length;
+            while(pos&lt;body.Length &amp;&amp; char.IsWhiteSpace(body[pos]))pos++;
+        }
+        if(body.Substring(pos)!="&lt;/function&gt;")throw new FormatException("Invalid Qwen4 function ending.");
+        return new JObject{["name"]=function.Groups[1].Value,["arguments"]=args};
     }
 
     static JArray XmlCalls(string fragment) {
@@ -2745,6 +3003,50 @@ public sealed class LailamaContextLimitException : InvalidOperationException {
 }
 
 public class LailamaTracedExecutor : InteractiveExecutor {
+    protected int ReusedTokens;
+    protected string CacheStatus;
+    protected ulong CheckpointBytes;
+    readonly System.Diagnostics.Stopwatch stepClock=new System.Diagnostics.Stopwatch();
+    double firstTokenMs;
+    int sampled;
+    public static string BackendDevices() {
+        try {
+            var names=new List&lt;string&gt;();
+            int count=checked((int)LLama.Native.NativeApi.ggml_backend_dev_count());
+            for(int i=0;i&lt;count;i++) {
+                var dev=LLama.Native.NativeApi.ggml_backend_dev_get((nuint)i);
+                if(dev!=IntPtr.Zero)names.Add(System.Runtime.InteropServices.Marshal.PtrToStringUTF8(LLama.Native.NativeApi.ggml_backend_dev_name(dev)));
+            }
+            if(names.Count&gt;0)return string.Join(", ",names);
+        } catch(Exception) { /* Optional diagnostics on older backends. */ }
+        return "unknown";
+    }
+    protected override async Task InferInternal(LLama.Abstractions.IInferenceParams parameters,
+        InferStateArgs args,CancellationToken cancellationToken) {
+        int before=args.RemainedTokens;
+        await base.InferInternal(parameters,args,cancellationToken).ConfigureAwait(false);
+        if(args.RemainedTokens&lt;before &amp;&amp; ++sampled==1)firstTokenMs=stepClock.Elapsed.TotalMilliseconds;
+    }
+
+    void ReportTimings(string outcome) {
+        stepClock.Stop();
+        double total=stepClock.Elapsed.TotalMilliseconds;
+        double prefill=sampled==0?total:firstTokenMs;
+        double decode=total-prefill;
+        int evaluated=InputTokens-ReusedTokens;
+        // The first sample is included in TTFT. Subsequent samples measure decode.
+        var metrics=new JObject {
+            ["outcome"]=outcome,["cache"]=CacheStatus,["checkpointBytes"]=CheckpointBytes,
+            ["inputTokens"]=InputTokens,["cachedTokens"]=ReusedTokens,["evaluatedTokens"]=evaluated,
+            ["generatedTokens"]=sampled,["prefillMs"]=Math.Round(prefill,1),
+            ["firstTokenMs"]=sampled&gt;0?Math.Round(firstTokenMs,1):(double?)null,
+            ["prefillTokensPerSecond"]=prefill&gt;0 &amp;&amp; sampled&gt;0?Math.Round(evaluated*1000/prefill,2):(double?)null,
+            ["decodeMs"]=Math.Round(decode,1),["decodeTokensPerSecond"]=sampled&gt;1 &amp;&amp; decode&gt;0?Math.Round((sampled-1)*1000/decode,2):(double?)null,
+            ["totalMs"]=Math.Round(total,1)
+        };
+        LogBudget?.Invoke("Lailama metrics "+TraceLabel+" "+metrics.ToString(Formatting.None));
+    }
+
     public Action&lt;string&gt; LogBudget;
     public int InputTokens { get; private set; }
     public int AvailableOutputTokens { get; private set; }
@@ -2783,6 +3085,11 @@ public class LailamaTracedExecutor : InteractiveExecutor {
         using var writer=OpenTraffic();
         writer.WriteLine("\n=== "+DateTimeOffset.Now.ToString("O")+" "+TraceLabel+" ===");
         var step = ((InferenceParams)(inferenceParams ?? new InferenceParams())) with {};
+        CacheStatus="bypass";
+        CheckpointBytes=0;
+        InputTokens=ReusedTokens=sampled=0;
+        firstTokenMs=0;
+        stepClock.Restart();
         GeneratedTokens = 0;
         OutputLimitReached = false;
         BeginStep = (inputTokens,available) =&gt; {
@@ -2824,14 +3131,91 @@ public class LailamaTracedExecutor : InteractiveExecutor {
                 yield return piece;
             }
             complete=true;
-        } finally {BeginStep=null;writer.WriteLine("\n=== "+(cancellationToken.IsCancellationRequested?"CANCELLED":complete?"END":"INTERRUPTED")+" ===");}
+        } finally {
+            BeginStep=null;
+            string outcome=cancellationToken.IsCancellationRequested?"CANCELLED":complete?"END":"INTERRUPTED";
+            writer.WriteLine("\n=== "+outcome+" ===");
+            ReportTimings(outcome);
+        }
     }
 }
 
 public sealed class LailamaInteractiveExecutor : LailamaTracedExecutor {
     public LailamaInteractiveExecutor(LLamaContext context,string folder,string label) : base(context,folder,label) {}
 
+    // Only the system header and tool schemas can be cached. The native operation
+    // lease serializes all access, including history clear and model shutdown.
+    LLamaContext.State checkpoint;
+    LLama.Native.LLamaToken[] savedTokens;
+    string savedPrefix, pendingPrefix;
+    public void PreparePrefix(string prefix) =&gt; pendingPrefix=prefix;
+
+    public void ClearPrefix() {
+        pendingPrefix=null;
+        savedPrefix=null;
+        savedTokens=null;
+        checkpoint?.Dispose();
+        checkpoint=null;
+    }
+
+    // Tokenize the complete prompt first. A merge at the boundary can change
+    // the final token of the isolated prefix. Always leave input for sampling.
+    public static int CommonPrefix&lt;T&gt;(IReadOnlyList&lt;T&gt; prefix,IReadOnlyList&lt;T&gt; input) {
+        int n=0, limit=Math.Min(prefix.Count,input.Count-1);
+        while(n&lt;limit &amp;&amp; EqualityComparer&lt;T&gt;.Default.Equals(prefix[n],input[n]))n++;
+        return n;
+    }
+
+    async Task ApplyPrefix(string prefix,CancellationToken token) {
+        if(string.IsNullOrEmpty(prefix) || _pastTokensCount!=0 || _consumedTokensCount!=0 || _embeds.Count!=0)return;
+        token.ThrowIfCancellationRequested();
+        bool hit=checkpoint!=null &amp;&amp; savedPrefix==prefix &amp;&amp; CommonPrefix(savedTokens,_embed_inps)==savedTokens.Length;
+        int count;
+        try {
+            if(hit) {
+                count=savedTokens.Length;
+                Context.LoadState(checkpoint);
+                ReusedTokens=count;
+                CacheStatus="hit";
+            } else {
+                ClearPrefix();
+                var tokens=Context.Tokenize(prefix,true,true);
+                count=CommonPrefix(tokens,_embed_inps);
+                if(count==0)return;
+                // Decode exactly the reusable tokens. Never roll back recurrent layers.
+                int pos=0;
+                var batch=new LLama.Native.LLamaBatch();
+                while(pos&lt;count) {
+                    token.ThrowIfCancellationRequested();
+                    int n=Math.Min((int)Context.BatchSize,count-pos);
+                    var result=await Context.DecodeAsync(_embed_inps.GetRange(pos,n),LLama.Native.LLamaSeqId.Zero,batch,pos,token).ConfigureAwait(false);
+                    if(result.Item1!=LLama.Native.DecodeResult.Ok || result.Item3!=pos+n)
+                        throw new InvalidOperationException("Incomplete prefix prefill: "+result.Item1);
+                    pos+=n;
+                }
+                token.ThrowIfCancellationRequested();
+                checkpoint=Context.GetState();
+                savedTokens=_embed_inps.GetRange(0,count).ToArray();
+                savedPrefix=prefix;
+                CacheStatus="miss";
+            }
+            CheckpointBytes=(ulong)checkpoint.Size;
+        } catch(Exception ex) when(!(ex is OperationCanceledException)) {
+            ClearPrefix();
+            Context.NativeHandle.MemoryClear();
+            CacheStatus="fallback";
+            ReusedTokens=0;
+            LogBudget?.Invoke("Lailama prefix cache unavailable: "+ex.GetType().Name);
+            return;
+        }
+        // Mirror InteractiveExecutor's prompt bookkeeping for repetition penalties.
+        for(int i=0;i&lt;count;i++)_last_n_tokens.Enqueue(_embed_inps[i]);
+        _pastTokensCount=_consumedTokensCount=count;
+    }
+
     protected override async Task PreprocessInputs(string text, InferStateArgs args, CancellationToken cancellationToken) {
+        var prefix=pendingPrefix;
+        pendingPrefix=null;
         await base.PreprocessInputs(text,args,cancellationToken).ConfigureAwait(false);
         // Already decoded KV + pending decode batch + unconsumed prompt tokens.
         // Native preprocessing has included the template, BOS and continuation newline.
@@ -2839,6 +3223,7 @@ public sealed class LailamaInteractiveExecutor : LailamaTracedExecutor {
         int available = Math.Max(0, checked((int)Context.ContextSize) - inputTokens);
         args.RemainedTokens = BeginStep(inputTokens,available);
         if (args.RemainedTokens == 0) throw new LailamaContextLimitException();
+        await ApplyPrefix(prefix,cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -2951,6 +3336,7 @@ public static class LailamaStopPolicy {
         switch(template) {
             case "chatml":
             case "qwen35-no-think":
+            case "qwen4-no-think":
                 return new[] { "&lt;|im_end|&gt;", "&lt;|im_start|&gt;", "&lt;|endoftext|&gt;" };
             default:
                 // Preserve existing behavior for legacy/unknown templates until separately tested.
@@ -2986,11 +3372,11 @@ public static class LailamaModelDefaults {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.163</PackageVersion>
+      <PackageVersion>1.0.165</PackageVersion>
       <Id>lailama</Id>
-      <Version>1.3.70</Version>
+      <Version>1.3.71</Version>
       <Required>true</Required>
-      <Checksum>25ADF62D03EC8F39CC8807E345E4339D</Checksum>
+      <Checksum>7902F58E60D6A66DC4CC46AAF952E880</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>940</Address>
@@ -3192,7 +3578,7 @@ VideoPlayerWidgetOverlayDetect = "Widget.Data.VideoPlayer.Overlay.Detect";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.163</PackageVersion>
+      <PackageVersion>1.0.165</PackageVersion>
       <Id>object-detection</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -3378,7 +3764,7 @@ VideoPlayerWidgetOverlayPose = "Widget.Data.VideoPlayer.Overlay.Pose";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.163</PackageVersion>
+      <PackageVersion>1.0.165</PackageVersion>
       <Id>pose-estimation</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -3952,7 +4338,7 @@ public object ForwardBackgroundRequest(object payload,string providerId,string o
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.163</PackageVersion>
+      <PackageVersion>1.0.165</PackageVersion>
       <Id>gemini-genie</Id>
       <Version>1.0.44</Version>
       <Required>true</Required>
@@ -4486,7 +4872,7 @@ public static class OpenAIGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.163</PackageVersion>
+      <PackageVersion>1.0.165</PackageVersion>
       <Id>openai-genie</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -5037,7 +5423,7 @@ public static class ClaudeGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.163</PackageVersion>
+      <PackageVersion>1.0.165</PackageVersion>
       <Id>claude-genie</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -5567,7 +5953,7 @@ public static class DeepSeekGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.163</PackageVersion>
+      <PackageVersion>1.0.165</PackageVersion>
       <Id>deepseek-genie</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -6121,7 +6507,7 @@ public static class QwenGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.163</PackageVersion>
+      <PackageVersion>1.0.165</PackageVersion>
       <Id>qwen-genie</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>

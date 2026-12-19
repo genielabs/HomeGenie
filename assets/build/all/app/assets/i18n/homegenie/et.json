@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Allalaaditud andmed",
   "audio_stop": "Peatus",
   "audio_resume": "Jätka",
+  "audio_setup_background_download": "Allalaadimine jätkub taustal. Võid paigaldamist jätkata.",
   "audio_manage_model": "Halda mudelit",
   "audio_download": "Laadi alla",
   "audio_restart_download": "Laadige uuesti alla",

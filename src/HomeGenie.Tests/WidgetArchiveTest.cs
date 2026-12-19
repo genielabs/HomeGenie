@@ -79,14 +79,14 @@ public class WidgetArchiveTest
         var bytes = new byte[] { 0, 1, 200, 255 };
         panel.WriteFile(audio, bytes);
         panel.WriteFile("index.json", "old");
-        panel.WriteFile("index.json", "Notizie · città");
+        panel.WriteFile("index.json", "Notizie Â· cittÃ ");
         Assert.That(lamp.FileExists("index.json"), Is.False);
         Assert.That(panel.ListFiles(), Is.EqualTo(new[] { audio, "index.json" }));
         WidgetArchive.Export(source, id, false, zip, null, new JObject { ["path"] = id });
         var review = Review();
         Review(false, review.token);
         var installed = new WidgetsHelper(root).WithName(id);
-        Assert.That(installed.ReadText("index.json"), Is.EqualTo("Notizie · città"));
+        Assert.That(installed.ReadText("index.json"), Is.EqualTo("Notizie Â· cittÃ "));
         Assert.That(installed.ReadFile(audio), Is.EqualTo(bytes));
         installed.DeleteFile(audio);
         Assert.That(installed.FileExists(audio), Is.False);
@@ -223,7 +223,7 @@ public class WidgetArchiveTest
         Put("room/.git/config", "private");
         Put("other/skip", "outside");
         var metadata = new JObject { ["name"] = "Giardino", ["author"] = "Giulia", ["version"] = "2.1",
-            ["path"] = "room/sub/lamp", ["description"] = new JObject { ["it"] = "Città", ["en"] = "City" },
+            ["path"] = "room/sub/lamp", ["description"] = new JObject { ["it"] = "CittÃ ", ["en"] = "City" },
             ["preview"] = "room/preview.png" };
         WidgetArchive.Export(source, "room", true, zip, metadata: metadata);
         Assert.That(Directory.GetFiles(source, "*.info", SearchOption.AllDirectories), Is.Empty);
@@ -237,7 +237,7 @@ public class WidgetArchiveTest
         Assert.That(Review(false, review.token).installed, Is.True);
         Assert.That((string)review.manifest["name"], Is.EqualTo("Giardino"));
         Assert.That((string)review.manifest["path"], Is.EqualTo("room/sub/lamp"));
-        Assert.That((string)review.manifest["description"]["it"], Is.EqualTo("Città"));
+        Assert.That((string)review.manifest["description"]["it"], Is.EqualTo("CittÃ "));
         Assert.That(Directory.GetFiles(root, "*.info", SearchOption.AllDirectories), Is.Empty);
         Assert.That(File.Exists(Path.Combine(root, "room/.repository-install.json")), Is.False);
         Assert.That(File.Exists(Path.Combine(root, "room/sub/lamp.i18n.json")), Is.True);
@@ -295,14 +295,21 @@ public class WidgetArchiveTest
         Assert.That(Directory.GetFileSystemEntries(root), Is.Empty);
     }
 
-    [TestCase("neon-district", "Dashboard.Theme.Cyberpunk")]
-    [TestCase("isometric-room", "Dashboard.Theme.Isometric")]
-    public void RepositoryDashboardIncludesConfigurationProgram(string id, string marker)
+    private static string WidgetRepositoryFolder()
     {
         var repo = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
         while (repo != null && !File.Exists(Path.Combine(repo.FullName, "docs", "widgets", "index.json")))
             repo = repo.Parent;
-        var widgets = Path.Combine(repo!.FullName, "docs", "widgets");
+        return Path.Combine(repo!.FullName, "docs", "widgets");
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void RepositoryDashboardIncludesConfigurationProgram(bool upgrade)
+    {
+        const string id = "neon-district";
+        const string marker = "Dashboard.Theme.Cyberpunk";
+        var widgets = WidgetRepositoryFolder();
         var item = JObject.Parse(File.ReadAllText(Path.Combine(widgets, "index.json")))["widgets"]
             .Single(w => (string)w["id"] == id);
         var folder = Path.Combine(widgets, (string)item["base"]);
@@ -310,22 +317,19 @@ public class WidgetArchiveTest
         Assert.That(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(zip))),
             Is.EqualTo((string)item["sha256"]).IgnoreCase);
         var target = "repository/" + id;
-        if (id == "isometric-room")
+        var store = new TestStore { Entry = target + "/" + (string)item["path"], DataRoot = temp };
+        if (upgrade)
         {
-            var previous = Path.Combine(widgets, id, "1.0.1");
             var installed = Directory.CreateDirectory(Path.Combine(root, target)).FullName;
-            foreach (var file in Directory.GetFiles(previous))
-                File.Copy(file, Path.Combine(installed, Path.GetFileName(file)));
+            File.WriteAllText(Path.Combine(root, store.Entry + ".js"), "// previous loose-file installation");
             File.WriteAllText(Path.Combine(installed, WidgetRepository.Receipt), "{}");
         }
-        var store = new TestStore { Entry = target + "/" + (string)item["path"], DataRoot = temp };
         var review = Inspect(store);
         Assert.That((string)review.manifest["version"], Is.EqualTo((string)item["version"]));
-        if (id == "isometric-room") Assert.That(review.conflicts, Does.Contain(store.Entry + ".js"));
+        if (upgrade) Assert.That(review.conflicts, Does.Contain(store.Entry + ".js"));
         Assert.That(review.manifest["dashboards"].Values<string>(), Does.Contain(store.Entry));
-        if (id == "neon-district")
-            foreach (var part in new[] { "dashboard", "hud", "lighting", "telemetry" })
-                Assert.That(review.manifest["components"].Values<string>(), Does.Contain(target + "/" + part));
+        foreach (var part in new[] { "dashboard", "hud", "lighting", "telemetry" })
+            Assert.That(review.manifest["components"].Values<string>(), Does.Contain(target + "/" + part));
         Assert.That(Inspect(store, review.token, "all").installed, Is.True);
         Assert.That(store.Added.Single().Address, Is.GreaterThanOrEqualTo(1000));
         Assert.That(store.Added.Single().ScriptSetup, Does.Contain(marker));
@@ -674,6 +678,21 @@ public class WidgetArchiveTest
         Assert.That(saved["Installed"] ?? saved["LastExport"], Is.Null);
     }
 
+    [TestCase(true)]
+    [TestCase(false)]
+    public void NestedPackagePreventsParentExportEvenWhenExcluded(bool folder)
+    {
+        var target = folder ? "room/sub" : "room/sub/lamp";
+        var meta = new JObject { ["path"] = "room/sub/lamp", ["version"] = "1.0.0" };
+        WidgetPackageIdentity.Export(source, target, folder, zip, null, meta, null, _ => null, temp);
+        var packages = WidgetPackageIdentity.ListPackages(temp, new[] { "room/panel", "room/sub/lamp" });
+        Assert.That(packages.Count, Is.EqualTo(1));
+        Assert.That((string)packages[0]["target"], Is.EqualTo(target));
+        Assert.That((bool)packages[0]["folder"], Is.EqualTo(folder));
+        Assert.Throws<InvalidDataException>(() => WidgetPackageIdentity.CheckOwnership(temp, "room", true,
+            new[] { "room/panel.html", "room/panel.js", "room/panel.css" }, source));
+    }
+
     [Test]
     public void FolderOwnershipIncludesExcludedAndNewComponentsWithoutChangingSelection()
     {
@@ -686,7 +705,7 @@ public class WidgetArchiveTest
         foreach (var ext in new[] { ".html", ".js", ".css" }) Put("room/security" + ext, "x");
         Assert.That((string)WidgetPackageIdentity.Owner(temp, "room/security")["path"], Is.EqualTo("room/panel"));
         Assert.That(WidgetPackageIdentity.Owner(temp, "room2/security").HasValues, Is.False);
-        var packages = WidgetPackageIdentity.FolderPackages(temp, new[] { "room/panel", "room/sub/lamp", "room/security" });
+        var packages = WidgetPackageIdentity.ListPackages(temp, new[] { "room/panel", "room/sub/lamp", "room/security" });
         Assert.That(packages.Count, Is.EqualTo(1));
         Assert.That((string)packages[0]["version"], Is.EqualTo("1.0.0"));
         var info = WidgetPackageIdentity.Info(source, "room", true, _ => null, temp);
@@ -870,6 +889,38 @@ public class WidgetArchiveTest
         Assert.Throws<InvalidDataException>(() => WidgetArchive.Info(source, "PrOgRaMs/demo", false));
         WidgetProgramFiles.CheckWidgetPath("room/programs/demo");
         Assert.Throws<InvalidDataException>(() => ExportDictionary(zip, "{\"it\":42}"));
+    }
+
+    [Test]
+    public void SetupImportsBundledDashboardsOfflineAndPreservesLocalChangesOnRetry()
+    {
+        var store = new TestStore { DataRoot = temp };
+        WidgetRepository.Preinstall(root, temp, store);
+        var widgets = WidgetCatalog.ListWidgets(root).ToArray();
+        var packages = WidgetPackageIdentity.ListPackages(temp, widgets);
+        var dashboards = WidgetCatalog.ListDashboardWidgets(root);
+        var index = JObject.Parse(File.ReadAllText(Path.Combine(WidgetRepositoryFolder(), "index.json")));
+        var defaults = index["widgets"].Where(w => (bool?)w["preinstall"] == true).ToArray();
+        Assert.That(packages.Count, Is.EqualTo(defaults.Length));
+        foreach (var item in defaults)
+        {
+            var target = "repository/" + (string)item["id"];
+            var component = target + "/" + (string)item["path"];
+            var package = packages.Single(p => (string)p["target"] == target);
+            Assert.That((string)package["path"], Is.EqualTo(component));
+            Assert.That((string)package["version"], Is.EqualTo((string)item["version"]));
+            Assert.That(dashboards.Contains(component), Is.EqualTo((bool)item["dashboard"]));
+            using var original = WidgetPackageIdentity.OpenOriginal(temp, target, true);
+            Assert.That(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(original)),
+                Is.EqualTo((string)item["sha256"]).IgnoreCase);
+            Assert.That(File.Exists(Path.Combine(root, target, (string)item["preview"])), Is.True);
+        }
+        if (defaults.Length == 0) return;
+        var file = Path.Combine(root, (string)packages[0]["path"] + ".css");
+        File.WriteAllText(file, "/* local */");
+        WidgetRepository.Preinstall(root, temp, store);
+        Assert.That(File.ReadAllText(file), Is.EqualTo("/* local */"));
+        Assert.That(WidgetPackageIdentity.ListPackages(temp, widgets).Count, Is.EqualTo(packages.Count));
     }
 
     private sealed class TestStore : IWidgetProgramStore

@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Data yang diunduh",
   "audio_stop": "Berhenti",
   "audio_resume": "Lanjutkan",
+  "audio_setup_background_download": "Pengunduhan akan berlanjut di latar belakang. Anda dapat melanjutkan instalasi.",
   "audio_manage_model": "Kelola model",
   "audio_download": "Unduh",
   "audio_restart_download": "Unduh lagi",

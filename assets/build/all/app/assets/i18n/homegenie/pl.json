@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Pobrane dane",
   "audio_stop": "Zatrzymaj się",
   "audio_resume": "Wznów",
+  "audio_setup_background_download": "Pobieranie będzie kontynuowane w tle. Możesz kontynuować instalację.",
   "audio_manage_model": "Zarządzaj modelem",
   "audio_download": "Pobierz",
   "audio_restart_download": "Pobierz ponownie",

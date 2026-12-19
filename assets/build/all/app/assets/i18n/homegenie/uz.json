@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Yuklab olingan maʼlumotlar",
   "audio_stop": "To'xtang",
   "audio_resume": "Davom etish",
+  "audio_setup_background_download": "Yuklab olish fonda davom etadi. O‘rnatishni davom ettirishingiz mumkin.",
   "audio_manage_model": "Modelni boshqarish",
   "audio_download": "Yuklab oling",
   "audio_restart_download": "Qayta yuklab oling",

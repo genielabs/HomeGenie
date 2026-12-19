@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Deskargatutako datuak",
   "audio_stop": "Gelditu",
   "audio_resume": "Curriculuma",
+  "audio_setup_background_download": "Deskargak atzeko planoan jarraituko du. Instalazioarekin jarrai dezakezu.",
   "audio_manage_model": "Kudeatu modeloa",
   "audio_download": "Deskargatu",
   "audio_restart_download": "Deskargatu berriro",

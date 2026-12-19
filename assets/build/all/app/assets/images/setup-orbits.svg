@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <style>
+    .orbit { animation: spin 8s linear infinite; }
+    .middle { animation-duration: 5.5s; }
+    .inner { animation-duration: 3.5s; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit { animation: none; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="aura">
+      <stop stop-color="#ffac30" stop-opacity=".6"/>
+      <stop offset=".35" stop-color="#ff7718" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ff7614" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx=".35" cy=".28" r=".75">
+      <stop stop-color="#ffffde"/>
+      <stop offset=".55" stop-color="#ffe457"/>
+      <stop offset="1" stop-color="#ff8c17"/>
+    </radialGradient>
+    <radialGradient id="blue" cx=".3" cy=".3" r=".75">
+      <stop stop-color="#dfffff"/>
+      <stop offset=".55" stop-color="#31ccff"/>
+      <stop offset="1" stop-color="#1063c3"/>
+    </radialGradient>
+    <path id="star" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8" fill="#cef5ff"/>
+  </defs>
+  <g transform="translate(320 240)">
+    <use href="#star" x="-159" y="-75"/>
+    <use href="#star" x="125" y="106"/>
+    <use href="#star" x="68" y="-140"/>
+    <path d="M-210 30h1m28 91h1m116 26h1m-47-256h1m291 59h1m18 107h1m-63-170h1m-258 188h1m156 66h1m-79-264h1" stroke="#90c8ee" stroke-width="3" stroke-linecap="round"/>
+    <circle r="112" fill="url(#aura)"/>
+    <circle r="32" fill="url(#sun)"/>
+    <circle r="37" fill="none" stroke="#ffa922" stroke-opacity=".4"/>
+    <!-- A tilted, foreshortened orbital plane. Counter-rotate each planet to keep it round. -->
+    <g transform="rotate(-24) scale(1 .5)">
+      <g fill="none" stroke="#80cfff" stroke-width="2">
+        <circle r="195" opacity=".34"/>
+        <circle r="139" opacity=".48"/>
+        <circle r="89" opacity=".62"/>
+      </g>
+      <g transform="rotate(155)">
+        <g class="orbit">
+          <g transform="translate(195 0)">
+            <g class="orbit" style="animation-direction:reverse">
+              <g transform="rotate(-155) scale(1 2) rotate(8)">
+                <circle r="16" fill="url(#blue)"/>
+                <path d="M-15-6C-45 0-18 9 0 8S42 0 15-6" fill="none" stroke="#94ecff" stroke-width="3"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(-32)">
+        <g class="orbit middle">
+          <g transform="translate(139 0)">
+            <g class="orbit middle" style="animation-direction:reverse">
+              <ellipse transform="rotate(32)" rx="12" ry="24" fill="url(#blue)"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="rotate(64)">
+        <g class="orbit inner">
+          <g transform="translate(89 0)">
+            <g class="orbit inner" style="animation-direction:reverse">
+              <ellipse transform="rotate(-64)" rx="8" ry="16" fill="url(#sun)"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

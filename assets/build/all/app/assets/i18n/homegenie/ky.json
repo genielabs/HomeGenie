@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Жүктөлүп алынган дайындар",
   "audio_stop": "Токто",
   "audio_resume": "Резюме",
+  "audio_setup_background_download": "Жүктөп алуу фондо уланат. Орнотууну уланта берсеңиз болот.",
   "audio_manage_model": "Моделди башкаруу",
   "audio_download": "Жүктөп алуу",
   "audio_restart_download": "Кайра жүктөө",

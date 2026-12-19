@@ -880,6 +880,7 @@
   "audio_partial_bytes": "Downloaded data",
   "audio_stop": "Stop",
   "audio_resume": "Resume",
+  "audio_setup_background_download": "The download will continue in the background. You can proceed with the installation.",
   "audio_manage_model": "Manage model",
   "audio_download": "Download",
   "audio_restart_download": "Download again",

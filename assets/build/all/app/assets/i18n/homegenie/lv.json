@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Lejupielādētie dati",
   "audio_stop": "Stop",
   "audio_resume": "Atsākt",
+  "audio_setup_background_download": "Lejupielāde turpināsies fonā. Varat turpināt instalēšanu.",
   "audio_manage_model": "Pārvaldīt modeli",
   "audio_download": "Lejupielādēt",
   "audio_restart_download": "Lejupielādējiet vēlreiz",

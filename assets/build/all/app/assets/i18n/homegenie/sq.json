@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Të dhënat e shkarkuara",
   "audio_stop": "Ndalo",
   "audio_resume": "Rezyme",
+  "audio_setup_background_download": "Shkarkimi do të vazhdojë në sfond. Mund të vazhdoni instalimin.",
   "audio_manage_model": "Menaxho modelin",
   "audio_download": "Shkarkoni",
   "audio_restart_download": "Shkarkoni përsëri",

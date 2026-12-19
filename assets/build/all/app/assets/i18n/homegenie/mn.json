@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Татаж авсан өгөгдөл",
   "audio_stop": "Зогс",
   "audio_resume": "Үргэлжлэл",
+  "audio_setup_background_download": "Татаж авах ажиллагаа цаана үргэлжилнэ. Та суулгалтыг үргэлжлүүлж болно.",
   "audio_manage_model": "Загварыг удирдах",
   "audio_download": "Татаж авах",
   "audio_restart_download": "Дахин татаж авах",

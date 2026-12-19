@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Datos descargados",
   "audio_stop": "Pare",
   "audio_resume": "Currículo",
+  "audio_setup_background_download": "A descarga continuará en segundo plano. Podes seguir coa instalación.",
   "audio_manage_model": "Xestionar o modelo",
   "audio_download": "Descargar",
   "audio_restart_download": "Descargar de novo",

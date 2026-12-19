@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Letöltött adatok",
   "audio_stop": "Állj",
   "audio_resume": "Folytatás",
+  "audio_setup_background_download": "A letöltés a háttérben folytatódik. Folytathatja a telepítést.",
   "audio_manage_model": "Modell kezelése",
   "audio_download": "Letöltés",
   "audio_restart_download": "Töltse le újra",

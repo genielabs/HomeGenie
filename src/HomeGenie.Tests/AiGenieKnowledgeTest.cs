@@ -184,7 +184,7 @@ public class AiGenieKnowledgeTest
         var messages=JArray.Parse("[{role:'system',content:'HomeGenie'},{role:'user',content:'Temperature?'}]");
         messages.Add(new JObject{["role"]="assistant",["content"]=call});
         messages.Add(new JObject{["role"]="tool",["content"]=result.ToString()});
-        var prompt=(string)format.GetMethod("Render").Invoke(xml,new object[]{messages,new JArray()});
+        var prompt=(string)format.GetMethod("Render", new[] { typeof(JArray), typeof(JArray) }).Invoke(xml,new object[]{messages,new JArray()});
         Assert.That(prompt,Does.StartWith("<s><|im_start|>system").And.Contain(call+"<|im_end|>\n<|im_start|>user\n<tool_response>").And.EndWith("<|im_start|>assistant\n"));
     }
 
@@ -278,7 +278,7 @@ public class AiGenieKnowledgeTest
     {
         var type=Compile("homegenie-ml-ai","940").GetTypes().Single(t=>t.Name=="LailamaChatFormat");
         var format=Activator.CreateInstance(type,"tool_call","tool_response");
-        object Wire(string method,params object[] args)=>type.GetMethod(method).Invoke(format,args);
+        object Wire(string method,params object[] args)=>type.GetMethod(method, args.Select(a => a.GetType()).ToArray()).Invoke(format,args);
         var messages=JArray.Parse("[{role:'system',content:'HomeGenie'},{role:'user',content:'Temperature?'}]");
         const string thought="<think>test marker <tool_call>example</tool_call></think>";
         const string call="<tool_call>{\"name\":\"search_parameter\",\"arguments\":{\"terms\":\"temperature\",\"module_id\":\"HG/1\"}}</tool_call>";
@@ -356,7 +356,7 @@ public class AiGenieKnowledgeTest
         object Run(string method,params object[] args)=>type.GetMethod(method).Invoke(null,args);
         var format=Compile("homegenie-ml-ai","940").GetTypes().Single(t=>t.Name=="LailamaChatFormat");
         var wire=Activator.CreateInstance(format,"tool_call","tool_response");
-        object Wire(string method,params object[] args)=>format.GetMethod(method).Invoke(wire,args);
+        object Wire(string method,params object[] args)=>format.GetMethod(method, args.Select(a => a.GetType()).ToArray()).Invoke(wire,args);
         var promptSettings=(JObject)Run("LoadPrompt",Path.Combine(data,"programs","940"));
         foreach (bool shareDevices in new[]{true,false}) {
             string instruction=(string)Run("SystemMessage",promptSettings,shareDevices);
@@ -454,7 +454,7 @@ public class AiGenieKnowledgeTest
         Assert.Throws<TargetInvocationException>(()=>Run("Dispatch",JObject.Parse("{name:'Control.On',arguments:{}}"),search,read,list,discoverParameters,knowledge,null,null,null));
         Assert.That((string)Wire("Render",messages,new JArray()),Does.Not.Contain("<tools>"));
         var alternate=Activator.CreateInstance(format,"invoke","result");
-        string alternatePrompt=(string)format.GetMethod("Render").Invoke(alternate,new object[]{messages,definitions});
+        string alternatePrompt=(string)format.GetMethod("Render", new[] { typeof(JArray), typeof(JArray) }).Invoke(alternate,new object[]{messages,definitions});
         Assert.That(alternatePrompt,Does.Contain("<invoke>").And.Contain("<result>").And.Not.Contain("<tool_call>"));
         var alternateCall="<invoke>{\"name\":\"search_modules\",\"arguments\":{\"terms\":\"lamp\"}}</invoke>";
         Assert.That(JToken.DeepEquals(calls,(JArray)format.GetMethod("Calls").Invoke(alternate,new object[]{alternateCall})),Is.True);

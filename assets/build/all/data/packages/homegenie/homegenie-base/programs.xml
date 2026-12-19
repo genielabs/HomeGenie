@@ -796,7 +796,7 @@ public static class ConversationTasks {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>chat-history-service</Id>
       <Version>1.0.22</Version>
       <Required>true</Required>
@@ -1198,7 +1198,7 @@ public class ClientPresetStore
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>client-configs</Id>
       <Version>1.0.11</Version>
       <Required>true</Required>
@@ -1569,7 +1569,7 @@ void SaveConfig(string filePath, YamlConfig config)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>daily-energy-report</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -1847,7 +1847,7 @@ List&lt;StatValue&gt; ApplyFilter(string storageDomain, NWaves.Filters.Base.IFil
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>stats-data-monitor</Id>
       <Version>1.0.5</Version>
       <Required>true</Required>
@@ -2495,7 +2495,7 @@ public class DownloadManager : IDisposable
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>download-manager</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -2538,7 +2538,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>e-mail-account</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -2866,7 +2866,7 @@ string GetDbName()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>energy-use-statistics</Id>
       <Version>1.0.9</Version>
       <Required>false</Required>
@@ -3041,7 +3041,7 @@ void InsertData(LiteDatabase db, LoggerEvent data) {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>events-logging</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -3196,7 +3196,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>file-manager</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -3518,7 +3518,7 @@ public static class HttpHelper {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>homegenie-panel-notifications</Id>
       <Version>1.0.5</Version>
       <Required>true</Required>
@@ -3594,7 +3594,7 @@ public string[] GetHourLabels()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>hourly-energy-use-chart</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -4085,7 +4085,7 @@ class MqttCommand: MigInterfaceCommand {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>mqtt-network</Id>
       <Version>1.0.11</Version>
       <Required>true</Required>
@@ -4344,7 +4344,7 @@ while (Program.IsRunning)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>openweathermap</Id>
       <Version>1.0.6</Version>
       <Required>true</Required>
@@ -4436,7 +4436,7 @@ const string dataApiUrl = "DataProcessing.Statistics/MyStat";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>pie-chart-stats-example</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -4528,7 +4528,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>remote-control</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -4600,7 +4600,7 @@ while (Program.IsRunning)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>sine-wave-signal</Id>
       <Version>1.0.3</Version>
       <Required>false</Required>
@@ -5593,7 +5593,7 @@ public sealed class FfmpegInstallation
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>video-input</Id>
       <Version>1.0.10</Version>
       <Required>true</Required>
@@ -6923,7 +6923,7 @@ public static class RecordingFfmpeg
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>video-recorder</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -7004,7 +7004,7 @@ public string[] GetDayLabels()
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>weekly-energy-use-chart</Id>
       <Version>1.0.0</Version>
       <Required>false</Required>
@@ -7906,7 +7906,7 @@ public static class ModuleSettingAction
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>ai-action-executor</Id>
       <Version>1.2.21</Version>
       <Required>true</Required>
@@ -8283,7 +8283,7 @@ public static class ProgramUpdateNotification {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-base</PackageId>
-      <PackageVersion>1.0.169</PackageVersion>
+      <PackageVersion>1.0.170</PackageVersion>
       <Id>notification-archive</Id>
       <Version>1.2.0</Version>
       <Required>true</Required>
@@ -8337,6 +8337,7 @@ Api.Handle("System.Utility/AiGenie/Widgets.Get", input =&gt; {
     return File.Exists(path) ? File.ReadAllBytes(path) : null;
 });
 Api.Handle("System.Utility/AiGenie/Setup.Providers", _ =&gt; setup.Providers());
+Api.Handle("System.Utility/AiGenie/Provider.Status", input =&gt; setup.ProviderStatus(Api.Parse(input).OriginalRequest));
 Api.Handle("System.Utility/AiGenie/Setup.Finalize", input =&gt; setup.FinalizeStep(Api.Parse(input).Data));
 void QueueGoalCleanup(string address = null) {
     System.Threading.Tasks.Task.Run(() =&gt; goals.CleanupRunners((route,data) =&gt; Api.Call(route,data), address,
@@ -8351,6 +8352,7 @@ Action refreshProviderOptions=()=&gt; {
             var providers=raw as JArray ?? (raw is string text?JToken.Parse(text) as JArray:raw==null?null:JToken.FromObject(raw) as JArray);
             if(providers==null)return;
             string selected=Program.Option("DefaultProvider").Value;
+            setup.UpdateCatalog(providers);
             string fieldType=AiGenieProviderOptions.Build(providers,selected);
             Program.AddOption("DefaultProvider","940","Default AI Genie",fieldType);
             setup.RefreshStatus();
@@ -10280,6 +10282,66 @@ public sealed class AiGenieSetup
         return module == null ? null : module.Domain + ":" + module.Address;
     }
 
+    // Keep only public capability metadata from the existing provider menu discovery.
+    private volatile Dictionary&lt;int,(string Name,bool Local,bool Generate,bool Execute)&gt; catalog = new();
+    private string lastProviderStatus;
+    public void UpdateCatalog(JArray providers)
+    {
+        var next = new Dictionary&lt;int,(string,bool,bool,bool)&gt;();
+        foreach (var group in providers.OfType&lt;JObject&gt;()
+            .Where(p =&gt; (string)p["ImplementedInterface"]?["Identifier"] is "@AI:Genie" or "@AI:IntentHandler")
+            .GroupBy(p =&gt; (string)p["Program"]?["Address"]))
+        {
+            if (!int.TryParse(group.Key, out int id) || id &lt;= 0) continue;
+            bool Supports(string operation) =&gt; group.Count(p =&gt;
+                (bool?)p["ImplementedInterface"]?["Options"]?["requests"]?[operation] == true &amp;&amp;
+                System.Text.RegularExpressions.Regex.IsMatch((string)p["ImplementedInterface"]?["ApiUrl"] ?? "", @"\AAI\.Genies/[A-Za-z0-9_-]+\z")) == 1;
+            var first = group.First();
+            next[id] = ((string)first["Program"]?["Name"],
+                (string)first["ImplementedInterface"]?["Identifier"] == "@AI:IntentHandler",
+                Supports("generate"), Supports("execute"));
+        }
+        catalog = next;
+    }
+
+    public JObject ProviderStatus(string requested = null)
+    {
+        string selected = string.IsNullOrEmpty(requested) ? program.Option("DefaultProvider")?.Value : requested;
+        int.TryParse(selected, out int id);
+        bool registered = catalog.TryGetValue(id, out var info);
+        var target = id &gt; 0 ? program.WithAddress(id) : null;
+        bool model = target?.Option("ModelFile") != null;
+        bool key = target?.Option("ApiKey")?.FieldType == "password";
+        bool known = target != null &amp;&amp; (registered || model || key);
+        bool enabled = known &amp;&amp; target.IsEnabled;
+        bool local = registered ? info.Local : model;
+        bool configured = known &amp;&amp; (local ? HasOption(target, "ModelFile") : key ? HasOption(target, "ApiKey") : registered);
+        string init = local &amp;&amp; known ? ModelState(target) : null;
+        string reason = string.IsNullOrWhiteSpace(selected) ? "NoProvider" :
+            !known ? "ProviderUnavailable" : !enabled ? "ProviderDisabled" :
+            !configured ? (local ? "ModelNotConfigured" : "KeyNotConfigured") :
+            !registered || !target.IsRunning ? "ProviderUnavailable" :
+            local &amp;&amp; init != "Ready" ? (init == "Error" ? "ModelError" : "ModelNotReady") : null;
+        return new JObject {
+            ["Id"] = id &gt; 0 ? id : (int?)null, ["Name"] = registered ? info.Name : known ? target.Module?.Name : null,
+            ["ModuleId"] = known ? ModuleId(target) : null, ["SettingsModuleId"] = ModuleId(program),
+            ["Enabled"] = enabled, ["Configured"] = configured, ["Ready"] = reason == null,
+            ["CanGenerate"] = registered &amp;&amp; info.Generate, ["CanExecute"] = registered &amp;&amp; info.Execute,
+            ["Reason"] = reason
+        };
+    }
+
+    public void PublishProviderStatus()
+    {
+        lock (gate)
+        {
+            var json = ProviderStatus().ToString(Newtonsoft.Json.Formatting.None);
+            if (json == lastProviderStatus) return;
+            lastProviderStatus = json;
+            program.Emit("Provider.Status", json);
+        }
+    }
+
     private void Publish(bool ready)
     {
         lock (gate)
@@ -10293,6 +10355,7 @@ public sealed class AiGenieSetup
 
     public void RefreshStatus()
     {
+        PublishProviderStatus();
         if (File.Exists(completedPath)) Publish(false);
         else Providers();
     }
@@ -14194,11 +14257,11 @@ public sealed class AiGeniePromptLifetime : IDisposable {
   <PackageInfo>
     <Repository>homegenie</Repository>
     <PackageId>homegenie-base</PackageId>
-    <PackageVersion>1.0.169</PackageVersion>
+    <PackageVersion>1.0.170</PackageVersion>
     <Id>ai-genie-service</Id>
-    <Version>0.27.82</Version>
+    <Version>0.27.83</Version>
     <Required>true</Required>
-    <Checksum>BE3D6051E305DED5AD50439253662CC3</Checksum>
+    <Checksum>EEC12CB2A42002AD1C75C79F403D3068</Checksum>
   </PackageInfo>
   <Domain>HomeAutomation.HomeGenie.Automation</Domain>
   <Address>583</Address>

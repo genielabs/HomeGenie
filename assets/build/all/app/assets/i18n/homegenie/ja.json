@@ -549,6 +549,7 @@
   "audio_partial_bytes": "ダウンロードしたデータ",
   "audio_stop": "停止",
   "audio_resume": "再開",
+  "audio_setup_background_download": "ダウンロードはバックグラウンドで続行されます。インストールを進めてください。",
   "audio_manage_model": "モデルを管理",
   "audio_download": "ダウンロード",
   "audio_restart_download": "再度ダウンロードする",

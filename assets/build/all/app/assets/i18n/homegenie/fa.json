@@ -549,6 +549,7 @@
   "audio_partial_bytes": "داده های دانلود شده",
   "audio_stop": "توقف کنید",
   "audio_resume": "رزومه",
+  "audio_setup_background_download": "دانلود در پس‌زمینه ادامه می‌یابد. می‌توانید نصب را ادامه دهید.",
   "audio_manage_model": "مدیریت مدل",
   "audio_download": "دانلود کنید",
   "audio_restart_download": "دوباره دانلود کنید",

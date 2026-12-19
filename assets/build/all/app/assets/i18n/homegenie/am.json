@@ -549,6 +549,7 @@
   "audio_partial_bytes": "የወረደ ውሂብ",
   "audio_stop": "አቁም",
   "audio_resume": "ከቆመበት ቀጥል",
+  "audio_setup_background_download": "ማውረዱ ከበስተጀርባ ይቀጥላል። መጫኑን መቀጠል ይችላሉ።",
   "audio_manage_model": "ሞዴሉን ያስተዳድሩ",
   "audio_download": "አውርድ",
   "audio_restart_download": "እንደገና ያውርዱ",

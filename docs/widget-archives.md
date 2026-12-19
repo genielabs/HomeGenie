@@ -171,6 +171,49 @@ The widget ID is fixed after the first export or installation. An unchanged
 selection can be exported again at the same version. Changes require a higher
 version. Export checks run on the server as well as in YoT. A retained version cannot be imported again in place. Exporting and downloading never start programs.
 
+## Widgets Repository descriptions and categories
+
+Write a short description of what someone can do with the widget and what
+makes it distinctive. Aim for one or two sentences, roughly 80 to 150
+characters in the source language. These are guidelines, not length limits.
+Use everyday language, mention interactive demos when available and avoid
+repeating the name and type already shown on the card.
+
+Choose the category that best matches the main use. Use `home` for device
+controls, `information` for readings, weather and monitoring, `productivity`
+for household tasks, `seasonal` for celebrations and `games` for games.
+The dashboard flag is independent of the category.
+
+Provide a description for every catalog locale (currently 91). Check that
+translations describe the same features and keep measurements and numbers
+accurate. For packages, keep the description map and category in `widget.info`
+in sync with the catalog entry. Update the ZIP checksum after any change.
+
+### Panel visibility
+
+Set `"panel": false` on an entry in `docs/widgets/index.json` to offer it
+only in the HomeGenie Server catalog. Omit the field for normal visibility
+or use `true`. Panel applies this filter to saved and downloaded catalogs.
+It does not change installed widgets or access through a connected server.
+Use it when the widget requires a server program to function. A package
+that also works without its programs can stay visible on both platforms.
+
+## Widgets Repository previews
+
+Publish a static **960 x 600 pixel PNG (16:10)** named `preview.png` in each
+catalog entry's base directory. Capture the running widget or dashboard at
+this size or larger when possible. Keep the whole interface visible. For
+other aspect ratios, scale proportionally and center on a matching background.
+Avoid stretching, cropping controls or adding browser chrome.
+
+Set `"preview": "preview.png"` in `docs/widgets/index.json`. Keep the preview
+separate from the catalog's `files` list. For packaged entries, include the
+same PNG in the ZIP and list its full archive path in both `preview` and
+`files` in `widget.info`. Recompute the catalog's `sha256` after rebuilding
+the ZIP. Keep the filename stable across releases. Panel caches files by
+widget ID and version, so renaming a preview can leave existing cached
+copies without an image until the cache is refreshed.
+
 ## Dashboard packages in the Widgets Repository
 
 A catalog entry may provide an `archive` relative to its version directory and
@@ -183,3 +226,19 @@ HomeGenie verifies the download against the catalog. YoT checks the folder,
 entry point and version during ZIP review. Check the source before confirming
 installation. Review the program code before enabling it. An imported package
 takes precedence over an older loose-file installation at the same path.
+
+### Offline defaults for a new server
+
+Set `"preinstall": true` on a catalog entry with a widget-only folder ZIP.
+Keep its target at `repository/<id>` and its entry component at
+`repository/<id>/<path>`. Include the preview in the archive and keep the
+catalog checksum in sync. Packages with programs require manual review.
+
+The HG project selects the archives from `docs/widgets/index.json`, verifies
+SHA-256 and embeds them at build time for local builds and release publishing.
+The YoT setup wizard calls `Widgets.Preinstall` during fresh setup, before
+starting program configuration. It skips this step on backup restore and
+when resuming a session. HG leaves existing target directories alone and
+imports the other ZIPs using the normal package records and original archives.
+Updating HG does not reinstall removed dashboards. Use the repository to
+install them again or update an installed version.

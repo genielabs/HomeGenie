@@ -26,6 +26,7 @@ Next work, in parallel. See the [news edition pilot and acceptance criteria](por
   - [ ] **PK2.4g** — Exercise upgrades, rollback and removal across both inventories on an isolated server.
   - [ ] **PK2.5–6** — Verify Panel offline compatibility and document the confirmed workflow for AI Genie.
 - [ ] **Remote program repositories.** Associate a local repository ID with an HTTPS base URL. Fetch and verify the catalog and package contents before installation, cache the last valid catalog, and reuse the package manager for review and updates. Keep the reserved `widgets` namespace separate. Evaluate integration with the HomeGenie portal.
+- [ ] **Widget compatibility.** Specify the minimum HomeGenie Server version required by each widget, including any bundled automation programs. Keep this requirement consistent in the repository catalog and ZIP manifest and show it before installation.
 - [ ] **PV1 — Repository.** Automate repeatable preview capture for ordinary widgets, animated scenes and WebGL. Use fixture data, a selected frame and visual review. Retain manual artwork. Run across the catalog, including dashboards.
 - [ ] **PV2 — Personal dashboards.** Capture the last usable dashboard view without overlays, cache per local profile and show it in a YoT dashboard drawer. Never publish personal captures to the catalog.
 - [ ] **Future AI generation.** Coordinate with the AI Genie roadmap. Let the Master Control Program compose, validate and package illustrated briefings and narrated animated comics. Separate generating an edition, activating an automation and publishing a package. Start with a human-reviewed draft.
@@ -178,6 +179,8 @@ Keep AI Genie's knowledge and behavior consistent across HomeGenie Server, stand
 
 ## HomeGenie Panel
 
+- [ ] **P3 — Widget automations on Panel.** Explore how Panel can discover and bind compatible automation programs on a connected HomeGenie Server. Evaluate optional installation on a user-selected server with explicit confirmation before installation and activation. Keep standalone widget features available without a server. Panel continues to load only widget assets and leaves program execution to HG Server.
+
 ### Panel 2.0.15 (364)
 
 - [x] Add server recognition and synthesis as independent alternatives to Android. Use the existing connection identity and keep chat provider selection separate.
@@ -246,6 +249,8 @@ Keep AI Genie's knowledge and behavior consistent across HomeGenie Server, stand
 - [x] **Smart Light settings.** The dashboard opens YoT’s standard settings dialog for the bound module. YoT builds numeric and checkbox controls from `Widget.OptionField.*` metadata, applies the declared field limits and saves through the module’s standard options command. The widget uses the module’s LED settings to size its preview and drawing grid.
 
 ## HTTP request bodies in MIG and HomeGenie
+
+- [ ] **In-process system APIs (deferred until after the portal launch).** Evaluate replacing the `Api.Call()` localhost HTTP fallback with `MigClientRequest` and the existing `HomeGenieService.HandleSystemApiRequest()` dispatcher. Keep MIG and dynamic program API routing intact. Test JSON strings, anonymous objects and binary payloads, response types, errors, timeouts and commands with no response. Verify each command runs only once. Compare scheduler updates, AI Genie and Radio Vulkan against current behavior. Check archive, backup and CSV downloads both in memory and through HTTP, including content types and attachment headers.
 
 - [ ] Preserve the incoming HTTP `Content-Type` and any declared charset as internal metadata on `MigInterfaceCommand`. Keep the original request body bytes available to existing API handlers.
 - [x] Preserve UTF-8 script text when MQTT Network forwards `Script.Run` (Server `76a62429`).

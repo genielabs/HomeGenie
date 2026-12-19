@@ -550,6 +550,7 @@
   "audio_partial_bytes": "Heruntergeladene Daten",
   "audio_stop": "Stopp",
   "audio_resume": "Lebenslauf",
+  "audio_setup_background_download": "Der Download läuft im Hintergrund weiter. Du kannst mit der Installation fortfahren.",
   "audio_manage_model": "Modell verwalten",
   "audio_download": "Herunterladen",
   "audio_restart_download": "Nochmals herunterladen",

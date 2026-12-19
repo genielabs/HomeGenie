@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Nedladdade data",
   "audio_stop": "Sluta",
   "audio_resume": "Återuppta",
+  "audio_setup_background_download": "Nedladdningen fortsätter i bakgrunden. Du kan fortsätta med installationen.",
   "audio_manage_model": "Hantera modell",
   "audio_download": "Ladda ner",
   "audio_restart_download": "Ladda ner igen",

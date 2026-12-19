@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Маълумоти зеркашидашуда",
   "audio_stop": "Истед",
   "audio_resume": "Давом додан",
+  "audio_setup_background_download": "Боргирӣ дар пасзамина идома меёбад. Шумо метавонед насбро идома диҳед.",
   "audio_manage_model": "Идора кардани модел",
   "audio_download": "Зеркашӣ кунед",
   "audio_restart_download": "Боз зеркашӣ кунед",

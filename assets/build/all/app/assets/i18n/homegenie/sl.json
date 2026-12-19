@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Preneseni podatki",
   "audio_stop": "Stop",
   "audio_resume": "Nadaljevanje",
+  "audio_setup_background_download": "Prenos se bo nadaljeval v ozadju. Lahko nadaljujete namestitev.",
   "audio_manage_model": "Upravljaj model",
   "audio_download": "Prenos",
   "audio_restart_download": "Ponovno prenesite",

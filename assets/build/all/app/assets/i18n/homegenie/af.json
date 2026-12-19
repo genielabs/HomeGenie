@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Afgelaaide data",
   "audio_stop": "Stop",
   "audio_resume": "Hervat",
+  "audio_setup_background_download": "Die aflaai gaan op die agtergrond voort. Jy kan met die installasie voortgaan.",
   "audio_manage_model": "Bestuur model",
   "audio_download": "Laai af",
   "audio_restart_download": "Laai weer af",

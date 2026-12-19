@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Изтеглени данни",
   "audio_stop": "Спрете",
   "audio_resume": "Резюме",
+  "audio_setup_background_download": "Изтеглянето ще продължи във фонов режим. Можете да продължите с инсталирането.",
   "audio_manage_model": "Управление на модела",
   "audio_download": "Изтегляне",
   "audio_restart_download": "Изтеглете отново",

@@ -1468,6 +1468,15 @@ namespace HomeGenie.Service.Handlers
                 }
                 break;
 
+            case "Widgets.Preinstall":
+                try
+                {
+                    WidgetRepository.Preinstall(widgetBasePath, tempFolderPath, new WidgetProgramStore(homegenie));
+                    request.ResponseData = new ResponseStatus(Status.Ok);
+                }
+                catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
+                break;
+
             case "Widgets.RepositoryVersions":
                 try { request.ResponseData = WidgetRepository.Versions(widgetBasePath); }
                 catch (Exception e) { request.ResponseData = new ResponseStatus(Status.Error, e.Message); }
@@ -1544,7 +1553,7 @@ namespace HomeGenie.Service.Handlers
                 {
                     request.ResponseData = new {
                         widgets = widgetsList,
-                        packages = WidgetPackageIdentity.FolderPackages(Utility.GetDataFolder(), widgetsList)
+                        packages = WidgetPackageIdentity.ListPackages(Utility.GetDataFolder(), widgetsList)
                     };
                 }
                 else request.ResponseData = widgetsList;

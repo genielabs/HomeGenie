@@ -549,6 +549,7 @@
   "audio_partial_bytes": "ဒေါင်းလုဒ်လုပ်ထားသောဒေတာ",
   "audio_stop": "ရပ်လိုက်ပါ။",
   "audio_resume": "ကိုယ်ရေးရာဇဝင်",
+  "audio_setup_background_download": "ဒေါင်းလုဒ်ကို နောက်ခံတွင် ဆက်လက်လုပ်ဆောင်ပါမည်။ ထည့်သွင်းမှုကို ဆက်လုပ်နိုင်ပါသည်။",
   "audio_manage_model": "မော်ဒယ်ကို စီမံရန်",
   "audio_download": "ဒေါင်းလုဒ်လုပ်ပါ။",
   "audio_restart_download": "ထပ်မံဒေါင်းလုဒ်လုပ်ပါ။",

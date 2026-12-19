@@ -549,6 +549,7 @@
   "audio_partial_bytes": "ډاونلوډ شوي ډاټا",
   "audio_stop": "ودریږئ",
   "audio_resume": "بیا پیل کړئ",
+  "audio_setup_background_download": "ډاونلوډ به په شالید کې دوام وکړي. تاسو کولی شئ نصبولو ته دوام ورکړئ.",
   "audio_manage_model": "ماډل اداره کړئ",
   "audio_download": "ډاونلوډ کړئ",
   "audio_restart_download": "بیا ډاونلوډ کړئ",

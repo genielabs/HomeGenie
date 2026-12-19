@@ -549,6 +549,7 @@
   "audio_partial_bytes": "डाउनलोड गरिएको डाटा",
   "audio_stop": "रोक्नुहोस्",
   "audio_resume": "पुन: सुरु गर्नुहोस्",
+  "audio_setup_background_download": "डाउनलोड पृष्ठभूमिमा जारी रहनेछ। तपाईं स्थापना प्रक्रिया अगाडि बढाउन सक्नुहुन्छ।",
   "audio_manage_model": "मोडेल व्यवस्थापन गर्नुहोस्",
   "audio_download": "डाउनलोड गर्नुहोस्",
   "audio_restart_download": "फेरि डाउनलोड गर्नुहोस्",

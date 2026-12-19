@@ -48,7 +48,7 @@ internal sealed class WidgetPackageIdentity
         new JObject { ["target"] = target, ["folder"] = folder, ["path"] = record["path"],
             ["version"] = record["version"], ["name"] = record["name"] };
 
-    internal static JArray FolderPackages(string root, IEnumerable<string> components)
+    internal static JArray ListPackages(string root, IEnumerable<string> components)
     {
         var result = new JArray();
         lock (WidgetRepository.WriteGate)
@@ -56,6 +56,11 @@ internal sealed class WidgetPackageIdentity
             var folders = new HashSet<string>(StringComparer.Ordinal);
             foreach (var component in components)
             {
+                if (File.Exists(Location(root, component, false)) || File.Exists(Location(root, component, false, true)))
+                {
+                    var widget = Load(root, component, false).Manifest(root, component, false);
+                    if (widget != null) result.Add(Summary(component, false, widget));
+                }
                 var parent = component;
                 for (int slash = parent.LastIndexOf('/'); slash > 0; slash = parent.LastIndexOf('/'))
                 {

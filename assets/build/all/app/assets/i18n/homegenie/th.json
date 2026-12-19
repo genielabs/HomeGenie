@@ -549,6 +549,7 @@
   "audio_partial_bytes": "ข้อมูลที่ดาวน์โหลด",
   "audio_stop": "หยุด",
   "audio_resume": "ดำเนินการต่อ",
+  "audio_setup_background_download": "การดาวน์โหลดจะดำเนินต่อไปในเบื้องหลัง คุณสามารถติดตั้งต่อได้เลย",
   "audio_manage_model": "จัดการโมเดล",
   "audio_download": "ดาวน์โหลด",
   "audio_restart_download": "ดาวน์โหลดอีกครั้ง",

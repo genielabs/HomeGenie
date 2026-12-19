@@ -25,6 +25,32 @@ internal static class WidgetRepository
     internal static readonly object WriteGate = new();
     internal sealed record Result(string path, string conflict = null, string[] modified = null);
 
+    // Only the fresh setup wizard requests the archives selected at build time.
+    internal static void Preinstall(string widgetRoot, string tempRoot, IWidgetProgramStore store)
+    {
+        const string prefix = "HomeGenie.WidgetDefaults.";
+        var assembly = typeof(WidgetRepository).Assembly;
+        lock (WriteGate)
+        {
+            foreach (var name in assembly.GetManifestResourceNames())
+            {
+                if (!name.StartsWith(prefix, StringComparison.Ordinal) || !name.EndsWith(".zip", StringComparison.Ordinal)) continue;
+                var target = "repository/" + name[prefix.Length..^4];
+                // Retrying setup must leave an existing installation or local edits alone.
+                if (Directory.Exists(PackagePathGuard.Contained(widgetRoot, target))) continue;
+                var workspace = PackagePathGuard.CreateWorkspace(tempRoot);
+                try
+                {
+                    var archive = Path.Combine(workspace, "package.zip");
+                    using (var input = assembly.GetManifestResourceStream(name))
+                    using (var output = File.Create(archive)) input.CopyTo(output);
+                    WidgetArchive.ImportBundle(widgetRoot, archive, Path.Combine(workspace, "contents"), false, null, store, null);
+                }
+                finally { PackagePathGuard.RemoveWorkspace(tempRoot, workspace); }
+            }
+        }
+    }
+
     internal static Dictionary<string, string> Versions(string widgetRoot)
     {
         var versions = new Dictionary<string, string>();
@@ -73,6 +99,9 @@ internal static class WidgetRepository
     }
 
     // Download only. Installation requires the same review and confirmation as a local ZIP.
+    private static Uri AssetUri(string directory, string file, string version) =>
+        new(Root, directory + "/" + RepositoryPath(file) + "?v=" + Uri.EscapeDataString(version));
+
     internal static async Task<byte[]> DownloadArchive(string id, string version, HttpClient client = null)
     {
         client ??= Client;
@@ -80,8 +109,8 @@ internal static class WidgetRepository
         var cancel = deadline.Token;
         var item = await Resolve(id, version, client, cancel).ConfigureAwait(false);
         var directory = RepositoryPath(item.GetProperty("base").GetString()?.TrimEnd('/'));
-        var archive = RepositoryPath(item.GetProperty("archive").GetString());
-        var bytes = await client.GetByteArrayAsync(new Uri(Root, directory + "/" + archive), cancel).ConfigureAwait(false);
+        var archive = item.GetProperty("archive").GetString();
+        var bytes = await client.GetByteArrayAsync(AssetUri(directory, archive, version), cancel).ConfigureAwait(false);
         if (!string.Equals(Convert.ToHexString(SHA256.HashData(bytes)), item.GetProperty("sha256").GetString(),
                 StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("Widget archive checksum mismatch.");
@@ -108,7 +137,6 @@ internal static class WidgetRepository
         }
 
         var remoteDirectory = RepositoryPath(item.GetProperty("base").GetString()?.TrimEnd('/'));
-        var source = new Uri(Root, remoteDirectory + "/");
         var files = item.GetProperty("files").EnumerateArray().Select(f => f.GetString()).ToArray();
         if (files.Length > 128 || files.Distinct(StringComparer.OrdinalIgnoreCase).Count() != files.Length ||
             !new[]{".html", ".js", ".css"}.All(ext => files.Contains(name + ext)))
@@ -123,7 +151,7 @@ internal static class WidgetRepository
             long bytes = 0;
             foreach (var file in files)
             {
-                var uri = new Uri(source, RepositoryPath(file));
+                var uri = AssetUri(remoteDirectory, file, version);
                 var target = PackagePathGuard.Contained(stage, file);
                 var content = await client.GetByteArrayAsync(uri, cancel).ConfigureAwait(false);
                 bytes += content.Length;

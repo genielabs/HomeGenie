@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Deta yotsitsa\nMtengo wa",
   "audio_stop": "Imani",
   "audio_resume": "Yambitsaninso\nMtengo wa",
+  "audio_setup_background_download": "Kutsitsa kupitirirabe chakumbuyo. Mutha kupitiriza kukhazikitsa.",
   "audio_manage_model": "Samalirani modēlo",
   "audio_download": "Tsitsani",
   "audio_restart_download": "Koperani kachiwiri\nMtengo wa",

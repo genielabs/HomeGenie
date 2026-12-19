@@ -549,6 +549,7 @@
   "audio_partial_bytes": "angona alaina\nSary",
   "audio_stop": "Atsaharo\nSary",
   "audio_resume": "Resume\nSary",
+  "audio_setup_background_download": "Hitohy any ambadika ny fampidinana. Afaka manohy ny fametrahana ianao.",
   "audio_manage_model": "Tantano ny maodely",
   "audio_download": "Download\nSary",
   "audio_restart_download": "Download indray\nSary",

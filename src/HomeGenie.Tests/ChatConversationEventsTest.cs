@@ -34,7 +34,11 @@ public class FakeApi {
     public FakeRequest Parse(object input)=>input as FakeRequest;
     public object Call(string route,object data){LastRoute=route;LastData=data;return new{Status=""Ok""};}
 }
-public class FakeProgram {public string Address;public FakeProgram Module=>this;public void GoBackground(){}}
+public class FakeProgram {
+    public string Address;public FakeProgram Module=>this;public void GoBackground(){}
+    public readonly Dictionary<string,string> Properties=new Dictionary<string,string>();
+    public void Emit(string key,string value)=>Properties[key]=value;
+}
 public class FakeData {public string Folder;public string GetFolder()=>Folder;}
 public class FakeModules {
     public string Domain,Address,Folder;public List<JObject> Events=new List<JObject>();
@@ -67,6 +71,8 @@ public class HistoryRuntime {
                 : string.Concat(context.DescendantNodes().OfType<FieldDeclarationSyntax>()
                     .Where(field=>field.Declaration.Variables.Any(variable=>variable.Identifier.Text is "API_URL" or "API_HISTORY_GET"))
                     .Select(field=>field.ToFullString()));
+            if(id=="940") helpers+=context.DescendantNodes().OfType<ClassDeclarationSyntax>()
+                .Single(c=>c.Identifier.Text=="LailamaTranscript").ToFullString();
             code+="public class Wrapper"+id+" {public FakeApi Api=new FakeApi();public FakeProgram Program=new FakeProgram();"+
                 "public Wrapper"+id+"(string address){Program.Address=address;"+source.Substring(0,end)+"}"+helpers+"}";
         }
@@ -120,12 +126,27 @@ public class HistoryRuntime {
     [TestCase("933","Gemini","933")] [TestCase("940","Lailama","940")] [TestCase("1045","Gemini-1045","933")]
     public void ProviderWrappersFixOwnerAndAreRegisteredWithoutInitializingAModel(string id,string name,string wrapperId) {
         var wrapper=Activator.CreateInstance(assembly.GetType("Wrapper"+wrapperId),id);
+        if(wrapperId=="940") {
+            var program=wrapper.GetType().GetField("Program").GetValue(wrapper);
+            var properties=(System.Collections.IDictionary)program.GetType().GetField("Properties").GetValue(program);
+            Assert.That(properties["LLM.Inference.StartedAt"],Is.EqualTo("0"));
+        }
         var api=wrapper.GetType().GetField("Api").GetValue(wrapper);
         var routes=(System.Collections.IDictionary)api.GetType().GetField("Routes").GetValue(api);
         foreach(string operation in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Update","Task.Cancel"}) {
             var input=new JObject{["StoreId"]="another-owner",["conversationId"]="conversation"};
             var request=Activator.CreateInstance(assembly.GetType("FakeRequest"));request.GetType().GetField("Data").SetValue(request,input);
-            ((Delegate)routes["AI.Genies/"+name+"/"+operation]).DynamicInvoke(request);
+            var route=(Delegate)routes["AI.Genies/"+name+"/"+operation];
+            var plain=JObject.FromObject(route.DynamicInvoke(request));
+            Assert.That(plain.Property("inference"),Is.Null);
+            if(wrapperId=="940" && operation=="Conversation.Get") {
+                input["includeInference"]=true;
+                var snapshot=(JObject)route.DynamicInvoke(request);
+                Assert.That(snapshot["inference"]?.Type,Is.EqualTo(JTokenType.Null));
+                var forwarded=(JObject)api.GetType().GetField("LastData").GetValue(api);
+                Assert.That(forwarded.Property("includeInference"),Is.Null);
+                Assert.That((bool)input["includeInference"],Is.True);
+            }
             Assert.That((string)api.GetType().GetField("LastRoute").GetValue(api),Is.EqualTo("System.Utility/ChatHistory/"+operation));
             Assert.That((string)((JObject)api.GetType().GetField("LastData").GetValue(api))["StoreId"],Is.EqualTo(id));
             Assert.That((string)input["StoreId"],Is.EqualTo("another-owner"));

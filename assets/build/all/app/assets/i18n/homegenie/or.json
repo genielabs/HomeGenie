@@ -549,6 +549,7 @@
   "audio_partial_bytes": "ଡାଉନଲୋଡ୍ ହୋଇଥିବା ଡାଟା |",
   "audio_stop": "ବନ୍ଦ କର |",
   "audio_resume": "ପୁନ ume କାର୍ଯ୍ୟ ଆରମ୍ଭ କରନ୍ତୁ |",
+  "audio_setup_background_download": "ଡାଉନଲୋଡ୍ ପୃଷ୍ଠଭୂମିରେ ଚାଲିବ। ଆପଣ ସ୍ଥାପନ ପ୍ରକ୍ରିୟା ଜାରି ରଖିପାରିବେ।",
   "audio_manage_model": "ମଡେଲ୍ ପରିଚାଳନା କରନ୍ତୁ",
   "audio_download": "ଡାଉନଲୋଡ୍ କରନ୍ତୁ |",
   "audio_restart_download": "|\nପୁନର୍ବାର ଡାଉନଲୋଡ୍ କରନ୍ତୁ |",

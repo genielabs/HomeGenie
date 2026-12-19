@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Data wedi'i lawrlwytho",
   "audio_stop": "Stopio",
   "audio_resume": "Ail-ddechrau",
+  "audio_setup_background_download": "Bydd y lawrlwythiad yn parhau yn y cefndir. Gallwch barhau â’r gosod.",
   "audio_manage_model": "Rheoli’r model",
   "audio_download": "Lawrlwythwch",
   "audio_restart_download": "Lawrlwythwch eto",

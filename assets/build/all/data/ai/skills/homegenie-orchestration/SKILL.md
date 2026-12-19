@@ -3,13 +3,21 @@ name: homegenie-orchestration
 description: Create a Director that schedules and runs cooperating automation programs through the unified Genie.
 compatibility: System.Utility/AiGenie orchestration APIs; provider automation capability required.
 metadata:
-  version: "1.0.5"
+  version: "1.0.6"
 ---
 # Unattended orchestration
 
 When the user explicitly requests a Director and cooperating agents, deploy the Director as kind=program in this response. One program per response does not require separate interactive user prompts: the Director can generate its helpers through the scheduling API below. Do not replace a requested multi-program design with one combined program or require another confirmation when the request is already clear.
 
 Generated programs use `System.Utility/AiGenie` endpoints. Omit `providerId` to use the configured default. Supply a program ID as `providerId` only when the user selects a specific provider.
+
+## Check the selected provider
+
+Use `System.Utility/AiGenie/Provider.Status` for the default provider or append `/<programId>` for an explicit selection. This is a read-only check. It does not call the model or validate credentials with a cloud service.
+
+The response contains `Id`, `Name`, `ModuleId` (provider), `SettingsModuleId` (AI Genie), `Enabled`, `Configured`, `Ready`, `CanGenerate`, `CanExecute` and `Reason`. Treat a missing service or invalid result as unavailable. Check `Ready` and the capability for the intended operation. A configured local model can still be loading. A stored cloud key can be invalid. Check the actual request result and respect execution permissions.
+
+Use the default provider's `Provider.Status` event on the AI Genie program module to refresh dependent features. The value is a JSON snapshot. Read the status once on startup and again before starting a job, including scheduled runs. Avoid periodic checks. The event tracks the default selection only. Keep unrelated features available and never expose credentials in UI or events.
 
 ## APIs
 

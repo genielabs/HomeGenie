@@ -549,6 +549,7 @@
   "audio_partial_bytes": "下載的數據",
   "audio_stop": "停止",
   "audio_resume": "履歷",
+  "audio_setup_background_download": "下載會在背景繼續進行。你可以繼續安裝。",
   "audio_manage_model": "管理模型",
   "audio_download": "下載",
   "audio_restart_download": "再次下載",

@@ -549,6 +549,7 @@
   "audio_partial_bytes": "下载的数据",
   "audio_stop": "停止",
   "audio_resume": "简历",
+  "audio_setup_background_download": "下载将在后台继续。你可以继续安装。",
   "audio_manage_model": "管理模型",
   "audio_download": "下载",
   "audio_restart_download": "再次下载",

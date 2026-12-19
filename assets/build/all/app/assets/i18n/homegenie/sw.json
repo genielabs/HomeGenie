@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Data iliyopakuliwa",
   "audio_stop": "Acha",
   "audio_resume": "Endelea",
+  "audio_setup_background_download": "Upakuaji utaendelea chinichini. Unaweza kuendelea na usakinishaji.",
   "audio_manage_model": "Dhibiti modeli",
   "audio_download": "Pakua",
   "audio_restart_download": "Pakua tena",

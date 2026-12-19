@@ -1,0 +1,46 @@
+<Project>
+  <!-- Select the offline setup archives from the same checkout as the release. -->
+  <UsingTask TaskName="SelectWidgetDefaults" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Catalog ParameterType="System.String" Required="true" />
+      <Archives ParameterType="Microsoft.Build.Framework.ITaskItem[]" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.Runtime.Serialization.Json" />
+      <Using Namespace="System.Xml.Linq" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Security.Cryptography" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var archives = new List<ITaskItem>();
+        using (var reader = JsonReaderWriterFactory.CreateJsonReader(File.ReadAllBytes(Catalog), System.Xml.XmlDictionaryReaderQuotas.Max))
+        foreach (var item in XElement.Load(reader).Element("widgets").Elements())
+        {
+            if ((bool?)item.Element("preinstall") != true) continue;
+            var id = (string)item.Element("id");
+            var directory = Path.GetDirectoryName(Path.GetFullPath(Catalog)) + Path.DirectorySeparatorChar;
+            var file = Path.GetFullPath(Path.Combine(directory, (string)item.Element("base"), (string)item.Element("archive")));
+            if (!file.StartsWith(directory, StringComparison.Ordinal))
+                throw new InvalidDataException("Invalid widget archive path: " + id);
+            using (var sha = SHA256.Create())
+            using (var input = File.OpenRead(file))
+            {
+                var hash = BitConverter.ToString(sha.ComputeHash(input)).Replace("-", "");
+                if (!String.Equals(hash, (string)item.Element("sha256"), StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Widget checksum mismatch: " + id);
+            }
+            var archive = new TaskItem(file);
+            archive.SetMetadata("LogicalName", "HomeGenie.WidgetDefaults." + id + ".zip");
+            archives.Add(archive);
+        }
+        Archives = archives.ToArray();
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="IncludeWidgetDefaults" BeforeTargets="AssignTargetPaths">
+    <SelectWidgetDefaults Catalog="$(MSBuildThisFileDirectory)../../docs/widgets/index.json">
+      <Output TaskParameter="Archives" ItemName="EmbeddedResource" />
+    </SelectWidgetDefaults>
+  </Target>
+</Project>

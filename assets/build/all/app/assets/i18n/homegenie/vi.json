@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Dữ liệu đã tải xuống",
   "audio_stop": "Dừng lại",
   "audio_resume": "Tiếp tục",
+  "audio_setup_background_download": "Quá trình tải xuống sẽ tiếp tục ở chế độ nền. Bạn có thể tiếp tục cài đặt.",
   "audio_manage_model": "Quản lý mô hình",
   "audio_download": "Tải xuống",
   "audio_restart_download": "Tải xuống lại",

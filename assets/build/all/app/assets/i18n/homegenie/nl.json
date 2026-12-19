@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Gedownloade gegevens",
   "audio_stop": "Stop",
   "audio_resume": "Hervatten",
+  "audio_setup_background_download": "De download gaat op de achtergrond door. Je kunt doorgaan met de installatie.",
   "audio_manage_model": "Model beheren",
   "audio_download": "Downloaden",
   "audio_restart_download": "Opnieuw downloaden",

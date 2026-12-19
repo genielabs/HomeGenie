@@ -549,6 +549,7 @@
   "audio_partial_bytes": "பதிவிறக்கம் செய்யப்பட்ட தரவு",
   "audio_stop": "நிறுத்து",
   "audio_resume": "ரெஸ்யூம்",
+  "audio_setup_background_download": "பதிவிறக்கம் பின்னணியில் தொடரும். நிறுவலைத் தொடரலாம்.",
   "audio_manage_model": "மாதிரியை நிர்வகி",
   "audio_download": "பதிவிறக்கவும்",
   "audio_restart_download": "மீண்டும் பதிவிறக்கவும்",

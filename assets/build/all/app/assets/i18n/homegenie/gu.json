@@ -549,6 +549,7 @@
   "audio_partial_bytes": "ડાઉનલોડ કરેલ ડેટા",
   "audio_stop": "રોકો",
   "audio_resume": "ફરી શરૂ કરો",
+  "audio_setup_background_download": "ડાઉનલોડ બૅકગ્રાઉન્ડમાં ચાલુ રહેશે. તમે ઇન્સ્ટોલેશન આગળ વધારી શકો છો.",
   "audio_manage_model": "મોડેલ સંચાલિત કરો",
   "audio_download": "ડાઉનલોડ કરો",
   "audio_restart_download": "ફરી ડાઉનલોડ કરો",

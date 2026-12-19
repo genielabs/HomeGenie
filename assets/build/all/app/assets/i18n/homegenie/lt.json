@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Atsisiunčiami duomenys",
   "audio_stop": "Sustok",
   "audio_resume": "Tęsti",
+  "audio_setup_background_download": "Atsisiuntimas tęsis fone. Galite tęsti diegimą.",
   "audio_manage_model": "Tvarkyti modelį",
   "audio_download": "Atsisiųsti",
   "audio_restart_download": "Atsisiųskite dar kartą",

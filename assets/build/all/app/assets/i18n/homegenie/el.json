@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Λήψη δεδομένων",
   "audio_stop": "Σταμάτα",
   "audio_resume": "Βιογραφικό",
+  "audio_setup_background_download": "Η λήψη θα συνεχιστεί στο παρασκήνιο. Μπορείτε να συνεχίσετε την εγκατάσταση.",
   "audio_manage_model": "Διαχείριση μοντέλου",
   "audio_download": "Λήψη",
   "audio_restart_download": "Λήψη ξανά",

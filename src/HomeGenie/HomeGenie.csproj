@@ -107,22 +107,28 @@
   </ItemGroup>
 
 
+  <!-- Use the portable SDK host RID for RID-less IDE builds without changing the output path. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Cuda12' Or '$(Configuration)' == 'Vulkan'">
+    <GpuBackendRid>$(RuntimeIdentifier)</GpuBackendRid>
+    <GpuBackendRid Condition="'$(GpuBackendRid)' == ''">$(NETCoreSdkPortableRuntimeIdentifier)</GpuBackendRid>
+  </PropertyGroup>
+
   <PropertyGroup>
     <IncludeCuda12Backend Condition="'$(IncludeCuda12Backend)' == ''">false</IncludeCuda12Backend>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(IncludeCuda12Backend)' == 'true'">
-    <DefineConstants>$(DefineConstants);USE_CUDA12</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Cuda12' ">
     <IncludeCuda12Backend>true</IncludeCuda12Backend>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(IncludeCuda12Backend)' == 'true'">
+    <DefineConstants>$(DefineConstants);USE_CUDA12</DefineConstants>
+  </PropertyGroup>
   <ItemGroup Condition=" '$(Configuration)' == 'Cuda12' ">
     <PackageReference Include="LLamaSharp.Backend.Cuda12.Linux"
                       Version="0.30.0"
-                      Condition="'$(RuntimeIdentifier)' == 'linux-x64'" />
+                      Condition="'$(GpuBackendRid)' == 'linux-x64'" />
     <PackageReference Include="LLamaSharp.Backend.Cuda12.Windows"
                       Version="0.30.0"
-                      Condition="'$(RuntimeIdentifier)' == 'win-x64'" />
+                      Condition="'$(GpuBackendRid)' == 'win-x64'" />
     <PackageReference Include="YoloSharp.Gpu"
                       Version="6.1.1" />
   </ItemGroup>
@@ -130,24 +136,24 @@
   <PropertyGroup>
     <IncludeVulkanBackend Condition="'$(IncludeVulkanBackend)' == ''">false</IncludeVulkanBackend>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(IncludeVulkanBackend)' == 'true'">
-    <DefineConstants>$(DefineConstants);USE_VULKAN</DefineConstants>
-  </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Vulkan' ">
     <IncludeVulkanBackend>true</IncludeVulkanBackend>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(IncludeVulkanBackend)' == 'true'">
+    <DefineConstants>$(DefineConstants);USE_VULKAN</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition=" '$(Configuration)' == 'Vulkan' ">
     <PackageReference Include="LLamaSharp.Backend.Vulkan.Linux"
                       Version="0.30.0"
-                      Condition="'$(RuntimeIdentifier)' == 'linux-x64'" />
+                      Condition="'$(GpuBackendRid)' == 'linux-x64'" />
     <PackageReference Include="LLamaSharp.Backend.Vulkan.Windows"
                       Version="0.30.0"
-                      Condition="'$(RuntimeIdentifier)' == 'win-x64'" />
+                      Condition="'$(GpuBackendRid)' == 'win-x64'" />
     <!-- YOLO uses the managed API. Sherpa supplies the single native ONNX Runtime. -->
     <PackageReference Include="Microsoft.ML.OnnxRuntime"
                       Version="1.23.2"
                       ExcludeAssets="native;build;buildTransitive"
-                      Condition="'$(RuntimeIdentifier)' == 'win-x64'" />
+                      Condition="'$(GpuBackendRid)' == 'win-x64'" />
   </ItemGroup>
 
 
@@ -186,4 +192,5 @@
   </ItemGroup>
 
   <Import Project="../../tools/zwave-catalog/Pepper1.targets" />
+  <Import Project="../../tools/widgets/WidgetDefaults.targets" />
 </Project>

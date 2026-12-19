@@ -29,6 +29,13 @@ public class LLamaContext { public uint ContextSize = 16384; }
 public class LailamaContextLimitException : InvalidOperationException {}
 public class LailamaTracedExecutor : InteractiveExecutor {
  public LailamaTracedExecutor(LLamaContext context,string folder,string label):base(context){}
+ // Continuation budget tests use an empty prefix cache and no native model.
+ protected string pendingPrefix;
+ protected Task ApplyPrefix(string prefix,CancellationToken token) {
+  token.ThrowIfCancellationRequested();
+  if(prefix!=null)throw new InvalidOperationException();
+  return Task.CompletedTask;
+ }
  protected int BeginStep(int input,int available) { return available; }
 }
 public class InteractiveExecutor {

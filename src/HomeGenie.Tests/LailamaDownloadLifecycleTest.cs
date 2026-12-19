@@ -14,6 +14,7 @@ namespace HomeGenie.Tests
     public class LailamaDownloadLifecycleTest
     {
         private MethodInfo probe;
+        private Type downloadType;
 
         [OneTimeSetUp]
         public void CompileShippedDownloadLoop()
@@ -23,30 +24,31 @@ namespace HomeGenie.Tests
                 root = root.Parent;
             Assert.That(root, Is.Not.Null);
             var path = Path.Combine(root.FullName, "assets/build/all/data/packages/homegenie/homegenie-ml-ai/programs.xml");
-            var source = XDocument.Load(path).Root.Elements("ProgramBlock")
-                .Single(p => (string)p.Element("Address") == "940").Element("ScriptSource").Value;
-            probe = CompileProbe(source);
-        }
-
-        public static MethodInfo CompileProbe(string source)
-        {
-            // Execute the actual shipped script block, replacing only its external services.
-            var start = source.IndexOf("if (!File.Exists(localModelFile))", StringComparison.Ordinal);
+            var program = XDocument.Load(path).Root.Elements("ProgramBlock")
+                .Single(p => (string)p.Element("Address") == "940");
+            var source = program.Element("ScriptSource").Value;
+            var context = program.Element("ScriptContext").Value;
+            var start = source.IndexOf("while (Program.IsRunning && !reconfigureRequired && !download.Tick())", StringComparison.Ordinal);
             var end = source.IndexOf("// --- 4. LLM ENGINE INITIALIZATION", start, StringComparison.Ordinal);
             var block = source.Substring(start, end - start);
+            var helper = context[context.IndexOf("public sealed class LailamaModelDownload", StringComparison.Ordinal)
+                ..context.IndexOf("public class ModelInfo", StringComparison.Ordinal)];
             var code = $$$"""
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+{{{helper}}}
 public static class DownloadProbe {
  public static int[] Run(string scenario) {
   var frames=scenario.Split(','); int frameIndex=0, pauses=0, calls=0, initialized=0;
   Func<string[]> frame=()=>frames[frameIndex].Split(':');
-  var File=new FakeFile(()=>bool.Parse(frame()[2]));
   var Program=new FakeProgram(()=>frame()[0]!="Stopped");
-  var Api=new FakeApi(()=>{calls++;
+  var download=new LailamaModelDownload("", "model.gguf", "model.gguf", (route,path)=>{
+    calls++;
     if(frame()[0]=="Unavailable")return null;
     if(frame()[0]=="Empty")return " ";
     if(frame()[0]=="Malformed")return "{";
@@ -55,12 +57,9 @@ public static class DownloadProbe {
     Success=true, Data=frame()[0]=="Missing" ? null : new {
      Status=frame()[0],ProgressPercentage=double.Parse(frame()[1],CultureInfo.InvariantCulture),
      Id="task",DestinationFilePath="model.gguf",ErrorMessage=(string)null
-    }});});
+    }});
+  }, path=>bool.Parse(frame()[2]), (_,_,_,_,_)=>{});
   bool reconfigureRequired=frame()[0]=="Reconfigure";
-  string localModelFile="model.gguf",selectedModel="model";
-  var modelsList=new Dictionary<string,Model>{{"model",new Model()}};
-  const string FIELD_DOWNLOAD="download",FIELD_DOWNLOAD_ID="id",FIELD_DOWNLOAD_TASK="task",
-   FIELD_DOWNLOAD_ERROR="error",FIELD_DOWNLOAD_PROGRESS="progress",FIELD_DOWNLOAD_REPOSITORY="repo",FIELD_STATUS_ERROR="statusError";
   void Pause(int seconds) {
    if(seconds!=2)throw new Exception("Unexpected polling interval");
    pauses++;if(++frameIndex>=frames.Length)throw new Exception("Unexpected extra poll/restart");
@@ -73,15 +72,10 @@ public static class DownloadProbe {
   main();return new[]{initialized,pauses,calls};
  }
 }
-public class FakeFile { readonly Func<bool> exists; public FakeFile(Func<bool> f){exists=f;} public bool Exists(string p)=>exists(); }
 public class FakeProgram {
  readonly Func<bool> running;public FakeProgram(Func<bool> f){running=f;}
- public bool IsRunning=>running();public FakeProgram Emit(string key,object value)=>this;
- public FakeParameter Parameter(string key)=>null;
+ public bool IsRunning=>running();
 }
-public class FakeParameter {public string Value;}
-public class Model {public string Repository="test";}
-public class FakeApi {readonly Func<string> status;public FakeApi(Func<string> f){status=f;}public string Call(string route,string path)=>status();}
 """;
             var paths = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator)
                 .Where(p => Path.GetDirectoryName(p) == Path.GetDirectoryName(typeof(object).Assembly.Location))
@@ -92,8 +86,157 @@ public class FakeApi {readonly Func<string> status;public FakeApi(Func<string> f
             using var stream = new MemoryStream();
             var result = compilation.Emit(stream);
             Assert.That(result.Success, Is.True, string.Join("\n", result.Diagnostics));
-            return Assembly.Load(stream.ToArray()).GetType("DownloadProbe").GetMethod("Run");
+            var asm = Assembly.Load(stream.ToArray());
+            probe = asm.GetType("DownloadProbe").GetMethod("Run");
+            downloadType = asm.GetType("LailamaModelDownload");
         }
+
+        [Test]
+        public void MissingSelectionWaitsWithoutContactingDownloadManager()
+        {
+            Func<string,string,object> call = (_,_) => throw new InvalidOperationException();
+            Func<string,bool> exists = _ => false;
+            string state = "";
+            Action<string,string,string,string,string> report = (s,_,_,_,_) => state = s;
+            dynamic download = Activator.CreateInstance(downloadType, "", "repo/stale-00001-of-00002.gguf", null, call, exists, report);
+            Assert.That((bool)download.Tick(), Is.False);
+            Assert.That(state, Is.EqualTo("Pending"));
+        }
+
+        [Test]
+        public void SplitProfilesResolveBothDownloadUrls()
+        {
+            var root = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+            while (root != null && !File.Exists(Path.Combine(root.FullName, "HomeGenie.sln"))) root = root.Parent;
+            var yaml = File.ReadAllText(Path.Combine(root.FullName, "assets/build/all/data/programs/940/models.yaml"));
+            var models = new YamlDotNet.Serialization.DeserializerBuilder().Build()
+                .Deserialize<System.Collections.Generic.Dictionary<string,System.Collections.Generic.Dictionary<string,string>>>(yaml);
+            // Exercise a split URL even in releases with only single-file profiles.
+            models.Add("fixture/model-00001-of-00002.gguf", new System.Collections.Generic.Dictionary<string,string> {
+                ["Url"] = "https://example.org/resolve/main/q3/model-00001-of-00002.gguf?download=true"
+            });
+            var splits = models.Where(x => x.Key.EndsWith("-00001-of-00002.gguf", StringComparison.Ordinal)).ToArray();
+            Assert.That(splits, Is.Not.Empty);
+            foreach (var model in splits)
+            {
+                string requested = null;
+                Func<string,string,object> call = (route,payload) => {
+                    if (route.EndsWith("/GetStatus")) return "{\"Success\":true,\"Data\":null}";
+                    requested = (string)Newtonsoft.Json.Linq.JObject.Parse(payload)["Url"];
+                    return "{\"Success\":true,\"Data\":{\"Id\":\"test\"}}";
+                };
+                Func<string,bool> exists = path => path == model.Key;
+                Action<string,string,string,string,string> report = (_,_,_,_,_) => {};
+                dynamic download = Activator.CreateInstance(downloadType, "", model.Key, model.Value["Url"], call, exists, report);
+                download.Start();
+                Assert.That((bool)download.Tick(), Is.False);
+                Assert.That(requested, Is.EqualTo(model.Value["Url"].Replace("-00001-of-", "-00002-of-")));
+            }
+        }
+
+        [TestCase("complete")]
+        [TestCase("cancel")]
+        [TestCase("existing")]
+        [TestCase("retry")]
+        [TestCase("lost")]
+        [TestCase("paused-boundary")]
+        public void SplitModelDownloadsOnePartAtATime(string scenario)
+        {
+            const string first = "repo/model-00001-of-00002.gguf";
+            const string second = "repo/model-00002-of-00002.gguf";
+            const string url = "https://example.org/files/model-00001-of-00002.gguf?download=true";
+            var files = new System.Collections.Generic.HashSet<string>();
+            var tasks = new System.Collections.Generic.Dictionary<string, string>();
+            var commands = new System.Collections.Generic.List<string>();
+            var requests = new System.Collections.Generic.List<string>();
+            string progress = "", state = "";
+            if (scenario == "existing") files.Add(first);
+            object Call(string route, string payload)
+            {
+                string cmd = route.Split('/').Last();
+                if (cmd == "GetStatus")
+                    return JsonConvert.SerializeObject(new { Success = true,
+                        Data = tasks.TryGetValue(payload, out var status)
+                            ? new { Status = status, Id = payload, ProgressPercentage = 50 } : null });
+                var data = Newtonsoft.Json.Linq.JObject.Parse(payload);
+                if (cmd == "Enqueue")
+                {
+                    string name = (string)data["Name"];
+                    tasks.Add(name, "Downloading");
+                    requests.Add((string)data["Url"]);
+                    return JsonConvert.SerializeObject(new { Success = true, Data = new { Id = name } });
+                }
+                string id = (string)data["Id"];
+                commands.Add(cmd + ":" + id);
+                if (cmd == "Delete") tasks.Remove(id);
+                else if (tasks[id] != "Completed") tasks[id] = cmd == "Pause" ? "Paused" : "Downloading";
+                return null;
+            }
+            Action<string,string,string,string,string> report = (s,_,_,_,p) => { state = s; progress = p; };
+            dynamic download = Activator.CreateInstance(downloadType, "", first, url,
+                (Func<string,string,object>)Call, (Func<string,bool>)files.Contains, report);
+            Assert.That((bool)download.Tick(), Is.False);
+            Assert.That(requests, Is.Empty);
+            download.Start();
+            Assert.That((bool)download.Tick(), Is.False);
+            if (scenario != "existing")
+            {
+                Assert.That(requests, Is.EqualTo(new[] { url }));
+                download.Tick();
+                Assert.That(progress, Is.EqualTo("25.00"));
+                tasks[first] = "Completed";
+                Assert.That((bool)download.Tick(), Is.False);
+                Assert.That(requests.Count, Is.EqualTo(1));
+                files.Add(first);
+                if (scenario == "paused-boundary")
+                {
+                    download.Control("Pause");
+                    download.Tick();
+                    Assert.That(requests.Count, Is.EqualTo(1));
+                    download.Control("Resume");
+                    commands.Clear();
+                }
+                Assert.That((bool)download.Tick(), Is.False);
+            }
+            Assert.That(requests.Last(), Is.EqualTo(url.Replace("00001", "00002")));
+            download.Tick();
+            Assert.That(progress, Is.EqualTo("75.00"));
+            download.Control("Pause");
+            download.Tick();
+            Assert.That(state, Is.EqualTo("Paused"));
+            download.Control("Resume");
+            Assert.That(commands, Is.EqualTo(new[] { "Pause:" + second, "Resume:" + second }));
+            if (scenario == "cancel")
+            {
+                download.Control("Delete");
+                Assert.That((bool)download.Tick(), Is.False);
+                Assert.That(tasks, Is.Empty);
+                return;
+            }
+            if (scenario == "retry")
+            {
+                tasks[second] = "Error";
+                download.Tick();
+                Assert.That(state, Is.EqualTo("Error"));
+                download.Start();
+                Assert.That(tasks[second], Is.EqualTo("Downloading"));
+            }
+            tasks[second] = "Completed";
+            Assert.That((bool)download.Tick(), Is.False);
+            files.Add(second);
+            if (scenario == "lost")
+            {
+                files.Remove(first);
+                Assert.That((bool)download.Tick(), Is.False);
+                Assert.That(state, Is.Not.EqualTo("Complete"));
+                return;
+            }
+            Assert.That((bool)download.Tick(), Is.True);
+            Assert.That(state, Is.EqualTo("Complete"));
+            Assert.That(requests.Count, Is.EqualTo(scenario == "existing" ? 1 : 2));
+        }
+
+
 
         [TestCase("Downloading:100:false,Completed:100:false,Completed:100:true", 1, 2, 3)]
         [TestCase("Downloading:100:false,Downloading:100:true,Completed:100:true", 1, 2, 3)]

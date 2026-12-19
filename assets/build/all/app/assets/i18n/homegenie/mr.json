@@ -549,6 +549,7 @@
   "audio_partial_bytes": "डाउनलोड केलेला डेटा",
   "audio_stop": "थांबा",
   "audio_resume": "पुन्हा सुरू करा",
+  "audio_setup_background_download": "डाउनलोड पार्श्वभूमीत सुरू राहील. तुम्ही इंस्टॉलेशन पुढे सुरू ठेवू शकता.",
   "audio_manage_model": "मॉडेल व्यवस्थापित करा",
   "audio_download": "डाउनलोड करा",
   "audio_restart_download": "पुन्हा डाउनलोड करा",

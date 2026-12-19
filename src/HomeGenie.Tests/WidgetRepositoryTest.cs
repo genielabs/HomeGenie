@@ -40,12 +40,13 @@ public class WidgetRepositoryTest
         var bytes = Encoding.UTF8.GetBytes("archive");
         var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
         var index = JsonSerializer.Serialize(new { schemaVersion = 1, widgets = new[] {
-            new { id = "room", version = "1.0", @base = "room/1.0/", archive = "package.zip", sha256 = hash } } });
+            new { id = "room", version = "1.0", @base = "room/", archive = "package.zip", sha256 = hash } } });
         using var client = new HttpClient(new Files(uri =>
         {
             if (uri.AbsolutePath.EndsWith("/index.json"))
                 return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(index) };
-            Assert.That(uri.AbsolutePath, Is.EqualTo("/HomeGenie/widgets/room/1.0/package.zip"));
+            Assert.That(uri.AbsolutePath, Is.EqualTo("/HomeGenie/widgets/room/package.zip"));
+            Assert.That(uri.Query, Is.EqualTo("?v=1.0"));
             return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) };
         }));
         Assert.That(await WidgetRepository.DownloadArchive("room", "1.0", client), Is.EqualTo(bytes));
@@ -57,16 +58,17 @@ public class WidgetRepositoryTest
 
     private HttpClient Catalog(string[] assets, bool missing = false, string version = "1.0")
     {
-        object Item(string id) => new { id, version, path = "game", @base = id + "/" + version + "/", files = assets };
+        object Item(string id) => new { id, version, path = "game", @base = id + "/", files = assets };
         var index = JsonSerializer.Serialize(new { schemaVersion = 1, widgets = new[] {Item("first"), Item("second")} });
         return new HttpClient(new Files(uri =>
         {
             Assert.That(uri.GetLeftPart(UriPartial.Authority), Is.EqualTo("https://genielabs.github.io"));
             if (uri.AbsolutePath == "/HomeGenie/widgets/index.json")
                 return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(index) };
+            Assert.That(uri.Query, Is.EqualTo("?v=" + version));
             if (missing && uri.AbsolutePath.EndsWith("levels.json"))
                 return new HttpResponseMessage(HttpStatusCode.NotFound);
-            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Encoding.UTF8.GetBytes(uri.AbsolutePath)) };
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Encoding.UTF8.GetBytes(uri.PathAndQuery)) };
         }));
     }
 
@@ -78,7 +80,7 @@ public class WidgetRepositoryTest
             WidgetRepository.Install(widgets, "second", "1.0", http), WidgetRepository.Install(widgets, "first", "1.0", http));
         Assert.That(installs, Is.EqualTo(new[] {"repository/first/game", "repository/second/game", "repository/first/game"}));
         var folder = Path.Combine(widgets, "repository", "first");
-        Assert.That(File.ReadAllText(Path.Combine(folder, "data", "levels.json")), Does.EndWith("first/1.0/data/levels.json"));
+        Assert.That(File.ReadAllText(Path.Combine(folder, "data", "levels.json")), Does.EndWith("first/data/levels.json?v=1.0"));
         Assert.That(File.ReadAllText(Path.Combine(folder, "game.module.js")), Is.EqualTo("repository-first-game/game"));
         File.WriteAllText(Path.Combine(folder, "game.js"), "user edit");
         await WidgetRepository.Install(widgets, "first", "1.0", http);
@@ -113,7 +115,7 @@ public class WidgetRepositoryTest
         Assert.That(File.ReadAllText(js), Is.EqualTo("later edit"));
         Assert.That((await Update(changed.conflict)).path, Is.EqualTo(component));
         Assert.That(File.ReadAllText(notes), Is.EqualTo("keep"));
-        Assert.That(File.ReadAllText(js), Does.EndWith("first/1.1/game.js"));
+        Assert.That(File.ReadAllText(js), Does.EndWith("first/game.js?v=1.1"));
         Assert.That(File.Exists(Path.Combine(folder, "data", "levels.json")), Is.False);
         Assert.That(File.Exists(Path.Combine(folder, "new.txt")), Is.True);
         Assert.That(WidgetRepository.Versions(widgets)[component], Is.EqualTo("1.1"));
@@ -135,7 +137,7 @@ public class WidgetRepositoryTest
         await Assert.ThrowsAsync<IOException>(() => WidgetRepository.Update(widgets, "first", "2.0", "1.0", null, collision));
         Assert.That(File.ReadAllText(note), Is.EqualTo("keep"));
         Assert.That(WidgetRepository.Versions(widgets)[component], Is.EqualTo("1.0"));
-        Assert.That(File.ReadAllText(Path.Combine(widgets, component + ".js")), Does.EndWith("first/1.0/game.js"));
+        Assert.That(File.ReadAllText(Path.Combine(widgets, component + ".js")), Does.EndWith("first/game.js?v=1.0"));
         Assert.That(Directory.GetDirectories(data), Is.EqualTo(new[] { widgets }));
     }
 

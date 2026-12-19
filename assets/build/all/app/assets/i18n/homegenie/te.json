@@ -549,6 +549,7 @@
   "audio_partial_bytes": "డౌన్‌లోడ్ చేయబడిన డేటా",
   "audio_stop": "ఆపు",
   "audio_resume": "పునఃప్రారంభించండి",
+  "audio_setup_background_download": "డౌన్‌లోడ్ నేపథ్యంలో కొనసాగుతుంది. మీరు ఇన్‌స్టాలేషన్‌ను కొనసాగించవచ్చు.",
   "audio_manage_model": "మోడల్‌ను నిర్వహించండి",
   "audio_download": "డౌన్‌లోడ్ చేయండి",
   "audio_restart_download": "మళ్లీ డౌన్‌లోడ్ చేయండి",

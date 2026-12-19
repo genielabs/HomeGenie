@@ -549,6 +549,7 @@
   "audio_partial_bytes": "डाउनलोड किया गया डेटा",
   "audio_stop": "रुकें",
   "audio_resume": "बायोडाटा",
+  "audio_setup_background_download": "डाउनलोड बैकग्राउंड में जारी रहेगा। आप इंस्टॉलेशन जारी रख सकते हैं।",
   "audio_manage_model": "मॉडल प्रबंधित करें",
   "audio_download": "डाउनलोड करें",
   "audio_restart_download": "पुनः डाउनलोड करें",

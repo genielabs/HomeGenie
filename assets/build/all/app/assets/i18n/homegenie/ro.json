@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Date descărcate",
   "audio_stop": "Opreste-te",
   "audio_resume": "Reluați",
+  "audio_setup_background_download": "Descărcarea va continua în fundal. Puteți continua instalarea.",
   "audio_manage_model": "Gestionează modelul",
   "audio_download": "Descărcați",
   "audio_restart_download": "Descărcați din nou",

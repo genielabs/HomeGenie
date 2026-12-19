@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Sonraí íosluchtaithe",
   "audio_stop": "Stop",
   "audio_resume": "Atosaigh",
+  "audio_setup_background_download": "Leanfaidh an íoslódáil ar aghaidh sa chúlra. Is féidir leat leanúint leis an tsuiteáil.",
   "audio_manage_model": "Bainistigh an tsamhail",
   "audio_download": "Íosluchtaigh",
   "audio_restart_download": "Íosluchtaigh suas arís mé",

@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Sótt gögn",
   "audio_stop": "Hættu",
   "audio_resume": "Halda áfram",
+  "audio_setup_background_download": "Niðurhalið heldur áfram í bakgrunni. Þú getur haldið áfram með uppsetninguna.",
   "audio_manage_model": "Stjórna líkani",
   "audio_download": "Sækja",
   "audio_restart_download": "Sækja aftur",

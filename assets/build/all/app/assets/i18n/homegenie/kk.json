@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Жүктелген деректер",
   "audio_stop": "Тоқта",
   "audio_resume": "Резюме",
+  "audio_setup_background_download": "Жүктеп алу фондық режимде жалғасады. Орнатуды жалғастыра аласыз.",
   "audio_manage_model": "Модельді басқару",
   "audio_download": "Жүктеп алу",
   "audio_restart_download": "Қайта жүктеп алыңыз",

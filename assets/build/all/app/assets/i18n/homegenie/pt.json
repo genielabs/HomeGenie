@@ -550,6 +550,7 @@
   "audio_partial_bytes": "Dados baixados",
   "audio_stop": "Pare",
   "audio_resume": "Currículo",
+  "audio_setup_background_download": "O download continuará em segundo plano. Você pode prosseguir com a instalação.",
   "audio_manage_model": "Gerenciar modelo",
   "audio_download": "Baixar",
   "audio_restart_download": "Baixe novamente",

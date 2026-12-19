@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Na-download na data",
   "audio_stop": "Tumigil ka",
   "audio_resume": "Ipagpatuloy",
+  "audio_setup_background_download": "Magpapatuloy ang pag-download sa background. Maaari mong ituloy ang pag-install.",
   "audio_manage_model": "Pamahalaan ang modelo",
   "audio_download": "I-download",
   "audio_restart_download": "I-download muli",

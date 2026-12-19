@@ -549,6 +549,7 @@
   "audio_partial_bytes": "ڈاؤن لوڈ کردہ ڈیٹا",
   "audio_stop": "رک جاؤ",
   "audio_resume": "دوبارہ شروع کریں۔",
+  "audio_setup_background_download": "ڈاؤن لوڈ پس منظر میں جاری رہے گا۔ آپ انسٹالیشن جاری رکھ سکتے ہیں۔",
   "audio_manage_model": "ماڈل کا نظم کریں",
   "audio_download": "ڈاؤن لوڈ کریں۔",
   "audio_restart_download": "دوبارہ ڈاؤن لوڈ کریں۔",

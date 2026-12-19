@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Stažená data",
   "audio_stop": "Přestaň",
   "audio_resume": "Pokračovat",
+  "audio_setup_background_download": "Stahování bude pokračovat na pozadí. Můžete pokračovat v instalaci.",
   "audio_manage_model": "Spravovat model",
   "audio_download": "Stáhnout",
   "audio_restart_download": "Stáhnout znovu",

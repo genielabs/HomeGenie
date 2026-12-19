@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Nedlastede data",
   "audio_stop": "Stopp",
   "audio_resume": "Fortsett",
+  "audio_setup_background_download": "Nedlastingen fortsetter i bakgrunnen. Du kan fortsette installasjonen.",
   "audio_manage_model": "Administrer modell",
   "audio_download": "Last ned",
   "audio_restart_download": "Last ned igjen",

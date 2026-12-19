@@ -549,6 +549,7 @@
   "audio_partial_bytes": "ഡൗൺലോഡ് ചെയ്ത ഡാറ്റ",
   "audio_stop": "നിർത്തുക",
   "audio_resume": "പുനരാരംഭിക്കുക",
+  "audio_setup_background_download": "ഡൗൺലോഡ് പശ്ചാത്തലത്തിൽ തുടരും. നിങ്ങൾക്ക് ഇൻസ്റ്റാളേഷൻ തുടരാം.",
   "audio_manage_model": "മോഡൽ നിയന്ത്രിക്കുക",
   "audio_download": "ഡൗൺലോഡ് ചെയ്യുക",
   "audio_restart_download": "വീണ്ടും ഡൗൺലോഡ് ചെയ്യുക",

@@ -549,6 +549,7 @@
   "audio_partial_bytes": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಡೇಟಾ",
   "audio_stop": "ನಿಲ್ಲಿಸು",
   "audio_resume": "ಪುನರಾರಂಭಿಸಿ",
+  "audio_setup_background_download": "ಡೌನ್‌ಲೋಡ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಮುಂದುವರಿಯುತ್ತದೆ. ನೀವು ಸ್ಥಾಪನೆಯನ್ನು ಮುಂದುವರಿಸಬಹುದು.",
   "audio_manage_model": "ಮಾದರಿಯನ್ನು ನಿರ್ವಹಿಸಿ",
   "audio_download": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
   "audio_restart_download": "ಮತ್ತೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",

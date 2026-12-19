@@ -550,6 +550,7 @@
   "audio_partial_bytes": "Données téléchargées",
   "audio_stop": "Arrêter",
   "audio_resume": "CV",
+  "audio_setup_background_download": "Le téléchargement se poursuivra en arrière-plan. Vous pouvez continuer l’installation.",
   "audio_manage_model": "Gérer le modèle",
   "audio_download": "Télécharger",
   "audio_restart_download": "Télécharger à nouveau",

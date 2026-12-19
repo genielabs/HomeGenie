@@ -549,6 +549,7 @@
   "audio_partial_bytes": "බාගත කළ දත්ත",
   "audio_stop": "නවත්වන්න",
   "audio_resume": "නැවත ආරම්භ කරන්න",
+  "audio_setup_background_download": "බාගැනීම පසුබිමේ දිගටම සිදු වේ. ඔබට ස්ථාපනය ඉදිරියට ගෙන යා හැක.",
   "audio_manage_model": "ආකෘතිය කළමනාකරණය කරන්න",
   "audio_download": "බාගන්න",
   "audio_restart_download": "නැවත බාගන්න",

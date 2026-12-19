@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Downloadede data",
   "audio_stop": "Stop",
   "audio_resume": "Genoptag",
+  "audio_setup_background_download": "Downloaden fortsætter i baggrunden. Du kan fortsætte installationen.",
   "audio_manage_model": "Administrer model",
   "audio_download": "Download",
   "audio_restart_download": "Download igen",

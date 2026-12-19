@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Endirilmiş data",
   "audio_stop": "Dayan",
   "audio_resume": "CV",
+  "audio_setup_background_download": "Yükləmə arxa planda davam edəcək. Quraşdırmaya davam edə bilərsiniz.",
   "audio_manage_model": "Modeli idarə et",
   "audio_download": "Yüklə",
   "audio_restart_download": "Yenidən yükləyin",

@@ -549,6 +549,7 @@
   "audio_partial_bytes": "הורדת נתונים",
   "audio_stop": "עצור",
   "audio_resume": "קורות חיים",
+  "audio_setup_background_download": "ההורדה תימשך ברקע. אפשר להמשיך בהתקנה.",
   "audio_manage_model": "ניהול המודל",
   "audio_download": "הורד",
   "audio_restart_download": "הורד שוב",

@@ -549,6 +549,7 @@
   "audio_partial_bytes": "İndirilen veriler",
   "audio_stop": "Durdur",
   "audio_resume": "Devam et",
+  "audio_setup_background_download": "İndirme arka planda devam edecek. Kuruluma devam edebilirsiniz.",
   "audio_manage_model": "Modeli yönet",
   "audio_download": "İndir",
   "audio_restart_download": "Tekrar indir",

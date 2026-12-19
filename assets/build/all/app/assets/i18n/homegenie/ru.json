@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Загруженные данные",
   "audio_stop": "Стоп",
   "audio_resume": "Резюме",
+  "audio_setup_background_download": "Загрузка продолжится в фоновом режиме. Можно продолжить установку.",
   "audio_manage_model": "Управление моделью",
   "audio_download": "Скачать",
   "audio_restart_download": "Загрузите еще раз",

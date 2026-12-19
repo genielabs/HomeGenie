@@ -549,6 +549,7 @@
   "audio_partial_bytes": "다운로드된 데이터",
   "audio_stop": "중지",
   "audio_resume": "이력서",
+  "audio_setup_background_download": "다운로드가 백그라운드에서 계속됩니다. 설치를 진행해도 됩니다.",
   "audio_manage_model": "모델 관리",
   "audio_download": "다운로드",
   "audio_restart_download": "다시 다운로드",

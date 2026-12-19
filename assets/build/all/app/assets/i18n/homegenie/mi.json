@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Raraunga kua tikiakehia",
   "audio_stop": "Kati",
   "audio_resume": "Anō",
+  "audio_setup_background_download": "Ka haere tonu te tikiake i te papamuri. Ka taea te haere tonu ki te tāuta.",
   "audio_manage_model": "Whakahaerehia te tauira",
   "audio_download": "Tikiake",
   "audio_restart_download": "Tikiake ano",

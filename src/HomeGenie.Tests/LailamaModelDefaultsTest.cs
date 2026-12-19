@@ -80,7 +80,12 @@ public class LailamaModelDefaultsTest {
         Assert.That(models.Count,Is.EqualTo(6));
         foreach(DictionaryEntry entry in models) {
             var values=(Dictionary<string,string>)policy.GetMethod("ForSelection").Invoke(null,new object[]{"different",(string)entry.Key,models});
-            Assert.That(values.Keys,Is.EquivalentTo(new[]{"ConfigureOptions.ModelTemperature"}));
+            var expected = new List<string> { "ConfigureOptions.ModelTemperature" };
+            if (profile.GetField("DefaultContextSize").GetValue(entry.Value) is uint context) {
+                expected.Add("ConfigureOptions.ContextSize");
+                Assert.That(values["ConfigureOptions.ContextSize"], Is.EqualTo(context.ToString(CultureInfo.InvariantCulture)));
+            }
+            Assert.That(values.Keys,Is.EquivalentTo(expected));
             bool miniCpm=(string)entry.Key=="openbmb/MiniCPM5-2B-Q4_K_M.gguf";
             Assert.That(profile.GetField("TopK").GetValue(entry.Value),Is.EqualTo(miniCpm ? (int?)null : 20));
             Assert.That(profile.GetField("MinP").GetValue(entry.Value),Is.EqualTo(0f));

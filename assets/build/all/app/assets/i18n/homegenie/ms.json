@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Data yang dimuat turun",
   "audio_stop": "Berhenti",
   "audio_resume": "Sambung semula",
+  "audio_setup_background_download": "Muat turun akan diteruskan di latar belakang. Anda boleh meneruskan pemasangan.",
   "audio_manage_model": "Urus model",
   "audio_download": "Muat turun",
   "audio_restart_download": "Muat turun semula",

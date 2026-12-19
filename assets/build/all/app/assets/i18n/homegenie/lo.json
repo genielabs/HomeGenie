@@ -549,6 +549,7 @@
   "audio_partial_bytes": "ດາວໂຫຼດຂໍ້ມູນ",
   "audio_stop": "ຢຸດ",
   "audio_resume": "ປະຫວັດຫຍໍ້",
+  "audio_setup_background_download": "ການດາວໂຫຼດຈະສືບຕໍ່ຢູ່ເບື້ອງຫຼັງ. ທ່ານສາມາດຕິດຕັ້ງຕໍ່ໄດ້.",
   "audio_manage_model": "ຈັດການໂມເດວ",
   "audio_download": "ດາວໂຫຼດ",
   "audio_restart_download": "ດາວໂຫລດອີກຄັ້ງ",

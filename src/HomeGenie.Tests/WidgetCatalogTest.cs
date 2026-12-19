@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -85,17 +86,31 @@ public class WidgetCatalogTest
         var assets = Path.Combine(root.FullName, "assets", "build", "all");
         using var index = JsonDocument.Parse(File.ReadAllText(Path.Combine(assets, "app", "assets", "i18n", "index.json")));
         var languages = index.RootElement.EnumerateObject().Select(language => language.Name).ToArray();
-        var widgets = Path.Combine(assets, "data", "widgets");
-        var dashboards = WidgetCatalog.ListDashboardWidgets(widgets).ToArray();
+        var repository = Path.Combine(root.FullName, "docs", "widgets");
+        using var catalogIndex = JsonDocument.Parse(File.ReadAllText(Path.Combine(repository, "index.json")));
+        var dashboards = catalogIndex.RootElement.GetProperty("widgets").EnumerateArray()
+            .Where(item => item.TryGetProperty("preinstall", out var preinstall) && preinstall.GetBoolean()
+                && item.TryGetProperty("dashboard", out var dashboard) && dashboard.GetBoolean()).ToArray();
         Assert.That(dashboards, Is.Not.Empty);
-        var catalogs = dashboards.Select(dashboard => Path.Combine(widgets, dashboard + ".i18n.json"))
-            .Concat(dashboards.Select(dashboard => Path.GetDirectoryName(Path.Combine(widgets, dashboard))).Distinct()
-                .SelectMany(folder => Directory.EnumerateFiles(folder, "*.i18n.json")))
-            .Distinct();
-
-        foreach (var file in catalogs)
+        foreach (var item in dashboards)
         {
-            using var document = JsonDocument.Parse(File.ReadAllText(file));
+            var path = Path.Combine(repository, item.GetProperty("base").GetString(), item.GetProperty("archive").GetString());
+            using var archive = ZipFile.OpenRead(path);
+            using var info = archive.GetEntry("widget.info").Open();
+            using var manifest = JsonDocument.Parse(info);
+            var main = manifest.RootElement.GetProperty("path").GetString();
+            Assert.That(archive.GetEntry(main + ".i18n.json"), Is.Not.Null, path);
+            foreach (var entry in archive.Entries.Where(e => e.FullName.EndsWith(".i18n.json", StringComparison.Ordinal)
+                && !e.FullName.StartsWith("programs/", StringComparison.Ordinal)))
+            {
+                using var stream = entry.Open();
+                CheckTranslations(stream, entry.FullName);
+            }
+        }
+
+        void CheckTranslations(Stream stream, string file)
+        {
+            using var document = JsonDocument.Parse(stream);
             var entries = document.RootElement.GetProperty("en").EnumerateObject().ToArray();
             Assert.That(entries, Is.Not.Empty, file);
             foreach (var language in languages)

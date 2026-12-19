@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Ներբեռնված տվյալներ",
   "audio_stop": "Դադարեցրեք",
   "audio_resume": "Ռեզյումե",
+  "audio_setup_background_download": "Ներբեռնումը կշարունակվի հետին պլանում։ Կարող եք շարունակել տեղադրումը։",
   "audio_manage_model": "Կառավարել մոդելը",
   "audio_download": "Բեռնել",
   "audio_restart_download": "Ներբեռնեք նորից",

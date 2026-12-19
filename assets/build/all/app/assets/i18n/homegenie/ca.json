@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Dades baixades",
   "audio_stop": "Atureu-vos",
   "audio_resume": "Currículum",
+  "audio_setup_background_download": "La baixada continuarà en segon pla. Pots continuar amb la instal·lació.",
   "audio_manage_model": "Gestiona el model",
   "audio_download": "Descarregar",
   "audio_restart_download": "Baixeu-vos de nou",

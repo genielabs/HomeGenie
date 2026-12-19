@@ -549,6 +549,7 @@
   "audio_partial_bytes": "Завантажені дані",
   "audio_stop": "Стоп",
   "audio_resume": "Резюме",
+  "audio_setup_background_download": "Завантаження триватиме у фоновому режимі. Можна продовжити встановлення.",
   "audio_manage_model": "Керувати моделлю",
   "audio_download": "Завантажити",
   "audio_restart_download": "Завантажте знову",

@@ -549,6 +549,7 @@
   "audio_partial_bytes": "გადმოწერილი მონაცემები",
   "audio_stop": "გაჩერდი",
   "audio_resume": "რეზიუმე",
+  "audio_setup_background_download": "ჩამოტვირთვა ფონურ რეჟიმში გაგრძელდება. შეგიძლიათ გააგრძელოთ ინსტალაცია.",
   "audio_manage_model": "მოდელის მართვა",
   "audio_download": "ჩამოტვირთვა",
   "audio_restart_download": "ხელახლა ჩამოტვირთეთ",
