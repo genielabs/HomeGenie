@@ -2135,7 +2135,7 @@
     },
     {
       "id": "botanical",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Serra",
       "description": {
         "af": "Die geïllustreerde kweekhuis verander met die lig in jou kamer. Monitor temperatuur en humiditeit en beheer die lamp en waaier.",
@@ -2244,7 +2244,7 @@
         "serra.module.js"
       ],
       "archive": "package.zip",
-      "sha256": "44f9a9d82ee5759b13278f1424a406ddcb3e9f1eaf151885a93d2b498734b471"
+      "sha256": "bf0900809bf9c3d598760521006321b178e7b079ca907becf8355644c71b5593"
     },
     {
       "id": "radio-casa",
@@ -2360,7 +2360,7 @@
     },
     {
       "id": "neon-district",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "name": "Neon District",
       "description": {
         "af": "Jou ligte, klimaat en krag op een konsole.",
@@ -2482,7 +2482,7 @@
         "power-history.js"
       ],
       "archive": "package.zip",
-      "sha256": "2b770576c1ff5228c8035cf17861ef9993e92c6fc51a4be5c8608b218dbbc174"
+      "sha256": "bed55bc0281fabb66cee283aa941889341f22c4ee62ee54ae3231e01665fdc6c"
     },
     {
       "id": "industrial-console",
@@ -3039,7 +3039,7 @@
     },
     {
       "id": "toggle-widget",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "name": "Toggle Switch",
       "description": {
         "en": "Switch a light or socket on and off and check its power draw when available. Includes an interactive demo.",
@@ -3702,7 +3702,7 @@
     },
     {
       "id": "radio-vulkan",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Radio Vulkan",
       "description": {
         "en": "Listen to your own news bulletin with animated illustrations. Choose your feeds and topics. Requires AI Genie and speech synthesis on HomeGenie Server.",
@@ -3811,7 +3811,7 @@
         "radio-vulkan.module.js"
       ],
       "archive": "package.zip",
-      "sha256": "f7e435a305e69b6d68f7a9688f8b7681b530b615430db669857660799986ea59"
+      "sha256": "7d8691d6205d0ff47dbf892b866e8e7d15c720a89c73f0b96e5acea20bcf5658"
     }
   ]
 }

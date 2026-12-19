@@ -27,7 +27,7 @@ h1, h2, .lamp-status strong { font-family: Georgia, 'Times New Roman', serif; fo
 .masthead h1 { margin: 0; font-size: clamp(54px, 11cqw, 142px); line-height: .8; letter-spacing: -.085em; }
 .masthead h1 span { margin-inline-start: .045em; color: #8c553b; }
 .masthead p { max-width: 29ch; margin: 0 0 .2em; color: var(--muted); font-size: clamp(14px, 2cqw, 20px); line-height: 1.5; }
-.spread { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: stretch; gap: clamp(16px, 2.4cqw, 32px); }
+.spread { display: grid; grid-template-columns: var(--serra-columns, minmax(0, 2fr) minmax(0, 1fr)); align-items: stretch; gap: clamp(16px, 2.4cqw, 32px); }
 .plate { display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid #c0c6ae; background: #eee9d9; }
 .illustration { flex: 1; display: grid; align-content: center; position: relative; background: #213a30; overflow: hidden; }
 .illustration > svg { display: block; width: 100%; height: auto; }
@@ -50,6 +50,7 @@ h1, h2, .lamp-status strong { font-family: Georgia, 'Times New Roman', serif; fo
 .plate figcaption { display: flex; align-items: baseline; gap: 12px; padding: 13px clamp(12px, 2cqw, 24px); color: var(--muted); font-size: clamp(11px, 1.6cqw, 14px); line-height: 1.5; }
 .caption-index { color: #86543c; }
 .readings { display: grid; gap: clamp(14px, 2cqw, 25px); min-width: 0; }
+.readings > .observation:first-child { grid-column: 1 / -1; }
 .observation { min-width: 0; padding: clamp(14px, 2cqw, 28px); border: 1px solid #c0c6ae; background: #f9f6ec; }
 .observation header { display: flex; align-items: baseline; gap: 9px; }
 .section-index { color: #86543c; font-size: 11px; }
@@ -76,7 +77,7 @@ h1, h2, .lamp-status strong { font-family: Georgia, 'Times New Roman', serif; fo
 .feedback:empty { display: none; }
 .feedback { margin: 5px 0 0; color: #70462e; font-size: 11px; line-height: 1.35; }
 @container serra (max-width: 720px) {
-  .spread { grid-template-columns: minmax(0, 1fr); }
+  .spread { --serra-columns: minmax(0, 1fr); }
   .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @container serra (max-width: 440px) {
@@ -85,7 +86,7 @@ h1, h2, .lamp-status strong { font-family: Georgia, 'Times New Roman', serif; fo
 }
 /* Keep the phone layout usable when the WebView skips container queries. */
 @media (max-width: 680px) {
-  .spread { grid-template-columns: minmax(0, 1fr); }
+  .spread { --serra-columns: minmax(0, 1fr); }
   .masthead { display: grid; gap: 12px; }
   .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

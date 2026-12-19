@@ -93,3 +93,31 @@
 .rv .panel.needs-setup{white-space:normal}
 .rv .needs-setup .signal{height:36px;margin:0 0 16px}
 .rv .preferences .setup-actions + .prefs-actions{margin-top:12px}
+
+.rv.static {width:100%;margin:0 auto}
+.static header {padding-right:16px}
+.static .body {height:auto}
+.static .panel {position:relative;min-height:320px}
+.static .copy {width:100%;padding:24px}
+.static .copy h2,.static .copy p {-webkit-line-clamp:unset;display:block}
+.static .scene {min-height:clamp(268px,34cqw,350px);height:auto}
+@container(min-width:650px){
+ .static .scene {align-items:center}
+ .static .scene img {left:auto;right:0;width:60%}
+ .static .scene:after {background:linear-gradient(90deg,#0f223c 30%,#0f223ce8 40%,transparent 73%)}
+ .static .copy {width:57%;padding:30px}
+ .static .copy h2 {font-size:clamp(30px,4.5cqw,46px);text-wrap:balance}
+ .static .copy p {font-size:18px}
+ .static .chapters button {font-size:15px}
+}
+@container(max-width:649px){
+ .static .scene {min-height:350px}
+ .static .scene img {height:75%;object-position:center}
+ .static .scene:after {background:linear-gradient(transparent 18%,#091932db 58%,#0a1527 92%)}
+ .static .copy {padding:16px}
+}
+@container(max-width:400px){
+ .static header {flex-wrap:wrap;height:auto;padding:10px;gap:8px}
+ .static .brand {width:100%}
+ .static select {flex:1}
+}

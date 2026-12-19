@@ -1,5 +1,7 @@
 :host {
-    display: inline-block;
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
     max-width: 100%;
     font-family: system-ui, sans-serif;
 }

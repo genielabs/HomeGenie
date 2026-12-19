@@ -41,7 +41,7 @@
 }
 .motion:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .motion .material-symbols-outlined { color: var(--cyan); font-size: 19px; }
-.district-layout { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr); gap: 16px; }
+.district-layout { flex: 1 0 auto; display: grid; grid-template-columns: var(--district-columns, minmax(0, 1.9fr) minmax(300px, 1fr)); gap: 16px; }
 .city-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .city-panel {
   position: relative; isolation: isolate; flex: 1; display: grid; min-width: 0; min-height: clamp(435px, 51vh, 730px);
@@ -188,17 +188,18 @@
 .weather-details { margin-top: 9px; padding-top: 7px; border-top: 1px solid var(--line); color: var(--muted); font: 11px/1.45 ui-monospace, monospace; }
 .weather-panel [hidden], .weather-panel[hidden] { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.modules { display: grid; grid-template-rows: minmax(320px, 1.16fr) minmax(218px, 1fr); gap: 16px; min-width: 0; }
+.modules { display: grid; grid-template-rows: var(--module-rows, minmax(320px, 1.16fr) minmax(218px, 1fr)); gap: 16px; min-width: 0; }
 .modules > :is(repository-neon-district-lighting, repository-neon-district-telemetry) { display: grid; grid-template: minmax(min-content, 1fr) / minmax(0, 1fr); min-width: 0; }
 
 @container district (max-width: 850px) {
-  .district-layout { grid-template-columns: minmax(0, 1fr); }
+  /* The scoped base selector has higher specificity than rules inside @container. */
+  .district-layout { --district-columns: minmax(0, 1fr); }
   .city-panel { min-height: 430px; }
-  .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(272px, auto); }
+  .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); --module-rows: minmax(272px, auto); }
 }
 @container district (max-width: 620px) {
   .mast-label { display: none; }
-  .modules { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(270px, auto) minmax(215px, auto); }
+  .modules { grid-template-columns: minmax(0, 1fr); --module-rows: minmax(270px, auto) minmax(215px, auto); }
   .city-panel { min-height: 370px; }
   .city-content { padding: 18px; }
   .city-panel::after { background: linear-gradient(90deg, #0b1020cc, #0b10203a), linear-gradient(0deg, #08111ef0, transparent 33%); }
@@ -227,7 +228,7 @@
   .mast { padding-bottom: 7px; }
   .brand-mark { width: 30px; height: 30px; font-size: 18px; }
   .district-layout { gap: 10px; flex: 1 0 0; min-height: 515px; grid-template-rows: minmax(0, 1fr); }
-  .modules { gap: 10px; grid-template-rows: minmax(min-content, 1.42fr) minmax(min-content, 1fr); }
+  .modules { gap: 10px; grid-template-rows: var(--module-rows, minmax(min-content, 1.42fr) minmax(min-content, 1fr)); }
   .city-column { gap: 10px; }
   .city-panel { min-height: 320px; }
   .city-content { padding: 20px 24px; gap: 12px; }
