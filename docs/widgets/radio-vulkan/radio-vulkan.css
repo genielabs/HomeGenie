@@ -33,6 +33,17 @@
 .rv footer button{width:44px;height:44px}
 .rv .play,.rv .cta{color:var(--ink);background:var(--mint);font-weight:bold}
 .rv .play{width:54px;height:54px;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+  .rv .play:enabled:not(.listened):not(:active){animation:rvInvite 3.6s ease-out infinite}
+}
+@keyframes rvInvite{
+  0%,32%,100%{transform:scale(1);box-shadow:0 0 0 0 #65f9ea00,0 0 0 0 #65f9ea00}
+  5%{transform:scale(1.075);box-shadow:0 0 0 3px #65f9ea85,0 0 14px 2px #65f9ea55}
+  13%{transform:scale(1);box-shadow:0 0 0 9px #65f9ea00,0 0 8px 0 #65f9ea22}
+  14%{transform:scale(1);box-shadow:0 0 0 0 #65f9ea00,0 0 8px 0 #65f9ea22}
+  19%{transform:scale(1.045);box-shadow:0 0 0 2px #65f9ea70,0 0 12px 1px #65f9ea44}
+  31%{transform:scale(1);box-shadow:0 0 0 10px #65f9ea00,0 0 0 0 #65f9ea00}
+}
 .rv .play svg{fill:currentColor}
 .rv .cta{margin-top:16px;padding:10px 18px}
 .first-actions{display:flex;align-items:center;gap:10px;margin-top:16px}

@@ -145,6 +145,7 @@ class RadioVulkan extends ControllerInstance {
     };
     this.sync = () => {
       const playing = !a.paused && !a.ended;
+      if(playing)f('play').classList.add('listened');
       f('icon').setAttribute('d',playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 3v18l15-9z');
       label('play',playing?l.pause:l.play);
       press('mute',a.muted);
