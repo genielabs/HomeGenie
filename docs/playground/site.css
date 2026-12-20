@@ -171,7 +171,7 @@ h1 em {
 .radio .kicker {
   color: #ffceab;
 }
-.radio .pill {
+.radio .pill,.more {
   background: #ffbc83;
   color: #1a1130;
 }
@@ -304,7 +304,6 @@ h2 {
 .more {
   display: block;
   margin: 0 auto 34px;
-  color: #553add;
 }
 footer {
   flex-wrap: wrap;
@@ -362,7 +361,7 @@ dialog a {
   padding: 20px 0;
   color: #586078;
 }
-#retry,.more {
+#retry {
   color: #583bd0;
 }
 .card {
