@@ -108,13 +108,16 @@ class RadioVulkan extends ControllerInstance {
     return response.json();
   }
 
-  configureLanguages(languages) {
+  configureLanguages(languages,preferred,labels) {
     const menu=this.f('language');
     const codes=languages.filter(code=>/^[a-z]{2}(-[A-Z]{2})?$/.test(code));
     if(!codes.length)throw Error('Missing languages');
-    const chosen=menu.value || navigator.language.split('-')[0];
+    const locale=navigator.language.toLowerCase();
+    const base=locale.split('-')[0];
+    const chosen=preferred || codes.find(c=>c.toLowerCase()===locale) ||
+      codes.find(c=>c.split('-')[0]===base);
     menu.replaceChildren(...codes.map(code=>{
-      const name=new Intl.DisplayNames([code],{type:'language'}).of(code);
+      const name=labels?.[code] || new Intl.DisplayNames([code],{type:'language'}).of(code);
       return new Option(name[0].toLocaleUpperCase(code)+name.slice(1),code);
     }));
     menu.value=codes.includes(chosen)?chosen:codes.includes('en')?'en':codes[0];
@@ -133,6 +136,8 @@ class RadioVulkan extends ControllerInstance {
       this.dictionary=fetch(this.context.componentId+'.i18n.json',{signal:this.life.signal})
         .then(r=>r.ok?r.json():null).catch(()=>null);
       if(!this.source.pathname.endsWith('/'))this.source.pathname+='/';
+      if(this.source.href==='https://genielabs.github.io/radio-vulkan/')
+        this.aboutRoot=new URL('https://genielabs.github.io/HomeGenie/playground/radio/');
       this.root.classList.add('static');
       f('info').hidden=true;
       f('language').setAttribute('aria-label','Audio language');
@@ -201,7 +206,12 @@ class RadioVulkan extends ControllerInstance {
     on(f('prefsOptions'),'click',openSettings);
     on(f('start'),'click',()=>this.mode==='first'?this.generate():this.load());
     if(this.source){
-      on(f('language'),'change',()=>this.open(f('edition').value,true,this.index));
+      on(f('language'),'change',()=>{
+        const day=f('edition').value;
+        if(day==='about')this.aboutLanguage=f('language').value;
+        else this.dailyLanguage=f('language').value;
+        this.open(day,true,this.index);
+      });
       on(window,'pagehide',()=>a.pause());
     }
     on(f('edition'),'change',()=>this.open(f('edition').value));
@@ -299,7 +309,7 @@ class RadioVulkan extends ControllerInstance {
     f('programOptions').hidden=mode!=='first';
     f('start').hidden=!['first','offline','bad','failed'].includes(mode);
     f('start').textContent=mode==='first'?l.start:l.retry;
-    if (mode==='player') f('count').textContent=l.news+' / '+String(this.index+1).padStart(2,'0')+' · '+String(this.tracks.length).padStart(2,'0');
+    if (mode==='player') f('count').textContent=(this.day==='about'?'About Radio Vulkan':l.news)+' / '+String(this.index+1).padStart(2,'0')+' · '+String(this.tracks.length).padStart(2,'0');
     const banner=this.note?l[this.note]:running?phase:this.error?(this.error===l.connection?l.connection:l.failed):'';
     f('notice').textContent=banner;
     f('notice').toggleAttribute('data-error',!!this.error || !!this.note);
@@ -432,14 +442,20 @@ class RadioVulkan extends ControllerInstance {
       if(id!==this.generation)return;
       if(!Array.isArray(editions) || editions.some(d=>!/^\d{4}-\d\d-\d\d$/.test(d)))throw Error();
       if(this.source){
-        if(!editions.length)throw Error('Empty archive');
-        this.configureLanguages(data.languages);
+        if(!editions.length && !this.aboutRoot)throw Error('Empty archive');
+        this.dailyLanguages=data.languages;
       }
       this.days=editions;
       const menu=this.f('edition');
+      const intro=menu.value?menu.value==='about':this.options?.()?.edition==='about';
       menu.replaceChildren(...editions.map(day=>new Option(new Date(day+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}),day)));
-      menu.hidden=!editions.length;
-      if(editions.length)this.open(editions[0]);
+      if(this.aboutRoot){
+        if(editions.length)menu.prepend(document.createElement('hr'));
+        menu.prepend(new Option('About Radio Vulkan','about'));
+        menu.value=!editions.length || intro?'about':editions[0];
+      }
+      menu.hidden=!menu.options.length;
+      if(menu.options.length)this.open(menu.value);
       else {
         this.mode=this.status?.state==='running'?'busy':'first';
         this.paint();
@@ -457,13 +473,26 @@ class RadioVulkan extends ControllerInstance {
     this.note='';
     this.paint();
     try {
-      const lang=this.source && this.f('language').value;
-      const path='editions/'+day+'/'+lang+'/';
-      const data=this.source?await this.readJson(path+'edition.json'):await this.request('Edition/'+day);
-      if(id!==this.track)return;
-      if(!data.tracks?.length || data.day!==day)throw Error();
+      const about=day==='about' && !!this.aboutRoot;
+      let lang,folder;
       if(this.source){
-        if(data.language!==lang || !data.tracks.every(t=>/^\d\d\.mp3$/.test(t.audio) &&
+        if(about){
+          const labels=this.aboutLabels || await this.readJson(new URL('languages.json',this.aboutRoot));
+          if(id!==this.track)return;
+          this.aboutLabels=labels;
+          this.configureLanguages(Object.keys(labels),this.aboutLanguage,labels);
+        }else this.configureLanguages(this.dailyLanguages,this.dailyLanguage);
+        lang=this.f('language').value;
+        folder=about ? (lang==='en'?this.aboutRoot:new URL(lang+'/',this.aboutRoot))
+          : new URL('editions/'+day+'/'+lang+'/',this.source);
+      }
+      const data=this.source?await this.readJson(new URL('edition.json',folder)):await this.request('Edition/'+day);
+      if(id!==this.track)return;
+      if(!data.tracks?.length || (!about && data.day!==day))throw Error();
+      if(this.source){
+        if(about){
+          if(!data.tracks.every(t=>/^\d\d\.wav$/.test(t.audio) && /^\d\d\.svg$/.test(t.image)))throw Error('Invalid intro');
+        }else if(data.language!==lang || !data.tracks.every(t=>/^\d\d\.mp3$/.test(t.audio) &&
           /^\.\.\/images\/\d\d\.svg$/.test(t.image)))throw Error('Invalid media');
         const dictionary=await this.dictionary;
         if(id!==this.track)return;
@@ -471,7 +500,8 @@ class RadioVulkan extends ControllerInstance {
           Object.assign(this.labels,dictionary.en,dictionary[lang]);
           this.localize();
         }
-        this.folder=new URL(path,this.source);
+        this.folder=folder;
+        this.imageFolder=about?this.aboutRoot:folder;
         for(const field of ['title','deck','words','chapters'])this.f(field).lang=lang;
       }
       this.day=day;
@@ -488,6 +518,9 @@ class RadioVulkan extends ControllerInstance {
       this.f('words').hidden=true;
       this.f('text').setAttribute('aria-pressed','false');
       this.select(this.tracks[index]?index:0,autoplay,retry);
+      if(this.aboutRoot)this.root.dispatchEvent(new CustomEvent('radio-edition',{
+        bubbles:true,composed:true,detail:{day}
+      }));
     } catch {if(id===this.track){this.mode='bad';this.paint();}}
   }
 
@@ -532,7 +565,7 @@ class RadioVulkan extends ControllerInstance {
     Array.from(tabs.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',String(k===i)));
     tabs.scrollLeft=tabs.children[i].offsetLeft-tabs.offsetLeft-(tabs.clientWidth-tabs.children[i].clientWidth)/2;
     if(this.source){
-      f('art').src=new URL(t.image,this.folder);
+      f('art').src=new URL(t.image,this.imageFolder);
       f('art').hidden=false;
       f('audio').src=new URL(t.audio,this.folder);
       f('play').disabled=false;

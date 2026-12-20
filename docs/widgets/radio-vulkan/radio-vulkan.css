@@ -127,8 +127,11 @@
  .static .scene:after {background:linear-gradient(transparent 18%,#091932db 58%,#0a1527 92%)}
  .static .copy {padding:16px}
 }
-@container(max-width:400px){
+@container(max-width:480px){
  .static header {flex-wrap:wrap;height:auto;padding:10px;gap:8px}
  .static .brand {width:100%}
  .static select {flex:1}
+}
+@container(max-width:325px){
+ .static select {flex-basis:100%}
 }
