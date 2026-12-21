@@ -106,6 +106,9 @@
 .rv .preferences .setup-actions + .prefs-actions{margin-top:12px}
 
 .rv.static {width:100%;margin:0 auto}
+.rv .ai-disclosure{display:none}
+.rv.static .ai-disclosure{display:block;padding:6px 10px;text-align:center;color:var(--sub);background:#101f33;border-bottom:1px solid var(--line);font-size:12px;line-height:1.45}
+.ai-disclosure span{color:var(--mint)}
 .static header {padding-right:16px}
 .static .body {height:auto}
 .static .panel {position:relative;min-height:320px}

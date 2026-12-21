@@ -38,7 +38,6 @@ class RadioVulkan extends ControllerInstance {
     "replace": "Replace today’s edition? Generating a new one may incur charges from your provider.",
     "cancel": "Cancel",
     "confirm": "Regenerate",
-    "collect": "Collecting articles",
     "connection": "Unable to check progress. Check the connection and try again.",
     "revision": "Revising stories",
     "aiSettings": "Configure AI Genie",
@@ -262,7 +261,7 @@ class RadioVulkan extends ControllerInstance {
     const part=/^\d+\/\d+$/.test(n)?n:'';
     const phase=(l[n==='revision'?'revision':stage] || l.preparing)+(part?' · '+part:'');
     if(mode==='busy'){
-      f('heading').textContent=this.status.collecting?l.collect:l.busy;
+      f('heading').textContent=l.busy;
       f('detail').textContent=phase;
     }
     f('actionsRow').hidden=!this.locked && !!this.confirmDay;
@@ -295,8 +294,9 @@ class RadioVulkan extends ControllerInstance {
     f('initialBar').hidden=mode!=='busy';
     if(this.locked){
       const bar=f('phaseBar');
-      const index=['feeds','editorial','scene','audio','publishing'].indexOf(stage);
-      bar.max=this.status?.collecting?1:5;
+      const stages=['feeds','editorial','scene','audio','publishing'];
+      const index=stages.indexOf(stage);
+      bar.max=stages.length;
       if(!running || index<0)bar.removeAttribute('value');
       else {
         const [item,total]=part.split('/').map(Number);
