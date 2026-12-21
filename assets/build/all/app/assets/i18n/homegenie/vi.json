@@ -377,8 +377,7 @@
       "Description": "Cho phép kiểm soát ngôn ngữ tự nhiên cho hệ thống thông minh của bạn bằng Gemini AI của Google. Để kích hoạt tính năng này, hãy nhập khóa API hợp lệ. Làm theo hướng dẫn tại https://aistudio.google.com/app/apikey để nhận khóa API miễn phí.",
       "ConfigureOptions.ApiKey": "Khóa API AI Gemini của Google",
       "ConfigureOptions.ModelId": "Mã số mô hình",
-      "ConfigureOptions.SystemInstructions": "Hướng dẫn hệ thống",
-      "ConfigureOptions.SendContextData": "Chia sẻ ngữ cảnh hệ thống và mô-đun với AI"
+      "ConfigureOptions.SystemInstructions": "Hướng dẫn hệ thống"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Kích hoạt kiến thức chuyên sâu (Đọc chương trình và tiện ích)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Ghi yêu cầu, phản hồi và kết quả công cụ vào đĩa (có thể chứa dữ liệu cá nhân)",
       "ConfigureOptions.GoalDiagnostics": "Hiển thị thông tin chẩn đoán mục tiêu trong cuộc trò chuyện",
       "Title": "Trí tuệ nhân tạo địa phương",
       "Description": "Chạy các hệ thống quản lý ngôn ngữ tự động (LLM) tiên tiến trực tiếp trên máy chủ HomeGenie của bạn. Bao gồm API đầy đủ để điều khiển trí tuệ nhân tạo từ các chương trình và tập lệnh khác.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Thông báo hệ thống (Hướng dẫn)",
       "ConfigureOptions.ContextSize": "Dung lượng bộ nhớ AI (Cửa sổ ngữ cảnh)",
       "ConfigureOptions.MaxTurns": "Bộ nhớ trò chuyện (Số lượt tối đa) (0 = không giới hạn)",
-      "ConfigureOptions.SendContextData": "Chia sẻ ngữ cảnh hệ thống và mô-đun với AI",
       "ConfigureOptions.ModelTemperature": "Tính sáng tạo (Chính xác = 0, Sáng tạo = 2)",
       "ConfigureOptions.ModelList": "Danh sách mô hình AI (YAML)"
     },

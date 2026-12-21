@@ -377,8 +377,7 @@
       "Description": "গুগলের জেমিনি এআই ব্যবহার করে আপনার স্মার্ট সিস্টেমের জন্য প্রাকৃতিক ভাষা নিয়ন্ত্রণ সক্ষম করে। এই বৈশিষ্ট্যটি সক্রিয় করতে, একটি বৈধ API কী প্রবেশ করান। একটি বিনামূল্যে API কী পেতে https://aistudio.google.com/app/apikey-এ নির্দেশাবলী অনুসরণ করুন।",
       "ConfigureOptions.ApiKey": "গুগল জেমিনি এআই এপিআই কী",
       "ConfigureOptions.ModelId": "মডেল আইডি",
-      "ConfigureOptions.SystemInstructions": "সিস্টেম নির্দেশাবলী",
-      "ConfigureOptions.SendContextData": "AI এর সাথে সিস্টেম এবং মডিউলের প্রসঙ্গ ভাগ করুন"
+      "ConfigureOptions.SystemInstructions": "সিস্টেম নির্দেশাবলী"
     },
     "931": {
       "Title": "জেমিনি উইজেট জিনি",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "গভীর জ্ঞান সক্ষম করুন (প্রোগ্রাম এবং উইজেট পড়ুন)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "অনুরোধ, উত্তর ও টুলের ফলাফল ডিস্কে সংরক্ষণ করুন (ব্যক্তিগত তথ্য থাকতে পারে)",
       "ConfigureOptions.GoalDiagnostics": "চ্যাটে লক্ষ্যের ডায়াগনস্টিক তথ্য দেখান",
       "Title": "স্থানীয় এআই",
       "Description": "আপনার HomeGenie সার্ভারে সরাসরি অত্যাধুনিক LLM চালান। অন্যান্য প্রোগ্রাম এবং স্ক্রিপ্ট থেকে AI নিয়ন্ত্রণ করার জন্য একটি সম্পূর্ণ API অন্তর্ভুক্ত।",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "সিস্টেম প্রম্পট (নির্দেশনা)",
       "ConfigureOptions.ContextSize": "এআই মেমোরি ক্যাপাসিটি (প্রসঙ্গ উইন্ডো)",
       "ConfigureOptions.MaxTurns": "চ্যাট মেমোরি (সর্বোচ্চ টার্ন) (০ = সীমা নেই)",
-      "ConfigureOptions.SendContextData": "AI এর সাথে সিস্টেম এবং মডিউলের প্রসঙ্গ ভাগ করুন",
       "ConfigureOptions.ModelTemperature": "সৃজনশীলতা (সুনির্দিষ্ট = 0, সৃজনশীল = 2)",
       "ConfigureOptions.ModelList": "এআই মডেল তালিকা (YAML)"
     },

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Lailama context sharing
+
+- **Before using Lailama after upgrading**, review **AI Genie → Lailama → Context**. The chat selections now govern both chat and background requests. The former “Share system and module context with the AI” checkbox has been removed. Its previous value is ignored and saved categories are unchanged. If you had switched sharing off, disable any categories you want to keep private. Devices are enabled by default when no preference is saved.
+
 ### Scheduling with AI Genie
 
 - Ask which schedules control a light, preview upcoming times or change a recurring schedule in the same conversation. For example, ask “Turn on the porch light 30 minutes after sunset every weekday.” The server runs the saved action even after the chat closes.

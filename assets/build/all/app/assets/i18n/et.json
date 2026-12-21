@@ -758,6 +758,7 @@
   "save_schedule": "Ajakava · Salvesta",
   "set_schedule_enabled": "Ajakava · Luba / Keela",
   "delete_schedule": "Ajakava · Kustuta",
+  "ai_chat_widget_repair": "Vidina parandamine",
   "author_artifact": "Sisu loomine või muutmine",
   "chat_image_requirements": "Kasuta JPEG-, PNG- või WebP-pilte suurusega kuni 4 MB pildi kohta.",
   "read_source": "Allika lugemine",

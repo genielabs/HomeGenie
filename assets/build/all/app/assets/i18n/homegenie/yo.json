@@ -377,8 +377,7 @@
       "Description": "Nṣiṣẹ iṣakoso ede adayeba fun eto ọlọgbọn rẹ nipa lilo Gemini AI Google. Lati mu ẹya ara ẹrọ yii ṣiṣẹ, tẹ bọtini API to wulo. Tẹle awọn ilana ni https://aistudio.google.com/app/apikey lati gba bọtini API ọfẹ kan.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API bọtini",
       "ConfigureOptions.ModelId": "ID awoṣe",
-      "ConfigureOptions.SystemInstructions": "Àwọn Ìtọ́ni Ètò",
-      "ConfigureOptions.SendContextData": "Pin eto ati ipo modulu pẹlu AI"
+      "ConfigureOptions.SystemInstructions": "Àwọn Ìtọ́ni Ètò"
     },
     "931": {
       "Title": "Gemini ailorukọ Ẹmi",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Mu Imọ Jinlẹ Ṣiṣẹ (Ka awọn eto ati awọn ẹrọ ailorukọ)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Fi àwọn ìbéèrè, ìdáhùn àti èsì àwọn irinṣẹ́ pamọ́ sórí disiki (wọ́n lè ní àlàyé ti ara ẹni)",
       "ConfigureOptions.GoalDiagnostics": "Fi àlàyé àyẹ̀wò ìṣòro àwọn ibi àfojúsùn hàn nínú ìfọ̀rọ̀wérọ̀",
       "Title": "AI agbegbe",
       "Description": "Ṣiṣẹ́ àwọn LLM tuntun taara lórí olupin HomeGenie rẹ. Ó ní API pípé láti ṣàkóso AI láti inú àwọn ètò àti àwọn ìwé àkọsílẹ̀ mìíràn.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Ìtọ́sọ́nà Ètò (Àwọn Ìtọ́sọ́nà)",
       "ConfigureOptions.ContextSize": "Agbára Ìrántí AI (Fèrèsé Àyíká)",
       "ConfigureOptions.MaxTurns": "Iranti Iwiregbe (Awọn iyipo to pọ julọ) (0 = ko si opin)",
-      "ConfigureOptions.SendContextData": "Pin eto ati ipo modulu pẹlu AI",
       "ConfigureOptions.ModelTemperature": "Ìṣẹ̀dá (Percule = 0, Ìṣẹ̀dá = 2)",
       "ConfigureOptions.ModelList": "Àkójọ Àwòṣe AI (YAML)"
     },

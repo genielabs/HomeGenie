@@ -377,8 +377,7 @@
       "Description": "Ermöglicht die Steuerung Ihres Smart-Systems in natürlicher Sprache mithilfe der Gemini-KI von Google. Geben Sie zur Aktivierung einen gültigen API-Schlüssel ein. Folgen Sie den Anweisungen unter https://aistudio.google.com/app/apikey, um einen kostenlosen API-Schlüssel zu erhalten.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API-Schlüssel",
       "ConfigureOptions.ModelId": "Modell-ID",
-      "ConfigureOptions.SystemInstructions": "Systemanweisungen",
-      "ConfigureOptions.SendContextData": "System- und Modulkontext mit der KI teilen"
+      "ConfigureOptions.SystemInstructions": "Systemanweisungen"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Tiefgreifendes Wissen ermöglichen (Programme und Widgets lesen)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Anfragen, Antworten und Werkzeugergebnisse auf der Festplatte protokollieren (können personenbezogene Daten enthalten)",
       "ConfigureOptions.GoalDiagnostics": "Diagnoseinformationen zu Zielen im Chat anzeigen",
       "Title": "Lokale KI",
       "Description": "Führen Sie hochmoderne LLMs direkt auf Ihrem HomeGenie-Server aus. Beinhaltet eine vollständige API zur Steuerung der KI aus anderen Programmen und Skripten.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Systemaufforderung (Anweisungen)",
       "ConfigureOptions.ContextSize": "KI-Speicherkapazität (Kontextfenster)",
       "ConfigureOptions.MaxTurns": "Chat-Speicher (Maximale Runden) (0 = keine Begrenzung)",
-      "ConfigureOptions.SendContextData": "System- und Modulkontext mit der KI teilen",
       "ConfigureOptions.ModelTemperature": "Kreativität (Präzise = 0, Kreativ = 2)",
       "ConfigureOptions.ModelList": "Liste der KI-Modelle (YAML)"
     },

@@ -377,8 +377,7 @@
       "Description": "يُمكّنك هذا من التحكم باللغة الطبيعية في نظامك الذكي باستخدام تقنية الذكاء الاصطناعي Gemini من جوجل. لتفعيل هذه الميزة، أدخل مفتاح واجهة برمجة تطبيقات صالحًا. اتبع التعليمات على الرابط https://aistudio.google.com/app/apikey للحصول على مفتاح واجهة برمجة تطبيقات مجاني.",
       "ConfigureOptions.ApiKey": "مفتاح API لـ Google Gemini AI",
       "ConfigureOptions.ModelId": "معرف النموذج",
-      "ConfigureOptions.SystemInstructions": "تعليمات النظام",
-      "ConfigureOptions.SendContextData": "مشاركة سياق النظام والوحدة مع الذكاء الاصطناعي"
+      "ConfigureOptions.SystemInstructions": "تعليمات النظام"
     },
     "931": {
       "Title": "جني أداة الجوزاء",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "تفعيل المعرفة المتعمقة (قراءة البرامج والأدوات)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "تسجيل الطلبات والردود ونتائج الأدوات على القرص (قد تتضمن بيانات شخصية)",
       "ConfigureOptions.GoalDiagnostics": "إظهار معلومات تشخيص الأهداف في المحادثة",
       "Title": "الذكاء الاصطناعي المحلي",
       "Description": "قم بتشغيل أحدث أنظمة التعلم الآلي للتعلم الآلي مباشرةً على خادم HomeGenie الخاص بك. يتضمن واجهة برمجة تطبيقات كاملة للتحكم في الذكاء الاصطناعي من برامج ونصوص برمجية أخرى.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "موجه النظام (التعليمات)",
       "ConfigureOptions.ContextSize": "سعة ذاكرة الذكاء الاصطناعي (نافذة السياق)",
       "ConfigureOptions.MaxTurns": "ذاكرة الدردشة (الحد الأقصى للأدوار) (0 = بلا حدود)",
-      "ConfigureOptions.SendContextData": "مشاركة سياق النظام والوحدة مع الذكاء الاصطناعي",
       "ConfigureOptions.ModelTemperature": "الإبداع (الدقة = 0، الإبداع = 2)",
       "ConfigureOptions.ModelList": "قائمة نماذج الذكاء الاصطناعي (YAML)"
     },

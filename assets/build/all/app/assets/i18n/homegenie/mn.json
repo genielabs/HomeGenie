@@ -377,8 +377,7 @@
       "Description": "Google-ийн Gemini AI ашиглан таны ухаалаг системд байгалийн хэлний хяналтыг идэвхжүүлнэ. Энэ функцийг идэвхжүүлэхийн тулд хүчинтэй API түлхүүр оруулна уу. Үнэгүй API түлхүүр авахын тулд https://aistudio.google.com/app/apikey дээрх зааврыг дагана уу.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API түлхүүр",
       "ConfigureOptions.ModelId": "Загварын ID",
-      "ConfigureOptions.SystemInstructions": "Системийн зааварчилгаа",
-      "ConfigureOptions.SendContextData": "Систем болон модулийн агуулгыг хиймэл оюун ухаантай хуваалцах"
+      "ConfigureOptions.SystemInstructions": "Системийн зааварчилгаа"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Гүнзгий мэдлэгийг идэвхжүүлэх (Програм болон виджетүүдийг унших)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Хүсэлт, хариулт болон хэрэгслийн үр дүнг дискэнд бичих (хувийн мэдээлэл агуулж болзошгүй)",
       "ConfigureOptions.GoalDiagnostics": "Чатад зорилгын оношилгооны мэдээллийг харуулах",
       "Title": "Орон нутгийн хиймэл оюун ухаан",
       "Description": "Хамгийн сүүлийн үеийн LLM-үүдийг HomeGenie сервер дээрээ шууд ажиллуулна. Бусад програм болон скриптээс хиймэл оюун ухааныг удирдах бүрэн API-г багтаасан болно.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Системийн заавар (Зааварчилгаа)",
       "ConfigureOptions.ContextSize": "Хиймэл оюун ухааны санах ойн багтаамж (Контекст цонх)",
       "ConfigureOptions.MaxTurns": "Чатын санах ой (Хамгийн их эргэлт) (0 = хязгааргүй)",
-      "ConfigureOptions.SendContextData": "Систем болон модулийн агуулгыг хиймэл оюун ухаантай хуваалцах",
       "ConfigureOptions.ModelTemperature": "Бүтээлч байдал (Нарийвчлал = 0, Бүтээлч байдал = 2)",
       "ConfigureOptions.ModelList": "Хиймэл оюун ухааны загварын жагсаалт (YAML)"
     },

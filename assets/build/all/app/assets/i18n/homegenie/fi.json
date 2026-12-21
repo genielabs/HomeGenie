@@ -377,8 +377,7 @@
       "Description": "Mahdollistaa luonnollisen kielen hallinnan älyjärjestelmässäsi Googlen Gemini-tekoälyn avulla. Aktivoi tämä ominaisuus antamalla kelvollinen API-avain. Saat ilmaisen API-avaimen noudattamalla ohjeita osoitteessa https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Google Gemini AI -API-avain",
       "ConfigureOptions.ModelId": "Mallitunnus",
-      "ConfigureOptions.SystemInstructions": "Järjestelmäohjeet",
-      "ConfigureOptions.SendContextData": "Jaa järjestelmän ja moduulin konteksti tekoälyn kanssa"
+      "ConfigureOptions.SystemInstructions": "Järjestelmäohjeet"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Ota käyttöön syvällinen tietämys (lue ohjelmia ja widgetejä)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Tallenna kehotteet, vastaukset ja työkalujen tulokset levylle (voivat sisältää henkilötietoja)",
       "ConfigureOptions.GoalDiagnostics": "Näytä tavoitteiden diagnostiikka keskustelussa",
       "Title": "Paikallinen tekoäly",
       "Description": "Suorita huippuluokan LLM-ohjelmia suoraan HomeGenie-palvelimellasi. Sisältää täyden API:n tekoälyn ohjaamiseen muista ohjelmista ja skripteistä.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Järjestelmäkehote (ohjeet)",
       "ConfigureOptions.ContextSize": "Tekoälyn muistikapasiteetti (konteksti-ikkuna)",
       "ConfigureOptions.MaxTurns": "Keskustelumuisti (vuorojen enimmäismäärä) (0 = ei rajoitusta)",
-      "ConfigureOptions.SendContextData": "Jaa järjestelmän ja moduulin konteksti tekoälyn kanssa",
       "ConfigureOptions.ModelTemperature": "Luovuus (Tarkka = 0, Luova = 2)",
       "ConfigureOptions.ModelList": "Tekoälymalliluettelo (YAML)"
     },

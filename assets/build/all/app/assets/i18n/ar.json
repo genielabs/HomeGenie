@@ -758,6 +758,7 @@
   "save_schedule": "جدول · يحفظ",
   "set_schedule_enabled": "جدول · يُمكَِن / إبطال",
   "delete_schedule": "جدول · يمسح",
+  "ai_chat_widget_repair": "تصحيح عنصر واجهة المستخدم",
   "author_artifact": "إنشاء المحتوى أو تعديله",
   "chat_image_requirements": "استخدم صورًا بتنسيق JPEG أو PNG أو WebP بحجم لا يتجاوز 4 ميغابايت لكل صورة.",
   "read_source": "قراءة المصدر",

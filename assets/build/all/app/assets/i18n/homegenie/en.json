@@ -642,8 +642,6 @@
         "Google Gemini AI API key",
       "ConfigureOptions.ModelId":
         "Model ID",
-      "ConfigureOptions.SendContextData":
-        "Share system and module context with the AI",
       "ConfigureOptions.SystemInstructions":
         "System Instructions"
     },
@@ -709,6 +707,7 @@
     },
 
     "940": {
+      "ConfigureOptions.InferenceLogging": "Log prompts, responses and tool results to disk (may contain personal data)",
       "ConfigureOptions.GoalDiagnostics": "Show objective diagnostics in chat",
       "Title":
         "Local AI",
@@ -718,8 +717,6 @@
         "Path to the local GGUF file",
       "ConfigureOptions.ModelFile":
         "AI Model",
-      "ConfigureOptions.SendContextData":
-        "Share system and module context with the AI",
       "ConfigureOptions.ModelTemperature":
         "Creativity (Precise = 0, Creative = 2)",
       "ConfigureOptions.ContextSize":

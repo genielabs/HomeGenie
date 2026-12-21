@@ -377,8 +377,7 @@
       "Description": "Овозможува контрола на природниот јазик за вашиот паметен систем користејќи ја вештачката интелигенција Gemini на Google. За да ја активирате оваа функција, внесете важечки API клуч. Следете ги упатствата на https://aistudio.google.com/app/apikey за да добиете бесплатен API клуч.",
       "ConfigureOptions.ApiKey": "API клуч за Google Gemini AI",
       "ConfigureOptions.ModelId": "ИД на модел",
-      "ConfigureOptions.SystemInstructions": "Системски инструкции",
-      "ConfigureOptions.SendContextData": "Споделете го контекстот на системот и модулот со вештачката интелигенција"
+      "ConfigureOptions.SystemInstructions": "Системски инструкции"
     },
     "931": {
       "Title": "Виџет Џини на Близнаци",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Овозможи длабинско знаење (Читање програми и виџети)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Запишувај ги барањата, одговорите и резултатите од алатките на диск (може да содржат лични податоци)",
       "ConfigureOptions.GoalDiagnostics": "Прикажи дијагностика на целите во разговорот",
       "Title": "Локална вештачка интелигенција",
       "Description": "Стартувајте најсовремени LLM директно на вашиот HomeGenie сервер. Вклучува целосен API за контрола на вештачката интелигенција од други програми и скрипти.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Системски потсетник (инструкции)",
       "ConfigureOptions.ContextSize": "Капацитет на меморијата со вештачка интелигенција (контекстен прозорец)",
       "ConfigureOptions.MaxTurns": "Меморија за разговор (максимален број на вртења) (0 = без ограничување)",
-      "ConfigureOptions.SendContextData": "Споделете го контекстот на системот и модулот со вештачката интелигенција",
       "ConfigureOptions.ModelTemperature": "Креативност (Прецизно = 0, Креативно = 2)",
       "ConfigureOptions.ModelList": "Список на модели на вештачка интелигенција (YAML)"
     },

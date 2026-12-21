@@ -377,8 +377,7 @@
       "Description": "گوگل جي جيميني اي آءِ استعمال ڪندي توهان جي سمارٽ سسٽم لاءِ قدرتي ٻولي ڪنٽرول کي فعال ڪري ٿو. هن خصوصيت کي چالو ڪرڻ لاءِ، هڪ صحيح API ڪي داخل ڪريو. مفت API ڪي حاصل ڪرڻ لاءِ https://aistudio.google.com/app/apikey تي ڏنل هدايتن تي عمل ڪريو.",
       "ConfigureOptions.ApiKey": "گوگل جيمنائي اي آءِ API ڪي",
       "ConfigureOptions.ModelId": "ماڊل سڃاڻپ",
-      "ConfigureOptions.SystemInstructions": "سسٽم جون هدايتون",
-      "ConfigureOptions.SendContextData": "AI سان سسٽم ۽ ماڊيول جي حوالي سان حصيداري ڪريو."
+      "ConfigureOptions.SystemInstructions": "سسٽم جون هدايتون"
     },
     "931": {
       "Title": "جيمينائي ويجيٽ جيني",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "گہرے علم کي فعال ڪريو (پروگرام ۽ ويجيٽس پڙهو)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "درخواستون، جواب ۽ اوزارن جا نتيجا ڊسڪ تي محفوظ ڪريو (ذاتي معلومات ٿي سگهي ٿي)",
       "ConfigureOptions.GoalDiagnostics": "چيٽ ۾ مقصدن جي مسئلن جي تشخيص جا تفصيل ڏيکاريو",
       "Title": "مقامي AI",
       "Description": "پنهنجي هوم جيني سرور تي سڌو سنئون جديد LLM هلايو. ٻين پروگرامن ۽ اسڪرپٽس مان AI کي ڪنٽرول ڪرڻ لاءِ هڪ مڪمل API شامل آهي.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "سسٽم پرامپٽ (هدايتون)",
       "ConfigureOptions.ContextSize": "اي آءِ ميموري ڪيپيسٽي (ڪانٽيڪسٽ ونڊو)",
       "ConfigureOptions.MaxTurns": "چيٽ ميموري (وڌ کان وڌ موڙ) (0 = ڪابه حد ناهي)",
-      "ConfigureOptions.SendContextData": "AI سان سسٽم ۽ ماڊيول جي حوالي سان حصيداري ڪريو.",
       "ConfigureOptions.ModelTemperature": "تخليقيت (صحيح = 0، تخليقي = 2)",
       "ConfigureOptions.ModelList": "اي آءِ ماڊل لسٽ (YAML)"
     },

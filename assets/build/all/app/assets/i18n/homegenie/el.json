@@ -377,8 +377,7 @@
       "Description": "Επιτρέπει τον έλεγχο φυσικής γλώσσας για το έξυπνο σύστημά σας χρησιμοποιώντας το Gemini AI της Google. Για να ενεργοποιήσετε αυτήν τη λειτουργία, εισαγάγετε ένα έγκυρο κλειδί API. Ακολουθήστε τις οδηγίες στη διεύθυνση https://aistudio.google.com/app/apikey για να λάβετε ένα δωρεάν κλειδί API.",
       "ConfigureOptions.ApiKey": "Κλειδί API AI Google Gemini",
       "ConfigureOptions.ModelId": "Αναγνωριστικό μοντέλου",
-      "ConfigureOptions.SystemInstructions": "Οδηγίες συστήματος",
-      "ConfigureOptions.SendContextData": "Κοινή χρήση του περιβάλλοντος συστήματος και ενότητας με την Τεχνητή Νοημοσύνη"
+      "ConfigureOptions.SystemInstructions": "Οδηγίες συστήματος"
     },
     "931": {
       "Title": "Τζίνι του Gemini Widget",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Ενεργοποίηση Βαθιάς Γνώσης (Ανάγνωση προγραμμάτων και γραφικών στοιχείων)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Καταγραφή αιτημάτων, απαντήσεων και αποτελεσμάτων εργαλείων στον δίσκο (ενδέχεται να περιέχουν προσωπικά δεδομένα)",
       "ConfigureOptions.GoalDiagnostics": "Εμφάνιση διαγνωστικών στοιχείων για τους στόχους στη συνομιλία",
       "Title": "Τοπική Τεχνητή Νοημοσύνη",
       "Description": "Εκτελέστε υπερσύγχρονα LLM απευθείας στον διακομιστή HomeGenie. Περιλαμβάνει ένα πλήρες API για τον έλεγχο της τεχνητής νοημοσύνης από άλλα προγράμματα και σενάρια.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Οδηγίες συστήματος (Ενημερώσεις)",
       "ConfigureOptions.ContextSize": "Χωρητικότητα μνήμης AI (Παράθυρο περιβάλλοντος)",
       "ConfigureOptions.MaxTurns": "Μνήμη Συνομιλίας (Μέγιστος Αριθμός Γύρων) (0 = χωρίς όριο)",
-      "ConfigureOptions.SendContextData": "Κοινή χρήση του περιβάλλοντος συστήματος και ενότητας με την Τεχνητή Νοημοσύνη",
       "ConfigureOptions.ModelTemperature": "Δημιουργικότητα (Ακριβής = 0, Δημιουργικότητα = 2)",
       "ConfigureOptions.ModelList": "Λίστα μοντέλων τεχνητής νοημοσύνης (YAML)"
     },

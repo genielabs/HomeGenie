@@ -377,8 +377,7 @@
       "Description": "Бо истифода аз Gemini AI-и Google назорати забони табииро барои системаи интеллектуалии шумо имкон медиҳад. Барои фаъол кардани ин хусусият, калиди дурусти API-ро ворид кунед. Барои гирифтани калиди ройгони API дастурҳоро дар https://aistudio.google.com/app/apikey иҷро кунед.",
       "ConfigureOptions.ApiKey": "Калиди API Google Gemini AI",
       "ConfigureOptions.ModelId": "Модели ID",
-      "ConfigureOptions.SystemInstructions": "Дастурҳои система",
-      "ConfigureOptions.SendContextData": "Мубодилаи контексти система ва модул бо зеҳни сунъӣ"
+      "ConfigureOptions.SystemInstructions": "Дастурҳои система"
     },
     "931": {
       "Title": "Виҷети Gemini Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Дониши амиқро фаъол созед (Барномаҳо ва виджетҳоро хонед)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Дархостҳо, ҷавобҳо ва натиҷаҳои абзорҳоро дар диск сабт кунед (метавонанд маълумоти шахсӣ дошта бошанд)",
       "ConfigureOptions.GoalDiagnostics": "Маълумоти ташхисии ҳадафҳоро дар чат нишон диҳед",
       "Title": "зеҳни сунъии маҳаллӣ",
       "Description": "LLM-ҳои муосирро мустақиман дар сервери HomeGenie-и худ иҷро кунед. API-и пурраро барои идоракунии зеҳни сунъӣ аз дигар барномаҳо ва скриптҳо дар бар мегирад.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Саволи система (Дастурҳо)",
       "ConfigureOptions.ContextSize": "Иқтидори хотираи зеҳни сунъӣ (Тирезаи контекстӣ)",
       "ConfigureOptions.MaxTurns": "Хотираи чат (ҳадди аксар гардишҳо) (0 = маҳдудият нест)",
-      "ConfigureOptions.SendContextData": "Мубодилаи контексти система ва модул бо зеҳни сунъӣ",
       "ConfigureOptions.ModelTemperature": "Эҷодкорӣ (Дақиқ = 0, Эҷодкорӣ = 2)",
       "ConfigureOptions.ModelList": "Рӯйхати моделҳои зеҳни сунъӣ (YAML)"
     },

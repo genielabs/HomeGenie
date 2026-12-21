@@ -758,6 +758,7 @@
   "save_schedule": "Aikataulu · Tallentaa",
   "set_schedule_enabled": "Aikataulu · Ota käyttöön / Poista käytöstä",
   "delete_schedule": "Aikataulu · Poistaa",
+  "ai_chat_widget_repair": "Pienoisohjelman korjaus",
   "author_artifact": "Sisällön luonti tai muokkaus",
   "chat_image_requirements": "Käytä JPEG-, PNG- tai WebP-kuvia, joiden koko on enintään 4 Mt kuvaa kohti.",
   "read_source": "Lähteen lukeminen",

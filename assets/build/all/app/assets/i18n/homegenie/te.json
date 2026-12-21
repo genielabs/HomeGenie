@@ -377,8 +377,7 @@
       "Description": "Google యొక్క జెమిని AIని ఉపయోగించి మీ స్మార్ట్ సిస్టమ్ కోసం సహజ భాషా నియంత్రణను ప్రారంభిస్తుంది. ఈ ఫీచర్‌ని యాక్టివేట్ చేయడానికి, చెల్లుబాటు అయ్యే API కీని నమోదు చేయండి. ఉచిత API కీని పొందడానికి https://aistudio.google.com/app/apikeyలోని సూచనలను అనుసరించండి.",
       "ConfigureOptions.ApiKey": "గూగుల్ జెమిని AI API కీ",
       "ConfigureOptions.ModelId": "మోడల్ ఐడి",
-      "ConfigureOptions.SystemInstructions": "సిస్టమ్ సూచనలు",
-      "ConfigureOptions.SendContextData": "సిస్టమ్ మరియు మాడ్యూల్ సందర్భాన్ని AIతో పంచుకోండి"
+      "ConfigureOptions.SystemInstructions": "సిస్టమ్ సూచనలు"
     },
     "931": {
       "Title": "జెమిని విడ్జెట్ జెనీ",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "డీప్ నాలెడ్జ్ (ప్రోగ్రామ్‌లు & విడ్జెట్‌లను చదవండి)ని ప్రారంభించండి"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "అభ్యర్థనలు, సమాధానాలు, సాధనాల ఫలితాలను డిస్క్‌లో భద్రపరచండి (వ్యక్తిగత సమాచారం ఉండవచ్చు)",
       "ConfigureOptions.GoalDiagnostics": "చాట్‌లో లక్ష్యాల సమస్య నిర్ధారణ సమాచారాన్ని చూపించండి",
       "Title": "స్థానిక AI",
       "Description": "మీ HomeGenie సర్వర్‌లో నేరుగా అత్యాధునిక LLMలను అమలు చేయండి. ఇతర ప్రోగ్రామ్‌లు మరియు స్క్రిప్ట్‌ల నుండి AIని నియంత్రించడానికి పూర్తి APIని కలిగి ఉంటుంది.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "సిస్టమ్ ప్రాంప్ట్ (సూచనలు)",
       "ConfigureOptions.ContextSize": "AI మెమరీ సామర్థ్యం (సందర్భ విండో)",
       "ConfigureOptions.MaxTurns": "చాట్ మెమరీ (గరిష్ట మలుపులు) (0 = పరిమితి లేదు)",
-      "ConfigureOptions.SendContextData": "సిస్టమ్ మరియు మాడ్యూల్ సందర్భాన్ని AIతో పంచుకోండి",
       "ConfigureOptions.ModelTemperature": "సృజనాత్మకత (ఖచ్చితత్వం = 0, సృజనాత్మకత = 2)",
       "ConfigureOptions.ModelList": "AI మోడల్ జాబితా (YAML)"
     },

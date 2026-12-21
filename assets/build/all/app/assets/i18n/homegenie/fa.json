@@ -377,8 +377,7 @@
       "Description": "کنترل زبان طبیعی را برای سیستم هوشمند شما با استفاده از هوش مصنوعی Gemini گوگل فعال می‌کند. برای فعال کردن این ویژگی، یک کلید API معتبر وارد کنید. برای دریافت یک کلید API رایگان، دستورالعمل‌های موجود در https://aistudio.google.com/app/apikey را دنبال کنید.",
       "ConfigureOptions.ApiKey": "کلید API هوش مصنوعی گوگل جمینی",
       "ConfigureOptions.ModelId": "شناسه مدل",
-      "ConfigureOptions.SystemInstructions": "دستورالعمل‌های سیستم",
-      "ConfigureOptions.SendContextData": "اشتراک‌گذاری محتوای سیستم و ماژول با هوش مصنوعی"
+      "ConfigureOptions.SystemInstructions": "دستورالعمل‌های سیستم"
     },
     "931": {
       "Title": "ویجت جمینی جنی",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "فعال کردن دانش عمیق (خواندن برنامه‌ها و ابزارک‌ها)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "ثبت درخواست‌ها، پاسخ‌ها و نتایج ابزارها روی دیسک (ممکن است حاوی اطلاعات شخصی باشند)",
       "ConfigureOptions.GoalDiagnostics": "نمایش اطلاعات عیب‌یابی هدف‌ها در گفتگو",
       "Title": "هوش مصنوعی محلی",
       "Description": "LLM های پیشرفته را مستقیماً روی سرور HomeGenie خود اجرا کنید. شامل یک API کامل برای کنترل هوش مصنوعی از سایر برنامه‌ها و اسکریپت‌ها است.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "اعلان سیستم (دستورالعمل‌ها)",
       "ConfigureOptions.ContextSize": "ظرفیت حافظه هوش مصنوعی (پنجره زمینه)",
       "ConfigureOptions.MaxTurns": "حافظه چت (حداکثر چرخش) (0 = بدون محدودیت)",
-      "ConfigureOptions.SendContextData": "اشتراک‌گذاری محتوای سیستم و ماژول با هوش مصنوعی",
       "ConfigureOptions.ModelTemperature": "خلاقیت (دقیق = ۰، خلاقانه = ۲)",
       "ConfigureOptions.ModelList": "فهرست مدل‌های هوش مصنوعی (YAML)"
     },

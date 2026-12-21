@@ -1,13 +1,74 @@
-# Ordered by HomeGenie test results; identifiers and download URLs are unchanged.
+# Larger models first, followed by lightweight and legacy profiles.
 # Status and notes refer to these GGUF files, not every model in a family.
 # Timings are observations on the development host, not performance guarantees.
 # Requirements are guidance, not measured minimum RAM or compatibility guarantees.
 # Memory includes model weights, context cache, native buffers and other applications.
-# Sampling values below follow the official Qwen model cards for the selected mode.
+# Qwen4 uses a local temperature of 0.4. DefaultWidgets applies only to an unset preference.
 # DefaultTemperature is emitted to the UI only when switching to a different model.
 # Output uses the space remaining in the configured context at each step.
 # DefaultContextSize (1024..32768, step 1024) is optional.
 # RepeatPenalty 1.0 disables HG's former extra 1.2 penalty; Qwen3 generation configs do not request that penalty.
+
+"unsloth/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf":
+  Name: "Qwen4 35B · UD-Q3_K_XL (64 GB RAM)"
+  Status: "Suggested"
+  Requirements: "30.88 GB download. Recommended system RAM: 64 GB including headroom for context and runtime buffers."
+  TestNotes: "Two automatic downloads. Non-thinking mode. Check device names, actions and generated code before use."
+  Repository: "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+  Url: "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf?download=true"
+  Template: "qwen4-no-think"
+  ChatFormat: "qwen-function"
+  DefaultWidgets: true
+  DefaultContextSize: 32768
+  DefaultTemperature: 0.4
+  TopP: 0.8
+  TopK: 20
+  MinP: 0.0
+  RepeatPenalty: 1.0
+  PresencePenalty: 1.5
+  BatchSize: 512
+  UBatchSize: 512
+
+"SC117/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf":
+  Name: "Qwen4 35B · SC117 Abliterated UD-Q4_K_M (64 GB RAM)"
+  Status: "Experimental"
+  Requirements: "35.2 GB download. Recommended system RAM: 64 GB including headroom for context and runtime buffers."
+  TestNotes: "Two automatic downloads. Non-thinking mode. Check device names, actions and generated code before use."
+  Repository: "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF"
+  Url: "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf?download=true"
+  Template: "qwen4-no-think"
+  ChatFormat: "qwen-function"
+  DefaultWidgets: true
+  DefaultContextSize: 32768
+  DefaultTemperature: 0.4
+  TopP: 0.8
+  TopK: 20
+  MinP: 0.0
+  RepeatPenalty: 1.0
+  PresencePenalty: 1.5
+  BatchSize: 512
+  UBatchSize: 512
+
+"ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf":
+  Name: "Qwen4 35B · ISTA GSQ-RCO Q3_K (64 GB RAM)"
+  Status: "Experimental"
+  Requirements: "38.38 GB download. Recommended system RAM: 64 GB including headroom for context and runtime buffers."
+  TestNotes: "Two automatic downloads including the Q8_0 n-gram table. HomeGenie compatibility awaits live testing."
+  Repository: "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+  Url: "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf?download=true"
+  SecondPartUrl: "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf?download=true"
+  Template: "qwen4-no-think"
+  ChatFormat: "qwen-function"
+  DefaultWidgets: true
+  DefaultContextSize: 32768
+  DefaultTemperature: 0.4
+  TopP: 0.8
+  TopK: 20
+  MinP: 0.0
+  RepeatPenalty: 1.0
+  PresencePenalty: 1.5
+  BatchSize: 512
+  UBatchSize: 512
 
 "unsloth/Qwen3-4B-Instruct-2507-UD-Q5_K_XL.gguf":
   # Official settings: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507

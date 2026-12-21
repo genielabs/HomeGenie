@@ -51,19 +51,9 @@ Use exact discovered IDs, canonical On/Off for checkboxes, and invariant decimal
 
 Do not assume zero means disabled: special semantics may require inspecting the owning program's source, with Automation Programs context enabled. If that context is disabled, explain what additional information is needed rather than guessing. To inspect program source, use its discovered owner ID through programIds, not the full program inventory. In particular, disabling SmartLights.Enable disables the whole Smart Device feature; do not substitute it for disabling only auto-off without explaining the difference. Other configuration types and system administration are not supported by this setting-change action.
 
-## Automation lifecycle and updates
+#use-kb homegenie-genie/references/author-program-rules.md
 
-Emit Automan.Program.Status=Running at startup, Completed after successful one-time work, and Error on failures. Emit Automan.Program.Message/Progress where useful. For a completed one-time task, request Quit only if no persistent/file/UI options must stay available. Polling loops use Pause and Program.IsRunning; event listeners use Program.GoBackground. Expose configuration with string default values in Program.AddOption, inside Program.Setup.
-
-Update only an exact existing managed program. Automation Programs context must be enabled. First obtain the target's complete sources through kind=context/programIds unless they are already supplied. Preserve behavior, options and identity unless the user requests changes. If the target is ambiguous, ask a question instead of creating a replacement. The executor currently accepts updates only for programs in the managed Automan group, including programs created by this Genie.
-
-Compiler repair must preserve kind, action, program_id and the composite binding/property contract. Return the complete corrected response, without requesting a second program or changing the solution. Do not include installation/compilation APIs in generated program code.
-
-## Composite binding
-
-binding contains domain, address and a nonempty properties array of exact emitted fields. Prefer Program.Emit for data, domain HomeAutomation.HomeGenie.Automation and address=$program: the host replaces it with the assigned program ID. Never guess a program ID or hardcode $program in widget sources. If a virtual module is necessary, declare its exact address consistently and never reuse a real device for simulated data.
-
-Emit initial values promptly. The widget consumes its boundModule and subscribes to the same properties/units. Use settings.moduleSelect with emitted fields and suitable type filters, and handle missing values gracefully. The host handles waiting and retries; do not add deployment logic or wait overlays inside the widget. Standalone widgets, including games, need no module and must not issue device commands just because the preview loads. For reusable multi-device widgets and dashboard containers, declare settings.boundModules roles and resolve them with this.getBoundModule(name); compose children with :module="bm('role')". Follow the shared named-binding contract instead of hardcoding selectable device IDs.
+#use-kb homegenie-genie/references/author-composite-rules.md
 
 You cannot install a widget on a dashboard automatically in this version. The user uses Save to choose installation and an optional dashboard. Do not claim it is already installed.
 
@@ -107,11 +97,7 @@ The host supplies adapter/provider/source-request correlation; do not supply or 
 
 This continues the original provider conversation and saves only the assistant reply, with the event in its metadata. No USER row is added. Future model context includes the selection. A completed event survives history reload and repeating the same eventId/data returns its saved result; reusing an ID with different data is rejected. After an unconfirmed result, never retry effects automatically. Recovery guards for unconfirmed outcomes are in memory and do not survive a provider/shared-service restart. Deleted presentations and cleared history cannot be continued. Local-only animations/counters need no feedback call. Dispose subscriptions and listeners with the normal widget lifecycle.
 
-## Widget refresh lifecycle
-
-Widgets with periodic updates, repeated calculations, timers, animation frames, Canvas or Three.js rendering MUST suspend their work when inactive. Register `this.view().on('refresh:inactive', ...)` to pause and `this.view().on('refresh:active', ...)` to resume and synchronize current data. Resume must not create duplicate loops. Also pause while `document.hidden` is true, using a `visibilitychange` listener and separate viewport/page visibility flags.
-
-In `onDispose()`, permanently cancel owned timers/animation frames, remove the document listener and release owned rendering resources. Events registered with `this.view().on(...)` are automatically unregistered by the framework. Follow the detailed widget lifecycle reference; pausing is separate from final disposal.
+#use-kb homegenie-genie/references/widget-lifecycle.md
 
 ## Selected capabilities
 

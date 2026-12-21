@@ -377,8 +377,7 @@
       "Description": "Google Gemini AI を活用し、スマートシステムの自然言語制御を可能にします。この機能を有効にするには、有効な API キーを入力してください。無料の API キーを取得するには、https://aistudio.google.com/app/apikey の手順に従ってください。",
       "ConfigureOptions.ApiKey": "Google Gemini AI APIキー",
       "ConfigureOptions.ModelId": "モデルID",
-      "ConfigureOptions.SystemInstructions": "システム手順",
-      "ConfigureOptions.SendContextData": "システムとモジュールのコンテキストをAIと共有する"
+      "ConfigureOptions.SystemInstructions": "システム手順"
     },
     "931": {
       "Title": "ジェミニウィジェットジーニー",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "ディープナレッジを有効にする（プログラムとウィジェットの読み取り）"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "プロンプト、応答、ツールの結果をディスクに記録する（個人情報が含まれる場合があります）",
       "ConfigureOptions.GoalDiagnostics": "チャットに目標の診断情報を表示",
       "Title": "ローカルAI",
       "Description": "HomeGenieサーバー上で最先端のLLMを直接実行できます。他のプログラムやスクリプトからAIを制御するための完全なAPIが含まれています。",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "システムプロンプト（指示）",
       "ConfigureOptions.ContextSize": "AIメモリ容量（コンテキストウィンドウ）",
       "ConfigureOptions.MaxTurns": "チャットメモリ（最大ターン数）（0 = 制限なし）",
-      "ConfigureOptions.SendContextData": "システムとモジュールのコンテキストをAIと共有する",
       "ConfigureOptions.ModelTemperature": "創造性（正確性 = 0、創造性 = 2）",
       "ConfigureOptions.ModelList": "AI モデルリスト (YAML)"
     },

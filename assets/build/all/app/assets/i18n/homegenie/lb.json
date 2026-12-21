@@ -377,8 +377,7 @@
       "Description": "Erméiglecht d'Kontroll vun der natierlecher Sprooch fir Äert Smart-System mat der Gemini AI vu Google. Fir dës Funktioun z'aktivéieren, gitt e gültege API-Schlëssel an. Follegt den Instruktiounen op https://aistudio.google.com/app/apikey fir e gratis API-Schlëssel ze kréien.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API Schlëssel",
       "ConfigureOptions.ModelId": "Modell-ID",
-      "ConfigureOptions.SystemInstructions": "Systeminstruktiounen",
-      "ConfigureOptions.SendContextData": "Deelt de System- a Modulkontext mat der KI"
+      "ConfigureOptions.SystemInstructions": "Systeminstruktiounen"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Déifgräifend Wëssen aktivéieren (Programmer & Widgets liesen)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Ufroen, Äntwerten a Resultater vun den Tools op der Festplack späicheren (kënne perséinlech Donnéeën enthalen)",
       "ConfigureOptions.GoalDiagnostics": "Diagnosinformatiounen iwwer Ziler am Chat weisen",
       "Title": "Lokal KI",
       "Description": "Laf modern LLMs direkt op Ärem HomeGenie Server aus. Enthält eng komplett API fir d'KI vun anere Programmer a Skripter aus ze kontrolléieren.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Systemprompt (Instruktiounen)",
       "ConfigureOptions.ContextSize": "KI-Speicherkapazitéit (Kontextfenster)",
       "ConfigureOptions.MaxTurns": "Chat-Speicher (Max. Touren) (0 = keng Limit)",
-      "ConfigureOptions.SendContextData": "Deelt de System- a Modulkontext mat der KI",
       "ConfigureOptions.ModelTemperature": "Kreativitéit (Präzis = 0, Kreativ = 2)",
       "ConfigureOptions.ModelList": "KI-Modelllëscht (YAML)"
     },

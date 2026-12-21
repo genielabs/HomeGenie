@@ -795,6 +795,7 @@
   "save_schedule": "Save schedule",
   "set_schedule_enabled": "Enable or disable schedule",
   "delete_schedule": "Delete schedule",
+  "ai_chat_widget_repair": "Widget correction",
   "author_artifact": "Content creation or editing",
   "chat_image_requirements": "Use JPEG, PNG or WebP images, at most 4 MB each.",
   "read_source": "Read source",

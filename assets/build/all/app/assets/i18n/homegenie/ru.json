@@ -377,8 +377,7 @@
       "Description": "Обеспечивает управление естественным языком для вашей интеллектуальной системы с помощью Gemini AI от Google. Чтобы активировать эту функцию, введите действительный ключ API. Следуйте инструкциям на странице https://aistudio.google.com/app/apikey, чтобы получить бесплатный ключ API.",
       "ConfigureOptions.ApiKey": "API-ключ Google Gemini AI",
       "ConfigureOptions.ModelId": "Идентификатор модели",
-      "ConfigureOptions.SystemInstructions": "Системные инструкции",
-      "ConfigureOptions.SendContextData": "Передайте ИИ контекст системы и модулей."
+      "ConfigureOptions.SystemInstructions": "Системные инструкции"
     },
     "931": {
       "Title": "Виджет Gemini Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Включите функцию «Глубокое знание» (программы и виджеты для чтения)."
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Записывать запросы, ответы и результаты работы инструментов на диск (могут содержать персональные данные)",
       "ConfigureOptions.GoalDiagnostics": "Показывать диагностику целей в чате",
       "Title": "Локальный ИИ",
       "Description": "Запускайте самые современные LLM-системы непосредственно на вашем сервере HomeGenie. Включает в себя полный API для управления ИИ из других программ и скриптов.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Системная подсказка (инструкции)",
       "ConfigureOptions.ContextSize": "Объем памяти ИИ (контекстное окно)",
       "ConfigureOptions.MaxTurns": "Память чата (максимальное количество ходов) (0 = без ограничений)",
-      "ConfigureOptions.SendContextData": "Передайте ИИ контекст системы и модулей.",
       "ConfigureOptions.ModelTemperature": "Креативность (Точность = 0, Креативность = 2)",
       "ConfigureOptions.ModelList": "Список моделей ИИ (YAML)"
     },

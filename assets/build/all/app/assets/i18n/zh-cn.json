@@ -758,6 +758,7 @@
   "save_schedule": "计划 · 节省",
   "set_schedule_enabled": "计划 · 使能够 / 禁用",
   "delete_schedule": "计划 · 删除",
+  "ai_chat_widget_repair": "修正小组件",
   "author_artifact": "创建或编辑内容",
   "chat_image_requirements": "请使用 JPEG、PNG 或 WebP 格式的图片，每张不超过 4 MB。",
   "read_source": "读取来源",

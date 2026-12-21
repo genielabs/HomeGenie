@@ -91,3 +91,21 @@ A copy of the license is available at https://opensource.org/licenses/MIT.
 
   - CommonMark.NET: BSD-3-Clause License (Copyright (c) 2014, Kārlis Gaņģis)
   - Esprima: BSD-2-Clause License (Copyright (c) 2012-2017, Ariya Hidayat, various contributors)
+
+--------------------------------------------------------------------------------
+2.7. Speech synthesis components
+--------------------------------------------------------------------------------
+
+  HomeGenie 2.0.54 uses MIG.Audio 1.0.1 (Apache-2.0). Its sherpa-onnx 1.13.8
+  runtime includes Piper Phonemize (MIT) and eSpeak NG (GPLv3).
+  https://github.com/k2-fsa/sherpa-onnx/tree/v1.13.8
+  https://github.com/csukuangfj/piper-phonemize/tree/f3ff95afc03640bc1399e113e83361192a2fafb4
+
+  Starting with MIG.Audio 1.1.0-preview.1 (AGPL-3.0-or-later), the speech
+  stack uses sherpa-onnx 2.0.4 and a separate Piper Phonemize 1.6.1 package
+  (GPL-3.0-or-later) including eSpeak NG. This preview is not part of 2.0.54.
+  https://github.com/genielabs/mig-audio
+  https://github.com/csukuangfj/piper-phonemize/tree/v1.6.1
+
+  eSpeak NG source used by both versions:
+  https://github.com/csukuangfj/espeak-ng/tree/ed530aa113046142eb5115cf2fc9157854d0ffe1

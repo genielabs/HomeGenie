@@ -377,8 +377,7 @@
       "Description": "ເປີດໃຊ້ການຄວບຄຸມພາສາທໍາມະຊາດສໍາລັບລະບົບອັດສະລິຍະຂອງທ່ານໂດຍໃຊ້ Gemini AI ຂອງ Google. ເພື່ອເປີດໃຊ້ຄຸນສົມບັດນີ້, ໃຫ້ໃສ່ລະຫັດ API ທີ່ຖືກຕ້ອງ. ປະຕິບັດຕາມຄໍາແນະນໍາຢູ່ https://aistudio.google.com/app/apikey ເພື່ອຮັບລະຫັດ API ຟຣີ.",
       "ConfigureOptions.ApiKey": "ກະແຈ Google Gemini AI API",
       "ConfigureOptions.ModelId": "ID ຕົວແບບ",
-      "ConfigureOptions.SystemInstructions": "ຄຳແນະນຳກ່ຽວກັບລະບົບ",
-      "ConfigureOptions.SendContextData": "ແບ່ງປັນລະບົບ ແລະ ບໍລິບົດໂມດູນກັບ AI"
+      "ConfigureOptions.SystemInstructions": "ຄຳແນະນຳກ່ຽວກັບລະບົບ"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "ເປີດໃຊ້ຄວາມຮູ້ເລິກເຊິ່ງ (ອ່ານໂປຣແກຣມ ແລະ ວິດເຈັດ)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "ບັນທຶກຄຳຂໍ, ຄຳຕອບ ແລະ ຜົນຈາກເຄື່ອງມືລົງດິສກ໌ (ອາດມີຂໍ້ມູນສ່ວນຕົວ)",
       "ConfigureOptions.GoalDiagnostics": "ສະແດງຂໍ້ມູນການວິນິດໄສບັນຫາຂອງເປົ້າໝາຍໃນແຊັດ",
       "Title": "AI ທ້ອງຖິ່ນ",
       "Description": "ໃຊ້ງານ LLM ທີ່ທັນສະໄໝໂດຍກົງໃນເຊີບເວີ HomeGenie ຂອງທ່ານ. ລວມມີ API ເຕັມຮູບແບບເພື່ອຄວບຄຸມ AI ຈາກໂປຣແກຣມ ແລະ ສະຄຣິບອື່ນໆ.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "ການແຈ້ງເຕືອນຂອງລະບົບ (ຄຳແນະນຳ)",
       "ConfigureOptions.ContextSize": "ຄວາມຈຸໜ່ວຍຄວາມຈຳ AI (ໜ້າຕ່າງສະພາບການ)",
       "ConfigureOptions.MaxTurns": "ໜ່ວຍຄວາມຈຳການສົນທະນາ (ຈຳນວນຄັ້ງສູງສຸດ) (0 = ບໍ່ມີຂີດຈຳກັດ)",
-      "ConfigureOptions.SendContextData": "ແບ່ງປັນລະບົບ ແລະ ບໍລິບົດໂມດູນກັບ AI",
       "ConfigureOptions.ModelTemperature": "ຄວາມຄິດສ້າງສັນ (ແມ່ນຍຳ = 0, ຄວາມຄິດສ້າງສັນ = 2)",
       "ConfigureOptions.ModelList": "ລາຍຊື່ຮູບແບບ AI (YAML)"
     },

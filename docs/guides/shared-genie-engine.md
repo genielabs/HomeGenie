@@ -63,7 +63,7 @@ Gemini's current bounds (12 total rounds, up to 3 lookups, 2 contract repairs, 5
 - Preserve program IDs 933/940, module-backed settings and separate store IDs. Do not rewrite working imported histories or custom prompts as part of extraction.
 - Keep Gemini's current public route and response/card formats. Preserve current Lailama routes, Extract/Execute/ExtractAndExecute and download controls during the planned transition; do not introduce routes or aliases incidentally.
 - Lailama currently advertises @AI:IntentHandler; Gemini uses @AI:Genie with chat.requestVersion=1 and context/capability lists. Advertise the new descriptor only when the corresponding backend request and policy handling exists. Existing YoT discovery can then expose the controls.
-- Preserve the meaning of Lailama's existing SendContextData setting during initialization of the new module profile. Do not silently enable additional context categories or code-generation capabilities for existing local installations.
+- Use the selected provider's AI.Chat.Context settings for data sharing. Check AI.Chat.Capabilities separately before allowing actions.
 - Prompt.Schedule is not equivalent today: Gemini returns a queued task ID with Task.Status; Lailama performs synchronous inference without persistent chat history and still post-processes api-call actions. Keep an explicit legacy facade until callers migrate; an alias to a new queued endpoint would change behavior.
 - Prompt.Ask must be genuinely text-only, isolated from actions and visible chat history. On Lailama, use explicit session isolation/reset while sharing weights; do not allocate a second large model or contaminate the chat KV state.
 - Preserve cancellation before dispatch, single history writes, action request IDs, committed deployment target/binding during repairs and no execution during history rendering/import.
@@ -220,10 +220,7 @@ unsupported resources, malformed markers and a fourth lookup fail before dispatc
 Reference-data failures are errors, not model-generated values. Text inside a
 closed reasoning block is not interpreted as a context request.
 
-The existing SendContextData option is the master switch. If present, the module's
-AI.Chat.Context.devices selection is also respected; other context categories
-remain disabled for this local strategy. This step does not add the full Gemini
-capability selector or program/widget generation to Lailama.
+Lailama reads AI.Chat.Context from its module. Devices default to enabled when the selection is absent. Widgets and automation programs require explicit selection.
 
 Lailama rebuilds native state from completed profile-matching history when the
 session is invalidated. See the persistent-session checkpoint below for the current
@@ -429,8 +426,7 @@ the choice in the program module's AI.Chat.Capabilities property. No new fronten
 production code or translation is required; the standalone UI regression is
 `node e2e/src/lailama-capabilities.cjs`.
 
-Devices information-sharing remains controlled by the existing SendContextData
-option and any persistent AI.Chat.Context.devices selection. With that context
+The AI.Chat.Context.devices selection controls device information sharing. With that context
 allowed and deviceControl=false, schema/parameter lookups remain available, while
 the prompt reports read-only mode. Automation/widget capabilities are not enabled.
 Missing deviceControl preserves the existing enabled default for compatibility;
@@ -480,7 +476,7 @@ Gemini keeps the existing structured Conversation.Run strategy in the same utili
 
 ### Local automation programs
 
-Lailama advertises deviceControl and automation independently, plus devices and automationPrograms context. Newly exposed automation is seeded off in the persistent module preference when absent. Widgets remain unsupported. The existing SendContextData setting is still the master switch for context sharing; the chat context menu selects which supported categories are included.
+Lailama supports device control, automation and widget creation. The chat Context menu selects the data available to the model. The Capabilities menu controls the actions it can take.
 
 When automation is explicitly enabled, compact shared text instructions define one `genie-action` JSON fence using the same version-1 program contract as Gemini. AI Genie Text.Program.Execute parses and normalizes this envelope and uses the existing AiGenieProgramActions/ActionExecutor deployment path. Ordinary replies and device api-call syntax remain supported. A program envelope cannot mix device commands or reference requests, and compiler recovery cannot switch its action or target.
 
@@ -561,7 +557,7 @@ Action Executor 581 is the sole owner of GenieResponseContract. Its new Response
 
 Gemini 933 no longer embeds GenieResponseContract or GenieCapabilities. Its response_json_schema, preview, capability description and persistent capability validation use the utility. AI Genie context preparation, profile keys, capability guidance and structured coordinator allowed-kind checks use the same policy. The prompt text and profile-key encoding remain unchanged.
 
-Capabilities.Normalize and Capabilities.Describe accept version-1 objects with optional capabilities and complete provider defaults. Omitted defaults retain Gemini's existing all-enabled behavior. Lailama 940 explicitly supplies deviceControl=true, automation=false, widgets=false; its small adapter additionally gates device control on the current Devices context/master switch. It calls the service for initial preparation and final dispatch, including legacy Execute/ExtractAndExecute. Stored preferences are not rewritten, and context-sharing selections remain independent from action permissions.
+Capabilities.Normalize and Capabilities.Describe accept version-1 objects with optional capabilities and complete provider defaults. Omitted defaults retain Gemini's existing all-enabled behavior. Lailama 940 explicitly supplies deviceControl=true, automation=false, widgets=false; its small adapter additionally gates device control on the current Devices context. It calls the service for initial preparation and final dispatch, including legacy Execute/ExtractAndExecute. Stored preferences are not rewritten, and context-sharing selections remain independent from action permissions.
 
 Update Action Executor 581 (1.2.6), then AI Genie 583 (0.13.0), before Gemini 933 (1.0.19) and Lailama 940 (1.3.1). This is an automation-package change; it does not require a core/frontend rebuild or clearing chat history. Structured Gemini JSON and local text/marker generation remain distinct strategies that converge on canonical normalization/execution.
 

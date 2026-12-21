@@ -377,8 +377,7 @@
       "Description": "Lehetővé teszi az intelligens rendszer természetes nyelvi vezérlését a Google Gemini mesterséges intelligenciájának használatával. A funkció aktiválásához adjon meg egy érvényes API-kulcsot. Kövesse a https://aistudio.google.com/app/apikey oldalon található utasításokat egy ingyenes API-kulcs megszerzéséhez.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API kulcs",
       "ConfigureOptions.ModelId": "Modellazonosító",
-      "ConfigureOptions.SystemInstructions": "Rendszerutasítások",
-      "ConfigureOptions.SendContextData": "Rendszer- és modulkontextus megosztása a mesterséges intelligenciával"
+      "ConfigureOptions.SystemInstructions": "Rendszerutasítások"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Mély tudás engedélyezése (programok és widgetek olvasása)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Kérések, válaszok és eszközeredmények mentése lemezre (személyes adatokat tartalmazhatnak)",
       "ConfigureOptions.GoalDiagnostics": "Célok diagnosztikájának megjelenítése a csevegésben",
       "Title": "Helyi mesterséges intelligencia",
       "Description": "Futtasson korszerű LLM-eket közvetlenül a HomeGenie szerverén. Teljes API-t tartalmaz a mesterséges intelligencia más programokból és szkriptekből történő vezérléséhez.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Rendszerparancs (utasítások)",
       "ConfigureOptions.ContextSize": "AI memóriakapacitás (környezeti ablak)",
       "ConfigureOptions.MaxTurns": "Csevegés memória (maximális körök) (0 = nincs korlát)",
-      "ConfigureOptions.SendContextData": "Rendszer- és modulkontextus megosztása a mesterséges intelligenciával",
       "ConfigureOptions.ModelTemperature": "Kreativitás (Pontos = 0, Kreatív = 2)",
       "ConfigureOptions.ModelList": "AI modelllista (YAML)"
     },

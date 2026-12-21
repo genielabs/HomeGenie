@@ -758,6 +758,7 @@
   "save_schedule": "일정 · 구하다",
   "set_schedule_enabled": "일정 · 할 수 있게 하다 / 장애를 입히다",
   "delete_schedule": "일정 · 삭제",
+  "ai_chat_widget_repair": "위젯 수정",
   "author_artifact": "콘텐츠 생성 또는 편집",
   "chat_image_requirements": "각각 4 MB 이하인 JPEG, PNG 또는 WebP 이미지를 사용하세요.",
   "read_source": "소스 읽기",

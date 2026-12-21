@@ -377,8 +377,7 @@
       "Description": "Yn galluogi rheolaeth iaith naturiol ar gyfer eich system glyfar gan ddefnyddio Gemini AI Google. I actifadu'r nodwedd hon, nodwch allwedd API ddilys. Dilynwch y cyfarwyddiadau yn https://aistudio.google.com/app/apikey i gael allwedd API am ddim.",
       "ConfigureOptions.ApiKey": "Allwedd API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID Model",
-      "ConfigureOptions.SystemInstructions": "Cyfarwyddiadau System",
-      "ConfigureOptions.SendContextData": "Rhannu cyd-destun system a modiwl gyda'r AI"
+      "ConfigureOptions.SystemInstructions": "Cyfarwyddiadau System"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Galluogi Gwybodaeth Ddwfn (Darllen rhaglenni a widgets)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Cofnodi ceisiadau, ymatebion a chanlyniadau offer ar ddisg (gallant gynnwys data personol)",
       "ConfigureOptions.GoalDiagnostics": "Dangos gwybodaeth ddiagnostig am amcanion yn y sgwrs",
       "Title": "Deallusrwydd Artiffisial Lleol",
       "Description": "Rhedeg LLMs o'r radd flaenaf yn uniongyrchol ar eich gweinydd HomeGenie. Yn cynnwys API llawn i reoli'r AI o raglenni a sgriptiau eraill.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Anogwr System (Cyfarwyddiadau)",
       "ConfigureOptions.ContextSize": "Capasiti Cof AI (Ffenestr Cyd-destun)",
       "ConfigureOptions.MaxTurns": "Cof Sgwrs (Uchafswm Troeon) (0 = dim terfyn)",
-      "ConfigureOptions.SendContextData": "Rhannu cyd-destun system a modiwl gyda'r AI",
       "ConfigureOptions.ModelTemperature": "Creadigrwydd (Manwl gywir = 0, Creadigol = 2)",
       "ConfigureOptions.ModelList": "Rhestr Modelau AI (YAML)"
     },

@@ -377,8 +377,7 @@
       "Description": "Aktivizon kontrollin e gjuhës natyrore për sistemin tuaj inteligjent duke përdorur Gemini AI të Google. Për të aktivizuar këtë funksion, futni një çelës API të vlefshëm. Ndiqni udhëzimet në https://aistudio.google.com/app/apikey për të marrë një çelës API falas.",
       "ConfigureOptions.ApiKey": "Çelësi API i Google Gemini AI",
       "ConfigureOptions.ModelId": "ID e modelit",
-      "ConfigureOptions.SystemInstructions": "Udhëzimet e Sistemit",
-      "ConfigureOptions.SendContextData": "Ndani kontekstin e sistemit dhe modulit me IA-në"
+      "ConfigureOptions.SystemInstructions": "Udhëzimet e Sistemit"
     },
     "931": {
       "Title": "Xhindi i Widget-it të Binjakëve",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Aktivizo Njohuri të Thella (Lexoni programe dhe widget-e)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Ruaj në disk kërkesat, përgjigjet dhe rezultatet e mjeteve (mund të përmbajnë të dhëna personale)",
       "ConfigureOptions.GoalDiagnostics": "Shfaq diagnostikën e objektivave në bisedë",
       "Title": "IA lokale",
       "Description": "Ekzekutoni LLM-të e teknologjisë së fundit direkt në serverin tuaj HomeGenie. Përfshin një API të plotë për të kontrolluar IA-në nga programe dhe skripte të tjera.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Udhëzimet e Sistemit (Udhëzime)",
       "ConfigureOptions.ContextSize": "Kapaciteti i Memorjes së IA-së (Dritarja e Kontekstit)",
       "ConfigureOptions.MaxTurns": "Kujtesa e bisedës (Rrotullime maksimale) (0 = pa limit)",
-      "ConfigureOptions.SendContextData": "Ndani kontekstin e sistemit dhe modulit me IA-në",
       "ConfigureOptions.ModelTemperature": "Kreativiteti (I saktë = 0, Kreativiteti = 2)",
       "ConfigureOptions.ModelList": "Lista e Modeleve të IA-së (YAML)"
     },

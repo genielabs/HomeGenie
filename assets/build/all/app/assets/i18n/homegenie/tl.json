@@ -377,8 +377,7 @@
       "Description": "Pinapagana ang natural na kontrol sa wika para sa iyong matalinong system gamit ang Gemini AI ng Google. Para i-activate ang feature na ito, maglagay ng valid na API key. Sundin ang mga tagubilin sa https://aistudio.google.com/app/apikey para makakuha ng libreng API key.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API key",
       "ConfigureOptions.ModelId": "Model ID",
-      "ConfigureOptions.SystemInstructions": "Mga Tagubilin sa Sistema",
-      "ConfigureOptions.SendContextData": "Ibahagi ang konteksto ng sistema at modyul sa AI"
+      "ConfigureOptions.SystemInstructions": "Mga Tagubilin sa Sistema"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Paganahin ang Malalim na Kaalaman (Magbasa ng mga programa at widget)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "I-save sa disk ang mga kahilingan, sagot at resulta ng mga tool (maaaring may personal na datos)",
       "ConfigureOptions.GoalDiagnostics": "Ipakita sa chat ang mga detalye sa pagsusuri ng mga layunin",
       "Title": "Lokal na AI",
       "Description": "Magpatakbo ng mga makabagong LLM nang direkta sa iyong HomeGenie server. May kasamang kumpletong API para kontrolin ang AI mula sa iba pang mga programa at script.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Prompt ng Sistema (Mga Tagubilin)",
       "ConfigureOptions.ContextSize": "Kapasidad ng Memorya ng AI (Context Window)",
       "ConfigureOptions.MaxTurns": "Memorya ng Chat (Pinakamataas na Bilang ng Turns) (0 = walang limitasyon)",
-      "ConfigureOptions.SendContextData": "Ibahagi ang konteksto ng sistema at modyul sa AI",
       "ConfigureOptions.ModelTemperature": "Pagkamalikhain (Tumpak = 0, Malikhain = 2)",
       "ConfigureOptions.ModelList": "Listahan ng Modelo ng AI (YAML)"
     },

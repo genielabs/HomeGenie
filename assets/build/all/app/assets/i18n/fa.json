@@ -758,6 +758,7 @@
   "save_schedule": "زمان‌بندی · ذخیره",
   "set_schedule_enabled": "زمان‌بندی · فعال کردن / غیرفعال کردن",
   "delete_schedule": "زمان‌بندی · حذف",
+  "ai_chat_widget_repair": "اصلاح ویجت",
   "author_artifact": "ایجاد یا ویرایش محتوا",
   "chat_image_requirements": "از تصاویر JPEG، PNG یا WebP با حجم حداکثر 4 مگابایت برای هر تصویر استفاده کنید.",
   "read_source": "خواندن منبع",

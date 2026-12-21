@@ -377,8 +377,7 @@
       "Description": "Cumasaíonn sé rialú teanga nádúrtha do do chóras cliste ag baint úsáide as Gemini AI Google. Chun an ghné seo a ghníomhachtú, cuir isteach eochair API bhailí. Lean na treoracha ag https://aistudio.google.com/app/apikey chun eochair API saor in aisce a fháil.",
       "ConfigureOptions.ApiKey": "Eochair API AI Google Gemini",
       "ConfigureOptions.ModelId": "Aitheantas Múnla",
-      "ConfigureOptions.SystemInstructions": "Treoracha Córais",
-      "ConfigureOptions.SendContextData": "Comhroinn comhthéacs an chórais agus an mhodúil leis an AI"
+      "ConfigureOptions.SystemInstructions": "Treoracha Córais"
     },
     "931": {
       "Title": "Géine Giuirléid Gemini",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Cumasaigh Eolas Domhain (Léigh cláir & giuirléidí)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Taifead iarratais, freagraí agus torthaí uirlisí ar diosca (d’fhéadfadh sonraí pearsanta a bheith iontu)",
       "ConfigureOptions.GoalDiagnostics": "Taispeáin diagnóisic na gcuspóirí sa chomhrá",
       "Title": "Intleacht Shaorga Áitiúil",
       "Description": "Rith LLManna den scoth go díreach ar do fhreastalaí HomeGenie. Áirítear API iomlán chun an AI a rialú ó chláir agus scripteanna eile.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Pras Córais (Treoracha)",
       "ConfigureOptions.ContextSize": "Cumas Cuimhne AI (Fuinneog Chomhthéacs)",
       "ConfigureOptions.MaxTurns": "Cuimhne Comhrá (Uasmhéid Casadh) (0 = gan teorainn)",
-      "ConfigureOptions.SendContextData": "Comhroinn comhthéacs an chórais agus an mhodúil leis an AI",
       "ConfigureOptions.ModelTemperature": "Cruthaitheacht (Beacht = 0, Cruthaitheacht = 2)",
       "ConfigureOptions.ModelList": "Liosta Múnlaí AI (YAML)"
     },

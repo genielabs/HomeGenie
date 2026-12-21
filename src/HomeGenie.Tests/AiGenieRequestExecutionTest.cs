@@ -21,7 +21,7 @@ public class AiGenieRequestExecutionTest {
  List<JArray> messages;
  JObject context,caps;
  int controls,deploys,reads,compileFailures;
- bool revoke,stopBeforeAction,stopAfterAction,unknownAction,masterOff;
+ bool revoke,stopBeforeAction,stopAfterAction,unknownAction;
  string folder;
  [OneTimeSetUp] public void CompileShippedExecution() {
   var root=new DirectoryInfo(TestContext.CurrentContext.TestDirectory);while(root!=null&&!File.Exists(Path.Combine(root.FullName,"HomeGenie.sln")))root=root.Parent;
@@ -35,7 +35,7 @@ public class AiGenieRequestExecutionTest {
  }
  [SetUp] public void Reset() {
   cancellation=new();outputs=new();messages=new();controls=deploys=reads=compileFailures=0;
-  revoke=stopBeforeAction=stopAfterAction=unknownAction=masterOff=false;
+  revoke=stopBeforeAction=stopAfterAction=unknownAction=false;
   context=JObject.Parse("{'devices':true,'widgets':false,'automationPrograms':false,'dashboards':false,'deepKnowledge':false}");
   caps=JObject.Parse("{'deviceControl':true,'automation':true,'widgets':true}");folder=Path.Combine(Path.GetTempPath(),"hg-execute-"+Guid.NewGuid());Directory.CreateDirectory(folder);
  }
@@ -56,7 +56,6 @@ public class AiGenieRequestExecutionTest {
   if(route=="HomeAutomation.HomeGenie/Config/Modules.Get/Test.Lights/1"){reads++;return JObject.Parse("{'Domain':'Test.Lights','Address':'1','Properties':[{'Name':'Sensor.Counter','Value':'90'}]}");}
   if(route.StartsWith("HomeAutomation.HomeGenie/Config/Modules.Get/")) {
    var properties=new JArray(new JObject{["Name"]="AI.Chat.Context",["Value"]=context.ToString(Formatting.None)},new JObject{["Name"]="AI.Chat.Capabilities",["Value"]=caps.ToString(Formatting.None)});
-   if(masterOff)properties.Add(new JObject{["Name"]="ConfigureOptions.SendContextData",["Value"]="Off"});
    return new JObject{["Properties"]=properties};
   }
   if(route=="System.Utility/AiGenie/Context.Prepare") {
@@ -104,8 +103,8 @@ public class AiGenieRequestExecutionTest {
   Assert.That((string)result["state"],Is.EqualTo("failed"));Assert.That(controls,Is.Zero);Assert.That((bool)result["effectsMayHaveOccurred"],Is.False);
  }
  [TestCase("structured")] [TestCase("text")]
- public void MasterSharingOffBlocksDeviceControlsEvenWhenTheCapabilityIsEnabled(string protocol) {
-  masterOff=true;outputs.Enqueue(Device(protocol));var result=Run(protocol);
+ public void DisabledDevicesContextBlocksDeviceControlsEvenWhenTheCapabilityIsEnabled(string protocol) {
+  context["devices"]=false;outputs.Enqueue(Device(protocol));var result=Run(protocol);
   Assert.That((string)result["state"],Is.EqualTo("failed"));Assert.That(controls,Is.Zero);
  }
  [TestCase("structured")] [TestCase("text")]

@@ -33,6 +33,22 @@ Expect `knowledgeVersion` equal to `0.2.11` and `topics` equal to `["core.identi
 
 Dependencies come first. IDs are included once, across all inclusion methods. Only Server and YoT topics are available. Topic bodies are literal Markdown. Missing IDs, cycles, unsupported targets and integrity failures return an error. The existing 64-inclusion and 512 KiB composition limits apply.
 
+### Interactive artifact authoring
+
+The chat model selects an enabled `kind` when calling `author_artifact`. Use `widget` for a widget or dashboard, `program` for an automation and `composite` for a widget with a companion program. The optional `topics` array accepts up to four IDs from the tool declaration. The server checks the kind, current permissions and topic allowlist before composing the prompt.
+
+For example, a visual countdown can start with `{"kind":"widget","topics":["widgets.graphics"]}`. A simple widget can omit topics. Program authors can request `server.scripting`. Composite authors can combine `widgets.bindings` and `api.modules`. The catalog expands dependencies automatically.
+
+During generation the model can request additional references in a context response, separate from other resource requests. For example, when a countdown becomes an interactive game it can return the following JSON object.
+
+```json
+{"version":1,"kind":"context","explanation":"Check the game lifecycle.","resources":{"topics":["widgets.games"]}}
+```
+
+The coordinator appends only the missing references to the conversation and keeps the initial system message stable. Requests count toward the existing context lookup limit. The list of loaded topics belongs to this authoring operation. The final response must be one JSON object without surrounding Markdown.
+
+Deploy the updated `data/ai/skills` references together with the `homegenie-base` and `homegenie-ml-ai` packages. For a live check, start a fresh chat and create a visual countdown with widget and automation permissions enabled. Verify the preview and cleanup. Then request a companion program and check that both parts are available. Repeat with a local and a hosted provider.
+
 ## Development and rollback
 
 Set `HG_AI_GENIE_DIR` in the Server process environment to an absolute, trusted local directory containing `manifest.json` and the topic tree. Restart when changing the environment variable. The next composition reads edits from that directory without checking a release digest. An invalid override produces an error. Unset the variable and restart to restore the pinned ZIP.

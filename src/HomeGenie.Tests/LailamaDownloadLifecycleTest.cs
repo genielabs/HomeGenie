@@ -104,6 +104,35 @@ public class FakeProgram {
         }
 
         [Test]
+        public void SharedSecondPartUsesTransferPathAndInstallsOnlyCompleteFile()
+        {
+            var dir = Directory.CreateTempSubdirectory();
+            try {
+                const string first = "model-00001-of-00002.gguf";
+                var second = Path.Combine(dir.FullName, "model-00002-of-00002.gguf");
+                File.WriteAllText(Path.Combine(dir.FullName, first), "weights");
+                var stage = Path.Combine(dir.FullName, first + ".parts");
+                var remote = Path.Combine(stage, "table.gguf");
+                Directory.CreateDirectory(stage);
+                File.WriteAllText(remote + ".part", "table");
+                Func<string,string,object> call = (route,payload) => {
+                    Assert.That(route, Does.EndWith("/GetStatus"));
+                    Assert.That(payload, Is.EqualTo(remote));
+                    return JsonConvert.SerializeObject(new { Success = true, Data = new { Status = "Downloading" } });
+                };
+                Func<string,bool> exists = File.Exists;
+                Action<string,string,string,string,string> report = (_,_,_,_,_) => {};
+                dynamic download = Activator.CreateInstance(downloadType, dir.FullName, first, "https://example.org/" + first,
+                    call, exists, report, "https://example.org/ngram/table.gguf?download=true");
+                Assert.That((bool)download.Tick(), Is.False);
+                Assert.That(File.Exists(second), Is.False);
+                File.Move(remote + ".part", remote);
+                Assert.That((bool)download.Tick(), Is.True);
+                Assert.That(File.ReadAllText(second), Is.EqualTo("table"));
+            } finally { dir.Delete(true); }
+        }
+
+        [Test]
         public void SplitProfilesResolveBothDownloadUrls()
         {
             var root = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
@@ -119,18 +148,25 @@ public class FakeProgram {
             Assert.That(splits, Is.Not.Empty);
             foreach (var model in splits)
             {
-                string requested = null;
+                string requested = null, localName = null;
                 Func<string,string,object> call = (route,payload) => {
                     if (route.EndsWith("/GetStatus")) return "{\"Success\":true,\"Data\":null}";
-                    requested = (string)Newtonsoft.Json.Linq.JObject.Parse(payload)["Url"];
+                    var task = Newtonsoft.Json.Linq.JObject.Parse(payload);
+                    requested = (string)task["Url"];
+                    localName = (string)task["Name"];
                     return "{\"Success\":true,\"Data\":{\"Id\":\"test\"}}";
                 };
                 Func<string,bool> exists = path => path == model.Key;
                 Action<string,string,string,string,string> report = (_,_,_,_,_) => {};
-                dynamic download = Activator.CreateInstance(downloadType, "", model.Key, model.Value["Url"], call, exists, report);
+                model.Value.TryGetValue("SecondPartUrl", out string secondUrl);
+                dynamic download = Activator.CreateInstance(downloadType, "", model.Key, model.Value["Url"], call, exists, report, secondUrl);
                 download.Start();
                 Assert.That((bool)download.Tick(), Is.False);
-                Assert.That(requested, Is.EqualTo(model.Value["Url"].Replace("-00001-of-", "-00002-of-")));
+                Assert.That(localName, Is.EqualTo(secondUrl == null ? model.Key.Replace("-00001-of-", "-00002-of-")
+                    : Path.Combine(model.Key + ".parts", Path.GetFileName(new Uri(secondUrl).LocalPath))));
+                Assert.That(requested, Is.EqualTo(secondUrl ?? model.Value["Url"].Replace("-00001-of-", "-00002-of-")));
+                if (model.Key.StartsWith("ISTA-DASLab/", StringComparison.Ordinal))
+                    Assert.That(requested, Does.Contain("/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"));
             }
         }
 

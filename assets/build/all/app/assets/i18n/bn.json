@@ -758,6 +758,7 @@
   "save_schedule": "সময়সূচী · সংরক্ষণ করুন",
   "set_schedule_enabled": "সময়সূচী · সক্রিয় করুন / অক্ষম করুন",
   "delete_schedule": "সময়সূচী · মুছে ফেলুন",
+  "ai_chat_widget_repair": "উইজেট সংশোধন",
   "author_artifact": "কনটেন্ট তৈরি বা সম্পাদনা",
   "chat_image_requirements": "JPEG, PNG বা WebP ছবি ব্যবহার করুন। প্রতিটি ছবির আকার সর্বোচ্চ 4 MB হতে পারে।",
   "read_source": "উৎস পড়া",

@@ -25,13 +25,11 @@ public class LailamaCapabilityPolicyTest {
         string code="using System;using System.Linq;using System.Collections.Generic;using Newtonsoft.Json;using Newtonsoft.Json.Linq;"+capabilityClass+string.Join("\n",types)+@"
 public class FakeProperty {public string Name;public object Value;}
 public class FakeModule {public List<FakeProperty> Properties=new List<FakeProperty>();}
-public class FakeOption {public string Value=""On"";}
-public class FakeProgram {public FakeModule Module=new FakeModule();public FakeOption Setting=new FakeOption();public FakeOption Option(string name)=>Setting;}
+public class FakeProgram {public FakeModule Module=new FakeModule();}
 public class FakeApi {public int Calls;public object Call(string route,object value){if(route==""System.Utility/AiGenie/Capabilities.Normalize"")return GenieCapabilities.Request((JObject)value,""normalize"",null);Calls++;return new JArray();}}
 public class ExecutionProbe {
- const string OPTION_SEND_CONTEXT_DATA=""SendContextData"";
  public FakeProgram Program=new FakeProgram();public FakeApi Api=new FakeApi();
- public void Configure(string capabilities,bool master,bool devices) {Program.Setting.Value=master?""On"":""Off"";Program.Module.Properties.Clear();if(capabilities!=null)Program.Module.Properties.Add(new FakeProperty{Name=""AI.Chat.Capabilities"",Value=capabilities});Program.Module.Properties.Add(new FakeProperty{Name=""AI.Chat.Context"",Value=new JObject{[""devices""]=devices}.ToString()});}
+ public void Configure(string capabilities,bool devices) {Program.Module.Properties.Clear();if(capabilities!=null)Program.Module.Properties.Add(new FakeProperty{Name=""AI.Chat.Capabilities"",Value=capabilities});Program.Module.Properties.Add(new FakeProperty{Name=""AI.Chat.Context"",Value=new JObject{[""devices""]=devices}.ToString()});}
  public int Calls()=>Api.Calls;
 "+string.Join("\n",methods)+"}";
         var paths=((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Where(p=>Path.GetDirectoryName(p)==Path.GetDirectoryName(typeof(object).Assembly.Location)).Append(typeof(JsonConvert).Assembly.Location);
@@ -40,11 +38,30 @@ public class ExecutionProbe {
         Assert.That((string)node.Element("ScriptSetup"),Does.Contain("capabilities=new[]{\"deviceControl\",\"automation\",\"widgets\"}"));
     }
     Func<string,object,object> CommonPolicy() => (route,payload)=>host.Assembly.GetType("GenieCapabilities").GetMethod("Request").Invoke(null,new object[]{payload,"normalize",null});
-    object Probe(string caps="{\"deviceControl\":false}",bool master=true,bool devices=true){var p=Activator.CreateInstance(host);Configure(p,caps,master,devices);return p;}
-    void Configure(object p,string caps,bool master=true,bool devices=true)=>host.GetMethod("Configure").Invoke(p,new object[]{caps,master,devices});
+    object Probe(string caps="{\"deviceControl\":false}",bool devices=true){var p=Activator.CreateInstance(host);Configure(p,caps,devices);return p;}
+    void Configure(object p,string caps,bool devices=true)=>host.GetMethod("Configure").Invoke(p,new object[]{caps,devices});
     int Calls(object p)=>(int)host.GetMethod("Calls").Invoke(p,null);
     object Execute(object p,string method,string text)=>host.GetMethod(method).Invoke(p,method=="ExecuteResponse"?new object[]{text,"test-request"}:new object[]{text});
     const string On="```api-call\nHomeAutomation.PhilipsHue/3/Control.On\n```";
+    [Test]
+    public void WidgetDefaultWaitsForSelectionAndPreservesExplicitChoices() {
+        var initialize = policy.GetMethod("Initialize");
+        object[] args = { null, null };
+        initialize.Invoke(null, args);
+        var capabilities = (JObject)args[0];
+        Assert.That(capabilities["widgets"], Is.Null);
+        Assert.That((bool)capabilities["automation"], Is.False);
+        args[1] = true;
+        Assert.That(initialize.Invoke(null, args), Is.True);
+        Assert.That((bool)capabilities["widgets"], Is.True);
+        args[1] = false;
+        Assert.That(initialize.Invoke(null, args), Is.False);
+        capabilities["widgets"] = false;
+        args[1] = true;
+        Assert.That(initialize.Invoke(null, args), Is.False);
+        Assert.That((bool)capabilities["widgets"], Is.False);
+    }
+
     [TestCase("ExecuteResponse")] [TestCase("ExtractAndExecute")]
     public void ReadOnlyBlocksRealExecutionEntryPointsBeforeExecutorIo(string method){var p=Probe();var ex=Assert.Throws<TargetInvocationException>(()=>Execute(p,method,On));Assert.That(ex.InnerException,Is.TypeOf<InvalidOperationException>());Assert.That(Calls(p),Is.Zero);}
     [TestCase("ExecuteResponse")] [TestCase("ExtractAndExecute")]
@@ -52,8 +69,8 @@ public class ExecutionProbe {
     [TestCase("ExecuteResponse")] [TestCase("ExtractAndExecute")]
     public void ReadOnlyDoesNotRejectPlainParameterAnswers(string method){var p=Probe();Execute(p,method,"The timeout is 150 seconds.");Assert.That(Calls(p),Is.EqualTo(1));}
     [Test] public void PermissionIsReReadBeforeDispatchRatherThanTakenFromPromptSnapshot(){var p=Probe("{\"deviceControl\":true}");host.GetMethod("ReadChatSetting").Invoke(p,new object[]{"AI.Chat.Capabilities"});Configure(p,"{\"deviceControl\":false}");Assert.Throws<TargetInvocationException>(()=>Execute(p,"ExecuteResponse",On));Assert.That(Calls(p),Is.Zero);}
-    [TestCase(false,true)] [TestCase(true,false)]
-    public void DisabledDeviceContextAlsoBlocksControl(bool master,bool devices){var p=Probe("{\"deviceControl\":true}",master,devices);Assert.Throws<TargetInvocationException>(()=>Execute(p,"ExecuteResponse",On));Assert.That(Calls(p),Is.Zero);}
+    [TestCase(false)] [TestCase(true)]
+    public void DisabledDeviceContextBlocksControlEvenAfterRevocation(bool initiallyEnabled){var p=Probe("{\"deviceControl\":true}",initiallyEnabled);Configure(p,"{\"deviceControl\":true}",devices:false);Assert.Throws<TargetInvocationException>(()=>Execute(p,"ExecuteResponse",On));Assert.That(Calls(p),Is.Zero);}
     [TestCase("{\"deviceControl\":\"false\"}")] [TestCase("not json")]
     public void InvalidPersistentSettingFailsClosed(string caps){var p=Probe(caps);Assert.Throws<TargetInvocationException>(()=>Execute(p,"ExecuteResponse",On));Assert.That(Calls(p),Is.Zero);}
     [Test] public void MissingSettingKeepsExistingControlDefault(){var p=Probe(null);Execute(p,"ExecuteResponse",On);Assert.That(Calls(p),Is.EqualTo(1));}

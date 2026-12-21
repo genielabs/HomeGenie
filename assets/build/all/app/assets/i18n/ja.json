@@ -758,6 +758,7 @@
   "save_schedule": "スケジュール · 保存",
   "set_schedule_enabled": "スケジュール · 有効にする / 無効にする",
   "delete_schedule": "スケジュール · 消去",
+  "ai_chat_widget_repair": "ウィジェットの修正",
   "author_artifact": "コンテンツの作成または編集",
   "chat_image_requirements": "1枚あたり4 MB以下のJPEG、PNG、WebP形式の画像を使用してください。",
   "read_source": "ソースを読み込み",

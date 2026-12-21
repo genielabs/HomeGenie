@@ -377,8 +377,7 @@
       "Description": "गुगलको जेमिनी एआई प्रयोग गरेर तपाईंको स्मार्ट प्रणालीको लागि प्राकृतिक भाषा नियन्त्रण सक्षम पार्छ। यो सुविधा सक्रिय गर्न, मान्य API कुञ्जी प्रविष्ट गर्नुहोस्। नि:शुल्क API कुञ्जी प्राप्त गर्न https://aistudio.google.com/app/apikey मा निर्देशनहरू पालना गर्नुहोस्।",
       "ConfigureOptions.ApiKey": "गुगल जेमिनी एआई एपीआई कुञ्जी",
       "ConfigureOptions.ModelId": "मोडेल आईडी",
-      "ConfigureOptions.SystemInstructions": "प्रणाली निर्देशनहरू",
-      "ConfigureOptions.SendContextData": "एआईसँग प्रणाली र मोड्युल सन्दर्भ साझा गर्नुहोस्"
+      "ConfigureOptions.SystemInstructions": "प्रणाली निर्देशनहरू"
     },
     "931": {
       "Title": "जेमिनी विजेट जिनी",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "गहिरो ज्ञान सक्षम गर्नुहोस् (कार्यक्रमहरू र विजेटहरू पढ्नुहोस्)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "अनुरोध, जवाफ र उपकरणका नतिजाहरू डिस्कमा राख्नुहोस् (व्यक्तिगत जानकारी हुन सक्छ)",
       "ConfigureOptions.GoalDiagnostics": "च्याटमा लक्ष्यहरूको निदान जानकारी देखाउनुहोस्",
       "Title": "स्थानीय एआई",
       "Description": "तपाईंको HomeGenie सर्भरमा सिधै अत्याधुनिक LLM हरू चलाउनुहोस्। अन्य कार्यक्रमहरू र स्क्रिप्टहरूबाट AI नियन्त्रण गर्न पूर्ण API समावेश गर्दछ।",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "प्रणाली प्रम्प्ट (निर्देशनहरू)",
       "ConfigureOptions.ContextSize": "एआई मेमोरी क्षमता (सन्दर्भ विन्डो)",
       "ConfigureOptions.MaxTurns": "च्याट मेमोरी (अधिकतम पालो) (० = कुनै सीमा छैन)",
-      "ConfigureOptions.SendContextData": "एआईसँग प्रणाली र मोड्युल सन्दर्भ साझा गर्नुहोस्",
       "ConfigureOptions.ModelTemperature": "रचनात्मकता (सटीक = ०, रचनात्मक = २)",
       "ConfigureOptions.ModelList": "एआई मोडेल सूची (YAML)"
     },

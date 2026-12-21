@@ -377,8 +377,7 @@
       "Description": "Ka taea te whakahaere reo maori mo to punaha atamai ma te whakamahi i te Gemini AI a Google. Hei whakahohe i tenei ahuatanga, whakauruhia he matua API whaimana. A pee i nga tohutohu i https://aistudio.google.com/app/apikey ki te tiki i te taviri API kore utu.",
       "ConfigureOptions.ApiKey": "Google Gemini AI kī API",
       "ConfigureOptions.ModelId": "Tauira ID",
-      "ConfigureOptions.SystemInstructions": "Ngā Tohutohu Pūnaha",
-      "ConfigureOptions.SendContextData": "Tohaina te horopaki pūnaha me te kōwae ki te AI"
+      "ConfigureOptions.SystemInstructions": "Ngā Tohutohu Pūnaha"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Whakahohe i te Mātauranga Hōhonu (Pānuihia ngā hōtaka me ngā widget)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Tuhia ngā tono, ngā whakautu me ngā hua taputapu ki te kōpae (kei roto pea he raraunga whaiaro)",
       "ConfigureOptions.GoalDiagnostics": "Whakaatuhia ngā mōhiohio tātari mō ngā whāinga ki te kōrerorero",
       "Title": "AI ā-Rohe",
       "Description": "Whakahaerehia ngā LLM hou rawa atu i runga i tō tūmau HomeGenie. Kei roto ko te API katoa hei whakahaere i te AI mai i ētahi atu papatono me ngā tuhinga.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Tohutohu Pūnaha (Tohutohu)",
       "ConfigureOptions.ContextSize": "Te Pūmanawa Mahara AI (Matapihi Horopaki)",
       "ConfigureOptions.MaxTurns": "Mahara Kōrerorero (Tauira Mōrahi) (0 = kāore he rohe)",
-      "ConfigureOptions.SendContextData": "Tohaina te horopaki pūnaha me te kōwae ki te AI",
       "ConfigureOptions.ModelTemperature": "Auahatanga (Tika = 0, Auahatanga = 2)",
       "ConfigureOptions.ModelList": "Rārangi Tauira AI (YAML)"
     },

@@ -377,8 +377,7 @@
       "Description": "Yana ba da damar sarrafa harshe na halitta don tsarin ku mai wayo ta amfani da Google's Gemini AI. Don kunna wannan fasalin, shigar da maɓallin API mai aiki. Bi umarnin a https://aistudio.google.com/app/apikey don samun maɓallin API kyauta.",
       "ConfigureOptions.ApiKey": "Google Gemini AI key",
       "ConfigureOptions.ModelId": "Model ID",
-      "ConfigureOptions.SystemInstructions": "Umarnin Tsarin",
-      "ConfigureOptions.SendContextData": "Raba tsarin da yanayin module tare da AI"
+      "ConfigureOptions.SystemInstructions": "Umarnin Tsarin"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Kunna Zurfin Ilimi (Karanta shirye-shirye da widgets)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Ajiye buƙatu, amsoshi da sakamakon kayan aiki a faifai (za su iya ƙunsar bayanan sirri)",
       "ConfigureOptions.GoalDiagnostics": "Nuna bayanan binciken matsalolin manufofi a hira",
       "Title": "AI na gida",
       "Description": "Gudanar da LLMs na zamani kai tsaye akan sabar HomeGenie ɗinku. Ya haɗa da cikakken API don sarrafa AI daga wasu shirye-shirye da rubutun.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Umarnin Tsarin (Umarni)",
       "ConfigureOptions.ContextSize": "Ƙarfin Ƙwaƙwalwar AI (Tagar Yanayi)",
       "ConfigureOptions.MaxTurns": "Ƙwaƙwalwar Hira (Matsakaicin Juyawa) (0 = babu iyaka)",
-      "ConfigureOptions.SendContextData": "Raba tsarin da yanayin module tare da AI",
       "ConfigureOptions.ModelTemperature": "Ƙirƙira (Daidaitacce = 0, Ƙirƙira = 2)",
       "ConfigureOptions.ModelList": "Jerin Samfurin AI (YAML)"
     },

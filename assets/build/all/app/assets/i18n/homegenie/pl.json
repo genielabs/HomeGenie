@@ -377,8 +377,7 @@
       "Description": "Umożliwia sterowanie systemem inteligentnym za pomocą języka naturalnego za pomocą Google Gemini AI. Aby aktywować tę funkcję, wprowadź prawidłowy klucz API. Postępuj zgodnie z instrukcjami na stronie https://aistudio.google.com/app/apikey, aby otrzymać bezpłatny klucz API.",
       "ConfigureOptions.ApiKey": "Klucz API Google Gemini AI",
       "ConfigureOptions.ModelId": "Identyfikator modelu",
-      "ConfigureOptions.SystemInstructions": "Instrukcje systemowe",
-      "ConfigureOptions.SendContextData": "Udostępniaj kontekst systemu i modułu sztucznej inteligencji"
+      "ConfigureOptions.SystemInstructions": "Instrukcje systemowe"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Włącz Deep Knowledge (Odczyt programów i widżetów)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Zapisuj zapytania, odpowiedzi i wyniki narzędzi na dysku (mogą zawierać dane osobowe)",
       "ConfigureOptions.GoalDiagnostics": "Pokaż diagnostykę celów na czacie",
       "Title": "Lokalna sztuczna inteligencja",
       "Description": "Uruchamiaj najnowocześniejsze programy LLM bezpośrednio na serwerze HomeGenie. Zawiera pełne API do sterowania sztuczną inteligencją z poziomu innych programów i skryptów.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Monit systemowy (instrukcje)",
       "ConfigureOptions.ContextSize": "Pojemność pamięci AI (okno kontekstowe)",
       "ConfigureOptions.MaxTurns": "Pamięć czatu (maksymalna liczba obrotów) (0 = brak limitu)",
-      "ConfigureOptions.SendContextData": "Udostępniaj kontekst systemu i modułu sztucznej inteligencji",
       "ConfigureOptions.ModelTemperature": "Kreatywność (Dokładna = 0, Kreatywna = 2)",
       "ConfigureOptions.ModelList": "Lista modeli AI (YAML)"
     },

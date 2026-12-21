@@ -377,8 +377,7 @@
       "Description": "Võimaldab teie nutika süsteemi loomuliku keele juhtimist Google'i Gemini tehisintellekti abil. Selle funktsiooni aktiveerimiseks sisestage kehtiv API-võti. Tasuta API-võtme saamiseks järgige juhiseid aadressil https://aistudio.google.com/app/apikey.",
       "ConfigureOptions.ApiKey": "Google Gemini tehisintellekti API võti",
       "ConfigureOptions.ModelId": "Mudeli ID",
-      "ConfigureOptions.SystemInstructions": "Süsteemi juhised",
-      "ConfigureOptions.SendContextData": "Jaga süsteemi ja mooduli konteksti tehisintellektiga"
+      "ConfigureOptions.SystemInstructions": "Süsteemi juhised"
     },
     "931": {
       "Title": "Kaksikute vidina džinn",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Süvateadmiste lubamine (programmide ja vidinate lugemine)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Salvesta päringud, vastused ja tööriistade tulemused kettale (võivad sisaldada isikuandmeid)",
       "ConfigureOptions.GoalDiagnostics": "Kuva eesmärkide diagnostika vestluses",
       "Title": "Kohalik tehisintellekt",
       "Description": "Käivita tipptasemel õigusteaduse programme (LLM) otse oma HomeGenie serveris. Sisaldab täielikku API-t tehisintellekti juhtimiseks teistest programmidest ja skriptidest.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Süsteemi viip (juhised)",
       "ConfigureOptions.ContextSize": "AI mälumaht (kontekstiaken)",
       "ConfigureOptions.MaxTurns": "Vestlusmälu (maksimaalne käikude arv) (0 = piirangut pole)",
-      "ConfigureOptions.SendContextData": "Jaga süsteemi ja mooduli konteksti tehisintellektiga",
       "ConfigureOptions.ModelTemperature": "Loovus (täpne = 0, loominguline = 2)",
       "ConfigureOptions.ModelList": "Tehisintellekti mudelite loend (YAML)"
     },

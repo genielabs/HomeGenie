@@ -377,8 +377,7 @@
       "Description": "Google ನ ಜೆಮಿನಿ AI ಬಳಸಿಕೊಂಡು ನಿಮ್ಮ ಸ್ಮಾರ್ಟ್ ಸಿಸ್ಟಮ್‌ಗೆ ನೈಸರ್ಗಿಕ ಭಾಷಾ ನಿಯಂತ್ರಣವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ. ಈ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು, ಮಾನ್ಯವಾದ API ಕೀಲಿಯನ್ನು ನಮೂದಿಸಿ. ಉಚಿತ API ಕೀಲಿಯನ್ನು ಪಡೆಯಲು https://aistudio.google.com/app/apikey ನಲ್ಲಿನ ಸೂಚನೆಗಳನ್ನು ಅನುಸರಿಸಿ.",
       "ConfigureOptions.ApiKey": "ಗೂಗಲ್ ಜೆಮಿನಿ AI API ಕೀ",
       "ConfigureOptions.ModelId": "ಮಾದರಿ ಐಡಿ",
-      "ConfigureOptions.SystemInstructions": "ಸಿಸ್ಟಮ್ ಸೂಚನೆಗಳು",
-      "ConfigureOptions.SendContextData": "AI ಜೊತೆಗೆ ಸಿಸ್ಟಮ್ ಮತ್ತು ಮಾಡ್ಯೂಲ್ ಸಂದರ್ಭವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ"
+      "ConfigureOptions.SystemInstructions": "ಸಿಸ್ಟಮ್ ಸೂಚನೆಗಳು"
     },
     "931": {
       "Title": "ಜೆಮಿನಿ ವಿಜೆಟ್ ಜಿನೀ",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "ಆಳವಾದ ಜ್ಞಾನವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ (ಪ್ರೋಗ್ರಾಂಗಳು ಮತ್ತು ವಿಜೆಟ್‌ಗಳನ್ನು ಓದಿ)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "ವಿನಂತಿಗಳು, ಉತ್ತರಗಳು ಮತ್ತು ಪರಿಕರಗಳ ಫಲಿತಾಂಶಗಳನ್ನು ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಉಳಿಸಿ (ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಇರಬಹುದು)",
       "ConfigureOptions.GoalDiagnostics": "ಚಾಟ್‌ನಲ್ಲಿ ಗುರಿಗಳ ದೋಷನಿರ್ಣಯ ಮಾಹಿತಿಯನ್ನು ತೋರಿಸಿ",
       "Title": "ಸ್ಥಳೀಯ AI",
       "Description": "ನಿಮ್ಮ HomeGenie ಸರ್ವರ್‌ನಲ್ಲಿ ನೇರವಾಗಿ ಅತ್ಯಾಧುನಿಕ LLM ಗಳನ್ನು ರನ್ ಮಾಡಿ. ಇತರ ಪ್ರೋಗ್ರಾಂಗಳು ಮತ್ತು ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳಿಂದ AI ಅನ್ನು ನಿಯಂತ್ರಿಸಲು ಪೂರ್ಣ API ಅನ್ನು ಒಳಗೊಂಡಿದೆ.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "ಸಿಸ್ಟಮ್ ಪ್ರಾಂಪ್ಟ್ (ಸೂಚನೆಗಳು)",
       "ConfigureOptions.ContextSize": "AI ಮೆಮೊರಿ ಸಾಮರ್ಥ್ಯ (ಸಂದರ್ಭ ವಿಂಡೋ)",
       "ConfigureOptions.MaxTurns": "ಚಾಟ್ ಮೆಮೊರಿ (ಗರಿಷ್ಠ ತಿರುವುಗಳು) (0 = ಮಿತಿಯಿಲ್ಲ)",
-      "ConfigureOptions.SendContextData": "AI ಜೊತೆಗೆ ಸಿಸ್ಟಮ್ ಮತ್ತು ಮಾಡ್ಯೂಲ್ ಸಂದರ್ಭವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",
       "ConfigureOptions.ModelTemperature": "ಸೃಜನಶೀಲತೆ (ನಿಖರ = 0, ಸೃಜನಶೀಲ = 2)",
       "ConfigureOptions.ModelList": "AI ಮಾದರಿ ಪಟ್ಟಿ (YAML)"
     },

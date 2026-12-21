@@ -38,7 +38,7 @@ public class ModelParams {
 public class SettingsHarness {public long Ram;public long GetTotalMemoryGB()=>Ram;
 PARAMETERS
 }
-public class FakeProgram {public FakeProgram Notify(string s)=>this;public FakeProgram Emit(string n,object v)=>this;}
+public class FakeProgram {public FakeProgram Log=>this;public Action<string> Error;public FakeProgram Notify(string s)=>this;public FakeProgram Emit(string n,object v)=>this;}
 public class InitHarness {
  public LailamaNativeLifetime nativeLifetime=new LailamaNativeLifetime();public int Released;
  public List<string> Logs=new List<string>();FakeProgram Program=new FakeProgram();
@@ -46,7 +46,7 @@ public class InitHarness {
  public void Simulate(Action operation) {
   bool initializationFailed=false;CancellationTokenSource initializationCts;
   if(!nativeLifetime.TryBegin(out initializationCts))throw new Exception("busy");
-  Action<string> lifecycleLog=Logs.Add;Action dispose=()=>nativeLifetime.Stop(()=>Released++,lifecycleLog);
+  Program.Log.Error=Logs.Add;Action<string> lifecycleLog=Logs.Add;Action dispose=()=>nativeLifetime.Stop(()=>Released++,lifecycleLog);
   try {operation();}
 CATCHES
 FINALLY

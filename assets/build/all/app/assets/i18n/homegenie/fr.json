@@ -377,8 +377,7 @@
       "Description": "Activez le contrôle en langage naturel pour votre système intelligent grâce à l'IA Gemini de Google. Pour activer cette fonctionnalité, saisissez une clé API valide. Suivez les instructions sur https://aistudio.google.com/app/apikey pour obtenir une clé API gratuite.",
       "ConfigureOptions.ApiKey": "Clé API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID du modèle",
-      "ConfigureOptions.SystemInstructions": "Instructions système",
-      "ConfigureOptions.SendContextData": "Partager le contexte du système et des modules avec l'IA"
+      "ConfigureOptions.SystemInstructions": "Instructions système"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Activer les connaissances approfondies (Lire les programmes et les widgets)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Enregistrer les requêtes, les réponses et les résultats des outils sur le disque (peuvent contenir des données personnelles)",
       "ConfigureOptions.GoalDiagnostics": "Afficher le diagnostic des objectifs dans la conversation",
       "Title": "IA locale",
       "Description": "Exécutez des modèles linguistiques de pointe directement sur votre serveur HomeGenie. Inclut une API complète pour contrôler l'IA depuis d'autres programmes et scripts.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Invite système (Instructions)",
       "ConfigureOptions.ContextSize": "Capacité de mémoire de l'IA (fenêtre contextuelle)",
       "ConfigureOptions.MaxTurns": "Mémoire de chat (Nombre maximal de tours) (0 = aucune limite)",
-      "ConfigureOptions.SendContextData": "Partager le contexte du système et des modules avec l'IA",
       "ConfigureOptions.ModelTemperature": "Créativité (Précis = 0, Créatif = 2)",
       "ConfigureOptions.ModelList": "Liste des modèles d'IA (YAML)"
     },

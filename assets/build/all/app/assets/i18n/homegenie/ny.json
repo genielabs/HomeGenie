@@ -377,8 +377,7 @@
       "Description": "Imayatsa kuwongolera zilankhulo zachilengedwe pamakina anu anzeru pogwiritsa ntchito Google's Gemini AI. Kuti mutsegule izi, lowetsani kiyi yolondola ya API. Tsatirani malangizo pa https://aistudio.google.com/app/apikey kuti mupeze kiyi yaulere ya API.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API kiyi",
       "ConfigureOptions.ModelId": "ID yachitsanzo",
-      "ConfigureOptions.SystemInstructions": "Malangizo a Machitidwe",
-      "ConfigureOptions.SendContextData": "Gawani dongosolo ndi gawo ndi AI"
+      "ConfigureOptions.SystemInstructions": "Malangizo a Machitidwe"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Yambitsani Chidziwitso Chakuya (Werengani mapulogalamu ndi ma widget)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Sungani zopempha, mayankho ndi zotsatira za zida pa disiki (zingakhale ndi zambiri za munthu)",
       "ConfigureOptions.GoalDiagnostics": "Onetsani zambiri zowunika mavuto a zolinga pa macheza",
       "Title": "AI Yapafupi",
       "Description": "Yendetsani ma LLM apamwamba kwambiri mwachindunji pa seva yanu ya HomeGenie. Muli ndi API yonse yowongolera AI kuchokera ku mapulogalamu ena ndi zolemba.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Chidziwitso cha System (Malangizo)",
       "ConfigureOptions.ContextSize": "Kutha Kukumbukira kwa AI (Zenera la Nkhani)",
       "ConfigureOptions.MaxTurns": "Memory ya Macheza (Maulendo Aakulu) (0 = palibe malire)",
-      "ConfigureOptions.SendContextData": "Gawani dongosolo ndi gawo ndi AI",
       "ConfigureOptions.ModelTemperature": "Luso (Lolondola = 0, Luso = 2)",
       "ConfigureOptions.ModelList": "Mndandanda wa Zitsanzo za AI (YAML)"
     },

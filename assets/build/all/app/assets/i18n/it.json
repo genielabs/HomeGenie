@@ -795,6 +795,7 @@
   "save_schedule": "Salvataggio della pianificazione",
   "set_schedule_enabled": "Attivazione o disattivazione della pianificazione",
   "delete_schedule": "Eliminazione della pianificazione",
+  "ai_chat_widget_repair": "Correzione del widget",
   "author_artifact": "Creazione o modifica di contenuti",
   "chat_image_requirements": "Usa immagini JPEG, PNG o WebP di massimo 4 MB ciascuna.",
   "read_source": "Lettura sorgente",

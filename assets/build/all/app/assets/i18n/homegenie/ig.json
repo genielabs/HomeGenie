@@ -377,8 +377,7 @@
       "Description": "Na-enyere njikwa asụsụ eke maka sistemụ smart gị site na iji Gemini AI nke Google. Iji mee ka njirimara a rụọ ọrụ, tinye igodo API dị irè. Soro ntuziaka a na https://aistudio.google.com/app/apikey iji nweta igodo API efu.",
       "ConfigureOptions.ApiKey": "Google Gemini AI igodo",
       "ConfigureOptions.ModelId": "NJ nlereanya",
-      "ConfigureOptions.SystemInstructions": "Ntuziaka Sistemụ",
-      "ConfigureOptions.SendContextData": "Kekọrịta ọnọdụ sistemụ na modulu na AI"
+      "ConfigureOptions.SystemInstructions": "Ntuziaka Sistemụ"
     },
     "931": {
       "Title": "Gemini wijetị Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Mee ka ihe ọmụma miri emi rụọ ọrụ (Gụọ mmemme na wijetị)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Chekwaa arịrịọ, azịza na nsonaazụ ngwaọrụ na diski (ha nwere ike ịnwe ozi nkeonwe)",
       "ConfigureOptions.GoalDiagnostics": "Gosi ozi nchọpụta nsogbu nke ebumnuche na nkata",
       "Title": "AI mpaghara",
       "Description": "Gbaa LLMs kachasị ọhụrụ ozugbo na sava HomeGenie gị. Gụnyere API zuru oke iji chịkwaa AI site na mmemme na edemede ndị ọzọ.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Ntuziaka Sistemụ (Ntuziaka)",
       "ConfigureOptions.ContextSize": "Ike Ebe Nchekwa AI (Oghere Gburugburu)",
       "ConfigureOptions.MaxTurns": "Ebe Nchekwa Nkata (Ntụgharị Kachasị) (0 = enweghị oke)",
-      "ConfigureOptions.SendContextData": "Kekọrịta ọnọdụ sistemụ na modulu na AI",
       "ConfigureOptions.ModelTemperature": "Ihe Okike (Kpọmkwem = 0, Ihe Okike = 2)",
       "ConfigureOptions.ModelList": "Ndepụta ihe nlereanya AI (YAML)"
     },

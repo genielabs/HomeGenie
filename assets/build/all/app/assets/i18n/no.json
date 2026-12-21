@@ -758,6 +758,7 @@
   "save_schedule": "Tidsplan · Spare",
   "set_schedule_enabled": "Tidsplan · Aktiver / Deaktiver",
   "delete_schedule": "Tidsplan · Slett",
+  "ai_chat_widget_repair": "Retting av widget",
   "author_artifact": "Oppretting eller redigering av innhold",
   "chat_image_requirements": "Bruk JPEG-, PNG- eller WebP-bilder på maksimalt 4 MB hver.",
   "read_source": "Les kilde",

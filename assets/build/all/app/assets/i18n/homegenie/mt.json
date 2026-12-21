@@ -377,8 +377,7 @@
       "Description": "Jippermetti kontroll tal-lingwa naturali għas-sistema intelliġenti tiegħek bl-użu tal-Gemini AI ta' Google. Biex tattiva din il-karatteristika, daħħal ċavetta API valida. Segwi l-istruzzjonijiet fuq https://aistudio.google.com/app/apikey biex tikseb ċavetta API b'xejn.",
       "ConfigureOptions.ApiKey": "Ċavetta tal-API tal-AI tal-Google Gemini",
       "ConfigureOptions.ModelId": "ID tal-Mudell",
-      "ConfigureOptions.SystemInstructions": "Istruzzjonijiet tas-Sistema",
-      "ConfigureOptions.SendContextData": "Aqsam il-kuntest tas-sistema u tal-modulu mal-AI"
+      "ConfigureOptions.SystemInstructions": "Istruzzjonijiet tas-Sistema"
     },
     "931": {
       "Title": "Widget tal-Ġenju tal-Gemini",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Ippermetti Għarfien Profond (Aqra programmi u widgets)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Irreġistra t-talbiet, it-tweġibiet u r-riżultati tal-għodod fuq id-diska (jistgħu jinkludu data personali)",
       "ConfigureOptions.GoalDiagnostics": "Uri d-dijanjostika tal-għanijiet fiċ-chat",
       "Title": "AI Lokali",
       "Description": "Mexxi LLMs avvanzati direttament fuq is-server HomeGenie tiegħek. Jinkludi API sħiħa biex tikkontrolla l-AI minn programmi u skripts oħra.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Prompt tas-Sistema (Istruzzjonijiet)",
       "ConfigureOptions.ContextSize": "Kapaċità tal-Memorja tal-AI (Tieqa tal-Kuntest)",
       "ConfigureOptions.MaxTurns": "Memorja taċ-Chat (Dawriet Massimi) (0 = bla limitu)",
-      "ConfigureOptions.SendContextData": "Aqsam il-kuntest tas-sistema u tal-modulu mal-AI",
       "ConfigureOptions.ModelTemperature": "Kreattività (Preċiża = 0, Kreattiva = 2)",
       "ConfigureOptions.ModelList": "Lista ta' Mudelli tal-AI (YAML)"
     },

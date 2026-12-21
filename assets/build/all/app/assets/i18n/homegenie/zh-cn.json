@@ -377,8 +377,7 @@
       "Description": "使用 Google Gemini AI 为您的智能系统启用自然语言控制。要激活此功能，请输入有效的 API 密钥。请按照 https://aistudio.google.com/app/apikey 上的说明获取免费 API 密钥。",
       "ConfigureOptions.ApiKey": "Google Gemini AI API 密钥",
       "ConfigureOptions.ModelId": "模型 ID",
-      "ConfigureOptions.SystemInstructions": "系统说明",
-      "ConfigureOptions.SendContextData": "与人工智能共享系统和模块上下文"
+      "ConfigureOptions.SystemInstructions": "系统说明"
     },
     "931": {
       "Title": "双子座小工具精灵",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "启用深度知识（读取程序和小部件）"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "将提示词、回复和工具结果记录到磁盘（可能包含个人信息）",
       "ConfigureOptions.GoalDiagnostics": "在聊天中显示目标诊断信息",
       "Title": "本地人工智能",
       "Description": "直接在您的 HomeGenie 服务器上运行最先进的 LLM（逻辑逻辑模型）。包含完整的 API，可从其他程序和脚本控制 AI。",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "系统提示（说明）",
       "ConfigureOptions.ContextSize": "AI记忆容量（上下文窗口）",
       "ConfigureOptions.MaxTurns": "聊天记录（最大回合数）（0 = 无限制）",
-      "ConfigureOptions.SendContextData": "与人工智能共享系统和模块上下文",
       "ConfigureOptions.ModelTemperature": "创造力（精确=0，创造性=2）",
       "ConfigureOptions.ModelList": "AI模型列表（YAML）"
     },

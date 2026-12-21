@@ -377,8 +377,7 @@
       "Description": "Google'дун Gemini AI аркылуу акылдуу тутумуңуз үчүн табигый тилди башкарууну иштетет. Бул функцияны иштетүү үчүн жарактуу API ачкычын киргизиңиз. Акысыз API ачкычын алуу үчүн https://aistudio.google.com/app/apikey дарегиндеги нускамаларды аткарыңыз.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API ачкычы",
       "ConfigureOptions.ModelId": "Модель ID",
-      "ConfigureOptions.SystemInstructions": "Системалык көрсөтмөлөр",
-      "ConfigureOptions.SendContextData": "Системанын жана модулдун контекстин AI менен бөлүшүңүз"
+      "ConfigureOptions.SystemInstructions": "Системалык көрсөтмөлөр"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Терең билимди иштетүү (Программаларды жана виджеттерди окуу)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Сурамдарды, жоопторду жана куралдардын натыйжаларын дискке жазуу (жеке маалымат камтылышы мүмкүн)",
       "ConfigureOptions.GoalDiagnostics": "Маекте максаттардын диагностикалык маалыматын көрсөтүү",
       "Title": "Жергиликтүү жасалма интеллект",
       "Description": "HomeGenie сервериңизде түздөн-түз заманбап LLM'дерди иштетиңиз. Башка программалардан жана скрипттерден жасалма интеллектти башкаруу үчүн толук API камтылган.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Системалык көрсөтмө (нускамалар)",
       "ConfigureOptions.ContextSize": "Жасалма интеллекттин эс тутумунун сыйымдуулугу (контексттик терезе)",
       "ConfigureOptions.MaxTurns": "Чат эс тутуму (максималдуу бурулуш) (0 = чектөө жок)",
-      "ConfigureOptions.SendContextData": "Системанын жана модулдун контекстин AI менен бөлүшүңүз",
       "ConfigureOptions.ModelTemperature": "Чыгармачылык (Тактык = 0, Чыгармачылык = 2)",
       "ConfigureOptions.ModelList": "Жасалма интеллект моделдеринин тизмеси (YAML)"
     },

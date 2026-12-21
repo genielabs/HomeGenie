@@ -377,8 +377,7 @@
       "Description": "Mamela ny fifehezana ny fiteny voajanahary ho an'ny rafitra marani-tsainao mampiasa ny Gemini AI an'ny Google. Mba hampavitrika ity endri-javatra ity dia ampidiro fanalahidy API manan-kery. Araho ny toromarika ao amin'ny https://aistudio.google.com/app/apikey hahazoana fanalahidy API maimaim-poana.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API key",
       "ConfigureOptions.ModelId": "ID modely",
-      "ConfigureOptions.SystemInstructions": "Torolàlana momba ny rafitra",
-      "ConfigureOptions.SendContextData": "Mizara ny tontolon'ny rafitra sy ny môdely amin'ny AI"
+      "ConfigureOptions.SystemInstructions": "Torolàlana momba ny rafitra"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Alefaso ny Fahalalana Lalina (Vakio ireo fandaharana sy widgets)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Tehirizo ao amin’ny kapila ny fangatahana, valiny ary vokatry ny fitaovana (mety ahitana angona manokana)",
       "ConfigureOptions.GoalDiagnostics": "Asehoy ao amin’ny resaka ny fampahalalana momba ny fizahana ny olana amin’ny tanjona",
       "Title": "AI eo an-toerana",
       "Description": "Ampandehano mivantana amin'ny mpizara HomeGenie anao ireo LLM maoderina. Ahitana API feno hifehezana ny AI avy amin'ny programa sy script hafa.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Fampandrenesana momba ny rafitra (Toromarika)",
       "ConfigureOptions.ContextSize": "Fahafahan'ny Fahatsiarovana AI (Varavarankely Context)",
       "ConfigureOptions.MaxTurns": "Fahatsiarovana amin'ny Chat (Fihodinana ambony indrindra) (0 = tsy misy fetra)",
-      "ConfigureOptions.SendContextData": "Mizara ny tontolon'ny rafitra sy ny môdely amin'ny AI",
       "ConfigureOptions.ModelTemperature": "Fahaiza-mamorona (Marina = 0, Fahaiza-mamorona = 2)",
       "ConfigureOptions.ModelList": "Lisitry ny Modely AI (YAML)"
     },

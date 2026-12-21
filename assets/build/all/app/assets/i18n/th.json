@@ -758,6 +758,7 @@
   "save_schedule": "กำหนดการ · บันทึก",
   "set_schedule_enabled": "กำหนดการ · เปิดใช้งาน / ปิดการใช้งาน",
   "delete_schedule": "กำหนดการ · ลบ",
+  "ai_chat_widget_repair": "การแก้ไขวิดเจ็ต",
   "author_artifact": "สร้างหรือแก้ไขเนื้อหา",
   "chat_image_requirements": "ใช้ภาพ JPEG, PNG หรือ WebP ขนาดไม่เกิน 4 MB ต่อภาพ",
   "read_source": "อ่านแหล่งข้อมูล",

@@ -377,8 +377,7 @@
       "Description": "Google के Gemini AI का उपयोग करके आपके स्मार्ट सिस्टम के लिए प्राकृतिक भाषा नियंत्रण सक्षम करता है। इस सुविधा को सक्रिय करने के लिए, एक मान्य API कुंजी दर्ज करें। निःशुल्क API कुंजी प्राप्त करने के लिए https://aistudio.google.com/app/apikey पर दिए गए निर्देशों का पालन करें।",
       "ConfigureOptions.ApiKey": "Google Gemini AI API कुंजी",
       "ConfigureOptions.ModelId": "मॉडल आईडी",
-      "ConfigureOptions.SystemInstructions": "सिस्टम निर्देश",
-      "ConfigureOptions.SendContextData": "एआई के साथ सिस्टम और मॉड्यूल संदर्भ साझा करें"
+      "ConfigureOptions.SystemInstructions": "सिस्टम निर्देश"
     },
     "931": {
       "Title": "जेमिनी विजेट जिन्न",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "गहन ज्ञान को सक्षम करें (प्रोग्राम और विजेट पढ़ें)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "अनुरोध, जवाब और टूल के नतीजे डिस्क पर सहेजें (इनमें निजी जानकारी हो सकती है)",
       "ConfigureOptions.GoalDiagnostics": "चैट में लक्ष्यों की निदान जानकारी दिखाएँ",
       "Title": "स्थानीय एआई",
       "Description": "अपने HomeGenie सर्वर पर अत्याधुनिक LLM को सीधे चलाएं। इसमें अन्य प्रोग्राम और स्क्रिप्ट से AI को नियंत्रित करने के लिए एक पूर्ण API शामिल है।",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "सिस्टम प्रॉम्प्ट (निर्देश)",
       "ConfigureOptions.ContextSize": "एआई मेमोरी क्षमता (संदर्भ विंडो)",
       "ConfigureOptions.MaxTurns": "चैट मेमोरी (अधिकतम बारी) (0 = कोई सीमा नहीं)",
-      "ConfigureOptions.SendContextData": "एआई के साथ सिस्टम और मॉड्यूल संदर्भ साझा करें",
       "ConfigureOptions.ModelTemperature": "रचनात्मकता (सटीक = 0, रचनात्मक = 2)",
       "ConfigureOptions.ModelList": "एआई मॉडल सूची (YAML)"
     },

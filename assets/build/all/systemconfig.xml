@@ -80,7 +80,6 @@
         <Options>
           <Option Name="ModelName" Value="ggml-base.bin" />
           <Option Name="Language" Value="auto" />
-          <Option Name="Threads" Value="6" />
           <Option Name="Acceleration" Value="cpu" />
         </Options>
       </Interface>

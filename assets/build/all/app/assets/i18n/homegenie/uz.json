@@ -377,8 +377,7 @@
       "Description": "Google Gemini AI yordamida aqlli tizimingiz uchun tabiiy tilni boshqarish imkonini beradi. Ushbu xususiyatni faollashtirish uchun yaroqli API kalitini kiriting. Bepul API kalitini olish uchun https://aistudio.google.com/app/apikey manzilidagi ko‘rsatmalarga amal qiling.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API kaliti",
       "ConfigureOptions.ModelId": "Model ID",
-      "ConfigureOptions.SystemInstructions": "Tizim ko'rsatmalari",
-      "ConfigureOptions.SendContextData": "Tizim va modul kontekstini AI bilan baham ko'ring"
+      "ConfigureOptions.SystemInstructions": "Tizim ko'rsatmalari"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Chuqur bilimlarni yoqish (Dasturlar va vidjetlarni o'qish)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "So‘rovlar, javoblar va vosita natijalarini diskka yozish (shaxsiy ma’lumotlar bo‘lishi mumkin)",
       "ConfigureOptions.GoalDiagnostics": "Chatda maqsadlar diagnostikasini ko‘rsatish",
       "Title": "Mahalliy AI",
       "Description": "Eng zamonaviy LLMlarni to'g'ridan-to'g'ri HomeGenie serveringizda ishga tushiring. Boshqa dasturlar va skriptlardan sun'iy intellektni boshqarish uchun to'liq API ni o'z ichiga oladi.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Tizim so'rovi (ko'rsatmalar)",
       "ConfigureOptions.ContextSize": "Sun'iy intellekt xotira hajmi (kontekst oynasi)",
       "ConfigureOptions.MaxTurns": "Chat xotirasi (Maksimal aylanishlar) (0 = cheklov yo'q)",
-      "ConfigureOptions.SendContextData": "Tizim va modul kontekstini AI bilan baham ko'ring",
       "ConfigureOptions.ModelTemperature": "Ijodkorlik (Aniq = 0, Ijodkor = 2)",
       "ConfigureOptions.ModelList": "Sun'iy intellekt modellari ro'yxati (YAML)"
     },

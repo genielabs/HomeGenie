@@ -377,8 +377,7 @@
       "Description": "Įgalina natūralios kalbos valdymą jūsų išmaniojoje sistemoje naudojant „Google Gemini“ dirbtinį intelektą. Norėdami suaktyvinti šią funkciją, įveskite galiojantį API raktą. Vadovaukitės instrukcijomis, pateiktomis adresu https://aistudio.google.com/app/apikey, kad gautumėte nemokamą API raktą.",
       "ConfigureOptions.ApiKey": "„Google Gemini“ dirbtinio intelekto API raktas",
       "ConfigureOptions.ModelId": "Modelio ID",
-      "ConfigureOptions.SystemInstructions": "Sistemos instrukcijos",
-      "ConfigureOptions.SendContextData": "Bendrinkite sistemos ir modulio kontekstą su dirbtiniu intelektu"
+      "ConfigureOptions.SystemInstructions": "Sistemos instrukcijos"
     },
     "931": {
       "Title": "Dvynių valdiklio džinas",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Įgalinti giliąsias žinias (skaityti programas ir valdiklius)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Įrašyti užklausas, atsakymus ir įrankių rezultatus į diską (gali būti asmens duomenų)",
       "ConfigureOptions.GoalDiagnostics": "Rodyti tikslų diagnostiką pokalbyje",
       "Title": "Vietinis dirbtinis intelektas",
       "Description": "Paleiskite pažangiausias LLM programas tiesiogiai savo „HomeGenie“ serveryje. Apima visą API sąsają, skirtą dirbtiniam intelektui valdyti iš kitų programų ir scenarijų.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Sistemos raginimas (instrukcijos)",
       "ConfigureOptions.ContextSize": "DI atminties talpa (kontekstinis langas)",
       "ConfigureOptions.MaxTurns": "Pokalbių atmintis (maks. ėjimų skaičius) (0 = neribojama)",
-      "ConfigureOptions.SendContextData": "Bendrinkite sistemos ir modulio kontekstą su dirbtiniu intelektu",
       "ConfigureOptions.ModelTemperature": "Kūrybiškumas (tikslus = 0, kūrybiškumas = 2)",
       "ConfigureOptions.ModelList": "Dirbtinio intelekto modelių sąrašas (YAML)"
     },

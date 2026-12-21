@@ -377,8 +377,7 @@
       "Description": "Omogoča upravljanje naravnega jezika za vaš pametni sistem z uporabo Googlove umetne inteligence Gemini. Če želite aktivirati to funkcijo, vnesite veljaven ključ API. Sledite navodilom na https://aistudio.google.com/app/apikey, da dobite brezplačen ključ API.",
       "ConfigureOptions.ApiKey": "Ključ API-ja za umetno inteligenco Google Gemini",
       "ConfigureOptions.ModelId": "ID modela",
-      "ConfigureOptions.SystemInstructions": "Sistemska navodila",
-      "ConfigureOptions.SendContextData": "Deli kontekst sistema in modulov z umetno inteligenco"
+      "ConfigureOptions.SystemInstructions": "Sistemska navodila"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Omogoči poglobljeno znanje (branje programov in pripomočkov)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Shrani zahteve, odgovore in rezultate orodij na disk (lahko vsebujejo osebne podatke)",
       "ConfigureOptions.GoalDiagnostics": "Prikaži diagnostiko ciljev v klepetu",
       "Title": "Lokalna umetna inteligenca",
       "Description": "Zaženite najsodobnejše LLM-je neposredno na strežniku HomeGenie. Vključuje celoten API za upravljanje umetne inteligence iz drugih programov in skriptov.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Sistemski poziv (navodila)",
       "ConfigureOptions.ContextSize": "Zmogljivost pomnilnika umetne inteligence (kontekstno okno)",
       "ConfigureOptions.MaxTurns": "Pomnilnik klepeta (največje število obratov) (0 = brez omejitve)",
-      "ConfigureOptions.SendContextData": "Deli kontekst sistema in modulov z umetno inteligenco",
       "ConfigureOptions.ModelTemperature": "Ustvarjalnost (Natančnost = 0, Ustvarjalnost = 2)",
       "ConfigureOptions.ModelList": "Seznam modelov umetne inteligence (YAML)"
     },

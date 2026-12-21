@@ -758,6 +758,7 @@
   "save_schedule": "အချိန်ဇယား · သိမ်းဆည်းပါ။",
   "set_schedule_enabled": "အချိန်ဇယား · ဖွင့်ပါ။ / ပိတ်ပါ။",
   "delete_schedule": "အချိန်ဇယား · ဖျက်ပါ။",
+  "ai_chat_widget_repair": "ဝစ်ဂျက် ပြင်ဆင်ခြင်း",
   "author_artifact": "အကြောင်းအရာ ဖန်တီးခြင်း သို့မဟုတ် တည်းဖြတ်ခြင်း",
   "chat_image_requirements": "တစ်ပုံလျှင် 4 MB ထက်မပိုသော JPEG၊ PNG သို့မဟုတ် WebP ပုံများကို သုံးပါ။",
   "read_source": "ရင်းမြစ်ကို ဖတ်ရန်",

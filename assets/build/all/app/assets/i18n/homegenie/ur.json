@@ -377,8 +377,7 @@
       "Description": "Google کے Gemini AI کا استعمال کرتے ہوئے آپ کے سمارٹ سسٹم کے لیے قدرتی زبان کے کنٹرول کو فعال کرتا ہے۔ اس خصوصیت کو چالو کرنے کے لیے، ایک درست API کلید درج کریں۔ مفت API کلید حاصل کرنے کے لیے https://aistudio.google.com/app/apikey پر دی گئی ہدایات پر عمل کریں۔",
       "ConfigureOptions.ApiKey": "Google Gemini AI API کلید",
       "ConfigureOptions.ModelId": "ماڈل ID",
-      "ConfigureOptions.SystemInstructions": "سسٹم کی ہدایات",
-      "ConfigureOptions.SendContextData": "AI کے ساتھ سسٹم اور ماڈیول سیاق و سباق کا اشتراک کریں۔"
+      "ConfigureOptions.SystemInstructions": "سسٹم کی ہدایات"
     },
     "931": {
       "Title": "جیمنی ویجیٹ جنی",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "گہرے علم کو فعال کریں (پروگرام اور ویجٹ پڑھیں)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "درخواستیں، جوابات اور ٹولز کے نتائج ڈسک پر محفوظ کریں (ذاتی معلومات شامل ہو سکتی ہیں)",
       "ConfigureOptions.GoalDiagnostics": "چیٹ میں مقاصد کی تشخیصی معلومات دکھائیں",
       "Title": "مقامی AI",
       "Description": "جدید ترین LLMs کو براہ راست اپنے HomeGenie سرور پر چلائیں۔ دوسرے پروگراموں اور اسکرپٹس سے AI کو کنٹرول کرنے کے لیے ایک مکمل API شامل ہے۔",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "سسٹم پرامپٹ (ہدایات)",
       "ConfigureOptions.ContextSize": "AI میموری کی صلاحیت (سیاق و سباق کی کھڑکی)",
       "ConfigureOptions.MaxTurns": "چیٹ میموری (زیادہ سے زیادہ موڑ) (0 = کوئی حد نہیں)",
-      "ConfigureOptions.SendContextData": "AI کے ساتھ سسٹم اور ماڈیول سیاق و سباق کا اشتراک کریں۔",
       "ConfigureOptions.ModelTemperature": "تخلیقی صلاحیت (صحیح = 0، تخلیقی = 2)",
       "ConfigureOptions.ModelList": "AI ماڈل لسٹ (YAML)"
     },

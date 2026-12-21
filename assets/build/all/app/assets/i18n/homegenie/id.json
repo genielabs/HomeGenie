@@ -377,8 +377,7 @@
       "Description": "Mengaktifkan kontrol bahasa alami untuk sistem pintar Anda menggunakan Gemini AI Google. Untuk mengaktifkan fitur ini, masukkan kunci API yang valid. Ikuti petunjuk di https://aistudio.google.com/app/apikey untuk mendapatkan kunci API gratis.",
       "ConfigureOptions.ApiKey": "Kunci API Google Gemini AI",
       "ConfigureOptions.ModelId": "Identitas Model",
-      "ConfigureOptions.SystemInstructions": "Instruksi Sistem",
-      "ConfigureOptions.SendContextData": "Bagikan konteks sistem dan modul dengan AI."
+      "ConfigureOptions.SystemInstructions": "Instruksi Sistem"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Aktifkan Pengetahuan Mendalam (Membaca program & widget)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Simpan permintaan, respons, dan hasil alat ke disk (mungkin berisi data pribadi)",
       "ConfigureOptions.GoalDiagnostics": "Tampilkan diagnostik tujuan di obrolan",
       "Title": "AI Lokal",
       "Description": "Jalankan LLM (Learning Learning Model) canggih langsung di server HomeGenie Anda. Termasuk API lengkap untuk mengontrol AI dari program dan skrip lain.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Perintah Sistem (Instruksi)",
       "ConfigureOptions.ContextSize": "Kapasitas Memori AI (Jendela Konteks)",
       "ConfigureOptions.MaxTurns": "Memori Obrolan (Jumlah Giliran Maksimum) (0 = tanpa batas)",
-      "ConfigureOptions.SendContextData": "Bagikan konteks sistem dan modul dengan AI.",
       "ConfigureOptions.ModelTemperature": "Kreativitas (Tepat = 0, Kreatif = 2)",
       "ConfigureOptions.ModelList": "Daftar Model AI (YAML)"
     },

@@ -377,8 +377,7 @@
       "Description": "Հնարավորություն է տալիս բնական լեզվի կառավարման ձեր խելացի համակարգի համար՝ օգտագործելով Google-ի Gemini AI-ը: Այս գործառույթը ակտիվացնելու համար մուտքագրեք վավեր API բանալի: Հետևեք https://aistudio.google.com/app/apikey կայքում տրված հրահանգներին՝ անվճար API բանալի ստանալու համար:",
       "ConfigureOptions.ApiKey": "Google Gemini AI API բանալի",
       "ConfigureOptions.ModelId": "Մոդելի ID",
-      "ConfigureOptions.SystemInstructions": "Համակարգի հրահանգներ",
-      "ConfigureOptions.SendContextData": "Կիսվեք համակարգի և մոդուլի համատեքստով արհեստական բանականության հետ"
+      "ConfigureOptions.SystemInstructions": "Համակարգի հրահանգներ"
     },
     "931": {
       "Title": "Երկվորյակների վիջեթ ջին",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Միացնել խորը գիտելիքները (կարդալ ծրագրեր և վիջեթներ)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Գրանցել հարցումները, պատասխանները և գործիքների արդյունքները սկավառակի վրա (կարող են պարունակել անձնական տվյալներ)",
       "ConfigureOptions.GoalDiagnostics": "Զրույցում ցուցադրել նպատակների ախտորոշման տվյալները",
       "Title": "Տեղական արհեստական բանականություն",
       "Description": "Գործարկեք ժամանակակից LLM ծրագրեր անմիջապես ձեր HomeGenie սերվերի վրա: Ներառում է լիարժեք API՝ այլ ծրագրերից և սկրիպտներից արհեստական բանականությունը կառավարելու համար:",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Համակարգի հուշում (հրահանգներ)",
       "ConfigureOptions.ContextSize": "Արհեստական բանականության հիշողության տարողունակություն (համատեքստային պատուհան)",
       "ConfigureOptions.MaxTurns": "Զրույցի հիշողություն (առավելագույն պտույտներ) (0 = անսահմանափակ)",
-      "ConfigureOptions.SendContextData": "Կիսվեք համակարգի և մոդուլի համատեքստով արհեստական բանականության հետ",
       "ConfigureOptions.ModelTemperature": "Ստեղծագործականություն (Ճշգրիտ = 0, Ստեղծագործական = 2)",
       "ConfigureOptions.ModelList": "Արհեստական բանականության մոդելների ցանկ (YAML)"
     },

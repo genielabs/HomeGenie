@@ -377,8 +377,7 @@
       "Description": "Google ର Gemini AI ବ୍ୟବହାର କରି ଆପଣଙ୍କ ସ୍ମାର୍ଟ ସିଷ୍ଟମ ପାଇଁ ପ୍ରାକୃତିକ ଭାଷା ନିୟନ୍ତ୍ରଣ ସକ୍ଷମ କରେ। ଏହି ବୈଶିଷ୍ଟ୍ୟକୁ ସକ୍ରିୟ କରିବା ପାଇଁ, ଏକ ବୈଧ API କୀ ପ୍ରବେଶ କରନ୍ତୁ। ଏକ ମାଗଣା API କୀ ପାଇବା ପାଇଁ https://aistudio.google.com/app/apikey ରେ ଥିବା ନିର୍ଦ୍ଦେଶାବଳୀ ଅନୁସରଣ କରନ୍ତୁ।",
       "ConfigureOptions.ApiKey": "ଗୁଗୁଲ୍ ଜେମିନି ଏଆଇ ଏପିଆଇ କୀ",
       "ConfigureOptions.ModelId": "ମଡେଲ୍ ଆଇଡି",
-      "ConfigureOptions.SystemInstructions": "ସିଷ୍ଟମ୍ ନିର୍ଦ୍ଦେଶାବଳୀ",
-      "ConfigureOptions.SendContextData": "AI ସହିତ ସିଷ୍ଟମ୍ ଏବଂ ମଡ୍ୟୁଲ୍ ପ୍ରସଙ୍ଗ ସେୟାର କରନ୍ତୁ"
+      "ConfigureOptions.SystemInstructions": "ସିଷ୍ଟମ୍ ନିର୍ଦ୍ଦେଶାବଳୀ"
     },
     "931": {
       "Title": "ଜେମିନି ୱିଜେଟ୍ ଜିନି",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "ଗଭୀର ଜ୍ଞାନ (ପ୍ରୋଗ୍ରାମ୍ ଏବଂ ୱିଜେଟ୍ ପଢ଼ନ୍ତୁ) ସକ୍ଷମ କରନ୍ତୁ"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "ଅନୁରୋଧ, ଉତ୍ତର ଏବଂ ଉପକରଣର ଫଳାଫଳ ଡିସ୍କରେ ସଞ୍ଚୟ କରନ୍ତୁ (ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ଥାଇପାରେ)",
       "ConfigureOptions.GoalDiagnostics": "ଚାଟ୍‌ରେ ଲକ୍ଷ୍ୟଗୁଡ଼ିକର ନିଦାନ ସୂଚନା ଦେଖାନ୍ତୁ",
       "Title": "ସ୍ଥାନୀୟ AI",
       "Description": "ଆପଣଙ୍କର HomeGenie ସର୍ଭରରେ ସିଧାସଳଖ ଅତ୍ୟାଧୁନିକ LLM ଚଲାନ୍ତୁ। ଅନ୍ୟ ପ୍ରୋଗ୍ରାମ ଏବଂ ସ୍କ୍ରିପ୍ଟରୁ AI ନିୟନ୍ତ୍ରଣ କରିବା ପାଇଁ ଏକ ସମ୍ପୂର୍ଣ୍ଣ API ଅନ୍ତର୍ଭୁକ୍ତ।",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "ସିଷ୍ଟମ୍ ପ୍ରମ୍ପ୍ଟ (ନିର୍ଦ୍ଦେଶାବଳୀ)",
       "ConfigureOptions.ContextSize": "AI ମେମୋରୀ କ୍ଷମତା (ସନ୍ଦର୍ଭ ୱିଣ୍ଡୋ)",
       "ConfigureOptions.MaxTurns": "ଚାଟ୍ ମେମୋରୀ (ସର୍ବାଧିକ ପାଳି) (୦ = କୌଣସି ସୀମା ନାହିଁ)",
-      "ConfigureOptions.SendContextData": "AI ସହିତ ସିଷ୍ଟମ୍ ଏବଂ ମଡ୍ୟୁଲ୍ ପ୍ରସଙ୍ଗ ସେୟାର କରନ୍ତୁ",
       "ConfigureOptions.ModelTemperature": "ସୃଜନଶୀଳତା (ସଠିକ = 0, ସୃଜନଶୀଳ = 2)",
       "ConfigureOptions.ModelList": "AI ମଡେଲ୍ ତାଲିକା (YAML)"
     },

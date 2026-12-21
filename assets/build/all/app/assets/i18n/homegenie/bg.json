@@ -377,8 +377,7 @@
       "Description": "Активира контрол на естествения език за вашата интелигентна система, използвайки Gemini AI на Google. За да активирате тази функция, въведете валиден API ключ. Следвайте инструкциите на https://aistudio.google.com/app/apikey, за да получите безплатен API ключ.",
       "ConfigureOptions.ApiKey": "Ключ за Google Gemini AI API",
       "ConfigureOptions.ModelId": "Идентификационен номер на модела",
-      "ConfigureOptions.SystemInstructions": "Системни инструкции",
-      "ConfigureOptions.SendContextData": "Споделяне на системния и модулния контекст с изкуствения интелект"
+      "ConfigureOptions.SystemInstructions": "Системни инструкции"
     },
     "931": {
       "Title": "Джемини Уиджет Джийн",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Активиране на задълбочени знания (четене на програми и джаджи)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Записвай заявките, отговорите и резултатите от инструментите на диска (може да съдържат лични данни)",
       "ConfigureOptions.GoalDiagnostics": "Показване на диагностиката на целите в чата",
       "Title": "Локален изкуствен интелект",
       "Description": "Стартирайте най-съвременни LLM-и директно на вашия HomeGenie сървър. Включва пълен API за управление на AI от други програми и скриптове.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Системен подкана (инструкции)",
       "ConfigureOptions.ContextSize": "Капацитет на паметта на изкуствения интелект (контекстен прозорец)",
       "ConfigureOptions.MaxTurns": "Памет за чат (максимален брой ходове) (0 = без ограничение)",
-      "ConfigureOptions.SendContextData": "Споделяне на системния и модулния контекст с изкуствения интелект",
       "ConfigureOptions.ModelTemperature": "Креативност (Прецизност = 0, Креативност = 2)",
       "ConfigureOptions.ModelList": "Списък с модели на изкуствен интелект (YAML)"
     },

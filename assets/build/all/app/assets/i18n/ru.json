@@ -758,6 +758,7 @@
   "save_schedule": "Расписание · Сохранять",
   "set_schedule_enabled": "Расписание · Давать возможность / Запрещать",
   "delete_schedule": "Расписание · Удалить",
+  "ai_chat_widget_repair": "Исправление виджета",
   "author_artifact": "Создание или редактирование содержимого",
   "chat_image_requirements": "Используйте изображения JPEG, PNG или WebP размером до 4 МБ каждое.",
   "read_source": "Чтение источника",

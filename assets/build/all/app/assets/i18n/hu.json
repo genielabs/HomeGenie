@@ -758,6 +758,7 @@
   "save_schedule": "Ütemezés · Megtakarítás",
   "set_schedule_enabled": "Ütemezés · Engedélyezés / Letiltás",
   "delete_schedule": "Ütemezés · Töröl",
+  "ai_chat_widget_repair": "Modul javítása",
   "author_artifact": "Tartalom létrehozása vagy szerkesztése",
   "chat_image_requirements": "Használjon egyenként legfeljebb 4 MB méretű JPEG-, PNG- vagy WebP-képeket.",
   "read_source": "Forrás olvasása",

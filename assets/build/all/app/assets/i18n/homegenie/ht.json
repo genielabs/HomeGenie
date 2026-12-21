@@ -377,8 +377,7 @@
       "Description": "Pèmèt kontwòl lang natirèl pou sistèm entelijan ou a lè l sèvi avèk Gemini AI Google la. Pou aktive fonksyon sa a, antre yon kle API ki valab. Swiv enstriksyon yo nan https://aistudio.google.com/app/apikey pou jwenn yon kle API gratis.",
       "ConfigureOptions.ApiKey": "Kle API Google Gemini AI a",
       "ConfigureOptions.ModelId": "ID Modèl",
-      "ConfigureOptions.SystemInstructions": "Enstriksyon Sistèm yo",
-      "ConfigureOptions.SendContextData": "Pataje kontèks sistèm ak modil la avèk IA a"
+      "ConfigureOptions.SystemInstructions": "Enstriksyon Sistèm yo"
     },
     "931": {
       "Title": "Widjè Gemini Jeni",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Aktive Konesans Pwofon (Li pwogram ak widjèt)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Anrejistre demann, repons ak rezilta zouti yo sou disk la (yo ka gen done pèsonèl)",
       "ConfigureOptions.GoalDiagnostics": "Montre enfòmasyon dyagnostik objektif yo nan chat la",
       "Title": "IA lokal",
       "Description": "Kouri LLM dènye kri yo dirèkteman sou sèvè HomeGenie ou a. Gen ladan yon API konplè pou kontwole IA a soti nan lòt pwogram ak script.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Sistèm Enstriksyon (Enstriksyon)",
       "ConfigureOptions.ContextSize": "Kapasite Memwa IA (Fenèt Kontèks)",
       "ConfigureOptions.MaxTurns": "Memwa Chat (Tou Maksimòm) (0 = pa gen limit)",
-      "ConfigureOptions.SendContextData": "Pataje kontèks sistèm ak modil la avèk IA a",
       "ConfigureOptions.ModelTemperature": "Kreyativite (Presi = 0, Kreyatif = 2)",
       "ConfigureOptions.ModelList": "Lis Modèl IA (YAML)"
     },

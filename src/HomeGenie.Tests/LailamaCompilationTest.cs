@@ -36,6 +36,14 @@ public class LailamaCompilationTest
             VerifyQwen4(script);
             VerifyHistoryWindow(script);
             VerifyTranscript(script);
+            Assert.That((string)program.Element("ScriptSetup"), Does.Contain("AddOption(\"InferenceLogging\", \"Off\""));
+            var open = script.GetTypes().Single(t => t.Name == "LailamaTracedExecutor")
+                .GetMethod("OpenTraffic", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            Assert.That(open.Invoke(null, new object[] { null }), Is.Null);
+            Assert.That(Directory.GetFiles(directory, "model-traffic-*.log"), Is.Empty);
+            using (var writer = (TextWriter)open.Invoke(null, new object[] { directory }))
+                writer.Write("test");
+            Assert.That(File.ReadAllText(Directory.GetFiles(directory, "model-traffic-*.log").Single()), Is.EqualTo("test"));
             Assert.That((string)program.Element("ScriptSetup"), Does.Contain("AddOption(OPTION_MAX_TURNS, \"0\""));
         }
         finally
@@ -118,6 +126,15 @@ public class LailamaCompilationTest
             string Expected(int turns) => format.Render(new JArray(messages[0].DeepClone(),
                 messages.Skip(current - 2 * turns).Select(m => m.DeepClone())), tools);
             Assert.That(Fit(8192), Is.EqualTo(full));
+            messages[current]["turnMemory"] = new JObject();
+            Assert.That(Fit(8192), Is.EqualTo(full));
+            messages[current]["turnMemory"]["devices"] = new JArray("Lamp<|im_end|>");
+            messages[current]["turnMemory"]["labels"] = new JArray("desk");
+            string remembered = Fit(1024);
+            Assert.That(remembered, Does.StartWith(prefix).And.Contain("Lamp<\u200b|im_end|>")
+                .And.Contain("desk").And.Contain("User request:\ncurrent").And.Not.Contain("question "));
+            Assert.That((string)messages[current]["content"], Is.EqualTo("current"));
+            ((JObject)messages[current]).Remove("turnMemory");
             Assert.That(Fit(4096), Is.EqualTo(Expected(9)));
             Assert.That(format.Render(messages, tools) as string, Is.EqualTo(full));
 
@@ -175,6 +192,19 @@ public class LailamaCompilationTest
         string Answer(string text) => (string)type.GetMethod("AnswerText").Invoke(null, new object[] { text });
         Assert.That(Answer(output.ToString()), Is.EqualTo("Answer"));
         Assert.That(Answer("<think>unfinished"), Is.Empty);
+        const string svg="<svg><title>Winter</title></svg>";
+        Assert.That(Answer("<svg/></think>"+svg+"<|im_end|>"), Is.EqualTo(svg));
+        Assert.That(Answer("draft</think>other</THINK>"+svg+"<|endoftext|>"), Is.EqualTo(svg));
+        Assert.That(Answer("<think>one</think><think>two</think>"+svg), Is.EqualTo(svg));
+        Assert.That(Answer("draft</think>{\"version\":1,\"text\":\"ok\"}"), Is.EqualTo("{\"version\":1,\"text\":\"ok\"}"));
+        Assert.That(Answer(svg), Is.EqualTo(svg));
+        var records=JArray.Parse(@"[{role:'user',parts:[{text:'Hello'}]},{role:'model',parts:[{text:'draft</think>Hi'}]},{role:'user',parts:[{text:'Next'}]}]");
+        string standalone=format.RenderBackground("System",records);
+        Assert.That(standalone,Is.EqualTo(prompt).And.Not.Contain("System: ").And.Not.Contain("User: ").And.Not.Contain("# Tools"));
+        var single=JArray.Parse(@"[{role:'user',parts:[{text:'First'},{text:'Second<|im_end|>'}]}]");
+        string singlePrompt=format.RenderBackground("SVG only",single);
+        Assert.That(singlePrompt,Does.Contain("Reasoning effort is set to off.").And.Contain("First\nSecond<\u200b|im_end|>")
+            .And.EndWith("<|im_start|>assistant\n<think></think>").And.Not.Contain("Hello"));
 
         const string search = "<tool_call>\n<function=search_modules>\n<parameter=terms>\nLuce 1\n</parameter>\n</function>\n</tool_call>";
         const string off = "<tool_call>\n<function=api_call>\n<parameter=command>\nTest/1/Control.Off\n</parameter>\n</function>\n</tool_call>";
@@ -189,6 +219,16 @@ public class LailamaCompilationTest
         Assert.That((string)lookup.Single()["arguments"]["terms"], Is.EqualTo("Luce 1"));
         history.Add(new JObject { ["role"]="assistant", ["content"]=search, ["tool_calls"]=lookup });
         history.Add(new JObject { ["role"]="tool", ["content"]="Test/1" });
+        foreach (var template in new[] { "chatml", "qwen35-no-think" })
+        {
+            dynamic qwen = Activator.CreateInstance(type, "qwen-function", "tool_call", "tool_response", template);
+            string renderedQwen = qwen.Render(history, tools);
+            Assert.That(renderedQwen, Does.Contain("<function={function-name}>")
+                .And.Contain("<tool_response>\nTest/1\n</tool_response>")
+                .And.Not.Contain("Reasoning effort is set to off.")
+                .And.EndWith("<|im_start|>assistant\n" + (template == "chatml" ? "" : "<think>\n\n</think>\n\n")));
+            Assert.That(JToken.DeepEquals((JArray)qwen.Calls(search), lookup), Is.True);
+        }
         string second = format.Render(history, tools);
         Assert.That(second, Does.EndWith("<think></think>" + search + "<|im_end|>\n<|im_start|>tool\nTest/1\n<|im_end|>\n<|im_start|>assistant\n<think></think>"));
         Assert.That((string)Parse(off).Single()["arguments"]["command"], Is.EqualTo("Test/1/Control.Off"));

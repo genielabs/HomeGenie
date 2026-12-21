@@ -377,8 +377,7 @@
       "Description": "Aktiveer natuurlike taalbeheer vir jou slimstelsel met behulp van Google se Gemini KI. Om hierdie kenmerk te aktiveer, voer 'n geldige API-sleutel in. Volg die instruksies by https://aistudio.google.com/app/apikey om 'n gratis API-sleutel te kry.",
       "ConfigureOptions.ApiKey": "Google Gemini KI API-sleutel",
       "ConfigureOptions.ModelId": "Model-ID",
-      "ConfigureOptions.SystemInstructions": "Stelselinstruksies",
-      "ConfigureOptions.SendContextData": "Deel stelsel- en modulekonteks met die KI"
+      "ConfigureOptions.SystemInstructions": "Stelselinstruksies"
     },
     "931": {
       "Title": "Tweeling-widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Aktiveer diepgaande kennis (lees programme en widgets)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Stoor opdragte, antwoorde en hulpmiddelresultate op skyf (kan persoonlike data bevat)",
       "ConfigureOptions.GoalDiagnostics": "Wys doelwitdiagnostiek in die klets",
       "Title": "Plaaslike KI",
       "Description": "Laat die nuutste LLM's direk op jou HomeGenie-bediener loop. Sluit 'n volledige API in om die KI vanaf ander programme en skrifte te beheer.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Stelselprompt (instruksies)",
       "ConfigureOptions.ContextSize": "KI-geheuekapasiteit (konteksvenster)",
       "ConfigureOptions.MaxTurns": "Kletsgeheue (Maksimum beurte) (0 = geen limiet)",
-      "ConfigureOptions.SendContextData": "Deel stelsel- en modulekonteks met die KI",
       "ConfigureOptions.ModelTemperature": "Kreatiwiteit (Presies = 0, Kreatief = 2)",
       "ConfigureOptions.ModelList": "KI-modellys (YAML)"
     },

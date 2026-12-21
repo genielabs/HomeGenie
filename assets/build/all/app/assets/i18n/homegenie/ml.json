@@ -377,8 +377,7 @@
       "Description": "ഗൂഗിളിന്റെ ജെമിനി AI ഉപയോഗിച്ച് നിങ്ങളുടെ സ്മാർട്ട് സിസ്റ്റത്തിനായി സ്വാഭാവിക ഭാഷാ നിയന്ത്രണം പ്രാപ്തമാക്കുന്നു. ഈ സവിശേഷത സജീവമാക്കുന്നതിന്, സാധുവായ ഒരു API കീ നൽകുക. സൗജന്യ API കീ ലഭിക്കുന്നതിന് https://aistudio.google.com/app/apikey എന്നതിലെ നിർദ്ദേശങ്ങൾ പാലിക്കുക.",
       "ConfigureOptions.ApiKey": "ഗൂഗിൾ ജെമിനി AI API കീ",
       "ConfigureOptions.ModelId": "മോഡൽ ഐഡി",
-      "ConfigureOptions.SystemInstructions": "സിസ്റ്റം നിർദ്ദേശങ്ങൾ",
-      "ConfigureOptions.SendContextData": "സിസ്റ്റവും മൊഡ്യൂൾ സന്ദർഭവും AI-യുമായി പങ്കിടുക"
+      "ConfigureOptions.SystemInstructions": "സിസ്റ്റം നിർദ്ദേശങ്ങൾ"
     },
     "931": {
       "Title": "ജെമിനി വിഡ്ജറ്റ് ജെനി",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "ആഴത്തിലുള്ള അറിവ് പ്രാപ്തമാക്കുക (പ്രോഗ്രാമുകളും വിജറ്റുകളും വായിക്കുക)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "അഭ്യർത്ഥനകളും മറുപടികളും ടൂൾ ഫലങ്ങളും ഡിസ്കിൽ സൂക്ഷിക്കുക (വ്യക്തിഗത വിവരങ്ങൾ അടങ്ങിയേക്കാം)",
       "ConfigureOptions.GoalDiagnostics": "ലക്ഷ്യങ്ങളുടെ പ്രശ്നനിർണയ വിവരങ്ങൾ ചാറ്റിൽ കാണിക്കുക",
       "Title": "ലോക്കൽ AI",
       "Description": "നിങ്ങളുടെ HomeGenie സെർവറിൽ നേരിട്ട് അത്യാധുനിക LLM-കൾ പ്രവർത്തിപ്പിക്കുക. മറ്റ് പ്രോഗ്രാമുകളിൽ നിന്നും സ്ക്രിപ്റ്റുകളിൽ നിന്നും AI നിയന്ത്രിക്കുന്നതിന് ഒരു പൂർണ്ണ API ഉൾപ്പെടുന്നു.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "സിസ്റ്റം പ്രോംപ്റ്റ് (നിർദ്ദേശങ്ങൾ)",
       "ConfigureOptions.ContextSize": "AI മെമ്മറി ശേഷി (സന്ദർഭ വിൻഡോ)",
       "ConfigureOptions.MaxTurns": "ചാറ്റ് മെമ്മറി (പരമാവധി തിരിവുകൾ) (0 = പരിധിയില്ല)",
-      "ConfigureOptions.SendContextData": "സിസ്റ്റവും മൊഡ്യൂൾ സന്ദർഭവും AI-യുമായി പങ്കിടുക",
       "ConfigureOptions.ModelTemperature": "സർഗ്ഗാത്മകത (കൃത്യം = 0, സർഗ്ഗാത്മകത = 2)",
       "ConfigureOptions.ModelList": "AI മോഡൽ ലിസ്റ്റ് (YAML)"
     },

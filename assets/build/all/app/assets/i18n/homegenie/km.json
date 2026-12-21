@@ -377,8 +377,7 @@
       "Description": "បើកការគ្រប់គ្រងភាសាធម្មជាតិសម្រាប់ប្រព័ន្ធឆ្លាតវៃរបស់អ្នកដោយប្រើ Gemini AI របស់ Google ។ ដើម្បីដំណើរការមុខងារនេះ សូមបញ្ចូលសោ API ត្រឹមត្រូវ។ អនុវត្តតាមការណែនាំនៅ https://aistudio.google.com/app/apikey ដើម្បីទទួលបានគន្លឹះ API ឥតគិតថ្លៃ។",
       "ConfigureOptions.ApiKey": "គន្លឹះ Google Gemini AI API",
       "ConfigureOptions.ModelId": "លេខសម្គាល់ម៉ូដែល",
-      "ConfigureOptions.SystemInstructions": "ការណែនាំអំពីប្រព័ន្ធ",
-      "ConfigureOptions.SendContextData": "ចែករំលែកបរិបទប្រព័ន្ធ និងម៉ូឌុលជាមួយ AI"
+      "ConfigureOptions.SystemInstructions": "ការណែនាំអំពីប្រព័ន្ធ"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "បើកដំណើរការចំណេះដឹងស៊ីជម្រៅ (អានកម្មវិធី និងធាតុក្រាហ្វិក)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "កត់ត្រាសំណើ ចម្លើយ និងលទ្ធផលឧបករណ៍លើថាស (អាចមានទិន្នន័យផ្ទាល់ខ្លួន)",
       "ConfigureOptions.GoalDiagnostics": "បង្ហាញព័ត៌មានវិនិច្ឆ័យបញ្ហានៃគោលដៅក្នុងការជជែក",
       "Title": "បញ្ញាសិប្បនិម្មិតក្នុងស្រុក",
       "Description": "ដំណើរការ LLM ទំនើបៗដោយផ្ទាល់នៅលើម៉ាស៊ីនមេ HomeGenie របស់អ្នក។ រួមបញ្ចូល API ពេញលេញដើម្បីគ្រប់គ្រង AI ពីកម្មវិធី និងស្គ្រីបផ្សេងទៀត។",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "ការណែនាំអំពីប្រព័ន្ធ (ការណែនាំ)",
       "ConfigureOptions.ContextSize": "សមត្ថភាពអង្គចងចាំ AI (បង្អួចបរិបទ)",
       "ConfigureOptions.MaxTurns": "អង្គចងចាំជជែក (ចំនួនវេនអតិបរមា) (០ = គ្មានដែនកំណត់)",
-      "ConfigureOptions.SendContextData": "ចែករំលែកបរិបទប្រព័ន្ធ និងម៉ូឌុលជាមួយ AI",
       "ConfigureOptions.ModelTemperature": "ភាពច្នៃប្រឌិត (ច្បាស់លាស់ = ០, ភាពច្នៃប្រឌិត = ២)",
       "ConfigureOptions.ModelList": "បញ្ជីគំរូ AI (YAML)"
     },

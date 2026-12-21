@@ -55,7 +55,7 @@ Use the same body as Generate, sent to `System.Utility/AiGenie/Request.Execute` 
 
 Poll Request.Status and cancel with Request.Cancel exactly as for Generate. Generate and Execute share the same provider slot; a second background request is busy while the first is active. Execute starts with no chat history. Gemini uses the existing structured coordinator; Lailama uses the existing text/context/artifact coordinator with a native session dedicated to the whole background request, including lookup and repair rounds. Background tokens and resets are not published to the chat UI.
 
-Execute reads the selected provider's stored `AI.Chat.Context` and `AI.Chat.Capabilities`. Local defaults/master sharing follow Lailama's policy. Callers cannot increase permissions. Policies are checked again before additional lookups/actions and intersected with the original request: changes can restrict an active request but cannot expand it.
+Execute reads the selected provider's stored `AI.Chat.Context` and `AI.Chat.Capabilities`. Callers cannot increase permissions. Policies are checked again before additional lookups/actions and intersected with the original request: changes can restrict an active request but cannot expand it.
 
 Device controls, configurable module settings, automation deployment/repair and generated widget/composite output use the existing action classes and canonical contracts. Read-only lookups require their context categories; device writes require deviceControl. Program and widget work require their separate capabilities. Generated widget sources are returned in the result; Execute does not automatically save or place a widget on a dashboard.
 
@@ -71,7 +71,7 @@ The common `Request.Run` and provider `Provider.Request.Execute` bridges accept 
 
 ## Policy and isolation
 
-The service reads `AI.Chat.Context` from the selected provider module for each job. Lailama's `ConfigureOptions.SendContextData` master switch is also honored. Callers cannot override context selections or permissions through the request body. Generate has no action execution, even when the provider's chat allows device control or program creation. Selected system context may be sent to the selected provider, including cloud providers, as configured by the user.
+The service reads `AI.Chat.Context` from the selected provider module for each job. Callers cannot override context selections or permissions through the request body. Generate has no action execution, even when the provider's chat allows device control or program creation. Selected system context may be sent to the selected provider, including cloud providers, as configured by the user.
 
 Local generation exclusively leases the already-loaded native context, resets its conversation contents for the request and invalidates chat-session reuse. The persisted chat stays unchanged; the next chat turn rebuilds its native conversation normally. Cancellation does not release native resources until inference has exited.
 

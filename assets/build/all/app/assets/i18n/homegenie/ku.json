@@ -377,8 +377,7 @@
       "Description": "Bi karanîna Gemini AI ya Google-ê, kontrola zimanê xwezayî ji bo pergala we ya jîr çalak dike. Ji bo çalakkirina vê taybetmendiyê, mifteyek API-yê ya derbasdar binivîse. Ji bo bidestxistina mifteyek API-yê ya belaş, rêwerzên li https://aistudio.google.com/app/apikey bişopînin.",
       "ConfigureOptions.ApiKey": "Mifteya API ya Google Gemini AI",
       "ConfigureOptions.ModelId": "Nasnameya Modelê",
-      "ConfigureOptions.SystemInstructions": "Rênimayên Sîstemê",
-      "ConfigureOptions.SendContextData": "Çarçoveya sîstem û modulê bi AI re parve bike"
+      "ConfigureOptions.SystemInstructions": "Rênimayên Sîstemê"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Zanîna Kûr Çalak Bike (Bername û widgetan Bixwîne)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Daxwaz, bersiv û encamên amûran li ser dîskê tomar bike (dibe ku daneyên kesane dihewînin)",
       "ConfigureOptions.GoalDiagnostics": "Agahiyên teşxîsa armancan di sohbetê de nîşan bide",
       "Title": "AI-ya herêmî",
       "Description": "LLM-yên herî pêşketî rasterast li ser servera xwe ya HomeGenie bimeşînin. API-yek tevahî vedihewîne da ku AI-ê ji bername û skrîptên din kontrol bike.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Fermana Sîstemê (Talîmat)",
       "ConfigureOptions.ContextSize": "Kapasîteya Bîra AI (Pencereya Kontekstê)",
       "ConfigureOptions.MaxTurns": "Bîra Sohbetê (Zivirandinên Herî Zêde) (0 = bê sînor)",
-      "ConfigureOptions.SendContextData": "Çarçoveya sîstem û modulê bi AI re parve bike",
       "ConfigureOptions.ModelTemperature": "Afirînerî (Rast = 0, Afirînerî = 2)",
       "ConfigureOptions.ModelList": "Lîsteya Modelên AI (YAML)"
     },

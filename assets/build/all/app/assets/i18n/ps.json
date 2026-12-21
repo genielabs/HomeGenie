@@ -758,6 +758,7 @@
   "save_schedule": "مهالویش · خوندي کړئ",
   "set_schedule_enabled": "مهالویش · فعالول / غیر فعال کړئ",
   "delete_schedule": "مهالویش · ړنګول",
+  "ai_chat_widget_repair": "د ویجټ سمون",
   "author_artifact": "د منځپانګې جوړول یا سمول",
   "chat_image_requirements": "د JPEG، PNG یا WebP انځورونه وکاروئ چې د هر یوه اندازه له 4 MB څخه زیاته نه وي.",
   "read_source": "سرچینه لوستل",

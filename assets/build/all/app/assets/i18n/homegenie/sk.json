@@ -377,8 +377,7 @@
       "Description": "Umožňuje ovládanie prirodzeného jazyka pre váš inteligentný systém pomocou umelej inteligencie Gemini od spoločnosti Google. Ak chcete túto funkciu aktivovať, zadajte platný kľúč API. Postupujte podľa pokynov na stránke https://aistudio.google.com/app/apikey a získajte bezplatný kľúč API.",
       "ConfigureOptions.ApiKey": "Kľúč API pre umelú inteligenciu Google Gemini",
       "ConfigureOptions.ModelId": "ID modelu",
-      "ConfigureOptions.SystemInstructions": "Systémové pokyny",
-      "ConfigureOptions.SendContextData": "Zdieľajte kontext systému a modulov s umelou inteligenciou"
+      "ConfigureOptions.SystemInstructions": "Systémové pokyny"
     },
     "931": {
       "Title": "Džin z widgetu Gemini",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Povoliť hlboké znalosti (čítať programy a widgety)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Ukladať požiadavky, odpovede a výsledky nástrojov na disk (môžu obsahovať osobné údaje)",
       "ConfigureOptions.GoalDiagnostics": "Zobraziť diagnostiku cieľov v chate",
       "Title": "Lokálna umelá inteligencia",
       "Description": "Spúšťajte najmodernejšie LLM priamo na vašom serveri HomeGenie. Zahŕňa kompletné API na ovládanie AI z iných programov a skriptov.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Systémový výzva (pokyny)",
       "ConfigureOptions.ContextSize": "Kapacita pamäte AI (kontextové okno)",
       "ConfigureOptions.MaxTurns": "Pamäť chatu (maximálny počet ťahov) (0 = bez obmedzenia)",
-      "ConfigureOptions.SendContextData": "Zdieľajte kontext systému a modulov s umelou inteligenciou",
       "ConfigureOptions.ModelTemperature": "Kreativita (Presnosť = 0, Kreatívnosť = 2)",
       "ConfigureOptions.ModelList": "Zoznam modelov umelej inteligencie (YAML)"
     },

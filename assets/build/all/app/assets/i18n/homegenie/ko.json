@@ -377,8 +377,7 @@
       "Description": "Google Gemini AI를 사용하여 스마트 시스템의 자연어 제어를 지원합니다. 이 기능을 활성화하려면 유효한 API 키를 입력하세요. https://aistudio.google.com/app/apikey의 안내에 따라 무료 API 키를 받으세요.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API 키",
       "ConfigureOptions.ModelId": "모델 ID",
-      "ConfigureOptions.SystemInstructions": "시스템 지침",
-      "ConfigureOptions.SendContextData": "시스템 및 모듈 컨텍스트를 AI와 공유합니다."
+      "ConfigureOptions.SystemInstructions": "시스템 지침"
     },
     "931": {
       "Title": "제미니 위젯 지니",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "심층 지식 활성화 (프로그램 및 위젯 읽기)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "프롬프트, 응답 및 도구 결과를 디스크에 기록 (개인정보가 포함될 수 있음)",
       "ConfigureOptions.GoalDiagnostics": "채팅에 목표 진단 정보 표시",
       "Title": "로컬 AI",
       "Description": "최첨단 LLM(로컬 라이프사이클 관리)을 HomeGenie 서버에서 직접 실행하세요. 다른 프로그램 및 스크립트에서 AI를 제어할 수 있는 완벽한 API가 포함되어 있습니다.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "시스템 안내 메시지(지침)",
       "ConfigureOptions.ContextSize": "AI 메모리 용량(컨텍스트 윈도우)",
       "ConfigureOptions.MaxTurns": "채팅 메모리(최대 턴 수) (0 = 제한 없음)",
-      "ConfigureOptions.SendContextData": "시스템 및 모듈 컨텍스트를 AI와 공유합니다.",
       "ConfigureOptions.ModelTemperature": "창의성 (정확도 = 0, 창의성 = 2)",
       "ConfigureOptions.ModelList": "AI 모델 목록(YAML)"
     },

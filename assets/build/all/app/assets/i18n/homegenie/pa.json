@@ -377,8 +377,7 @@
       "Description": "ਗੂਗਲ ਦੇ ਜੈਮਿਨੀ ਏਆਈ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਤੁਹਾਡੇ ਸਮਾਰਟ ਸਿਸਟਮ ਲਈ ਕੁਦਰਤੀ ਭਾਸ਼ਾ ਨਿਯੰਤਰਣ ਨੂੰ ਸਮਰੱਥ ਬਣਾਉਂਦਾ ਹੈ। ਇਸ ਵਿਸ਼ੇਸ਼ਤਾ ਨੂੰ ਕਿਰਿਆਸ਼ੀਲ ਕਰਨ ਲਈ, ਇੱਕ ਵੈਧ API ਕੁੰਜੀ ਦਰਜ ਕਰੋ। ਇੱਕ ਮੁਫਤ API ਕੁੰਜੀ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ https://aistudio.google.com/app/apikey 'ਤੇ ਨਿਰਦੇਸ਼ਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ।",
       "ConfigureOptions.ApiKey": "ਗੂਗਲ ਜੈਮਿਨੀ ਏਆਈ ਏਪੀਆਈ ਕੁੰਜੀ",
       "ConfigureOptions.ModelId": "ਮਾਡਲ ਆਈਡੀ",
-      "ConfigureOptions.SystemInstructions": "ਸਿਸਟਮ ਨਿਰਦੇਸ਼",
-      "ConfigureOptions.SendContextData": "AI ਨਾਲ ਸਿਸਟਮ ਅਤੇ ਮੋਡੀਊਲ ਸੰਦਰਭ ਸਾਂਝਾ ਕਰੋ"
+      "ConfigureOptions.SystemInstructions": "ਸਿਸਟਮ ਨਿਰਦੇਸ਼"
     },
     "931": {
       "Title": "ਜੈਮਿਨੀ ਵਿਜੇਟ ਜਿਨੀ",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "ਡੂੰਘੇ ਗਿਆਨ ਨੂੰ ਸਮਰੱਥ ਬਣਾਓ (ਪ੍ਰੋਗਰਾਮ ਅਤੇ ਵਿਜੇਟਸ ਪੜ੍ਹੋ)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "ਬੇਨਤੀਆਂ, ਜਵਾਬ ਅਤੇ ਟੂਲਾਂ ਦੇ ਨਤੀਜੇ ਡਿਸਕ ਉੱਤੇ ਸੰਭਾਲੋ (ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਹੋ ਸਕਦੀ ਹੈ)",
       "ConfigureOptions.GoalDiagnostics": "ਚੈਟ ਵਿੱਚ ਟੀਚਿਆਂ ਦੀ ਜਾਂਚ ਜਾਣਕਾਰੀ ਦਿਖਾਓ",
       "Title": "ਸਥਾਨਕ ਏ.ਆਈ.",
       "Description": "ਆਪਣੇ HomeGenie ਸਰਵਰ 'ਤੇ ਸਿੱਧੇ ਅਤਿ-ਆਧੁਨਿਕ LLM ਚਲਾਓ। ਹੋਰ ਪ੍ਰੋਗਰਾਮਾਂ ਅਤੇ ਸਕ੍ਰਿਪਟਾਂ ਤੋਂ AI ਨੂੰ ਕੰਟਰੋਲ ਕਰਨ ਲਈ ਇੱਕ ਪੂਰਾ API ਸ਼ਾਮਲ ਹੈ।",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "ਸਿਸਟਮ ਪ੍ਰੋਂਪਟ (ਨਿਰਦੇਸ਼)",
       "ConfigureOptions.ContextSize": "AI ਮੈਮੋਰੀ ਸਮਰੱਥਾ (ਸੰਦਰਭ ਵਿੰਡੋ)",
       "ConfigureOptions.MaxTurns": "ਚੈਟ ਮੈਮੋਰੀ (ਵੱਧ ਤੋਂ ਵੱਧ ਵਾਰੀ) (0 = ਕੋਈ ਸੀਮਾ ਨਹੀਂ)",
-      "ConfigureOptions.SendContextData": "AI ਨਾਲ ਸਿਸਟਮ ਅਤੇ ਮੋਡੀਊਲ ਸੰਦਰਭ ਸਾਂਝਾ ਕਰੋ",
       "ConfigureOptions.ModelTemperature": "ਰਚਨਾਤਮਕਤਾ (ਸਟੀਕ = 0, ਰਚਨਾਤਮਕ = 2)",
       "ConfigureOptions.ModelList": "ਏਆਈ ਮਾਡਲ ਸੂਚੀ (YAML)"
     },

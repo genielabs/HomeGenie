@@ -377,8 +377,7 @@
       "Description": "Virkjar stjórn á náttúrulegu tungumáli fyrir snjallkerfið þitt með Gemini gervigreind Google. Til að virkja þennan eiginleika skaltu slá inn gilt API-lykil. Fylgdu leiðbeiningunum á https://aistudio.google.com/app/apikey til að fá ókeypis API-lykil.",
       "ConfigureOptions.ApiKey": "Lykill fyrir Google Gemini gervigreindarforritaskil",
       "ConfigureOptions.ModelId": "Gerðarauðkenni",
-      "ConfigureOptions.SystemInstructions": "Leiðbeiningar um kerfið",
-      "ConfigureOptions.SendContextData": "Deila kerfis- og einingasamhengi með gervigreindinni"
+      "ConfigureOptions.SystemInstructions": "Leiðbeiningar um kerfið"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Virkja djúpa þekkingu (Lesa forrit og búnað)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Vista beiðnir, svör og niðurstöður verkfæra á diski (geta innihaldið persónuupplýsingar)",
       "ConfigureOptions.GoalDiagnostics": "Sýna greiningarupplýsingar um markmið í spjalli",
       "Title": "Staðbundin gervigreind",
       "Description": "Keyrðu nýjustu LLM-kerfin beint á HomeGenie-þjóninum þínum. Inniheldur fullt forritaskil (API) til að stjórna gervigreindinni frá öðrum forritum og forskriftum.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Kerfisfyrirmæli (leiðbeiningar)",
       "ConfigureOptions.ContextSize": "Minnigeta gervigreindar (samhengisgluggi)",
       "ConfigureOptions.MaxTurns": "Spjallminni (hámarksfjöldi beygna) (0 = engin takmörk)",
-      "ConfigureOptions.SendContextData": "Deila kerfis- og einingasamhengi með gervigreindinni",
       "ConfigureOptions.ModelTemperature": "Sköpunargáfa (Nákvæmni = 0, Skapandi = 2)",
       "ConfigureOptions.ModelList": "Listi yfir gervigreindarlíkön (YAML)"
     },

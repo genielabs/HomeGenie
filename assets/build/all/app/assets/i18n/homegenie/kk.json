@@ -377,8 +377,7 @@
       "Description": "Google Gemini AI көмегімен смарт жүйеңіз үшін табиғи тілді басқаруды қосады. Бұл мүмкіндікті белсендіру үшін жарамды API кілтін енгізіңіз. Тегін API кілтін алу үшін https://aistudio.google.com/app/apikey бетіндегі нұсқауларды орындаңыз.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API кілті",
       "ConfigureOptions.ModelId": "Үлгі идентификаторы",
-      "ConfigureOptions.SystemInstructions": "Жүйелік нұсқаулар",
-      "ConfigureOptions.SendContextData": "Жүйе мен модуль контекстін жасанды интеллектпен бөлісіңіз"
+      "ConfigureOptions.SystemInstructions": "Жүйелік нұсқаулар"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Терең білімді қосу (бағдарламалар мен виджеттерді оқу)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Сұрауларды, жауаптарды және құрал нәтижелерін дискіге жазу (жеке деректер болуы мүмкін)",
       "ConfigureOptions.GoalDiagnostics": "Чатта мақсаттардың диагностикасын көрсету",
       "Title": "Жергілікті жасанды интеллект",
       "Description": "HomeGenie серверіңізде тікелей заманауи LLM іске қосыңыз. Басқа бағдарламалар мен сценарийлерден жасанды интеллектті басқаруға арналған толық API қамтиды.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Жүйелік нұсқаулық (нұсқаулар)",
       "ConfigureOptions.ContextSize": "Жасанды интеллект жады сыйымдылығы (контексттік терезе)",
       "ConfigureOptions.MaxTurns": "Чат жады (максималды айналым) (0 = шектеусіз)",
-      "ConfigureOptions.SendContextData": "Жүйе мен модуль контекстін жасанды интеллектпен бөлісіңіз",
       "ConfigureOptions.ModelTemperature": "Шығармашылық (Дәлдік = 0, Шығармашылық = 2)",
       "ConfigureOptions.ModelList": "Жасанды интеллект үлгілерінің тізімі (YAML)"
     },

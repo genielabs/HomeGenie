@@ -377,8 +377,7 @@
       "Description": "Activează controlul în limbaj natural pentru sistemul tău inteligent folosind inteligența artificială Gemini de la Google. Pentru a activa această funcție, introdu o cheie API validă. Urmează instrucțiunile de la https://aistudio.google.com/app/apikey pentru a obține o cheie API gratuită.",
       "ConfigureOptions.ApiKey": "Cheia API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID-ul modelului",
-      "ConfigureOptions.SystemInstructions": "Instrucțiuni de sistem",
-      "ConfigureOptions.SendContextData": "Partajați contextul sistemului și al modulelor cu inteligența artificială"
+      "ConfigureOptions.SystemInstructions": "Instrucțiuni de sistem"
     },
     "931": {
       "Title": "Gemeni Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Activează cunoștințe aprofundate (citește programe și widget-uri)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Salvează pe disc solicitările, răspunsurile și rezultatele instrumentelor (pot conține date personale)",
       "ConfigureOptions.GoalDiagnostics": "Afișează informațiile de diagnostic ale obiectivelor în chat",
       "Title": "IA locală",
       "Description": "Rulați LLM-uri de ultimă generație direct pe serverul dvs. HomeGenie. Include o API completă pentru a controla inteligența artificială din alte programe și scripturi.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Instrucțiuni de sistem",
       "ConfigureOptions.ContextSize": "Capacitatea memoriei AI (fereastră contextuală)",
       "ConfigureOptions.MaxTurns": "Memorie Chat (Max. Runde) (0 = fără limită)",
-      "ConfigureOptions.SendContextData": "Partajați contextul sistemului și al modulelor cu inteligența artificială",
       "ConfigureOptions.ModelTemperature": "Creativitate (Precis = 0, Creativ = 2)",
       "ConfigureOptions.ModelList": "Listă de modele AI (YAML)"
     },

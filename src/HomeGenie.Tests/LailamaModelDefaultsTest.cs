@@ -77,8 +77,14 @@ public class LailamaModelDefaultsTest {
         string yaml=File.ReadAllText(Path.Combine(repository,"assets/build/all/data/programs/940/models.yaml"));
         var type=typeof(Dictionary<,>).MakeGenericType(typeof(string),profile);
         var models=(IDictionary)new DeserializerBuilder().Build().Deserialize(yaml,type);
-        Assert.That(models.Count,Is.EqualTo(6));
+        Assert.That(models.Count,Is.EqualTo(9));
+        int widgetProfiles = 0;
         foreach(DictionaryEntry entry in models) {
+            if ((bool)profile.GetField("DefaultWidgets").GetValue(entry.Value)) {
+                widgetProfiles++;
+                Assert.That(profile.GetField("DefaultContextSize").GetValue(entry.Value), Is.EqualTo(32768u));
+                Assert.That(profile.GetField("ChatFormat").GetValue(entry.Value), Is.EqualTo("qwen-function"));
+            }
             var values=(Dictionary<string,string>)policy.GetMethod("ForSelection").Invoke(null,new object[]{"different",(string)entry.Key,models});
             var expected = new List<string> { "ConfigureOptions.ModelTemperature" };
             if (profile.GetField("DefaultContextSize").GetValue(entry.Value) is uint context) {
@@ -90,5 +96,6 @@ public class LailamaModelDefaultsTest {
             Assert.That(profile.GetField("TopK").GetValue(entry.Value),Is.EqualTo(miniCpm ? (int?)null : 20));
             Assert.That(profile.GetField("MinP").GetValue(entry.Value),Is.EqualTo(0f));
         }
+        Assert.That(widgetProfiles, Is.EqualTo(3));
     }
 }

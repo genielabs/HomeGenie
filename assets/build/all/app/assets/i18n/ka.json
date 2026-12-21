@@ -758,6 +758,7 @@
   "save_schedule": "გრაფიკი · შენახვა",
   "set_schedule_enabled": "გრაფიკი · ჩართვა / გამორთვა",
   "delete_schedule": "გრაფიკი · წაშლა",
+  "ai_chat_widget_repair": "ვიჯეტის შესწორება",
   "author_artifact": "შიგთავსის შექმნა ან რედაქტირება",
   "chat_image_requirements": "გამოიყენეთ JPEG, PNG ან WebP სურათები, თითოეული არაუმეტეს 4 მბ-ისა.",
   "read_source": "წყაროს წაკითხვა",

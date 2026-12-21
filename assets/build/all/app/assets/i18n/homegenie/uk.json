@@ -377,8 +377,7 @@
       "Description": "Дозволяє керувати вашою розумною системою природною мовою за допомогою штучного інтелекту Gemini від Google. Щоб активувати цю функцію, введіть дійсний ключ API. Дотримуйтесь інструкцій на сторінці https://aistudio.google.com/app/apikey, щоб отримати безкоштовний ключ API.",
       "ConfigureOptions.ApiKey": "Ключ API штучного інтелекту Google Gemini",
       "ConfigureOptions.ModelId": "Ідентифікатор моделі",
-      "ConfigureOptions.SystemInstructions": "Системні інструкції",
-      "ConfigureOptions.SendContextData": "Спільне використання контексту системи та модулів зі штучним інтелектом"
+      "ConfigureOptions.SystemInstructions": "Системні інструкції"
     },
     "931": {
       "Title": "Джеміні Віджет Джин",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Увімкнути глибокі знання (читати програми та віджети)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Записувати запити, відповіді та результати роботи інструментів на диск (можуть містити персональні дані)",
       "ConfigureOptions.GoalDiagnostics": "Показувати діагностику цілей у чаті",
       "Title": "Локальний ШІ",
       "Description": "Запускайте найсучасніші LLM безпосередньо на вашому сервері HomeGenie. Включає повний API для керування ШІ з інших програм та скриптів.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Системний запит (інструкції)",
       "ConfigureOptions.ContextSize": "Обсяг пам'яті штучного інтелекту (контекстне вікно)",
       "ConfigureOptions.MaxTurns": "Пам'ять чату (максимум ходів) (0 = без обмежень)",
-      "ConfigureOptions.SendContextData": "Спільне використання контексту системи та модулів зі штучним інтелектом",
       "ConfigureOptions.ModelTemperature": "Креативність (Точність = 0, Креативність = 2)",
       "ConfigureOptions.ModelList": "Список моделей штучного інтелекту (YAML)"
     },

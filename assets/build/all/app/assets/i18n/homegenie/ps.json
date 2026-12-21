@@ -377,8 +377,7 @@
       "Description": "د ګوګل د جیمني AI په کارولو سره ستاسو د سمارټ سیسټم لپاره د طبیعي ژبې کنټرول فعالوي. د دې ځانګړتیا فعالولو لپاره، یو باوري API کیلي دننه کړئ. د وړیا API کیلي ترلاسه کولو لپاره په https://aistudio.google.com/app/apikey کې لارښوونې تعقیب کړئ.",
       "ConfigureOptions.ApiKey": "د ګوګل جیمني AI API کیلي",
       "ConfigureOptions.ModelId": "د ماډل ID",
-      "ConfigureOptions.SystemInstructions": "د سیسټم لارښوونې",
-      "ConfigureOptions.SendContextData": "د AI سره د سیسټم او ماډل شرایط شریک کړئ"
+      "ConfigureOptions.SystemInstructions": "د سیسټم لارښوونې"
     },
     "931": {
       "Title": "د جیمني ویجیټ جینی",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "ژوره پوهه فعاله کړئ (پروګرامونه او ویجټونه ولولئ)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "غوښتنې، ځوابونه او د وسیلو پایلې په ډیسک کې ثبت کړئ (کېدای شي شخصي معلومات ولري)",
       "ConfigureOptions.GoalDiagnostics": "په خبرو اترو کې د موخو د ستونزو د تشخیص معلومات وښایئ",
       "Title": "سیمه ییز AI",
       "Description": "په مستقیم ډول ستاسو په هوم جیني سرور کې عصري LLM چل کړئ. د نورو برنامو او سکریپټونو څخه د AI کنټرول لپاره بشپړ API پکې شامل دی.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "د سیسټم پرامپټ (لارښوونې)",
       "ConfigureOptions.ContextSize": "د AI حافظې ظرفیت (د شرایطو کړکۍ)",
       "ConfigureOptions.MaxTurns": "د چیٹ حافظه (زیاته ګرځېدنه) (۰ = هیڅ حد نشته)",
-      "ConfigureOptions.SendContextData": "د AI سره د سیسټم او ماډل شرایط شریک کړئ",
       "ConfigureOptions.ModelTemperature": "تخلیقیت (دقیق = 0، تخلیقیت = 2)",
       "ConfigureOptions.ModelList": "د مصنوعي ذهانت ماډل لیست (YAML)"
     },

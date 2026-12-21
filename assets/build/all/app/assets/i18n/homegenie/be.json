@@ -377,8 +377,7 @@
       "Description": "Дазваляе кіраваць натуральнай мовай для вашай разумнай сістэмы з дапамогай штучнага інтэлекту Gemini ад Google. Каб актываваць гэту функцыю, увядзіце сапраўдны ключ API. Выканайце інструкцыі на https://aistudio.google.com/app/apikey, каб атрымаць бясплатны ключ API.",
       "ConfigureOptions.ApiKey": "Ключ API штучнага інтэлекту Google Gemini",
       "ConfigureOptions.ModelId": "Ідэнтыфікатар мадэлі",
-      "ConfigureOptions.SystemInstructions": "Сістэмныя інструкцыі",
-      "ConfigureOptions.SendContextData": "Абагульвайце кантэкст сістэмы і модуля са штучным інтэлектам"
+      "ConfigureOptions.SystemInstructions": "Сістэмныя інструкцыі"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Уключыць глыбокія веды (чытанне праграм і віджэтаў)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Запісваць запыты, адказы і вынікі працы інструментаў на дыск (могуць змяшчаць асабістыя даныя)",
       "ConfigureOptions.GoalDiagnostics": "Паказваць дыягностыку мэт у чаце",
       "Title": "Лакальны штучны інтэлект",
       "Description": "Запускайце найноўшыя LLM непасрэдна на вашым серверы HomeGenie. Уключае поўны API для кіравання штучным інтэлектам з іншых праграм і скрыптоў.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Сістэмны запыт (інструкцыі)",
       "ConfigureOptions.ContextSize": "Ёмістасць памяці штучнага інтэлекту (кантэкстнае акно)",
       "ConfigureOptions.MaxTurns": "Памяць чата (максімальная колькасць хадоў) (0 = без абмежаванняў)",
-      "ConfigureOptions.SendContextData": "Абагульвайце кантэкст сістэмы і модуля са штучным інтэлектам",
       "ConfigureOptions.ModelTemperature": "Крэатыўнасць (Дакладнасць = 0, Крэатыўнасць = 2)",
       "ConfigureOptions.ModelList": "Спіс мадэляў штучнага інтэлекту (YAML)"
     },

@@ -758,6 +758,7 @@
   "save_schedule": "Razpored · Shrani",
   "set_schedule_enabled": "Razpored · Omogoči / Onemogoči",
   "delete_schedule": "Razpored · Izbriši",
+  "ai_chat_widget_repair": "Popravljanje gradnika",
   "author_artifact": "Ustvarjanje ali urejanje vsebine",
   "chat_image_requirements": "Uporabite slike JPEG, PNG ali WebP velikosti do 4 MB na sliko.",
   "read_source": "Branje vira",

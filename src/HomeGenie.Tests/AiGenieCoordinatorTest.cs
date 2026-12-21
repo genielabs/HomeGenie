@@ -129,6 +129,61 @@ public class AiGenieCoordinatorTest {
     [Test] public void DisabledDevicesContextPreventsTargetedReads() {
         outputs.Enqueue(Lookup());var result=Run(Request(false));Assert.That(reads,Is.Zero);Assert.That((string)result["error"],Does.Contain("Enable Devices"));
     }
+    [TestCase("json")] [TestCase("JSON")] [TestCase("")]
+    public void SingleFencedWidgetUsesOneGeneration(string language) {
+        var widget=new JObject {["version"]=1,["kind"]="widget",["explanation"]="widget",
+            ["widget"]=new JObject {["html"]="<div>hello</div>",["css"]="",["javascript"]="class Demo {}"}};
+        outputs.Enqueue("  ```"+language+"\r\n"+widget+"\r\n```\n");
+        var result=Run();
+        Assert.That(generations,Is.EqualTo(1));
+        Assert.That((string)result["reply"],Does.Contain("<div>hello</div>"));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+
+    [TestCase(1,false)] [TestCase(2,false)] [TestCase(1,true)] [TestCase(2,true)]
+    public void MissingWidgetClosuresUseOneGeneration(int count,bool fenced) {
+        var widget=new JObject {["version"]=1,["kind"]="widget",["explanation"]="widget",
+            ["widget"]=new JObject {["html"]="<div>hello</div>",["css"]="div { color:red }",["javascript"]="class Demo { text = '\"}]}'; }"}};
+        string text=widget.ToString(Formatting.None);
+        text=text.Substring(0,text.Length-count);
+        outputs.Enqueue(fenced?"```json\n"+text+"\n```":text);
+        var result=Run();
+        Assert.That(generations,Is.EqualTo(1));
+        Assert.That((string)result["reply"],Does.Contain("<div>hello</div>"));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+
+    [Test]
+    public void UnfinishedWidgetAndTruncatedDeploymentRequireVisibleRetries() {
+        var attempts=new List<string>();
+        var request=Request();
+        request["reportRepair"]=(Action<string,int,int>)((reason,n,max)=>attempts.Add($"{reason} {n}/{max}"));
+        outputs.Enqueue("{\"version\":1,\"kind\":\"widget\",\"widget\":{\"html\":\"unfinished");
+        outputs.Enqueue(Program().TrimEnd('}'));
+        outputs.Enqueue(Reply());
+        var result=Run(request);
+        Assert.That(attempts,Is.EqualTo(new[]{"contract 2/3","contract 3/3"}));
+        Assert.That((string)result["outcome"],Is.EqualTo("completed"));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+
+    [TestCase("before ```json\nBODY\n```")]
+    [TestCase("```json\nBODY\n``` after")]
+    [TestCase("```json\nBODY\n```\n```json\nBODY\n```")]
+    [TestCase("```js\nBODY\n```")]
+    [TestCase("```json\nBODY")]
+    [TestCase("```json\n{\n```")]
+    [TestCase("```json\n{\"version\":1,\"kind\":\"unknown\"}\n```")]
+    public void InvalidWrapperOrContractStillRequiresRepair(string response) {
+        outputs.Enqueue(response.Replace("BODY",Reply()));
+        outputs.Enqueue(Reply());
+        var result=Run();
+        Assert.That(generations,Is.EqualTo(2));
+        Assert.That(observedMessages[1].ToString(),Does.Contain("RESPONSE CONTRACT ERROR"));
+        Assert.That((string)result["outcome"],Is.EqualTo("completed"));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+
     [Test] public void InvalidModelOutputHasAtMostTwoRepairsAndNeverActs() {
         outputs.Enqueue("{");outputs.Enqueue("{");outputs.Enqueue("{");var result=Run();Assert.That(generations,Is.EqualTo(3));Assert.That(observedMessages[1].ToString(),Does.Contain("RESPONSE CONTRACT ERROR"));Assert.That((string)result["outcome"],Is.EqualTo("error"));Assert.That(executions+deployments,Is.Zero);
     }
@@ -212,7 +267,11 @@ public class AiGenieCoordinatorTest {
         widget["widget"]["javascript"] = "class Game { camera = \"DALL'ALTO\"; }";
         widget["widget"]["html"] = "<div>changed</div>";
         outputs.Enqueue(widget.ToString());
-        var reply = (string)Run()["reply"];
+        var request=Request();
+        var repairs=new List<string>();
+        request["reportRepair"]=(Action<string,int,int>)((reason,n,max)=>repairs.Add($"{reason} {n}/{max}"));
+        var reply = (string)Run(request)["reply"];
+        Assert.That(repairs,Is.EqualTo(new[]{"javascript 2/2"}));
         Assert.That(reply,Does.Contain("<div>original</div>").And.Contain("camera = \"DALL'ALTO\""));
         Assert.That(observedMessages[1].ToString(),Does.Contain("syntax error"));
         Assert.That(generations,Is.EqualTo(2));

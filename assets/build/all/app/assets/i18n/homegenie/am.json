@@ -377,8 +377,7 @@
       "Description": "የGoogle Gemini AIን በመጠቀም ለእርስዎ ዘመናዊ ስርዓት የተፈጥሮ ቋንቋ ቁጥጥርን ያነቃል። ይህንን ባህሪ ለማግበር የሚሰራ የኤፒአይ ቁልፍ ያስገቡ። ነፃ የኤፒአይ ቁልፍ ለማግኘት https://aistudio.google.com/app/apikey ላይ ያሉትን መመሪያዎች ይከተሉ።",
       "ConfigureOptions.ApiKey": "Google Gemini AI API ቁልፍ",
       "ConfigureOptions.ModelId": "የሞዴል መታወቂያ",
-      "ConfigureOptions.SystemInstructions": "የስርዓት መመሪያዎች",
-      "ConfigureOptions.SendContextData": "የስርዓት እና የሞዱል አውድ ከ AI ጋር ያጋሩ"
+      "ConfigureOptions.SystemInstructions": "የስርዓት መመሪያዎች"
     },
     "931": {
       "Title": "የጌሚኒ መግብር ጂኒ",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "ጥልቅ እውቀትን አንቃ (ፕሮግራሞችን እና መግብሮችን ያንብቡ)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "ጥያቄዎችን፣ ምላሾችን እና የመሣሪያ ውጤቶችን በዲስክ ላይ መዝግብ (የግል ውሂብ ሊይዙ ይችላሉ)",
       "ConfigureOptions.GoalDiagnostics": "የግብ ምርመራ መረጃን በውይይት ውስጥ አሳይ",
       "Title": "አካባቢያዊ የአዕምሮ ህክምና ባለሙያ (AI)",
       "Description": "ዘመናዊ የሆኑ LLMዎችን በቀጥታ በHomeGenie አገልጋይዎ ላይ ያሂዱ። ከሌሎች ፕሮግራሞች እና ስክሪፕቶች AIን ለመቆጣጠር ሙሉ ኤፒአይ ያካትታል።",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "የስርዓት ጥያቄ (መመሪያዎች)",
       "ConfigureOptions.ContextSize": "የAI ማህደረ ትውስታ አቅም (የአውድ መስኮት)",
       "ConfigureOptions.MaxTurns": "የውይይት ማህደረ ትውስታ (ከፍተኛ ማዞሪያዎች) (0 = ምንም ገደብ የለም)",
-      "ConfigureOptions.SendContextData": "የስርዓት እና የሞዱል አውድ ከ AI ጋር ያጋሩ",
       "ConfigureOptions.ModelTemperature": "ፈጠራ (ትክክለኛ = 0፣ ፈጠራ = 2)",
       "ConfigureOptions.ModelList": "የAI ሞዴል ዝርዝር (YAML)"
     },

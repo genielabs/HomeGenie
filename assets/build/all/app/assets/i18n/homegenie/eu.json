@@ -377,8 +377,7 @@
       "Description": "Google-ren Gemini AI erabiliz zure sistema adimendunerako hizkuntza naturalaren kontrola gaitzen du. Funtzio hau aktibatzeko, sartu API gako baliodun bat. Jarraitu https://aistudio.google.com/app/apikey helbideko argibideei doako API gako bat lortzeko.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API gakoa",
       "ConfigureOptions.ModelId": "Modeloaren IDa",
-      "ConfigureOptions.SystemInstructions": "Sistemaren argibideak",
-      "ConfigureOptions.SendContextData": "Partekatu sistemaren eta moduluen testuingurua IArekin"
+      "ConfigureOptions.SystemInstructions": "Sistemaren argibideak"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Gaitu Ezagutza Sakona (Irakurri programak eta widgetak)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Gorde eskaerak, erantzunak eta tresnen emaitzak diskoan (datu pertsonalak izan ditzakete)",
       "ConfigureOptions.GoalDiagnostics": "Erakutsi helburuen diagnostikoa txatean",
       "Title": "Tokiko IA",
       "Description": "Exekutatu punta-puntako LLMak zuzenean zure HomeGenie zerbitzarian. API osoa barne hartzen du IA beste programa eta script batzuetatik kontrolatzeko.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Sistemaren gonbita (argibideak)",
       "ConfigureOptions.ContextSize": "AI Memoriaren Edukiera (Testuinguru Leihoa)",
       "ConfigureOptions.MaxTurns": "Txat Memoria (Gehienezko Txanda) (0 = mugarik gabe)",
-      "ConfigureOptions.SendContextData": "Partekatu sistemaren eta moduluen testuingurua IArekin",
       "ConfigureOptions.ModelTemperature": "Sormena (Zehatza = 0, Sormena = 2)",
       "ConfigureOptions.ModelList": "IA Modeloen Zerrenda (YAML)"
     },

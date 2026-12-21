@@ -377,8 +377,7 @@
       "Description": "گۇگۇلنىڭ Gemini AI ئارقىلىق ئەقلىي ئىقتىدارلىق سىستېمىڭىزنىڭ تەبىئىي تىل كونترول قىلىشىنى قوزغىتىدۇ. بۇ ئىقتىدارنى قوزغىتىش ئۈچۈن ئىناۋەتلىك API كۇنۇپكىسىنى كىرگۈزۈڭ. ھەقسىز API ئاچقۇچىغا ئېرىشىش ئۈچۈن https://aistudio.google.com/app/apikey دىكى كۆرسەتمىلەرگە ئەگىشىڭ.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API ئاچقۇچى",
       "ConfigureOptions.ModelId": "Model ID",
-      "ConfigureOptions.SystemInstructions": "سىستېما كۆرسەتمىلىرى",
-      "ConfigureOptions.SendContextData": "سىستېما ۋە مودۇل مەزمۇنىنى سۈنئىي ئەقىل بىلەن ئورتاقلىشىڭ"
+      "ConfigureOptions.SystemInstructions": "سىستېما كۆرسەتمىلىرى"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "چوڭقۇر بىلىملەرنى قوزغىتىش (پروگراممىلار ۋە كىچىك پروگراممىلارنى ئوقۇش)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "تەلەپلەر، جاۋابلار ۋە قورال نەتىجىلىرىنى دىسكىغا ساقلاڭ (شەخسىي ئۇچۇرلار بولۇشى مۇمكىن)",
       "ConfigureOptions.GoalDiagnostics": "نىشانلارنىڭ دىئاگنوز ئۇچۇرىنى سۆھبەتتە كۆرسەت",
       "Title": "يەرلىك سۈنئىي ئەقىل",
       "Description": "HomeGenie سېرۋېرىڭىزدا ئەڭ ئىلغار LLM لارنى بىۋاسىتە ئىجرا قىلىڭ. باشقا پروگراممىلار ۋە سىكرىپتلاردىن سۈنئىي ئەقىلنى كونترول قىلىش ئۈچۈن تولۇق API نى ئۆز ئىچىگە ئالىدۇ.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "سىستېما كۆرسەتمىسى (كۆرسەتمىلەر)",
       "ConfigureOptions.ContextSize": "سۈنئىي ئەقىلنىڭ ئىچكى ساقلىغۇچ سىغىمى (كونتېكست كۆزنىكى)",
       "ConfigureOptions.MaxTurns": "پاراڭلىشىش خاتىرىسى (ئەڭ كۆپ قېتىم ئايلىنىش) (0 = چەكلىمە يوق)",
-      "ConfigureOptions.SendContextData": "سىستېما ۋە مودۇل مەزمۇنىنى سۈنئىي ئەقىل بىلەن ئورتاقلىشىڭ",
       "ConfigureOptions.ModelTemperature": "ئىجادچانلىق (ئېنىق = 0، ئىجادچان = 2)",
       "ConfigureOptions.ModelList": "سۈنئىي ئەقىل مودېل تىزىملىكى (YAML)"
     },

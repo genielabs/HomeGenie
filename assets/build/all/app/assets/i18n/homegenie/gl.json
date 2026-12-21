@@ -377,8 +377,7 @@
       "Description": "Activa o control da linguaxe natural para o teu sistema intelixente mediante a IA Gemini de Google. Para activar esta función, introduce unha clave API válida. Segue as instrucións en https://aistudio.google.com/app/apikey para obter unha clave API gratuíta.",
       "ConfigureOptions.ApiKey": "Clave da API de IA de Google Gemini",
       "ConfigureOptions.ModelId": "ID do modelo",
-      "ConfigureOptions.SystemInstructions": "Instrucións do sistema",
-      "ConfigureOptions.SendContextData": "Compartir o contexto do sistema e do módulo coa IA"
+      "ConfigureOptions.SystemInstructions": "Instrucións do sistema"
     },
     "931": {
       "Title": "Xenio do widget de Xemelgos",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Activar coñecemento profundo (ler programas e widgets)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Gardar no disco as solicitudes, as respostas e os resultados das ferramentas (poden conter datos persoais)",
       "ConfigureOptions.GoalDiagnostics": "Amosar o diagnóstico dos obxectivos no chat",
       "Title": "IA local",
       "Description": "Executa LLM de última xeración directamente no teu servidor HomeGenie. Inclúe unha API completa para controlar a IA desde outros programas e scripts.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Aviso do sistema (instrucións)",
       "ConfigureOptions.ContextSize": "Capacidade de memoria da IA (xanela contextual)",
       "ConfigureOptions.MaxTurns": "Memoria de chat (quendas máximas) (0 = sen límite)",
-      "ConfigureOptions.SendContextData": "Compartir o contexto do sistema e do módulo coa IA",
       "ConfigureOptions.ModelTemperature": "Creatividade (Precisa = 0, Creativa = 2)",
       "ConfigureOptions.ModelList": "Lista de modelos de IA (YAML)"
     },

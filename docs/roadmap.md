@@ -4,6 +4,13 @@ Updated 2026-12-17. This roadmap covers HomeGenie Server, YoT and HomeGenie Pane
 
 This is the active task list. Detailed stage-by-stage decisions, earlier API names, test counts and acceptance evidence are preserved in [implementation history](roadmap-history.md); they do not override this status. Completed work is not reopened merely because an earlier checkpoint still says pending.
 
+## Urgent follow-up after the Lailama, LLamaSharp and Qwen4 tests
+
+- [ ] Give HomeGenie Playground a prominent link on the homegenie.it homepage so visitors can try widgets directly.
+- [ ] Review the HomeGenie homepage layout using the Playground homepage as a design reference.
+- [ ] Introduce and link to Playground in the HomeGenie repository README.
+- [ ] Introduce and link back to HomeGenie in both the Radio Vulkan and Playground READMEs.
+
 ## Portable content and automated previews (2026-12-16)
 
 Next work, in parallel. See the [news edition pilot and acceptance criteria](portable-content.md) and the existing [widget and automation package phases](#portable-widgets-and-automation-packages-2026-12-08). These are plans, not shipped features.

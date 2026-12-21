@@ -377,8 +377,7 @@
       "Description": "Aktiverer kontrol af naturligt sprog til dit smarte system ved hjælp af Googles Gemini AI. For at aktivere denne funktion skal du indtaste en gyldig API-nøgle. Følg instruktionerne på https://aistudio.google.com/app/apikey for at få en gratis API-nøgle.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API-nøgle",
       "ConfigureOptions.ModelId": "Model-ID",
-      "ConfigureOptions.SystemInstructions": "Systeminstruktioner",
-      "ConfigureOptions.SendContextData": "Del system- og modulkontekst med AI'en"
+      "ConfigureOptions.SystemInstructions": "Systeminstruktioner"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Aktivér dybdegående viden (Læs programmer og widgets)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Gem forespørgsler, svar og værktøjsresultater på disk (kan indeholde personoplysninger)",
       "ConfigureOptions.GoalDiagnostics": "Vis diagnostik for mål i chatten",
       "Title": "Lokal kunstig intelligens",
       "Description": "Kør avancerede LLM'er direkte på din HomeGenie-server. Inkluderer en komplet API til at styre AI'en fra andre programmer og scripts.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Systemprompt (instruktioner)",
       "ConfigureOptions.ContextSize": "AI-hukommelseskapacitet (kontekstvindue)",
       "ConfigureOptions.MaxTurns": "Chathukommelse (maks. antal ture) (0 = ingen grænse)",
-      "ConfigureOptions.SendContextData": "Del system- og modulkontekst med AI'en",
       "ConfigureOptions.ModelTemperature": "Kreativitet (Præcis = 0, Kreativ = 2)",
       "ConfigureOptions.ModelList": "Liste over AI-modeller (YAML)"
     },

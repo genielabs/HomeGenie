@@ -377,8 +377,7 @@
       "Description": "Maakt natuurlijke taalbesturing voor uw slimme systeem mogelijk met behulp van Google's Gemini AI. Voer een geldige API-sleutel in om deze functie te activeren. Volg de instructies op https://aistudio.google.com/app/apikey om een gratis API-sleutel te ontvangen.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API-sleutel",
       "ConfigureOptions.ModelId": "Model-ID",
-      "ConfigureOptions.SystemInstructions": "Systeeminstructies",
-      "ConfigureOptions.SendContextData": "Deel de systeem- en modulecontext met de AI."
+      "ConfigureOptions.SystemInstructions": "Systeeminstructies"
     },
     "931": {
       "Title": "Gemini Widget Genie",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Diepgaande kennis inschakelen (programma's en widgets lezen)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Verzoeken, antwoorden en toolresultaten op schijf opslaan (kunnen persoonsgegevens bevatten)",
       "ConfigureOptions.GoalDiagnostics": "Diagnostische gegevens van doelen in de chat tonen",
       "Title": "Lokale AI",
       "Description": "Voer geavanceerde LLM's rechtstreeks uit op uw HomeGenie-server. Inclusief een volledige API om de AI vanuit andere programma's en scripts te besturen.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Systeemprompt (Instructies)",
       "ConfigureOptions.ContextSize": "AI-geheugencapaciteit (contextvenster)",
       "ConfigureOptions.MaxTurns": "Chatgeheugen (Maximale beurten) (0 = geen limiet)",
-      "ConfigureOptions.SendContextData": "Deel de systeem- en modulecontext met de AI.",
       "ConfigureOptions.ModelTemperature": "Creativiteit (Nauwkeurig = 0, Creatief = 2)",
       "ConfigureOptions.ModelList": "Lijst met AI-modellen (YAML)"
     },

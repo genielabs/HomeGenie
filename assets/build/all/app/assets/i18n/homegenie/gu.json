@@ -377,8 +377,7 @@
       "Description": "Google ના Gemini AI નો ઉપયોગ કરીને તમારા સ્માર્ટ સિસ્ટમ માટે કુદરતી ભાષા નિયંત્રણ સક્ષમ કરે છે. આ સુવિધાને સક્રિય કરવા માટે, માન્ય API કી દાખલ કરો. મફત API કી મેળવવા માટે https://aistudio.google.com/app/apikey પરની સૂચનાઓનું પાલન કરો.",
       "ConfigureOptions.ApiKey": "ગૂગલ જેમિની એઆઈ એપીઆઈ કી",
       "ConfigureOptions.ModelId": "મોડેલ ID",
-      "ConfigureOptions.SystemInstructions": "સિસ્ટમ સૂચનાઓ",
-      "ConfigureOptions.SendContextData": "AI સાથે સિસ્ટમ અને મોડ્યુલ સંદર્ભ શેર કરો"
+      "ConfigureOptions.SystemInstructions": "સિસ્ટમ સૂચનાઓ"
     },
     "931": {
       "Title": "જેમિની વિજેટ જીની",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "ઊંડા જ્ઞાનને સક્ષમ કરો (પ્રોગ્રામ્સ અને વિજેટ્સ વાંચો)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "વિનંતીઓ, જવાબો અને સાધનોનાં પરિણામો ડિસ્ક પર સાચવો (વ્યક્તિગત માહિતી હોઈ શકે છે)",
       "ConfigureOptions.GoalDiagnostics": "ચેટમાં લક્ષ્યોની નિદાન માહિતી બતાવો",
       "Title": "સ્થાનિક AI",
       "Description": "તમારા HomeGenie સર્વર પર સીધા જ અત્યાધુનિક LLM ચલાવો. અન્ય પ્રોગ્રામ્સ અને સ્ક્રિપ્ટ્સમાંથી AI ને નિયંત્રિત કરવા માટે સંપૂર્ણ API શામેલ છે.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "સિસ્ટમ પ્રોમ્પ્ટ (સૂચનો)",
       "ConfigureOptions.ContextSize": "AI મેમરી ક્ષમતા (સંદર્ભ વિન્ડો)",
       "ConfigureOptions.MaxTurns": "ચેટ મેમરી (મહત્તમ ટર્ન) (0 = કોઈ મર્યાદા નહીં)",
-      "ConfigureOptions.SendContextData": "AI સાથે સિસ્ટમ અને મોડ્યુલ સંદર્ભ શેર કરો",
       "ConfigureOptions.ModelTemperature": "સર્જનાત્મકતા (ચોક્કસ = 0, સર્જનાત્મક = 2)",
       "ConfigureOptions.ModelList": "AI મોડેલ યાદી (YAML)"
     },

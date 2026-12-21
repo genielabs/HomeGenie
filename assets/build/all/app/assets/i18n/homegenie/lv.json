@@ -377,8 +377,7 @@
       "Description": "Iespējo dabiskās valodas vadību jūsu viedierīcē, izmantojot Google Gemini mākslīgo intelektu. Lai aktivizētu šo funkciju, ievadiet derīgu API atslēgu. Izpildiet norādījumus vietnē https://aistudio.google.com/app/apikey, lai iegūtu bezmaksas API atslēgu.",
       "ConfigureOptions.ApiKey": "Google Gemini mākslīgā intelekta API atslēga",
       "ConfigureOptions.ModelId": "Modeļa ID",
-      "ConfigureOptions.SystemInstructions": "Sistēmas instrukcijas",
-      "ConfigureOptions.SendContextData": "Kopīgot sistēmas un moduļu kontekstu ar mākslīgo intelektu"
+      "ConfigureOptions.SystemInstructions": "Sistēmas instrukcijas"
     },
     "931": {
       "Title": "Dvīņu logrīka džins",
@@ -389,6 +388,7 @@
       "ConfigureOptions.EnableDeepKnowledge": "Iespējot padziļinātas zināšanas (lasīt programmas un logrīkus)"
     },
     "940": {
+      "ConfigureOptions.InferenceLogging": "Saglabāt pieprasījumus, atbildes un rīku rezultātus diskā (var saturēt personas datus)",
       "ConfigureOptions.GoalDiagnostics": "Rādīt mērķu diagnostiku tērzēšanā",
       "Title": "Vietējais mākslīgais intelekts",
       "Description": "Palaidiet jaunākās paaudzes LLM tieši savā HomeGenie serverī. Iekļauts pilns API, lai kontrolētu mākslīgo intelektu no citām programmām un skriptiem.",
@@ -398,7 +398,6 @@
       "ConfigureOptions.SystemInstructions": "Sistēmas uzvedne (instrukcijas)",
       "ConfigureOptions.ContextSize": "AI atmiņas ietilpība (konteksta logs)",
       "ConfigureOptions.MaxTurns": "Tērzēšanas atmiņa (maksimālais gājienu skaits) (0 = bez ierobežojuma)",
-      "ConfigureOptions.SendContextData": "Kopīgot sistēmas un moduļu kontekstu ar mākslīgo intelektu",
       "ConfigureOptions.ModelTemperature": "Radošums (precīzs = 0, radošs = 2)",
       "ConfigureOptions.ModelList": "Mākslīgā intelekta modeļu saraksts (YAML)"
     },
