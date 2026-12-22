@@ -1,0 +1,457 @@
+{
+  "en": {
+    "local_time": "Local time",
+    "time": "Time",
+    "locale": "en"
+  },
+  "it": {
+    "local_time": "Ora locale",
+    "time": "Ora",
+    "locale": "it"
+  },
+  "af": {
+    "local_time": "Plaaslike tyd",
+    "time": "Tyd",
+    "locale": "af"
+  },
+  "sq": {
+    "local_time": "Ora lokale",
+    "time": "Ora",
+    "locale": "sq"
+  },
+  "am": {
+    "local_time": "የአካባቢ ሰዓት",
+    "time": "ሰዓት",
+    "locale": "am"
+  },
+  "ar": {
+    "local_time": "التوقيت المحلي",
+    "time": "الوقت",
+    "locale": "ar"
+  },
+  "hy": {
+    "local_time": "Տեղական ժամ",
+    "time": "Ժամ",
+    "locale": "hy"
+  },
+  "az": {
+    "local_time": "Yerli vaxt",
+    "time": "Vaxt",
+    "locale": "az"
+  },
+  "eu": {
+    "local_time": "Tokiko ordua",
+    "time": "Ordua",
+    "locale": "eu"
+  },
+  "be": {
+    "local_time": "Мясцовы час",
+    "time": "Час",
+    "locale": "be"
+  },
+  "bn": {
+    "local_time": "স্থানীয় সময়",
+    "time": "সময়",
+    "locale": "bn"
+  },
+  "bs": {
+    "local_time": "Lokalno vrijeme",
+    "time": "Vrijeme",
+    "locale": "bs"
+  },
+  "bg": {
+    "local_time": "Местно време",
+    "time": "Час",
+    "locale": "bg"
+  },
+  "my": {
+    "local_time": "ဒေသစံတော်ချိန်",
+    "time": "အချိန်",
+    "locale": "my"
+  },
+  "ca": {
+    "local_time": "Hora local",
+    "time": "Hora",
+    "locale": "ca"
+  },
+  "ny": {
+    "local_time": "Nthawi yakuno",
+    "time": "Nthawi",
+    "locale": "ny"
+  },
+  "zh-cn": {
+    "local_time": "当地时间",
+    "time": "时间",
+    "locale": "zh-cn"
+  },
+  "zh-tw": {
+    "local_time": "當地時間",
+    "time": "時間",
+    "locale": "zh-tw"
+  },
+  "hr": {
+    "local_time": "Lokalno vrijeme",
+    "time": "Vrijeme",
+    "locale": "hr"
+  },
+  "cs": {
+    "local_time": "Místní čas",
+    "time": "Čas",
+    "locale": "cs"
+  },
+  "da": {
+    "local_time": "Lokal tid",
+    "time": "Tid",
+    "locale": "da"
+  },
+  "nl": {
+    "local_time": "Lokale tijd",
+    "time": "Tijd",
+    "locale": "nl"
+  },
+  "et": {
+    "local_time": "Kohalik aeg",
+    "time": "Aeg",
+    "locale": "et"
+  },
+  "fi": {
+    "local_time": "Paikallinen aika",
+    "time": "Aika",
+    "locale": "fi"
+  },
+  "fr": {
+    "local_time": "Heure locale",
+    "time": "Heure",
+    "locale": "fr"
+  },
+  "gl": {
+    "local_time": "Hora local",
+    "time": "Hora",
+    "locale": "gl"
+  },
+  "ka": {
+    "local_time": "ადგილობრივი დრო",
+    "time": "დრო",
+    "locale": "ka"
+  },
+  "de": {
+    "local_time": "Ortszeit",
+    "time": "Zeit",
+    "locale": "de"
+  },
+  "el": {
+    "local_time": "Τοπική ώρα",
+    "time": "Ώρα",
+    "locale": "el"
+  },
+  "gu": {
+    "local_time": "સ્થાનિક સમય",
+    "time": "સમય",
+    "locale": "gu"
+  },
+  "ht": {
+    "local_time": "Lè lokal",
+    "time": "Lè",
+    "locale": "ht"
+  },
+  "ha": {
+    "local_time": "Lokacin gida",
+    "time": "Lokaci",
+    "locale": "ha"
+  },
+  "he": {
+    "local_time": "זמן מקומי",
+    "time": "שעה",
+    "locale": "he"
+  },
+  "hi": {
+    "local_time": "स्थानीय समय",
+    "time": "समय",
+    "locale": "hi"
+  },
+  "hu": {
+    "local_time": "Helyi idő",
+    "time": "Idő",
+    "locale": "hu"
+  },
+  "id": {
+    "local_time": "Waktu setempat",
+    "time": "Waktu",
+    "locale": "id"
+  },
+  "ga": {
+    "local_time": "Am áitiúil",
+    "time": "Am",
+    "locale": "ga"
+  },
+  "ig": {
+    "local_time": "Oge mpaghara",
+    "time": "Oge",
+    "locale": "ig"
+  },
+  "is": {
+    "local_time": "Staðartími",
+    "time": "Tími",
+    "locale": "is"
+  },
+  "ja": {
+    "local_time": "現地時刻",
+    "time": "時刻",
+    "locale": "ja"
+  },
+  "kn": {
+    "local_time": "ಸ್ಥಳೀಯ ಸಮಯ",
+    "time": "ಸಮಯ",
+    "locale": "kn"
+  },
+  "kk": {
+    "local_time": "Жергілікті уақыт",
+    "time": "Уақыт",
+    "locale": "kk"
+  },
+  "km": {
+    "local_time": "ម៉ោងក្នុងតំបន់",
+    "time": "ម៉ោង",
+    "locale": "km"
+  },
+  "ky": {
+    "local_time": "Жергиликтүү убакыт",
+    "time": "Убакыт",
+    "locale": "ky"
+  },
+  "ko": {
+    "local_time": "현지 시간",
+    "time": "시간",
+    "locale": "ko"
+  },
+  "ku": {
+    "local_time": "Dema herêmî",
+    "time": "Dem",
+    "locale": "ku"
+  },
+  "la": {
+    "local_time": "Hora localis",
+    "time": "Hora",
+    "locale": "la"
+  },
+  "lb": {
+    "local_time": "Lokal Zäit",
+    "time": "Zäit",
+    "locale": "lb"
+  },
+  "lo": {
+    "local_time": "ເວລາທ້ອງຖິ່ນ",
+    "time": "ເວລາ",
+    "locale": "lo"
+  },
+  "lt": {
+    "local_time": "Vietos laikas",
+    "time": "Laikas",
+    "locale": "lt"
+  },
+  "lv": {
+    "local_time": "Vietējais laiks",
+    "time": "Laiks",
+    "locale": "lv"
+  },
+  "mk": {
+    "local_time": "Локално време",
+    "time": "Време",
+    "locale": "mk"
+  },
+  "mg": {
+    "local_time": "Ora eo an-toerana",
+    "time": "Ora",
+    "locale": "mg"
+  },
+  "ms": {
+    "local_time": "Waktu tempatan",
+    "time": "Waktu",
+    "locale": "ms"
+  },
+  "ml": {
+    "local_time": "പ്രാദേശിക സമയം",
+    "time": "സമയം",
+    "locale": "ml"
+  },
+  "mt": {
+    "local_time": "Ħin lokali",
+    "time": "Ħin",
+    "locale": "mt"
+  },
+  "mi": {
+    "local_time": "Wā ā-rohe",
+    "time": "Wā",
+    "locale": "mi"
+  },
+  "mr": {
+    "local_time": "स्थानिक वेळ",
+    "time": "वेळ",
+    "locale": "mr"
+  },
+  "mn": {
+    "local_time": "Орон нутгийн цаг",
+    "time": "Цаг",
+    "locale": "mn"
+  },
+  "ne": {
+    "local_time": "स्थानीय समय",
+    "time": "समय",
+    "locale": "ne"
+  },
+  "no": {
+    "local_time": "Lokal tid",
+    "time": "Tid",
+    "locale": "no"
+  },
+  "or": {
+    "local_time": "ସ୍ଥାନୀୟ ସମୟ",
+    "time": "ସମୟ",
+    "locale": "or"
+  },
+  "pa": {
+    "local_time": "ਸਥਾਨਕ ਸਮਾਂ",
+    "time": "ਸਮਾਂ",
+    "locale": "pa"
+  },
+  "fa": {
+    "local_time": "وقت محلی",
+    "time": "ساعت",
+    "locale": "fa"
+  },
+  "pl": {
+    "local_time": "Czas lokalny",
+    "time": "Czas",
+    "locale": "pl"
+  },
+  "ps": {
+    "local_time": "ځايي وخت",
+    "time": "وخت",
+    "locale": "ps"
+  },
+  "pt": {
+    "local_time": "Hora local",
+    "time": "Hora",
+    "locale": "pt"
+  },
+  "ro": {
+    "local_time": "Ora locală",
+    "time": "Ora",
+    "locale": "ro"
+  },
+  "ru": {
+    "local_time": "Местное время",
+    "time": "Время",
+    "locale": "ru"
+  },
+  "sd": {
+    "local_time": "مقامي وقت",
+    "time": "وقت",
+    "locale": "sd"
+  },
+  "sr": {
+    "local_time": "Локално време",
+    "time": "Време",
+    "locale": "sr"
+  },
+  "si": {
+    "local_time": "දේශීය වේලාව",
+    "time": "වේලාව",
+    "locale": "si"
+  },
+  "sk": {
+    "local_time": "Miestny čas",
+    "time": "Čas",
+    "locale": "sk"
+  },
+  "sl": {
+    "local_time": "Lokalni čas",
+    "time": "Čas",
+    "locale": "sl"
+  },
+  "so": {
+    "local_time": "Waqtiga deegaanka",
+    "time": "Waqti",
+    "locale": "so"
+  },
+  "es": {
+    "local_time": "Hora local",
+    "time": "Hora",
+    "locale": "es"
+  },
+  "sw": {
+    "local_time": "Saa za eneo",
+    "time": "Saa",
+    "locale": "sw"
+  },
+  "sv": {
+    "local_time": "Lokal tid",
+    "time": "Tid",
+    "locale": "sv"
+  },
+  "ta": {
+    "local_time": "உள்ளூர் நேரம்",
+    "time": "நேரம்",
+    "locale": "ta"
+  },
+  "te": {
+    "local_time": "స్థానిక సమయం",
+    "time": "సమయం",
+    "locale": "te"
+  },
+  "tg": {
+    "local_time": "Вақти маҳаллӣ",
+    "time": "Вақт",
+    "locale": "tg"
+  },
+  "th": {
+    "local_time": "เวลาท้องถิ่น",
+    "time": "เวลา",
+    "locale": "th"
+  },
+  "tl": {
+    "local_time": "Lokal na oras",
+    "time": "Oras",
+    "locale": "tl"
+  },
+  "tr": {
+    "local_time": "Yerel saat",
+    "time": "Saat",
+    "locale": "tr"
+  },
+  "ug": {
+    "local_time": "يەرلىك ۋاقىت",
+    "time": "ۋاقىت",
+    "locale": "ug"
+  },
+  "uk": {
+    "local_time": "Місцевий час",
+    "time": "Час",
+    "locale": "uk"
+  },
+  "ur": {
+    "local_time": "مقامی وقت",
+    "time": "وقت",
+    "locale": "ur"
+  },
+  "uz": {
+    "local_time": "Mahalliy vaqt",
+    "time": "Vaqt",
+    "locale": "uz"
+  },
+  "vi": {
+    "local_time": "Giờ địa phương",
+    "time": "Giờ",
+    "locale": "vi"
+  },
+  "cy": {
+    "local_time": "Am lleol",
+    "time": "Am",
+    "locale": "cy"
+  },
+  "yo": {
+    "local_time": "Àkókò àdúgbò",
+    "time": "Àkókò",
+    "locale": "yo"
+  }
+}

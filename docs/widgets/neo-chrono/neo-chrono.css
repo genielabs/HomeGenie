@@ -1,0 +1,179 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  color: #e6faff;
+  font-family: 'Courier New', monospace;
+}
+* { box-sizing: border-box; }
+.cyber-clock {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+  background: radial-gradient(ellipse at 50% 45%, #101d39 0%, #080e20 54%, #040714 100%);
+  border: 1px solid #183654;
+  border-radius: 14px;
+}
+.cyber-clock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(125deg, #ff1dc50b, transparent 40%, transparent 65%, #00f6ff0a);
+  pointer-events: none;
+}
+.clock-header {
+  height: 40px;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 12px;
+  padding-right: var(--widget-menu-space, 0px);
+  border-bottom: 1px solid #18304b;
+  white-space: nowrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #9dfaff;
+  font-size: clamp(10px, 4cqw, 14px);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.signal {
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  background: #05f4ff;
+  box-shadow: 0 0 9px #00eaff;
+  transform: rotate(45deg);
+}
+.accent { color: #ff3aca; }
+.local {
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(8px, 2.8cqw, 10px);
+  color: #7a98b6;
+  letter-spacing: 1px;
+}
+.clock-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 3px 8px 10px;
+}
+.dial-area {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+}
+.dial {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+.dial-label { text-transform: uppercase; }
+.numbers, .digital, .dial-label { font-family: 'Courier New', monospace; }
+.numbers { font-weight: 700; }
+.digital {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  fill: #8dfbff;
+  text-shadow: 0 0 5px #00eaff88;
+}
+.calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+}
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 72%;
+  margin-bottom: 3px;
+}
+.separator i { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #00cce3); }
+.separator i:last-child { transform: rotate(180deg); }
+.separator b {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: #ff43d1;
+  box-shadow: 0 0 7px #ff25c8;
+}
+.weekday {
+  color: #ff65db;
+  font-weight: bold;
+  font-size: clamp(12px, min(6cqw, 5cqh), 23px);
+  line-height: 1.15;
+  letter-spacing: clamp(2px, 1.2cqw, 5px);
+  text-transform: uppercase;
+  text-shadow: 0 0 10px #ff27c766;
+}
+.date-text {
+  color: #b9f8ff;
+  font-size: clamp(10px, min(4.8cqw, 4cqh), 17px);
+  line-height: 1.25;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0px, transparent 3px, #0000000b 3px, #0000000b 4px);
+}
+@container (max-width: 235px) {
+  .local { display: none; }
+  .clock-header { margin: 0 9px; }
+}
+@container (max-height: 235px) {
+  .clock-body { padding: 0 5px 6px; }
+  .calendar { gap: 1px; }
+  .separator { display: none; }
+}
+@container (min-aspect-ratio: 3/2) {
+  .clock-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .weekday { font-size: clamp(11px, 3.5cqw, 22px); letter-spacing: 2px; }
+  .date-text { font-size: clamp(9px, 2.6cqw, 16px); white-space: normal; }
+}
+.accessible-time {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:host(neo-chrono) > [z-load] { height: 100%; }
+:host(neo-chrono) {
+  display: block;
+  width: min(100%, 400px);
+  height: auto;
+  aspect-ratio: 1;
+}
+@container (max-width: 200px) {
+  .brand { letter-spacing: 0; gap: 1px; font-size: 9px; }
+  .signal { display: none; }
+}

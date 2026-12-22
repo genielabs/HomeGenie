@@ -1,0 +1,76 @@
+<div class="cyber-clock" @set="void 0">
+  <header class="clock-header">
+    <div class="brand"><span class="signal"></span> NEO CHRONO<span class="accent">//</span>01</div>
+    <span class="local" #local_time dir="auto">Local time</span>
+  </header>
+  <main class="clock-body">
+    <div class="dial-area">
+      <svg class="dial" viewBox="0 0 320 320" aria-hidden="true">
+        <defs>
+          <radialGradient id="face">
+            <stop offset="0%" stop-color="#101b35"/>
+            <stop offset="75%" stop-color="#090f22"/>
+            <stop offset="100%" stop-color="#050918"/>
+          </radialGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff38cf"/>
+            <stop offset="47%" stop-color="#684cff"/>
+            <stop offset="100%" stop-color="#00f6ff"/>
+          </linearGradient>
+          <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse">
+            <path d="M15 0H0V15" fill="none" stroke="#18516c" stroke-width="0.55" opacity="0.42"/>
+          </pattern>
+          <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="2.8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="160" cy="160" r="146" fill="url(#face)" stroke="#1c3155" stroke-width="1"/>
+        <circle cx="160" cy="160" r="139" fill="url(#grid)" stroke="url(#rim)" stroke-width="2"/>
+        <circle cx="160" cy="160" r="145" fill="none" stroke="#00efff" stroke-width="3" stroke-dasharray="108 120 108 120 108 120 108 120" transform="rotate(-42 160 160)" filter="url(#glow)"/>
+        <circle cx="160" cy="160" r="145" fill="none" stroke="#ff35cc" stroke-width="3" stroke-dasharray="52 404" transform="rotate(11 160 160)" filter="url(#glow)"/>
+        <circle cx="160" cy="160" r="132" fill="none" stroke="#20617d" stroke-width="0.7"/>
+        <circle cx="160" cy="160" r="112" fill="none" stroke="#16435d" stroke-width="0.8" stroke-dasharray="2 5"/>
+        <circle cx="160" cy="160" r="77" fill="none" stroke="#18304c" stroke-width="0.7"/>
+        <g #ticks></g>
+        <g #numbers class="numbers"></g>
+        <g fill="none" stroke="#27627a" stroke-width="1" opacity="0.65">
+          <path d="M36 146H48V139M284 146H272V139M36 174H48V181M284 174H272V181"/>
+          <path d="M148 36V44H141M172 36V44H179M148 284V276H141M172 284V276H179"/>
+        </g>
+        <g class="dial-label" text-anchor="middle">
+          <text x="160" y="111" fill="#7794b4" font-size="7" letter-spacing="2.5" #time_label>Time</text>
+          <path d="M139 118H153M167 118H181" stroke="#26718b" stroke-width="1"/>
+          <path d="M156 118L160 115L164 118L160 121Z" fill="#ff36c9"/>
+        </g>
+        <g transform="translate(160 205)">
+          <path d="M-49 -14H42L49 -7V14H-42L-49 7Z" fill="#050b19" stroke="#24566e" stroke-width="1"/>
+          <text #digital text-anchor="middle" y="5.5" class="digital">00:00:00</text>
+        </g>
+        <g #hour_hand>
+          <path d="M155 166L155 106L160 91L165 106L165 166Z" fill="#ff43d2" opacity="0.35" filter="url(#glow)"/>
+          <path d="M157 166V105L160 94L163 105V166Z" fill="#ff52d8" stroke="#ffb6ef" stroke-width="0.8"/>
+        </g>
+        <g #minute_hand>
+          <path d="M156.5 169V76L160 57L163.5 76V169Z" fill="#00f4ff" opacity="0.6" filter="url(#glow)"/>
+          <path d="M158 169V75L160 59L162 75V169Z" fill="#55faff" stroke="#d2ffff" stroke-width="0.7"/>
+        </g>
+        <g #second_hand>
+          <path d="M160 189V42" stroke="#ff398a" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M160 39L156.5 48H163.5Z" fill="#ff398a"/>
+          <circle cx="160" cy="184" r="3.2" fill="#090e20" stroke="#ff398a" stroke-width="1.5"/>
+        </g>
+        <circle cx="160" cy="160" r="9" fill="#070b1d" stroke="#00e9ff" stroke-width="1.5"/>
+        <circle cx="160" cy="160" r="4.5" fill="#ff45cd" filter="url(#glow)"/>
+        <circle cx="160" cy="160" r="1.8" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="calendar" dir="auto">
+      <time #accessible_time class="accessible-time" dir="ltr"></time>
+      <div class="separator"><i></i><b></b><i></i></div>
+      <div #weekday class="weekday"></div>
+      <div #date_text class="date-text"></div>
+    </div>
+  </main>
+  <div class="scanlines" aria-hidden="true"></div>
+</div>
