@@ -34,9 +34,9 @@
     "sources": "Feeds to check",
     "available": "Available feeds",
     "generate": "Generate edition",
-    "replace": "Replace today’s edition? Generating a new one may incur charges from your provider.",
+    "replace": "Today’s latest edition is shown below. Replace it or create another? Your provider may charge for either option.",
     "cancel": "Cancel",
-    "confirm": "Regenerate",
+    "confirm": "Replace",
     "connection": "Unable to check progress. Check the connection and try again.",
     "revision": "Reviewing the news bulletin",
     "aiSettings": "Configure AI Genie",
@@ -54,7 +54,8 @@
     "voiceReady": "Speech synthesis ready",
     "aiReady": "Ready",
     "checkSetup": "Check settings",
-    "unknown": "Check the publisher version"
+    "unknown": "Check the publisher version",
+    "newEdition": "New edition"
   },
   "it": {
     "edition": "Edizione",
@@ -91,9 +92,9 @@
     "sources": "Fonti da verificare",
     "available": "Fonti disponibili",
     "generate": "Genera edizione",
-    "replace": "Vuoi sostituire l’edizione di oggi? La nuova generazione può comportare costi del provider.",
+    "replace": "Vuoi sostituire l’ultima edizione di oggi o crearne un’altra? Entrambe le opzioni possono comportare costi del provider.",
     "cancel": "Annulla",
-    "confirm": "Rigenera",
+    "confirm": "Sostituisci",
     "connection": "Impossibile verificare lo stato. Controlla la connessione e riprova.",
     "revision": "Revisione del notiziario",
     "aiSettings": "Configura AI Genie",
@@ -111,7 +112,8 @@
     "voiceReady": "Sintesi vocale pronta",
     "aiReady": "Pronto",
     "checkSetup": "Verifica impostazioni",
-    "unknown": "Verifica la versione del programma"
+    "unknown": "Verifica la versione del programma",
+    "newEdition": "Nuova edizione"
   },
   "af": {
     "edition": "Uitgawe",
@@ -168,7 +170,8 @@
     "voiceReady": "Spraaksintese gereed",
     "aiReady": "Gereed",
     "checkSetup": "Gaan instellings na",
-    "unknown": "Gaan die weergawe van die nuusprogram na"
+    "unknown": "Gaan die weergawe van die nuusprogram na",
+    "newEdition": "Nuwe uitgawe"
   },
   "sq": {
     "edition": "Botim",
@@ -225,7 +228,8 @@
     "voiceReady": "Sinteza e të folurit gati",
     "aiReady": "Gati",
     "checkSetup": "Kontrolloni cilësimet",
-    "unknown": "Kontrolloni versionin e programit të lajmeve"
+    "unknown": "Kontrolloni versionin e programit të lajmeve",
+    "newEdition": "Edicion i ri"
   },
   "am": {
     "edition": "እትም",
@@ -282,7 +286,8 @@
     "voiceReady": "የንግግር ውህደት ዝግጁ ነው።",
     "aiReady": "ዝግጁ",
     "checkSetup": "ቅንብሮችን ያረጋግጡ",
-    "unknown": "የዜና ፕሮግራሙን ሥሪት ያረጋግጡ"
+    "unknown": "የዜና ፕሮግራሙን ሥሪት ያረጋግጡ",
+    "newEdition": "አዲስ እትም"
   },
   "ar": {
     "edition": "الطبعة",
@@ -339,7 +344,8 @@
     "voiceReady": "تركيب الكلام جاهز",
     "aiReady": "جاهز",
     "checkSetup": "تحقق من الإعدادات",
-    "unknown": "التحقق من إصدار برنامج الأخبار"
+    "unknown": "التحقق من إصدار برنامج الأخبار",
+    "newEdition": "إصدار جديد"
   },
   "hy": {
     "edition": "Հրատարակություն",
@@ -396,7 +402,8 @@
     "voiceReady": "Խոսքի սինթեզը պատրաստ է",
     "aiReady": "Պատրաստ",
     "checkSetup": "Ստուգեք կարգավորումները",
-    "unknown": "Ստուգեք լրատվական ծրագրի տարբերակը"
+    "unknown": "Ստուգեք լրատվական ծրագրի տարբերակը",
+    "newEdition": "Նոր թողարկում"
   },
   "az": {
     "edition": "Nəşr",
@@ -453,7 +460,8 @@
     "voiceReady": "Nitq sintezi hazırdır",
     "aiReady": "Hazır",
     "checkSetup": "Parametrləri yoxlayın",
-    "unknown": "Xəbər proqramının versiyasını yoxlayın"
+    "unknown": "Xəbər proqramının versiyasını yoxlayın",
+    "newEdition": "Yeni buraxılış"
   },
   "eu": {
     "edition": "Edizioa",
@@ -510,7 +518,8 @@
     "voiceReady": "Hizketa-sintesia prest",
     "aiReady": "Prest",
     "checkSetup": "Egiaztatu ezarpenak",
-    "unknown": "Egiaztatu albistegiaren bertsioa"
+    "unknown": "Egiaztatu albistegiaren bertsioa",
+    "newEdition": "Edizio berria"
   },
   "be": {
     "edition": "Выданне",
@@ -567,7 +576,8 @@
     "voiceReady": "Гатовы сінтэз маўлення",
     "aiReady": "Гатовы",
     "checkSetup": "Праверце налады",
-    "unknown": "Праверце версію праграмы навін"
+    "unknown": "Праверце версію праграмы навін",
+    "newEdition": "Новы выпуск"
   },
   "bn": {
     "edition": "সংস্করণ",
@@ -624,7 +634,8 @@
     "voiceReady": "বক্তৃতা সংশ্লেষণ প্রস্তুত",
     "aiReady": "প্রস্তুত",
     "checkSetup": "সেটিংস চেক করুন",
-    "unknown": "নিউজ প্রোগ্রামের সংস্করণটি দেখুন"
+    "unknown": "নিউজ প্রোগ্রামের সংস্করণটি দেখুন",
+    "newEdition": "নতুন সংস্করণ"
   },
   "bs": {
     "edition": "Edition",
@@ -681,7 +692,8 @@
     "voiceReady": "Govorna sinteza spremna",
     "aiReady": "Spreman",
     "checkSetup": "Provjerite postavke",
-    "unknown": "Provjerite verziju informativnog programa"
+    "unknown": "Provjerite verziju informativnog programa",
+    "newEdition": "Novo izdanje"
   },
   "bg": {
     "edition": "издание",
@@ -738,7 +750,8 @@
     "voiceReady": "Синтезът на речта е готов",
     "aiReady": "Готови",
     "checkSetup": "Проверете настройките",
-    "unknown": "Проверете версията на новинарската програма"
+    "unknown": "Проверете версията на новинарската програма",
+    "newEdition": "Ново издание"
   },
   "my": {
     "edition": "စော",
@@ -795,7 +808,8 @@
     "voiceReady": "စကားပြောပေါင်းစပ်မှု အဆင်သင့်ဖြစ်နေပါပြီ။",
     "aiReady": "အဆင်သင့်",
     "checkSetup": "ဆက်တင်များကို စစ်ဆေးပါ။",
-    "unknown": "သတင်းအစီအစဉ်၏ဗားရှင်းကိုစစ်ဆေးပါ။"
+    "unknown": "သတင်းအစီအစဉ်၏ဗားရှင်းကိုစစ်ဆေးပါ။",
+    "newEdition": "ထုတ်ဝေမှုအသစ်"
   },
   "ca": {
     "edition": "Edició",
@@ -852,7 +866,8 @@
     "voiceReady": "Síntesi de veu a punt",
     "aiReady": "A punt",
     "checkSetup": "Comproveu la configuració",
-    "unknown": "Consulteu la versió del programa informatiu"
+    "unknown": "Consulteu la versió del programa informatiu",
+    "newEdition": "Nova edició"
   },
   "ny": {
     "edition": "Kope",
@@ -909,7 +924,8 @@
     "voiceReady": "Kulankhula kaphatikizidwe okonzeka",
     "aiReady": "Okonzeka",
     "checkSetup": "Onani zokonda",
-    "unknown": "Onani mtundu wa pulogalamu yankhani"
+    "unknown": "Onani mtundu wa pulogalamu yankhani",
+    "newEdition": "Kope latsopano"
   },
   "zh-cn": {
     "edition": "版本",
@@ -946,9 +962,9 @@
     "sources": "要检查的新闻提要",
     "available": "可用的新闻提要",
     "generate": "生成新闻公告",
-    "replace": "替换今天的版本？生成新的可能会向您的提供商收取费用。",
+    "replace": "要替换今天最新一期，还是创建新一期？两种操作都可能产生服务费用。",
     "cancel": "取消",
-    "confirm": "再次生成",
+    "confirm": "替换",
     "connection": "无法检查进度。检查连接并重试。",
     "revision": "正在审核新闻稿",
     "aiSettings": "配置AI Genie",
@@ -966,7 +982,8 @@
     "voiceReady": "语音合成准备就绪",
     "aiReady": "准备好",
     "checkSetup": "检查设置",
-    "unknown": "检查新闻节目的版本"
+    "unknown": "检查新闻节目的版本",
+    "newEdition": "新一期"
   },
   "zh-tw": {
     "edition": "版本",
@@ -1023,7 +1040,8 @@
     "voiceReady": "語音合成準備就緒",
     "aiReady": "準備好",
     "checkSetup": "檢查設定",
-    "unknown": "檢查新聞節目的版本"
+    "unknown": "檢查新聞節目的版本",
+    "newEdition": "新一期"
   },
   "hr": {
     "edition": "Izdanje",
@@ -1080,7 +1098,8 @@
     "voiceReady": "Spremna sinteza govora",
     "aiReady": "spreman",
     "checkSetup": "Provjerite postavke",
-    "unknown": "Provjerite verziju informativnog programa"
+    "unknown": "Provjerite verziju informativnog programa",
+    "newEdition": "Novo izdanje"
   },
   "cs": {
     "edition": "vydání",
@@ -1137,7 +1156,8 @@
     "voiceReady": "Syntéza řeči připravena",
     "aiReady": "Připraveno",
     "checkSetup": "Zkontrolujte nastavení",
-    "unknown": "Zkontrolujte verzi zpravodajského programu"
+    "unknown": "Zkontrolujte verzi zpravodajského programu",
+    "newEdition": "Nové vydání"
   },
   "da": {
     "edition": "Udgave",
@@ -1194,7 +1214,8 @@
     "voiceReady": "Talesyntese klar",
     "aiReady": "Klar",
     "checkSetup": "Tjek indstillinger",
-    "unknown": "Tjek versionen af nyhedsprogrammet"
+    "unknown": "Tjek versionen af nyhedsprogrammet",
+    "newEdition": "Ny udgave"
   },
   "nl": {
     "edition": "Editie",
@@ -1251,7 +1272,8 @@
     "voiceReady": "Spraaksynthese gereed",
     "aiReady": "Klaar",
     "checkSetup": "Controleer instellingen",
-    "unknown": "Controleer de versie van het nieuwsprogramma"
+    "unknown": "Controleer de versie van het nieuwsprogramma",
+    "newEdition": "Nieuwe editie"
   },
   "et": {
     "edition": "väljaanne",
@@ -1308,7 +1330,8 @@
     "voiceReady": "Kõnesüntees on valmis",
     "aiReady": "Valmis",
     "checkSetup": "Kontrollige seadeid",
-    "unknown": "Kontrollige uudistesaate versiooni"
+    "unknown": "Kontrollige uudistesaate versiooni",
+    "newEdition": "Uus väljaanne"
   },
   "fi": {
     "edition": "painos",
@@ -1365,7 +1388,8 @@
     "voiceReady": "Puhesynteesi valmis",
     "aiReady": "Valmis",
     "checkSetup": "Tarkista asetukset",
-    "unknown": "Tarkista uutisohjelman versio"
+    "unknown": "Tarkista uutisohjelman versio",
+    "newEdition": "Uusi lähetys"
   },
   "fr": {
     "edition": "Édition",
@@ -1402,9 +1426,9 @@
     "sources": "Fils d'actualité à vérifier",
     "available": "Fils d'actualité disponibles",
     "generate": "Générer un bulletin d'information",
-    "replace": "Remplacer l'édition d'aujourd'hui ? En générer un nouveau peut entraîner des frais de la part de votre fournisseur.",
+    "replace": "Remplacer la dernière édition du jour ou en créer une autre ? Les deux options peuvent entraîner des frais.",
     "cancel": "Annuler",
-    "confirm": "Générer à nouveau",
+    "confirm": "Remplacer",
     "connection": "Impossible de vérifier la progression. Vérifiez la connexion et réessayez.",
     "revision": "Révision du bulletin",
     "aiSettings": "Configurer AI Genie",
@@ -1422,7 +1446,8 @@
     "voiceReady": "Prêt pour la synthèse vocale",
     "aiReady": "Prêt",
     "checkSetup": "Vérifier les paramètres",
-    "unknown": "Vérifiez la version du programme d'information"
+    "unknown": "Vérifiez la version du programme d'information",
+    "newEdition": "Nouvelle édition"
   },
   "gl": {
     "edition": "Edición",
@@ -1479,7 +1504,8 @@
     "voiceReady": "Síntese de voz lista",
     "aiReady": "Listo",
     "checkSetup": "Comproba a configuración",
-    "unknown": "Consulta a versión do programa informativo"
+    "unknown": "Consulta a versión do programa informativo",
+    "newEdition": "Nova edición"
   },
   "ka": {
     "edition": "გამოცემა",
@@ -1536,7 +1562,8 @@
     "voiceReady": "მეტყველების სინთეზი მზადაა",
     "aiReady": "მზადაა",
     "checkSetup": "შეამოწმეთ პარამეტრები",
-    "unknown": "შეამოწმეთ საინფორმაციო გადაცემის ვერსია"
+    "unknown": "შეამოწმეთ საინფორმაციო გადაცემის ვერსია",
+    "newEdition": "ახალი გამოშვება"
   },
   "de": {
     "edition": "Auflage",
@@ -1573,9 +1600,9 @@
     "sources": "Newsfeeds zum Überprüfen",
     "available": "Verfügbare Newsfeeds",
     "generate": "Nachrichtenbulletin erstellen",
-    "replace": "Heutige Ausgabe ersetzen? Für die Erstellung eines neuen Kontos können bei Ihrem Anbieter Gebühren anfallen.",
+    "replace": "Die letzte Ausgabe von heute ersetzen oder eine weitere erstellen? In beiden Fällen können Kosten entstehen.",
     "cancel": "Abbrechen",
-    "confirm": "Erneut generieren",
+    "confirm": "Ersetzen",
     "connection": "Der Fortschritt kann nicht überprüft werden. Überprüfen Sie die Verbindung und versuchen Sie es erneut.",
     "revision": "Nachrichten werden geprüft",
     "aiSettings": "AI Genie konfigurieren",
@@ -1593,7 +1620,8 @@
     "voiceReady": "Sprachsynthese bereit",
     "aiReady": "Bereit",
     "checkSetup": "Überprüfen Sie die Einstellungen",
-    "unknown": "Überprüfen Sie die Version der Nachrichtensendung"
+    "unknown": "Überprüfen Sie die Version der Nachrichtensendung",
+    "newEdition": "Neue Ausgabe"
   },
   "el": {
     "edition": "Έκδοση",
@@ -1650,7 +1678,8 @@
     "voiceReady": "Έτοιμη σύνθεση λόγου",
     "aiReady": "Έτοιμοι",
     "checkSetup": "Ελέγξτε τις ρυθμίσεις",
-    "unknown": "Ελέγξτε την έκδοση του ειδησεογραφικού προγράμματος"
+    "unknown": "Ελέγξτε την έκδοση του ειδησεογραφικού προγράμματος",
+    "newEdition": "Νέα έκδοση"
   },
   "gu": {
     "edition": "આવૃત્તિ",
@@ -1707,7 +1736,8 @@
     "voiceReady": "સ્પીચ સિન્થેસિસ તૈયાર છે",
     "aiReady": "તૈયાર છે",
     "checkSetup": "સેટિંગ્સ તપાસો",
-    "unknown": "સમાચાર પ્રોગ્રામનું સંસ્કરણ તપાસો"
+    "unknown": "સમાચાર પ્રોગ્રામનું સંસ્કરણ તપાસો",
+    "newEdition": "નવી આવૃત્તિ"
   },
   "ht": {
     "edition": "Edisyon",
@@ -1764,7 +1794,8 @@
     "voiceReady": "Sentèz lapawòl pare",
     "aiReady": "Pare",
     "checkSetup": "Tcheke anviwònman yo",
-    "unknown": "Tcheke vèsyon pwogram nouvèl la"
+    "unknown": "Tcheke vèsyon pwogram nouvèl la",
+    "newEdition": "Nouvo edisyon"
   },
   "ha": {
     "edition": "Buga",
@@ -1821,7 +1852,8 @@
     "voiceReady": "An shirya haɗin magana",
     "aiReady": "Shirya",
     "checkSetup": "Duba saituna",
-    "unknown": "Duba sigar shirin labarai"
+    "unknown": "Duba sigar shirin labarai",
+    "newEdition": "Sabon bugu"
   },
   "he": {
     "edition": "מהדורה",
@@ -1878,7 +1910,8 @@
     "voiceReady": "סינתזת דיבור מוכנה",
     "aiReady": "מוכן",
     "checkSetup": "בדוק את ההגדרות",
-    "unknown": "בדוק את הגרסה של תוכנית החדשות"
+    "unknown": "בדוק את הגרסה של תוכנית החדשות",
+    "newEdition": "מהדורה חדשה"
   },
   "hi": {
     "edition": "संस्करण",
@@ -1915,9 +1948,9 @@
     "sources": "जांचने के लिए समाचार फ़ीड",
     "available": "उपलब्ध समाचार फ़ीड",
     "generate": "समाचार बुलेटिन तैयार करें",
-    "replace": "आज का संस्करण बदलें? नया जनरेट करने पर आपके प्रदाता से शुल्क लग सकता है।",
+    "replace": "आज का सबसे नया संस्करण बदलें या एक और बनाएँ? दोनों विकल्पों पर शुल्क लग सकता है।",
     "cancel": "रद्द करें",
-    "confirm": "पुनः उत्पन्न करें",
+    "confirm": "बदलें",
     "connection": "प्रगति की जाँच करने में असमर्थ. कनेक्शन की जाँच करें और पुनः प्रयास करें।",
     "revision": "समाचार बुलेटिन की समीक्षा",
     "aiSettings": "कॉन्फ़िगर करें AI Genie",
@@ -1935,7 +1968,8 @@
     "voiceReady": "वाक् संश्लेषण तैयार",
     "aiReady": "तैयार",
     "checkSetup": "सेटिंग्स जांचें",
-    "unknown": "समाचार कार्यक्रम का संस्करण जांचें"
+    "unknown": "समाचार कार्यक्रम का संस्करण जांचें",
+    "newEdition": "नया संस्करण"
   },
   "hu": {
     "edition": "kiadás",
@@ -1992,7 +2026,8 @@
     "voiceReady": "A beszédszintézis készen áll",
     "aiReady": "Kész",
     "checkSetup": "Ellenőrizze a beállításokat",
-    "unknown": "Ellenőrizze a hírműsor verzióját"
+    "unknown": "Ellenőrizze a hírműsor verzióját",
+    "newEdition": "Új kiadás"
   },
   "id": {
     "edition": "Edisi",
@@ -2049,7 +2084,8 @@
     "voiceReady": "Sintesis ucapan sudah siap",
     "aiReady": "Siap",
     "checkSetup": "Periksa pengaturan",
-    "unknown": "Periksa versi program berita"
+    "unknown": "Periksa versi program berita",
+    "newEdition": "Edisi baru"
   },
   "ga": {
     "edition": "Eagrán",
@@ -2106,7 +2142,8 @@
     "voiceReady": "Sintéis urlabhra réidh",
     "aiReady": "Réidh",
     "checkSetup": "Seiceáil socruithe",
-    "unknown": "Seiceáil an leagan den chlár nuachta"
+    "unknown": "Seiceáil an leagan den chlár nuachta",
+    "newEdition": "Eagrán nua"
   },
   "ig": {
     "edition": "Mbipụta",
@@ -2163,7 +2200,8 @@
     "voiceReady": "Ngwakọta okwu dị njikere",
     "aiReady": "Njikere",
     "checkSetup": "Lelee ntọala",
-    "unknown": "Lelee ụdị mmemme akụkọ ahụ"
+    "unknown": "Lelee ụdị mmemme akụkọ ahụ",
+    "newEdition": "Mbipụta ọhụrụ"
   },
   "is": {
     "edition": "Útgáfa",
@@ -2220,7 +2258,8 @@
     "voiceReady": "Talgervill tilbúin",
     "aiReady": "Tilbúið",
     "checkSetup": "Athugaðu stillingar",
-    "unknown": "Athugaðu útgáfu fréttaþættarins"
+    "unknown": "Athugaðu útgáfu fréttaþættarins",
+    "newEdition": "Ný útgáfa"
   },
   "ja": {
     "edition": "エディション",
@@ -2277,7 +2316,8 @@
     "voiceReady": "音声合成の準備ができました",
     "aiReady": "準備完了",
     "checkSetup": "設定を確認する",
-    "unknown": "ニュース番組のバージョンを確認する"
+    "unknown": "ニュース番組のバージョンを確認する",
+    "newEdition": "新しい放送"
   },
   "kn": {
     "edition": "ಆವೃತ್ತಿ",
@@ -2334,7 +2374,8 @@
     "voiceReady": "ಮಾತಿನ ಸಂಶ್ಲೇಷಣೆ ಸಿದ್ಧವಾಗಿದೆ",
     "aiReady": "ಸಿದ್ಧವಾಗಿದೆ",
     "checkSetup": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
-    "unknown": "ಸುದ್ದಿ ಕಾರ್ಯಕ್ರಮದ ಆವೃತ್ತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ"
+    "unknown": "ಸುದ್ದಿ ಕಾರ್ಯಕ್ರಮದ ಆವೃತ್ತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "newEdition": "ಹೊಸ ಆವೃತ್ತಿ"
   },
   "kk": {
     "edition": "Шығарылым",
@@ -2391,7 +2432,8 @@
     "voiceReady": "Сөйлеу синтезі дайын",
     "aiReady": "Дайын",
     "checkSetup": "Параметрлерді тексеріңіз",
-    "unknown": "Жаңалықтар бағдарламасының нұсқасын тексеріңіз"
+    "unknown": "Жаңалықтар бағдарламасының нұсқасын тексеріңіз",
+    "newEdition": "Жаңа шығарылым"
   },
   "km": {
     "edition": "បោះពុម្ព",
@@ -2448,7 +2490,8 @@
     "voiceReady": "ការសំយោគសុន្ទរកថារួចរាល់",
     "aiReady": "រួចរាល់",
     "checkSetup": "ពិនិត្យការកំណត់",
-    "unknown": "ពិនិត្យមើលកំណែនៃកម្មវិធីព័ត៌មាន"
+    "unknown": "ពិនិត្យមើលកំណែនៃកម្មវិធីព័ត៌មាន",
+    "newEdition": "ការផ្សាយថ្មី"
   },
   "ky": {
     "edition": "Edition",
@@ -2505,7 +2548,8 @@
     "voiceReady": "Кеп синтези даяр",
     "aiReady": "Даяр",
     "checkSetup": "Жөндөөлөрдү текшерүү",
-    "unknown": "Жаңылыктар программасынын версиясын текшериңиз"
+    "unknown": "Жаңылыктар программасынын версиясын текшериңиз",
+    "newEdition": "Жаңы чыгарылыш"
   },
   "ko": {
     "edition": "에디션",
@@ -2562,7 +2606,8 @@
     "voiceReady": "음성 합성 준비됨",
     "aiReady": "준비",
     "checkSetup": "설정 확인",
-    "unknown": "뉴스 프로그램의 버전을 확인하세요"
+    "unknown": "뉴스 프로그램의 버전을 확인하세요",
+    "newEdition": "새 방송"
   },
   "ku": {
     "edition": "Edition",
@@ -2619,7 +2664,8 @@
     "voiceReady": "Senteza axaftinê amade ye",
     "aiReady": "Ready",
     "checkSetup": "Mîhengan kontrol bikin",
-    "unknown": "Guhertoya bernameya nûçeyan kontrol bikin"
+    "unknown": "Guhertoya bernameya nûçeyan kontrol bikin",
+    "newEdition": "Weşana nû"
   },
   "la": {
     "edition": "Edition",
@@ -2676,7 +2722,8 @@
     "voiceReady": "Oratio synthesis parata",
     "aiReady": "Paratus",
     "checkSetup": "Reprehendo occasus",
-    "unknown": "Reprehendo versionem nuntium progressio"
+    "unknown": "Reprehendo versionem nuntium progressio",
+    "newEdition": "Nova editio"
   },
   "lb": {
     "edition": "Editioun",
@@ -2733,7 +2780,8 @@
     "voiceReady": "Speech Synthes prett",
     "aiReady": "Fäerdeg",
     "checkSetup": "Check Astellungen",
-    "unknown": "Kuckt d'Versioun vum Newsprogramm"
+    "unknown": "Kuckt d'Versioun vum Newsprogramm",
+    "newEdition": "Nei Editioun"
   },
   "lo": {
     "edition": "ສະບັບ",
@@ -2790,7 +2838,8 @@
     "voiceReady": "ການສັງເຄາະສຽງເວົ້າພ້ອມແລ້ວ",
     "aiReady": "ພ້ອມ",
     "checkSetup": "ກວດເບິ່ງການຕັ້ງຄ່າ",
-    "unknown": "ກວດເບິ່ງສະບັບຂອງໂຄງການຂ່າວ"
+    "unknown": "ກວດເບິ່ງສະບັບຂອງໂຄງການຂ່າວ",
+    "newEdition": "ສະບັບໃໝ່"
   },
   "lt": {
     "edition": "leidimas",
@@ -2847,7 +2896,8 @@
     "voiceReady": "Kalbos sintezė paruošta",
     "aiReady": "Paruošta",
     "checkSetup": "Patikrinkite nustatymus",
-    "unknown": "Patikrinkite naujienų programos versiją"
+    "unknown": "Patikrinkite naujienų programos versiją",
+    "newEdition": "Nauja laida"
   },
   "lv": {
     "edition": "Izdevums",
@@ -2904,7 +2954,8 @@
     "voiceReady": "Runas sintēze gatava",
     "aiReady": "Gatavs",
     "checkSetup": "Pārbaudiet iestatījumus",
-    "unknown": "Pārbaudiet ziņu programmas versiju"
+    "unknown": "Pārbaudiet ziņu programmas versiju",
+    "newEdition": "Jauns izlaidums"
   },
   "mk": {
     "edition": "Издание",
@@ -2961,7 +3012,8 @@
     "voiceReady": "Говорна синтеза подготвена",
     "aiReady": "Подготвени",
     "checkSetup": "Проверете ги поставките",
-    "unknown": "Проверете ја верзијата на информативната програма"
+    "unknown": "Проверете ја верзијата на информативната програма",
+    "newEdition": "Ново издание"
   },
   "mg": {
     "edition": "Edition",
@@ -3018,7 +3070,8 @@
     "voiceReady": "Vonona ny fandrafetana kabary",
     "aiReady": "Vonona",
     "checkSetup": "Hamarino ny fanovana",
-    "unknown": "Jereo ny dikan'ny fandaharana vaovao"
+    "unknown": "Jereo ny dikan'ny fandaharana vaovao",
+    "newEdition": "Fanontana vaovao"
   },
   "ms": {
     "edition": "Edisi",
@@ -3075,7 +3128,8 @@
     "voiceReady": "Sintesis pertuturan sedia",
     "aiReady": "sedia",
     "checkSetup": "Semak tetapan",
-    "unknown": "Semak versi program berita"
+    "unknown": "Semak versi program berita",
+    "newEdition": "Edisi baharu"
   },
   "ml": {
     "edition": "പതിപ്പ്",
@@ -3132,7 +3186,8 @@
     "voiceReady": "സ്പീച്ച് സിന്തസിസ് തയ്യാറാണ്",
     "aiReady": "തയ്യാറാണ്",
     "checkSetup": "ക്രമീകരണങ്ങൾ പരിശോധിക്കുക",
-    "unknown": "വാർത്താ പ്രോഗ്രാമിൻ്റെ പതിപ്പ് പരിശോധിക്കുക"
+    "unknown": "വാർത്താ പ്രോഗ്രാമിൻ്റെ പതിപ്പ് പരിശോധിക്കുക",
+    "newEdition": "പുതിയ പതിപ്പ്"
   },
   "mt": {
     "edition": "Edizzjoni",
@@ -3189,7 +3244,8 @@
     "voiceReady": "Sintesi tad-diskors lesta",
     "aiReady": "Lest",
     "checkSetup": "Iċċekkja s-settings",
-    "unknown": "Iċċekkja l-verżjoni tal-programm tal-aħbarijiet"
+    "unknown": "Iċċekkja l-verżjoni tal-programm tal-aħbarijiet",
+    "newEdition": "Edizzjoni ġdida"
   },
   "mi": {
     "edition": "Putanga",
@@ -3246,7 +3302,8 @@
     "voiceReady": "Kua reri te whakahiato korero",
     "aiReady": "Kua reri",
     "checkSetup": "Tirohia nga tautuhinga",
-    "unknown": "Tirohia te putanga o te hotaka korero"
+    "unknown": "Tirohia te putanga o te hotaka korero",
+    "newEdition": "Putanga hou"
   },
   "mr": {
     "edition": "संस्करण",
@@ -3303,7 +3360,8 @@
     "voiceReady": "भाषण संश्लेषण तयार आहे",
     "aiReady": "तयार",
     "checkSetup": "सेटिंग्ज तपासा",
-    "unknown": "बातम्या कार्यक्रमाची आवृत्ती तपासा"
+    "unknown": "बातम्या कार्यक्रमाची आवृत्ती तपासा",
+    "newEdition": "नवीन आवृत्ती"
   },
   "mn": {
     "edition": "Хэвлэл",
@@ -3360,7 +3418,8 @@
     "voiceReady": "Ярианы синтез бэлэн",
     "aiReady": "Бэлэн",
     "checkSetup": "Тохиргоог шалгана уу",
-    "unknown": "Мэдээллийн хөтөлбөрийн хувилбарыг шалгана уу"
+    "unknown": "Мэдээллийн хөтөлбөрийн хувилбарыг шалгана уу",
+    "newEdition": "Шинэ дугаар"
   },
   "ne": {
     "edition": "संस्करण",
@@ -3417,7 +3476,8 @@
     "voiceReady": "भाषण संश्लेषण तयार छ",
     "aiReady": "तयार",
     "checkSetup": "सेटिङहरू जाँच गर्नुहोस्",
-    "unknown": "समाचार कार्यक्रम को संस्करण जाँच गर्नुहोस्"
+    "unknown": "समाचार कार्यक्रम को संस्करण जाँच गर्नुहोस्",
+    "newEdition": "नयाँ संस्करण"
   },
   "no": {
     "edition": "Utgave",
@@ -3474,7 +3534,8 @@
     "voiceReady": "Talesyntese klar",
     "aiReady": "Klar",
     "checkSetup": "Sjekk innstillingene",
-    "unknown": "Sjekk versjonen av nyhetsprogrammet"
+    "unknown": "Sjekk versjonen av nyhetsprogrammet",
+    "newEdition": "Ny utgave"
   },
   "or": {
     "edition": "ସଂସ୍କରଣ",
@@ -3531,7 +3592,8 @@
     "voiceReady": "ବାଣୀ ସିନ୍ଥେସିସ୍ ପ୍ରସ୍ତୁତ |",
     "aiReady": "ପ୍ରସ୍ତୁତ |",
     "checkSetup": "ସେଟିଂସମୂହ ଯାଞ୍ଚ କରନ୍ତୁ |",
-    "unknown": "ସମ୍ବାଦ ପ୍ରୋଗ୍ରାମର ସଂସ୍କରଣ ଯାଞ୍ଚ କରନ୍ତୁ |"
+    "unknown": "ସମ୍ବାଦ ପ୍ରୋଗ୍ରାମର ସଂସ୍କରଣ ଯାଞ୍ଚ କରନ୍ତୁ |",
+    "newEdition": "ନୂଆ ସଂସ୍କରଣ"
   },
   "pa": {
     "edition": "ਐਡੀਸ਼ਨ",
@@ -3588,7 +3650,8 @@
     "voiceReady": "ਸਪੀਚ ਸਿੰਥੇਸਿਸ ਤਿਆਰ ਹੈ",
     "aiReady": "ਤਿਆਰ ਹੈ",
     "checkSetup": "ਸੈਟਿੰਗਾਂ ਦੀ ਜਾਂਚ ਕਰੋ",
-    "unknown": "ਨਿਊਜ਼ ਪ੍ਰੋਗਰਾਮ ਦੇ ਸੰਸਕਰਣ ਦੀ ਜਾਂਚ ਕਰੋ"
+    "unknown": "ਨਿਊਜ਼ ਪ੍ਰੋਗਰਾਮ ਦੇ ਸੰਸਕਰਣ ਦੀ ਜਾਂਚ ਕਰੋ",
+    "newEdition": "ਨਵਾਂ ਅੰਕ"
   },
   "fa": {
     "edition": "نسخه",
@@ -3645,7 +3708,8 @@
     "voiceReady": "سنتز گفتار آماده است",
     "aiReady": "آماده است",
     "checkSetup": "تنظیمات را بررسی کنید",
-    "unknown": "نسخه برنامه خبری را بررسی کنید"
+    "unknown": "نسخه برنامه خبری را بررسی کنید",
+    "newEdition": "نسخهٔ جدید"
   },
   "pl": {
     "edition": "Wydanie",
@@ -3702,7 +3766,8 @@
     "voiceReady": "Gotowa synteza mowy",
     "aiReady": "Gotowy",
     "checkSetup": "Sprawdź ustawienia",
-    "unknown": "Sprawdź wersję programu informacyjnego"
+    "unknown": "Sprawdź wersję programu informacyjnego",
+    "newEdition": "Nowe wydanie"
   },
   "ps": {
     "edition": "ایډیشن",
@@ -3759,7 +3824,8 @@
     "voiceReady": "د وینا ترکیب چمتو دی",
     "aiReady": "چمتو",
     "checkSetup": "ترتیبات چیک کړئ",
-    "unknown": "د خبري پروګرام نسخه وګورئ"
+    "unknown": "د خبري پروګرام نسخه وګورئ",
+    "newEdition": "نوې خپرونه"
   },
   "pt": {
     "edition": "Edição",
@@ -3796,9 +3862,9 @@
     "sources": "Feeds de notícias para verificar",
     "available": "Feeds de notícias disponíveis",
     "generate": "Gerar boletim de notícias",
-    "replace": "Substituir a edição de hoje? A geração de um novo pode gerar cobranças por parte do seu provedor.",
+    "replace": "Substituir a última edição de hoje ou criar outra? O provedor pode cobrar por qualquer uma das opções.",
     "cancel": "Cancelar",
-    "confirm": "Gerar novamente",
+    "confirm": "Substituir",
     "connection": "Não foi possível verificar o progresso. Verifique a conexão e tente novamente.",
     "revision": "Revisão do boletim",
     "aiSettings": "Configurar AI Genie",
@@ -3816,7 +3882,8 @@
     "voiceReady": "Síntese de fala pronta",
     "aiReady": "Pronto",
     "checkSetup": "Verifique as configurações",
-    "unknown": "Confira a versão do noticiário"
+    "unknown": "Confira a versão do noticiário",
+    "newEdition": "Nova edição"
   },
   "ro": {
     "edition": "Ediție",
@@ -3873,7 +3940,8 @@
     "voiceReady": "Sinteza vorbirii gata",
     "aiReady": "Gata",
     "checkSetup": "Verificați setările",
-    "unknown": "Verificați versiunea programului de știri"
+    "unknown": "Verificați versiunea programului de știri",
+    "newEdition": "Ediție nouă"
   },
   "ru": {
     "edition": "Издание",
@@ -3930,7 +3998,8 @@
     "voiceReady": "Синтез речи готов",
     "aiReady": "Готово",
     "checkSetup": "Проверьте настройки",
-    "unknown": "Проверьте версию новостной программы"
+    "unknown": "Проверьте версию новостной программы",
+    "newEdition": "Новый выпуск"
   },
   "sd": {
     "edition": "ايڊيشن",
@@ -3987,7 +4056,8 @@
     "voiceReady": "تقرير جي ترڪيب تيار",
     "aiReady": "تيار",
     "checkSetup": "سيٽنگون چيڪ ڪريو",
-    "unknown": "خبرن جي پروگرام جو نسخو چيڪ ڪريو"
+    "unknown": "خبرن جي پروگرام جو نسخو چيڪ ڪريو",
+    "newEdition": "نئون شمارو"
   },
   "sr": {
     "edition": "Едитион",
@@ -4044,7 +4114,8 @@
     "voiceReady": "Говорна синтеза спремна",
     "aiReady": "Спреман",
     "checkSetup": "Проверите подешавања",
-    "unknown": "Проверите верзију информативног програма"
+    "unknown": "Проверите верзију информативног програма",
+    "newEdition": "Ново издање"
   },
   "si": {
     "edition": "සංස්කරණය",
@@ -4101,7 +4172,8 @@
     "voiceReady": "කථන සංස්ලේෂණය සූදානම්",
     "aiReady": "සූදානම්",
     "checkSetup": "සැකසුම් පරීක්ෂා කරන්න",
-    "unknown": "පුවත් වැඩසටහනේ අනුවාදය පරීක්ෂා කරන්න"
+    "unknown": "පුවත් වැඩසටහනේ අනුවාදය පරීක්ෂා කරන්න",
+    "newEdition": "නව සංස්කරණය"
   },
   "sk": {
     "edition": "vydanie",
@@ -4158,7 +4230,8 @@
     "voiceReady": "Syntéza reči pripravená",
     "aiReady": "Pripravený",
     "checkSetup": "Skontrolujte nastavenia",
-    "unknown": "Skontrolujte verziu spravodajského programu"
+    "unknown": "Skontrolujte verziu spravodajského programu",
+    "newEdition": "Nové vydanie"
   },
   "sl": {
     "edition": "Izdaja",
@@ -4215,7 +4288,8 @@
     "voiceReady": "Sinteza govora pripravljena",
     "aiReady": "pripravljena",
     "checkSetup": "Preverite nastavitve",
-    "unknown": "Preverite različico informativnega programa"
+    "unknown": "Preverite različico informativnega programa",
+    "newEdition": "Nova izdaja"
   },
   "so": {
     "edition": "Daabacaad",
@@ -4272,7 +4346,8 @@
     "voiceReady": "Isku dhafka hadalka waa diyaar",
     "aiReady": "Diyaarsan",
     "checkSetup": "Hubi dejinta",
-    "unknown": "Hubi nooca barnaamijka"
+    "unknown": "Hubi nooca barnaamijka",
+    "newEdition": "Daabacaad cusub"
   },
   "es": {
     "edition": "Edición",
@@ -4309,9 +4384,9 @@
     "sources": "Feeds de noticias para comprobar",
     "available": "Feeds de noticias disponibles",
     "generate": "Generar boletín de noticias.",
-    "replace": "¿Reemplazar la edición de hoy? Generar uno nuevo puede generar cargos por parte de su proveedor.",
+    "replace": "¿Sustituir la última edición de hoy o crear otra? Tu proveedor puede cobrar por ambas opciones.",
     "cancel": "Cancelar",
-    "confirm": "Generar de nuevo",
+    "confirm": "Sustituir",
     "connection": "No se puede comprobar el progreso. Verifique la conexión y vuelva a intentarlo.",
     "revision": "Revisión del boletín",
     "aiSettings": "Configurar AI Genie",
@@ -4329,7 +4404,8 @@
     "voiceReady": "Síntesis de voz lista",
     "aiReady": "Listo",
     "checkSetup": "comprobar la configuración",
-    "unknown": "Consulta la versión del noticiero."
+    "unknown": "Consulta la versión del noticiero.",
+    "newEdition": "Nueva edición"
   },
   "sw": {
     "edition": "Toleo",
@@ -4386,7 +4462,8 @@
     "voiceReady": "Usanisi wa hotuba tayari",
     "aiReady": "Tayari",
     "checkSetup": "Angalia mipangilio",
-    "unknown": "Angalia toleo la programu ya habari"
+    "unknown": "Angalia toleo la programu ya habari",
+    "newEdition": "Toleo jipya"
   },
   "sv": {
     "edition": "Upplaga",
@@ -4443,7 +4520,8 @@
     "voiceReady": "Talsyntes klar",
     "aiReady": "Klar",
     "checkSetup": "Kontrollera inställningarna",
-    "unknown": "Kontrollera versionen av nyhetsprogrammet"
+    "unknown": "Kontrollera versionen av nyhetsprogrammet",
+    "newEdition": "Ny utgåva"
   },
   "ta": {
     "edition": "பதிப்பு",
@@ -4500,7 +4578,8 @@
     "voiceReady": "பேச்சு தொகுப்பு தயார்",
     "aiReady": "தயார்",
     "checkSetup": "அமைப்புகளைச் சரிபார்க்கவும்",
-    "unknown": "செய்தித் திட்டத்தின் பதிப்பைச் சரிபார்க்கவும்"
+    "unknown": "செய்தித் திட்டத்தின் பதிப்பைச் சரிபார்க்கவும்",
+    "newEdition": "புதிய பதிப்பு"
   },
   "te": {
     "edition": "ఎడిషన్",
@@ -4557,7 +4636,8 @@
     "voiceReady": "స్పీచ్ సింథసిస్ సిద్ధంగా ఉంది",
     "aiReady": "సిద్ధంగా ఉంది",
     "checkSetup": "సెట్టింగ్‌లను తనిఖీ చేయండి",
-    "unknown": "వార్తల ప్రోగ్రామ్ యొక్క సంస్కరణను తనిఖీ చేయండి"
+    "unknown": "వార్తల ప్రోగ్రామ్ యొక్క సంస్కరణను తనిఖీ చేయండి",
+    "newEdition": "కొత్త సంచిక"
   },
   "tg": {
     "edition": "Нашри",
@@ -4614,7 +4694,8 @@
     "voiceReady": "Синтези нутқ омода",
     "aiReady": "Тайёр",
     "checkSetup": "Танзимотҳоро тафтиш кунед",
-    "unknown": "Версияи барномаи ахборро санҷед"
+    "unknown": "Версияи барномаи ахборро санҷед",
+    "newEdition": "Нашри нав"
   },
   "th": {
     "edition": "ฉบับ",
@@ -4671,7 +4752,8 @@
     "voiceReady": "การสังเคราะห์เสียงพูดพร้อมแล้ว",
     "aiReady": "พร้อม",
     "checkSetup": "ตรวจสอบการตั้งค่า",
-    "unknown": "ตรวจสอบเวอร์ชั่นรายการข่าว"
+    "unknown": "ตรวจสอบเวอร์ชั่นรายการข่าว",
+    "newEdition": "ฉบับใหม่"
   },
   "tl": {
     "edition": "Edisyon",
@@ -4728,7 +4810,8 @@
     "voiceReady": "Handa na ang speech synthesis",
     "aiReady": "handa na",
     "checkSetup": "Suriin ang mga setting",
-    "unknown": "Suriin ang bersyon ng programa ng balita"
+    "unknown": "Suriin ang bersyon ng programa ng balita",
+    "newEdition": "Bagong edisyon"
   },
   "tr": {
     "edition": "Sürüm",
@@ -4785,7 +4868,8 @@
     "voiceReady": "Konuşma sentezi hazır",
     "aiReady": "Hazır",
     "checkSetup": "Ayarları kontrol edin",
-    "unknown": "Haber programının sürümünü kontrol edin"
+    "unknown": "Haber programının sürümünü kontrol edin",
+    "newEdition": "Yeni yayın"
   },
   "ug": {
     "edition": "نەشرى",
@@ -4842,7 +4926,8 @@
     "voiceReady": "سۆز بىرىكمىسى تەييار",
     "aiReady": "تەييار",
     "checkSetup": "تەڭشەكلەرنى تەكشۈرۈڭ",
-    "unknown": "خەۋەر پروگراممىسىنىڭ نەشرىنى تەكشۈرۈپ بېقىڭ"
+    "unknown": "خەۋەر پروگراممىسىنىڭ نەشرىنى تەكشۈرۈپ بېقىڭ",
+    "newEdition": "يېڭى سان"
   },
   "uk": {
     "edition": "Видання",
@@ -4899,7 +4984,8 @@
     "voiceReady": "Синтез мовлення готовий",
     "aiReady": "Готовий",
     "checkSetup": "Перевірте налаштування",
-    "unknown": "Перевірте версію програми новин"
+    "unknown": "Перевірте версію програми новин",
+    "newEdition": "Новий випуск"
   },
   "ur": {
     "edition": "ایڈیشن",
@@ -4956,7 +5042,8 @@
     "voiceReady": "تقریری ترکیب تیار ہے۔",
     "aiReady": "تیار",
     "checkSetup": "ترتیبات چیک کریں۔",
-    "unknown": "نیوز پروگرام کا ورژن چیک کریں۔"
+    "unknown": "نیوز پروگرام کا ورژن چیک کریں۔",
+    "newEdition": "نیا ایڈیشن"
   },
   "uz": {
     "edition": "Nashr",
@@ -5013,7 +5100,8 @@
     "voiceReady": "Nutq sintezi tayyor",
     "aiReady": "Tayyor",
     "checkSetup": "Sozlamalarni tekshiring",
-    "unknown": "Yangiliklar dasturining versiyasini tekshiring"
+    "unknown": "Yangiliklar dasturining versiyasini tekshiring",
+    "newEdition": "Yangi nashr"
   },
   "vi": {
     "edition": "Phiên bản",
@@ -5070,7 +5158,8 @@
     "voiceReady": "Tổng hợp giọng nói đã sẵn sàng",
     "aiReady": "Sẵn sàng",
     "checkSetup": "Kiểm tra cài đặt",
-    "unknown": "Kiểm tra phiên bản của chương trình tin tức"
+    "unknown": "Kiểm tra phiên bản của chương trình tin tức",
+    "newEdition": "Bản tin mới"
   },
   "cy": {
     "edition": "Argraffiad",
@@ -5127,7 +5216,8 @@
     "voiceReady": "Synthesis lleferydd yn barod",
     "aiReady": "Yn barod",
     "checkSetup": "Gwirio gosodiadau",
-    "unknown": "Gwiriwch y fersiwn o'r rhaglen newyddion"
+    "unknown": "Gwiriwch y fersiwn o'r rhaglen newyddion",
+    "newEdition": "Rhifyn newydd"
   },
   "yo": {
     "edition": "Àtúnse",
@@ -5184,6 +5274,7 @@
     "voiceReady": "Iṣatunṣe ọrọ ti ṣetan",
     "aiReady": "Ṣetan",
     "checkSetup": "Ṣayẹwo awọn eto",
-    "unknown": "Ṣayẹwo ẹya ti eto iroyin naa"
+    "unknown": "Ṣayẹwo ẹya ti eto iroyin naa",
+    "newEdition": "Àtẹ̀jáde tuntun"
   }
 }

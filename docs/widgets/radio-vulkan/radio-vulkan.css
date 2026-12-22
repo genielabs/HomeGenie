@@ -138,3 +138,5 @@
 @container(max-width:325px){
  .static select {flex-basis:100%}
 }
+.rv .replacement .prefs-actions{flex-wrap:wrap}
+.rv .replacement strong{display:block;text-align:center;margin-top:8px}
