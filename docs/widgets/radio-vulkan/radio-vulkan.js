@@ -153,12 +153,15 @@ class RadioVulkan extends ControllerInstance {
       f(key).title=value;
       f(key).setAttribute('aria-label',value);
     };
+    const speaker=f('mute').querySelector('path');
+    const soundOn=speaker.getAttribute('d');
     this.sync = () => {
       const playing = !a.paused && !a.ended;
       if(playing)f('play').classList.add('listened');
       f('icon').setAttribute('d',playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 3v18l15-9z');
       label('play',playing?l.pause:l.play);
       press('mute',a.muted);
+      speaker.setAttribute('d',a.muted?'M3 3l18 18M6 9H3v6h4l5 5v-5M9 7l3-3v6':soundOn);
     };
     if(!this.source)for (const [k,fallback] of Object.entries(l)) {
       this.translate?.(k,{scope:'widget',fallback})?.subscribe(value => {
@@ -230,7 +233,7 @@ class RadioVulkan extends ControllerInstance {
     on(f('play'),'click',()=>a.paused?this.listen():a.pause());
     on(f('mute'),'click',()=>{a.muted=!a.muted;this.sync();});
     on(f('seek'),'input',()=>{a.currentTime=+f('seek').value;});
-    for (const ev of ['play','pause','ended']) on(a,ev,this.sync);
+    for (const ev of ['play','pause','ended','volumechange']) on(a,ev,this.sync);
     on(a,'timeupdate',()=>{f('now').textContent=this.clock(a.currentTime);f('seek').value=a.currentTime;});
     on(a,'loadedmetadata',()=>{
       f('end').textContent=this.clock(a.duration);
