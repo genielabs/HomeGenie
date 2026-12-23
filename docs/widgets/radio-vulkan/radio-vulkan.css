@@ -21,6 +21,7 @@
 .rv h2{color:#f5fbff;font:750 clamp(24px,5.3cqw,36px)/1.07 system-ui;letter-spacing:-.04em;margin:8px 0;overflow-wrap:anywhere}
 .rv p{margin:6px 0;color:var(--sub);overflow-wrap:anywhere}
 .copy h2,.copy p,.chapters button{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rv .copy h2{line-height:1.24}
 .copy p{color:#e5f1ff}
 .rv article,.panel{position:absolute;inset:0;padding:20px;overflow:auto;z-index:2;background:#091627;white-space:pre-line;overflow-wrap:anywhere;font-size:15px;line-height:1.55}
 .rv article a{display:block;color:var(--mint);margin:8px 0}

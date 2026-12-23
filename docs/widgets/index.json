@@ -3842,7 +3842,7 @@
       "standalone": true,
       "embedTag": "multimedia-radio-vulkan",
       "embedOptions": {"source":"https://genielabs.github.io/radio-vulkan/"},
-      "version": "1.2.3",
+      "version": "1.2.5",
       "name": "Radio Vulkan",
       "description": {
         "en": "Listen to your own news bulletin with animated illustrations. Choose your feeds and topics. Requires AI Genie and speech synthesis on HomeGenie Server.",
