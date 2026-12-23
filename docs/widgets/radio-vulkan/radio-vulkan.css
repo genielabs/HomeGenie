@@ -1,6 +1,6 @@
 :host{display:block;min-width:0}
 .rv,.rv *{box-sizing:border-box}
-.rv{--mint:#65f9ea;--ink:#081221;--line:#25364b;--sub:#bcd0e5;container-type:inline-size;color-scheme:dark;overflow:hidden;border-radius:15px;width:min(664px,calc(100vw - 32px));max-width:100%;margin:8px auto;background:var(--ink);color:#eff7ff;font:14px/1.45 system-ui,sans-serif;text-align:left;box-shadow:inset 0 0 0 1px #ffffff18}
+.rv{--mint:#65f9ea;--ink:#081221;--line:#25364b;--sub:#bcd0e5;container-type:inline-size;color-scheme:dark;overflow:hidden;border-radius:15px;width:min(664px,calc(100vw - 32px));max-width:100%;margin:var(--widget-outer-margin-block,8px) auto;background:var(--ink);color:#eff7ff;font:14px/1.45 system-ui,sans-serif;text-align:left;box-shadow:inset 0 0 0 1px #ffffff18}
 .rv [hidden]{display:none!important}
 .rv header,.rv footer,.progress{display:flex;align-items:center;gap:8px}
 .rv header{padding:0 34px 0 16px;height:58px;border-bottom:1px solid var(--line)}
@@ -91,7 +91,12 @@
 @container(max-width:360px){.rv .prefs-actions button{font-size:13px;padding:7px}.rv .configure{gap:4px}}
 
 .rv .checks{margin-top:7px;line-height:1.55;font-size:14px}
+.rv:not(.static) header button{margin-right:24px}
+.rv .web-job{margin-top:8px;font-size:14px;color:var(--mint)}
+.rv .web-job progress{margin:5px 0 0}
 .rv .checks div:before{content:'✓';color:var(--mint);margin-right:7px}
+.rv .checks [data-busy]{color:#ffd39a}
+.rv .checks [data-busy]:before{content:'◷';color:inherit}
 .rv .checks [data-missing]:before{content:'⚠';color:inherit}
 .rv [data-missing],.rv .issue{color:#ffd39a}
 .rv .setup-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
@@ -133,10 +138,16 @@
 @container(max-width:480px){
  .static header {flex-wrap:wrap;height:auto;padding:10px;gap:8px}
  .static .brand {width:100%}
- .static select {flex:1}
+ .static header select:first-of-type {flex:1 1 200px}
+ .static header select:last-of-type {flex:1 1 92px}
 }
 @container(max-width:325px){
- .static select {flex-basis:100%}
+ .static header select:first-of-type {flex-basis:100%}
 }
 .rv .replacement .prefs-actions{flex-wrap:wrap}
 .rv .replacement strong{display:block;text-align:center;margin-top:8px}
+
+@container(max-width:600px){
+ .rv:not(.static) header{flex-wrap:wrap;height:auto;gap:6px;padding-block:10px}
+ .rv:not(.static) header select:first-of-type{order:1;flex:1 0 100%;width:100%}
+}

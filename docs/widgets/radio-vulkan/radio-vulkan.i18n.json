@@ -55,7 +55,15 @@
     "aiReady": "Ready",
     "checkSetup": "Check settings",
     "unknown": "Check the publisher version",
-    "newEdition": "New edition"
+    "newEdition": "New edition",
+    "voiceBusy": "Speech synthesis busy",
+    "webTranslate": "Translating",
+    "webEncode": "Encoding",
+    "webIndex": "Creating index",
+    "webUpload": "Publishing",
+    "webStaged": "Ready to publish",
+    "webPublished": "Published",
+    "webPartial": "Check result"
   },
   "it": {
     "edition": "Edizione",
@@ -113,7 +121,15 @@
     "aiReady": "Pronto",
     "checkSetup": "Verifica impostazioni",
     "unknown": "Verifica la versione del programma",
-    "newEdition": "Nuova edizione"
+    "newEdition": "Nuova edizione",
+    "voiceBusy": "Sintesi vocale occupata",
+    "webTranslate": "Traduzione",
+    "webEncode": "Conversione audio",
+    "webIndex": "Creazione indice",
+    "webUpload": "Pubblicazione",
+    "webStaged": "Pronta per la pubblicazione",
+    "webPublished": "Pubblicata",
+    "webPartial": "Verifica il risultato"
   },
   "af": {
     "edition": "Uitgawe",
@@ -983,7 +999,15 @@
     "aiReady": "准备好",
     "checkSetup": "检查设置",
     "unknown": "检查新闻节目的版本",
-    "newEdition": "新一期"
+    "newEdition": "新一期",
+    "voiceBusy": "语音合成忙碌中",
+    "webTranslate": "翻译中",
+    "webEncode": "音频编码",
+    "webIndex": "创建索引",
+    "webUpload": "发布中",
+    "webStaged": "准备发布",
+    "webPublished": "已发布",
+    "webPartial": "检查结果"
   },
   "zh-tw": {
     "edition": "版本",
@@ -1447,7 +1471,15 @@
     "aiReady": "Prêt",
     "checkSetup": "Vérifier les paramètres",
     "unknown": "Vérifiez la version du programme d'information",
-    "newEdition": "Nouvelle édition"
+    "newEdition": "Nouvelle édition",
+    "voiceBusy": "Synthèse vocale occupée",
+    "webTranslate": "Traduction",
+    "webEncode": "Encodage audio",
+    "webIndex": "Création de l’index",
+    "webUpload": "Publication en cours",
+    "webStaged": "Prête à publier",
+    "webPublished": "Publiée",
+    "webPartial": "Vérifier le résultat"
   },
   "gl": {
     "edition": "Edición",
@@ -1621,7 +1653,15 @@
     "aiReady": "Bereit",
     "checkSetup": "Überprüfen Sie die Einstellungen",
     "unknown": "Überprüfen Sie die Version der Nachrichtensendung",
-    "newEdition": "Neue Ausgabe"
+    "newEdition": "Neue Ausgabe",
+    "voiceBusy": "Sprachausgabe belegt",
+    "webTranslate": "Übersetzung",
+    "webEncode": "Audiokodierung",
+    "webIndex": "Index erstellen",
+    "webUpload": "Veröffentlichung läuft",
+    "webStaged": "Bereit zur Veröffentlichung",
+    "webPublished": "Veröffentlicht",
+    "webPartial": "Ergebnis prüfen"
   },
   "el": {
     "edition": "Έκδοση",
@@ -1969,7 +2009,15 @@
     "aiReady": "तैयार",
     "checkSetup": "सेटिंग्स जांचें",
     "unknown": "समाचार कार्यक्रम का संस्करण जांचें",
-    "newEdition": "नया संस्करण"
+    "newEdition": "नया संस्करण",
+    "voiceBusy": "वाक् संश्लेषण व्यस्त है",
+    "webTranslate": "अनुवाद",
+    "webEncode": "ऑडियो एन्कोडिंग",
+    "webIndex": "सूची बन रही है",
+    "webUpload": "प्रकाशन जारी है",
+    "webStaged": "प्रकाशन के लिए तैयार",
+    "webPublished": "प्रकाशित",
+    "webPartial": "परिणाम देखें"
   },
   "hu": {
     "edition": "kiadás",
@@ -3883,7 +3931,15 @@
     "aiReady": "Pronto",
     "checkSetup": "Verifique as configurações",
     "unknown": "Confira a versão do noticiário",
-    "newEdition": "Nova edição"
+    "newEdition": "Nova edição",
+    "voiceBusy": "Síntese de voz ocupada",
+    "webTranslate": "Tradução",
+    "webEncode": "Codificação de áudio",
+    "webIndex": "Criação do índice",
+    "webUpload": "Publicando",
+    "webStaged": "Pronta para publicar",
+    "webPublished": "Publicada",
+    "webPartial": "Verificar o resultado"
   },
   "ro": {
     "edition": "Ediție",
@@ -4405,7 +4461,15 @@
     "aiReady": "Listo",
     "checkSetup": "comprobar la configuración",
     "unknown": "Consulta la versión del noticiero.",
-    "newEdition": "Nueva edición"
+    "newEdition": "Nueva edición",
+    "voiceBusy": "Síntesis de voz ocupada",
+    "webTranslate": "Traducción",
+    "webEncode": "Codificación de audio",
+    "webIndex": "Creación del índice",
+    "webUpload": "Publicando",
+    "webStaged": "Lista para publicar",
+    "webPublished": "Publicada",
+    "webPartial": "Revisar el resultado"
   },
   "sw": {
     "edition": "Toleo",
