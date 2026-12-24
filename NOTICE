@@ -101,11 +101,21 @@ A copy of the license is available at https://opensource.org/licenses/MIT.
   https://github.com/k2-fsa/sherpa-onnx/tree/v1.13.8
   https://github.com/csukuangfj/piper-phonemize/tree/f3ff95afc03640bc1399e113e83361192a2fafb4
 
-  Starting with MIG.Audio 1.1.0-preview.1 (AGPL-3.0-or-later), the speech
+  HomeGenie 2.0.56 uses MIG.Audio 1.1.0 (AGPL-3.0-or-later). Its speech
   stack uses sherpa-onnx 2.0.4 and a separate Piper Phonemize 1.6.1 package
-  (GPL-3.0-or-later) including eSpeak NG. This preview is not part of 2.0.54.
+  (GPL-3.0-or-later) including eSpeak NG.
   https://github.com/genielabs/mig-audio
   https://github.com/csukuangfj/piper-phonemize/tree/v1.6.1
 
   eSpeak NG source used by both versions:
   https://github.com/csukuangfj/espeak-ng/tree/ed530aa113046142eb5115cf2fc9157854d0ffe1
+
+--------------------------------------------------------------------------------
+2.8. Inter typeface
+--------------------------------------------------------------------------------
+
+  Inter 4.1 (Copyright (c) 2016 The Inter Project Authors)
+  https://github.com/rsms/inter/tree/v4.1
+  SIL Open Font License 1.1
+  The font and its license are bundled in app/assets/fonts/inter/.
+  See app/assets/fonts/inter/LICENSE.txt for the full license.

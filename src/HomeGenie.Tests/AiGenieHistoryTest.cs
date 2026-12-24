@@ -36,6 +36,26 @@ public class AiGenieHistoryTest {
   new Func<string,object,object>((route,input)=>{Assert.That(route,Is.EqualTo("System.Utility/ChatHistory/GetContext"));var scope=(JObject)input;Assert.That((string)scope["StoreId"],Is.EqualTo("940"));return store.GetMethod("GetContext").Invoke(null,new object[]{messages,(string)scope["ContextProfileKey"]});})});
  JArray Project(JArray messages,string projection="text")=>(JArray)history.GetMethod("Project").Invoke(null,new object[]{new JObject{["version"]=1,["messages"]=messages,["projection"]=projection}});
  JObject Message(string role,string text,string id,string outcome,string profile="profile")=>new(){["role"]=role,["parts"]=new JArray(new JObject{["text"]=text}),["metadata"]=new JObject{["requestId"]=id,["outcome"]=outcome,["contextProfileKey"]=profile}};
+ [TestCase("text")] [TestCase("structured")]
+ public void ValidationHintsStayInProviderCopy(string projection) {
+  var rows=new JArray(Message("user","clock","id","submitted"),Message("model","widget","id","completed"));
+  rows[1]["metadata"]["validationWarnings"]=new JArray("Removed Markdown code fence.","Ignored extra fields in widget: untrusted-name");
+  rows[1]["metadata"]["validationAdvisories"]=new JArray("widget.menuSpacing","widget.activeValue","untrusted-text");
+  var copy=Read(rows,projection);
+  Assert.That((string)copy["messages"][1]["parts"][0]["text"],Is.EqualTo("widget"));
+  Assert.That((string)copy["messages"][0]["parts"][0]["text"],Is.EqualTo("clock"));
+  Assert.That(copy["validationHints"].ToString(),Does.Contain("remove menu padding").And.Contain("@active is a valueless flag")
+      .And.Contain("no Markdown fences").And.Contain("controller settings"));
+  Assert.That(copy.ToString(),Does.Not.Contain("untrusted-text").And.Not.Contain("untrusted-name"));
+  Assert.That((string)rows[1]["parts"][0]["text"],Is.EqualTo("widget"));
+  Assert.That(Read(rows,projection,"other")["validationHints"],Is.Null);
+  rows[1]["metadata"]["outcome"]="cancelled";
+  Assert.That(Read(rows,projection)["validationHints"],Is.Null);
+  rows[1]["metadata"]["outcome"]="completed";
+  rows.Add(Message("user","next","next","submitted"));
+  rows.Add(Message("model","OK","next","completed"));
+  Assert.That(Read(rows,projection)["validationHints"],Is.Null);
+ }
  [TestCase("text")] [TestCase("structured")] public void NotesFollowTheOriginalUserMessage(string projection) {
   var rows=new JArray();
   void Add(string id,string text,string entry) {

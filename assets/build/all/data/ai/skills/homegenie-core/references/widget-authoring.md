@@ -1,4 +1,5 @@
 #use-kb homegenie-core/references/widget-basics.md
+#use-kb homegenie-core/references/widget-layout.md
 
 ### 2.3 Bind real devices only when needed
 

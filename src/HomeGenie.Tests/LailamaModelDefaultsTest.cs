@@ -77,12 +77,31 @@ public class LailamaModelDefaultsTest {
         string yaml=File.ReadAllText(Path.Combine(repository,"assets/build/all/data/programs/940/models.yaml"));
         var type=typeof(Dictionary<,>).MakeGenericType(typeof(string),profile);
         var models=(IDictionary)new DeserializerBuilder().Build().Deserialize(yaml,type);
-        Assert.That(models.Count,Is.EqualTo(9));
+        const string advanced="unsloth/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf";
+        Assert.That(models.Count,Is.EqualTo(3));
+        Assert.That(models.Keys.Cast<string>().Where(k=>k.Contains("Qwen4")),Is.EqualTo(new[]{advanced}));
+        const string gemma="google/gemma-4-12b-it-qat-q4_0.gguf";
+        Assert.That(profile.GetField("Template").GetValue(models[gemma]),Is.EqualTo("gemma4"));
+        Assert.That(profile.GetField("FlashAttention").GetValue(models[gemma]),Is.EqualTo(false));
+        Assert.That(profile.GetField("DefaultContextSize").GetValue(models[gemma]),Is.EqualTo(8192u));
+        Assert.That(profile.GetField("Template").GetValue(models["Qwen/Qwen3-4B-Q5_K_M.gguf"]),Is.EqualTo("chatml"));
+        foreach (var (file, label) in new[] {
+            (advanced, "[Advanced + Vision] Qwen4 35B · 64 GB RAM"),
+            (gemma, "[General Purpose] Gemma 4 12B · 16 GB RAM"),
+            ("Qwen/Qwen3-4B-Q5_K_M.gguf", "[Lightweight] Qwen3 4B · 8 GB RAM")
+        }) {
+            var model = models[file];
+            string Field(string key) => (string)profile.GetField(key).GetValue(model);
+            Assert.That("[" + Field("Status") + "] " + Field("Name"), Is.EqualTo(label));
+            Assert.That(Field("Requirements"), Does.Contain("GB"));
+            Assert.That(Field("TestNotes"), Is.Not.Empty);
+        }
         int widgetProfiles = 0;
         foreach(DictionaryEntry entry in models) {
             if ((bool)profile.GetField("DefaultWidgets").GetValue(entry.Value)) {
+                Assert.That(entry.Key,Is.EqualTo(advanced));
                 widgetProfiles++;
-                Assert.That(profile.GetField("DefaultContextSize").GetValue(entry.Value), Is.EqualTo(32768u));
+                Assert.That(profile.GetField("DefaultContextSize").GetValue(entry.Value), Is.EqualTo(16384u));
                 Assert.That(profile.GetField("ChatFormat").GetValue(entry.Value), Is.EqualTo("qwen-function"));
             }
             var values=(Dictionary<string,string>)policy.GetMethod("ForSelection").Invoke(null,new object[]{"different",(string)entry.Key,models});
@@ -92,10 +111,9 @@ public class LailamaModelDefaultsTest {
                 Assert.That(values["ConfigureOptions.ContextSize"], Is.EqualTo(context.ToString(CultureInfo.InvariantCulture)));
             }
             Assert.That(values.Keys,Is.EquivalentTo(expected));
-            bool miniCpm=(string)entry.Key=="openbmb/MiniCPM5-2B-Q4_K_M.gguf";
-            Assert.That(profile.GetField("TopK").GetValue(entry.Value),Is.EqualTo(miniCpm ? (int?)null : 20));
+            Assert.That(profile.GetField("TopK").GetValue(entry.Value),Is.EqualTo((string)entry.Key==gemma?64:20));
             Assert.That(profile.GetField("MinP").GetValue(entry.Value),Is.EqualTo(0f));
         }
-        Assert.That(widgetProfiles, Is.EqualTo(3));
+        Assert.That(widgetProfiles, Is.EqualTo(1));
     }
 }

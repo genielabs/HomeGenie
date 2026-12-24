@@ -30,9 +30,9 @@ public class AiGenieProviderRecoveryTest {
   var catches=string.Concat(init.Catches.Select(n=>n.ToFullString()));
   string helpers="""
 public enum LLamaLoadMode { MemoryMap }
-public enum GGMLType { GGML_TYPE_Q4_0,GGML_TYPE_Q8_0 }
+public enum GGMLType { GGML_TYPE_Q4_0,GGML_TYPE_Q8_0,GGML_TYPE_F16 }
 public class ModelParams {
- public ModelParams(string path){} public uint ContextSize,BatchSize,UBatchSize;public int GpuLayerCount;
+ public ModelParams(string path){} public uint ContextSize,BatchSize,UBatchSize;public int GpuLayerCount;public int? Threads,BatchThreads;
  public bool FlashAttention;public LLamaLoadMode LoadMode;public GGMLType TypeK,TypeV;
 }
 public class SettingsHarness {public long Ram;public long GetTotalMemoryGB()=>Ram;
@@ -59,6 +59,42 @@ FINALLY
   using var stream=new MemoryStream();var result=CSharpCompilation.Create("Recovery"+Guid.NewGuid().ToString("N"),new[]{CSharpSyntaxTree.ParseText(code)},refs,new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)).Emit(stream);
   Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));var assembly=Assembly.Load(stream.ToArray());
   lifetime=assembly.GetType("LailamaNativeLifetime");modelSettings=assembly.GetType("SettingsHarness");failedInit=assembly.GetType("InitHarness");
+ }
+ [TestCase(null,null,null)]
+ [TestCase(6,6,-1)]
+ [TestCase(4,null,0)]
+ [TestCase(null,8,999)]
+ public void ModelExecutionOverridesAreIndependent(int? threads,int? batchThreads,int? layers) {
+  dynamic h=Activator.CreateInstance(modelSettings);h.Ram=64L;
+  dynamic profile=Activator.CreateInstance(modelSettings.Assembly.GetType("ModelInfo"));
+  profile.Threads=threads;profile.BatchThreads=batchThreads;profile.GpuLayerCount=layers;
+  dynamic p=h.GetOptimizedParams("model.gguf",32768U,profile);
+  Assert.That((int?)p.Threads,Is.EqualTo(threads));
+  Assert.That((int?)p.BatchThreads,Is.EqualTo(batchThreads));
+  Assert.That((int)p.GpuLayerCount,Is.EqualTo(layers??-1));
+  Assert.That((uint)p.ContextSize,Is.EqualTo(32768U));
+  Assert.That((uint)p.BatchSize,Is.EqualTo(512U));
+ }
+ [TestCase(null,64,"GGML_TYPE_Q8_0")]
+ [TestCase(true,8,"GGML_TYPE_Q4_0")]
+ [TestCase(false,64,"GGML_TYPE_F16")]
+ [TestCase(false,8,"GGML_TYPE_F16")]
+ public void FlashAttentionRespectsModelOverrides(bool? enabled,long ram,string cacheV) {
+  dynamic h=Activator.CreateInstance(modelSettings);h.Ram=ram;
+  dynamic profile=Activator.CreateInstance(modelSettings.Assembly.GetType("ModelInfo"));
+  profile.FlashAttention=enabled;
+  dynamic p=h.GetOptimizedParams("model.gguf",8192U,profile);
+  Assert.That((bool)p.FlashAttention,Is.EqualTo(enabled??true));
+  Assert.That((string)p.TypeV.ToString(),Is.EqualTo(cacheV));
+ }
+ [TestCase(0,6,-1)]
+ [TestCase(6,-1,-1)]
+ [TestCase(6,6,-2)]
+ public void RejectsInvalidExecutionOverrides(int threads,int batchThreads,int layers) {
+  dynamic h=Activator.CreateInstance(modelSettings);
+  dynamic profile=Activator.CreateInstance(modelSettings.Assembly.GetType("ModelInfo"));
+  profile.Threads=threads;profile.BatchThreads=batchThreads;profile.GpuLayerCount=layers;
+  Assert.Throws<ArgumentOutOfRangeException>(()=>h.GetOptimizedParams("model.gguf",32768U,profile));
  }
  [TestCase(8L,2048U)][TestCase(16L,8192U)][TestCase(31L,4096U)][TestCase(31L,32768U)] public void ConfiguredCapacityWinsOverRamProfile(long ram,uint capacity){dynamic h=Activator.CreateInstance(modelSettings);h.Ram=ram;dynamic p=h.GetOptimizedParams("model.gguf",capacity);Assert.That((uint)p.ContextSize,Is.EqualTo(capacity));Assert.That((uint)p.BatchSize,Is.EqualTo(ram<=8?128U:512U));}
  [TestCase(0U)][TestCase(512U)][TestCase(65536U)] public void InvalidContextCapacityFailsBeforeNativeAllocation(uint capacity){dynamic h=Activator.CreateInstance(modelSettings);Assert.Throws<ArgumentOutOfRangeException>(()=>h.GetOptimizedParams("model.gguf",capacity));}

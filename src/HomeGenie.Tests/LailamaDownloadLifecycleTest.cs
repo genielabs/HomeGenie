@@ -59,10 +59,12 @@ public static class DownloadProbe {
      Id="task",DestinationFilePath="model.gguf",ErrorMessage=(string)null
     }});
   }, path=>bool.Parse(frame()[2]), (_,_,_,_,_)=>{});
+  int reloadCatalog=0;
   bool reconfigureRequired=frame()[0]=="Reconfigure";
   void Pause(int seconds) {
    if(seconds!=2)throw new Exception("Unexpected polling interval");
    pauses++;if(++frameIndex>=frames.Length)throw new Exception("Unexpected extra poll/restart");
+   reloadCatalog=frame()[0]=="ReloadCatalog" ? 1 : 0;
    reconfigureRequired=frame()[0]=="Reconfigure";
   }
   Action main=()=>{
@@ -144,6 +146,10 @@ public class FakeProgram {
             models.Add("fixture/model-00001-of-00002.gguf", new System.Collections.Generic.Dictionary<string,string> {
                 ["Url"] = "https://example.org/resolve/main/q3/model-00001-of-00002.gguf?download=true"
             });
+            models.Add("fixture/paired-00001-of-00002.gguf", new System.Collections.Generic.Dictionary<string,string> {
+                ["Url"] = "https://example.org/resolve/main/paired-00001-of-00002.gguf",
+                ["SecondPartUrl"] = "https://example.org/resolve/main/ngram/table.gguf?download=true"
+            });
             var splits = models.Where(x => x.Key.EndsWith("-00001-of-00002.gguf", StringComparison.Ordinal)).ToArray();
             Assert.That(splits, Is.Not.Empty);
             foreach (var model in splits)
@@ -165,9 +171,46 @@ public class FakeProgram {
                 Assert.That(localName, Is.EqualTo(secondUrl == null ? model.Key.Replace("-00001-of-", "-00002-of-")
                     : Path.Combine(model.Key + ".parts", Path.GetFileName(new Uri(secondUrl).LocalPath))));
                 Assert.That(requested, Is.EqualTo(secondUrl ?? model.Value["Url"].Replace("-00001-of-", "-00002-of-")));
-                if (model.Key.StartsWith("ISTA-DASLab/", StringComparison.Ordinal))
-                    Assert.That(requested, Does.Contain("/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"));
             }
+        }
+
+        [Test]
+        public void VisionUsesOnlyTheSelectedModelProfile()
+        {
+            const string model = "repo/model.gguf";
+            const string url = "https://example.org/model.gguf";
+            Func<string,string,object> call = (_,_) => throw new InvalidOperationException("Unexpected download");
+            Action<string,string,string,string,string> report = (_,_,_,_,_) => {};
+            foreach (var projector in new[] { null, "", "  ", "https://example.org/mmproj.gguf" })
+            {
+                string expected = string.IsNullOrWhiteSpace(projector) ? null : Path.Combine(model + ".vision", "mmproj.gguf");
+                Func<string,bool> exists = path => path == model || path == expected;
+                dynamic download = Activator.CreateInstance(downloadType, "", model, url, call, exists, report, null, projector);
+                Assert.That((string)download.ProjectorFile, Is.EqualTo(expected));
+                Assert.That((bool)download.Tick(), Is.True);
+            }
+        }
+
+        [Test]
+        public void VisionDownloadsOnlyTheMissingProjector()
+        {
+            const string model = "repo/model.gguf";
+            const string projector = "https://example.org/mmproj.gguf?download=true";
+            string requested = null;
+            Func<string,string,object> call = (route,payload) => {
+                if (route.EndsWith("/GetStatus")) return "{\"Success\":true,\"Data\":null}";
+                var task = Newtonsoft.Json.Linq.JObject.Parse(payload);
+                Assert.That((string)task["Name"], Is.EqualTo(Path.Combine(model+".vision","mmproj.gguf")));
+                requested = (string)task["Url"];
+                return "{\"Success\":true,\"Data\":{\"Id\":\"vision\"}}";
+            };
+            Func<string,bool> exists = path => path == model;
+            Action<string,string,string,string,string> report = (_,_,_,_,_) => {};
+            dynamic download = Activator.CreateInstance(downloadType, "", model, "https://example.org/model.gguf",
+                call, exists, report, null, projector);
+            download.Start();
+            Assert.That((bool)download.Tick(), Is.False);
+            Assert.That(requested, Is.EqualTo(projector));
         }
 
         [TestCase("complete")]
@@ -280,6 +323,7 @@ public class FakeProgram {
         [TestCase("Missing:0:false,Completed:100:true", 1, 1, 2)]
         [TestCase("Downloading:40:false,Stopped:40:false", 0, 1, 1)]
         [TestCase("Downloading:40:false,Reconfigure:40:false", 0, 1, 1)]
+        [TestCase("Downloading:40:false,ReloadCatalog:40:false", 0, 1, 1)]
         [TestCase("Unavailable:0:false,Completed:100:true", 1, 1, 2)]
         [TestCase("Unavailable:0:false,Unavailable:0:false,Completed:100:true", 1, 2, 3)]
         [TestCase("Empty:0:false,Completed:100:true", 1, 1, 2)]

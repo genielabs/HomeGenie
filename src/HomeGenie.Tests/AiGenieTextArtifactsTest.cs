@@ -141,5 +141,6 @@ public class AiGenieTextArtifactsTest {
             Assert.That(markup,Does.Match(@"#"+field.Groups[1].Value+@"(?:\s|>)"));
         Assert.That(markup,Does.Contain("(click)=\"increment()\""));
         Assert.That(source,Does.Contain("this.declare({increment:"));
+        Assert.That((string)dispatcher.GetField("Instructions").GetRawConstantValue(),Does.Contain("HTML cannot see locals"));
     }
 }

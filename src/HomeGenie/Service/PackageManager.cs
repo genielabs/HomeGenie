@@ -999,34 +999,42 @@ namespace HomeGenie.Service
             return pkgList;
         }
 
+        // A single registry can contain both repository packages and legacy folder URLs.
+        private static bool MatchesPackage(object entry, string repository, string package) =>
+            entry is JObject record && !string.IsNullOrEmpty(repository) && !string.IsNullOrEmpty(package)
+            && record["repository"]?.ToString() == repository && record["package"]?.ToString() == package;
+
+        private static bool MatchesFolder(object entry, string url) =>
+            entry is JObject record && !string.IsNullOrEmpty(url) && record["folder_url"]?.ToString() == url;
+
         public void AddInstalledPackage(dynamic pkgObject)
         {
             List<dynamic> pkgList = LoadInstalledPackages();
-            pkgList.RemoveAll(p =>
-                p.repository.ToString() == pkgObject.repository.ToString()
-                && p.package.ToString() == pkgObject.package.ToString());
+            string repository = pkgObject.repository.ToString();
+            string package = pkgObject.package.ToString();
+            pkgList.RemoveAll(p => MatchesPackage((object)p, repository, package));
             pkgList.Add(pkgObject);
             File.WriteAllText(PackageManager.PACKAGE_LIST_FILE, JsonConvert.SerializeObject(pkgList, Formatting.Indented));
         }
+
         public void RemoveInstalledPackage(string repository, string package)
         {
             List<dynamic> pkgList = LoadInstalledPackages();
-            pkgList.RemoveAll(p =>
-                p.repository.ToString() == repository
-                && p.package.ToString() == package);
+            pkgList.RemoveAll(p => MatchesPackage((object)p, repository, package));
             File.WriteAllText(PackageManager.PACKAGE_LIST_FILE, JsonConvert.SerializeObject(pkgList, Formatting.Indented));
         }
 
         public dynamic GetInstalledPackageOld(string pkgFolderUrl)
         {
             List<dynamic> pkgList = LoadInstalledPackages();
-            return pkgList.Find(p => p.folder_url.ToString() == pkgFolderUrl);
+            return pkgList.Find(p => MatchesFolder((object)p, pkgFolderUrl));
         }
 
         public void AddInstalledPackageOld(dynamic pkgObject)
         {
             List<dynamic> pkgList = LoadInstalledPackages();
-            pkgList.RemoveAll(p => p.folder_url.ToString() == pkgObject.folder_url.ToString());
+            string url = pkgObject.folder_url.ToString();
+            pkgList.RemoveAll(p => MatchesFolder((object)p, url));
             pkgList.Add(pkgObject);
             File.WriteAllText(PackageManager.PACKAGE_LIST_FILE, JsonConvert.SerializeObject(pkgList, Formatting.Indented));
         }

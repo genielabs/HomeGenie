@@ -31,21 +31,29 @@ public class LailamaStopPolicyTest {
         Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));policy=Assembly.Load(stream.ToArray()).GetType("LailamaStopPolicy");
     }
     string[] Stops(string template,string[] legacy=null)=>(string[])policy.GetMethod("ForTemplate").Invoke(null,new object[]{template,legacy??new[]{"System:","Answer: ","<|im_end|>"}});
-    [TestCase("chatml")][TestCase("qwen35-no-think")][TestCase("qwen4-no-think")]
+    [TestCase("<turn|>")][TestCase("<|turn>")][TestCase("<eos>")][TestCase("<|tool_response>")]
+    public void Gemma4StopsAtNativeTurnBoundaries(string marker) {
+        var processor=new AntipromptProcessor(Stops("gemma4"));
+        foreach(char ch in "System: Answer: ")Assert.That(processor.Add(ch.ToString()),Is.False);
+        bool stopped=false;
+        foreach(char ch in marker)stopped=processor.Add(ch.ToString());
+        Assert.That(stopped,Is.True);
+    }
+    [TestCase("chatml")][TestCase("qwen3-no-think")][TestCase("qwen35-no-think")][TestCase("qwen4-no-think")]
     public void ModernTemplatesUseOnlyChatmlTechnicalMarkers(string template) {
         Assert.That(Stops(template),Is.EqualTo(new[]{"<|im_end|>","<|im_start|>","<|endoftext|>"}));
     }
     [TestCase("Security Alarm System:")][TestCase("Answer: ")][TestCase("The API Response:")]
     [TestCase("Configured User:")][TestCase("My Assistant:")]
     public void OrdinaryTextDoesNotStopModernTemplates(string text) {
-        foreach(string template in new[]{"chatml","qwen35-no-think","qwen4-no-think"}) {
+        foreach(string template in new[]{"chatml","qwen3-no-think","qwen35-no-think","qwen4-no-think"}) {
             var processor=new AntipromptProcessor(Stops(template));
             foreach(char c in text)Assert.That(processor.Add(c.ToString()),Is.False,template+": "+text);
         }
     }
     [TestCase("<|im_end|>")][TestCase("<|im_start|>")][TestCase("<|endoftext|>")]
     public void TechnicalMarkersStillStopAcrossChunkBoundaries(string text) {
-        foreach(string template in new[]{"chatml","qwen35-no-think","qwen4-no-think"}) {
+        foreach(string template in new[]{"chatml","qwen3-no-think","qwen35-no-think","qwen4-no-think"}) {
             var processor=new AntipromptProcessor(Stops(template));bool stopped=false;
             foreach(char c in text)stopped=processor.Add(c.ToString());
             Assert.That(stopped,Is.True);

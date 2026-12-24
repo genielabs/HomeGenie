@@ -76,7 +76,7 @@ Final internal check: scan the HTML for layout/self attributes and icon classes,
     *   **Interpolation:** Never use `{{ variable }}`. **NEVER use Mustache syntax.** Use the framework-specific data-binding via `#` attributes, or via `@` attributes (e.g. `@set="this.innerHTML = model.name"`).
     *   **Active Refresh (@):** Attributes starting with `@` (e.g., `@set`, `@if`, `@hide-if`) are evaluated **ONLY if the element is visible**. To force evaluation even when the element is not visible (e.g., `display: none` or off-screen), you **MUST** include the `@active` attribute on the same element.
     *   **Logic:** `@if` is a logic branch, not a display toggle. Manage visibility explicitly via CSS classes or `this.view().show()/hide()`.
-5.  **HOST MENU:** YoT provides the top-right widget menu with Configure and applicable sizing/actions. Do not duplicate it with a header settings button. For an ordinary widget, apply `padding-right: var(--widget-menu-space, 0px);` only to the top header row (40px high). YoT supplies 48px when the menu is visible and 0px when hidden or embedded. Keep tabs, content and footer at full content width below the header. Never apply menu spacing to `:host`, the root wrapper, or the body. Dashboard containers have no overlaid menu and must not reserve a fixed safe zone. Embedded children use their container's configuration: do not generate Associate/Configure buttons, including in unconfigured states. Show a compact informational placeholder when no module is assigned; the user configures all roles through the container's host menu (or Dashboard Preferences). An explicit `this.configure()` action may be useful for a standalone widget, but must not be repeated in embedded children.
+5.  **HOST MENU:** YoT provides the top-right widget menu with Configure and applicable sizing/actions. Do not duplicate it with a header settings button. Keep top-right controls clear of the overlay. Only a separate header row may use `.header { padding-right: var(--widget-menu-space, 0px); }`. Without a header, omit menu padding. Keep the background full width. YoT supplies 48px when the menu is visible and 0px when hidden or embedded. Keep tabs, content and footer at full content width below the header. Never apply menu spacing to `:host`, the root wrapper, or the body. Dashboard containers have no overlaid menu and must not reserve a fixed safe zone. Embedded children use their container's configuration: do not generate Associate/Configure buttons, including in unconfigured states. Show a compact informational placeholder when no module is assigned; the user configures all roles through the container's host menu (or Dashboard Preferences). An explicit `this.configure()` action may be useful for a standalone widget, but must not be repeated in embedded children.
 6.  **CONTEXT SEPARATION:**
     *   **`this.model()`**: Reactive Proxy for text/values.
     *   **`this.declare()`**: View Context for Methods/Logic.
@@ -338,7 +338,7 @@ Background automations publish data or listen for events; do not assign the gene
 ```html
 <!-- USE Flex Layout Attribute (`layout`) -->
 <div class="container" layout="column top-stretch">
-    <!-- HEADER: Contains Name & Status. Applies Safe Zone Padding -->
+    <!-- Header alone reserves menu space. Body stays full width. -->
     <div class="header" layout="row center-justify">
         <strong #name>Unknown</strong>
         <span #status_text class="status">Unknown</span>

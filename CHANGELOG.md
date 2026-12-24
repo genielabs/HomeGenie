@@ -1,6 +1,35 @@
 # Changelog
 
-## Unreleased
+## 2.0.56
+
+### HomeGenie Server
+
+- Fix package installation, updates and removal when legacy and repository-based packages coexist in the installed package registry.
+- Update YamlDotNet to 18.1.2.
+
+### AI Genie and YoT
+
+- Follow tool calls as they happen, reopen a chat during generation and listen to replies as they arrive. Speech pauses between list items and keeps dotted names together.
+- Review automatic corrections separately from warnings. Use **Fix with AI** when a generated widget fails in the preview.
+- Find devices by type or parameter name. One-time device commands need Devices and Device control. Recurring schedules require Automation.
+- Read chat messages in Inter, served locally with YoT. The widget preview keeps its own styling and controls.
+
+### Lailama
+
+- Use image attachments and camera frames with compatible local models. Configure vision and inference options in `models.yaml`.
+- Choose from Qwen4 35B A3B, Gemma 4 12B and Qwen3 4B. Model profiles control context size, temperature and backend options.
+- Reuse prompt prefixes during widget generation and export conversations without loading a model.
+
+### Widgets
+
+- Try the Neo Chrono clock and the weekly Radio Vulkan shows in the widget catalog.
+- Install widget archives with improved checks and error reporting.
+
+### Upgrading
+
+Update the installed AI programs from the package manager to use the bundled [AI Genie 0.2.13](docs/ai-genie-knowledge.md) knowledge base. Review local prompt and model overrides before replacing customized files. If upgrading from a version with Lailama’s former context-sharing checkbox, review **AI Genie → Lailama → Context** before use.
+
+## Earlier changes in 2.0.53–2.0.55
 
 ### Lailama context sharing
 
@@ -11,7 +40,7 @@
 - Ask which schedules control a light, preview upcoming times or change a recurring schedule in the same conversation. For example, ask “Turn on the porch light 30 minutes after sunset every weekday.” The server runs the saved action even after the chat closes.
 - Reopen supported schedules in the [YoT Wizard](docs/ai-genie-knowledge.md#yot-wizard) with their days, time slots, actions and device bindings intact. Advanced expressions remain available in the cron editor.
 - Improve how the Scheduler evaluates combined rules and solar offsets. Calendars follow the selected locale for weekday labels and the first day of the week. AI Genie shows translated scheduling steps in 91 languages.
-- Use Lailama from HomeGenie Panel without a separate PanelInference switch. Update the installed AI programs to use the bundled [AI Genie 0.2.10](docs/ai-genie-knowledge.md) catalog and scheduling tools.
+- Use Lailama from HomeGenie Panel without a separate PanelInference switch.
 - Update the Z-Wave JS device catalog to 15.34.1.
 
 ## 2.0.52

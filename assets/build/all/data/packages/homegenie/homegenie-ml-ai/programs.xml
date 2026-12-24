@@ -223,7 +223,7 @@ Program.GoBackground();
         var condition = m.Parameter("Conditions.Status").Value;
         if (string.IsNullOrWhiteSpace(condition)) condition = m.Parameter("Conditions.Description").Value;
 
-        var temp = Fmt(m.Parameter("Sensor.Temperature").DecimalValue, "Â°C");
+        var temp = Fmt(m.Parameter("Sensor.Temperature").DecimalValue, "°C");
         var wind = Fmt(m.Parameter("Sensor.Wind.Speed").DecimalValue, " Kph");
 
         return $"Weather: {(string.IsNullOrEmpty(condition) ? "Unknown" : condition)} | Exterior Temp: {temp} | Wind: {wind}";
@@ -259,8 +259,8 @@ Program.GoBackground();
      */
     public static string GetThermostatStatus(ModuleHelper m)
     {
-        var ambient = Fmt(m.Parameter("Sensor.Temperature").DecimalValue, "Â°C");
-        var target = Fmt(m.Parameter("Thermostat.SetPoint.Heating").DecimalValue, "Â°C");
+        var ambient = Fmt(m.Parameter("Sensor.Temperature").DecimalValue, "°C");
+        var target = Fmt(m.Parameter("Thermostat.SetPoint.Heating").DecimalValue, "°C");
         var state = m.Parameter("Thermostat.OperatingState").Value;
         var mode = m.Parameter("Thermostat.Mode").Value;
 
@@ -287,7 +287,7 @@ Program.GoBackground();
 
         // 2. SENSORS (Environmental parameters)
         if (m.HasParameter("Sensor.Temperature"))
-            statusParts.Add("Temp: " + Fmt(m.Parameter("Sensor.Temperature").DecimalValue, "Â°C"));
+            statusParts.Add("Temp: " + Fmt(m.Parameter("Sensor.Temperature").DecimalValue, "°C"));
 
         if (m.HasParameter("Sensor.Humidity"))
             statusParts.Add("Hum: " + Fmt(m.Parameter("Sensor.Humidity").DecimalValue, "%"));
@@ -495,8 +495,8 @@ readonly object indexLock = new object();
                 ["status"]=matches.Count==0 ? "no_match" : "found", ["matches"]=matches };
         }
 
-        const string Release = "0.2.11";
-        const string Digest = "8bfb0bc9c01c9b7de2941d4c402a35af6d15da7b06a5591369cf8bda2db737f8";
+        const string Release = "0.2.13";
+        const string Digest = "be13b65fa666d2dd835935ce280ab621e00749a16b9935c67ee21e9963679456";
         readonly Dictionary&lt;string,JObject&gt; topics = new Dictionary&lt;string,JObject&gt;(StringComparer.Ordinal);
         readonly Dictionary&lt;string,string&gt; files = new Dictionary&lt;string,string&gt;(StringComparer.Ordinal);
         readonly string directory;
@@ -746,11 +746,11 @@ readonly object indexLock = new object();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.172</PackageVersion>
+      <PackageVersion>1.0.190</PackageVersion>
       <Id>context-engine</Id>
-      <Version>1.0.22</Version>
+      <Version>1.0.25</Version>
       <Required>true</Required>
-      <Checksum>5FB42A00605CB8D8F91FE6F15458FAC9</Checksum>
+      <Checksum>C1457485A178861E0A3B7C91116FEFAC</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>578</Address>
@@ -1074,7 +1074,7 @@ private static List&lt;MaskPoint&gt; ExtractContourPointsInternal(BitmapBuffer r
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.172</PackageVersion>
+      <PackageVersion>1.0.190</PackageVersion>
       <Id>instance-segmentation</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -1169,6 +1169,8 @@ Program.Run();
     <ScriptSource>// Chat clients can join an ongoing turn before the first token. Zero means idle.
 const string inferenceStartedAt = "LLM.Inference.StartedAt";
 var transcript=new LailamaTranscript();
+int visionReady=0;
+bool AcceptImages()=&gt;System.Threading.Volatile.Read(ref visionReady)==1;
 Program.Emit(inferenceStartedAt, "0");
 
 // Conversation/task transport stays available independently of native model initialization.
@@ -1192,15 +1194,16 @@ foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Up
 }
 
 Api.Handle($"{API_URL}/{API_HISTORY_GET}", _ =&gt; Api.Call("System.Utility/ChatHistory/Get", new { StoreId = Program.Module.Address }));
+Api.Handle($"{API_URL}/{API_HISTORY_EXPORT}", (p) =&gt; Api.Call("System.Utility/ChatHistory/Export", new { StoreId = Program.Module.Address }));
 
 // Provider-scoped attachment routes; caller-supplied owner/path is never forwarded.
-Api.Handle("AI.Genies/Lailama/Attachments.Describe", _ =&gt; new { version=1, kinds=new string[]{},
+Api.Handle("AI.Genies/Lailama/Attachments.Describe", _ =&gt; new { version=1, kinds=AcceptImages()?new[]{"image"}:Array.Empty&lt;string&gt;(),
     mimeTypes=new[]{"image/jpeg","image/png","image/webp"}, maxFiles=3, maxBytes=4194304 });
 foreach (string op in new[]{"Upload","Get","Delete"}) {
     string operation=op;
     Api.Handle("AI.Genies/Lailama/Attachments."+operation, input =&gt; {
         try {
-            if (operation=="Upload") throw new InvalidOperationException("The selected model does not support image input.");
+            if (operation=="Upload" &amp;&amp; !AcceptImages()) throw new InvalidOperationException("The selected model does not support image input.");
             object raw=Api.Parse(input).Data;
             if(raw is byte[] bytes)raw=Encoding.UTF8.GetString(bytes);
             var data=raw as JObject ?? (raw is string text?JObject.Parse(text):JObject.FromObject(raw??new{}));
@@ -1223,6 +1226,9 @@ var modelsFile = Path.Combine(Data.GetFolder(), CONFIG_FILE_NAME);
 
 // Load model configurations and file paths
 var modelsList = LoadModelList(modelsFile);
+var catalog = modelsList; // Running settings stay fixed for the duration of a model lease.
+var catalogGate = new object();
+int reloadCatalog = 0;
 var selectedModel = Program.Option(OPTION_MODEL_FILE).Value;
 var lastDefaultsModel = selectedModel;
 // Wait for a real profile before initializing widget access. A stored false is an explicit choice.
@@ -1242,20 +1248,30 @@ When.ModuleParameterChanged((module, parameter) =&gt; {
   if (module.Instance == Program.Module &amp;&amp; parameter.Name.StartsWith("ConfigureOptions.")) {
     if (parameter.Name.EndsWith($".{OPTION_MODEL_LIST}"))
     {
-      // Update model list option in the UI
-      modelsList = LoadModelList(modelsFile);
-      var models = string.Join(",", modelsList.Select(item =&gt; $"{ModelSelectionLabel(item.Value)}={item.Key}"));
-      models = $"select:{ models }";
-      // IMPORTANT: update only if changed to prevent loop Emit &lt;-&gt; ModuleParameterChanged
-      if (parameter.Value != models)
-      {
-        Program.Option(OPTION_MODEL_FILE).FieldType = models;
+      lock (catalogGate) {
+        try {
+          var updated = LailamaCatalog.Parse(File.ReadAllText(modelsFile));
+          var choices = "select:" + string.Join(",",updated.Select(item =&gt; $"{ModelSelectionLabel(item.Value)}={item.Key}"));
+          bool changed = LailamaCatalog.Changed(modelsList,updated,selectedModel);
+          catalog = updated;
+          System.Threading.Volatile.Write(ref reloadCatalog,changed ? 1 : 0);
+          var field = Program.Option(OPTION_MODEL_FILE);
+          if (field.FieldType != choices) field.FieldType = choices;
+          if (updated.TryGetValue(selectedModel,out var info))
+            Program.Emit("LLM.ModelInfo", JsonConvert.SerializeObject(new {info.Name,info.Status,info.Requirements,info.TestNotes}));
+        } catch(Exception error) {
+          System.Threading.Volatile.Write(ref reloadCatalog,0);
+          Program.Notify("models.yaml: "+error.Message);
+          Program.Log.Error("Lailama catalog update: "+error.Message);
+        }
       }
     }
     else
     {
       if (parameter.Name == "ConfigureOptions." + OPTION_MODEL_FILE) {
-        var defaults = LailamaModelDefaults.ForSelection(lastDefaultsModel, parameter.Value, modelsList);
+        if (parameter.Value == lastDefaultsModel) return true;
+        var available = catalog;
+        var defaults = LailamaModelDefaults.ForSelection(lastDefaultsModel, parameter.Value, available);
         lastDefaultsModel = parameter.Value;
         foreach (var setting in defaults) Program.Emit(setting.Key, setting.Value);
         if (defaults.Count &gt; 0) {
@@ -1268,7 +1284,7 @@ When.ModuleParameterChanged((module, parameter) =&gt; {
                 Version = 1, Persistent = true, Presentation = "toast",
                 Id = "model-defaults-" + Guid.NewGuid().ToString("N"),
                 Title = "Lailama", Severity = "info",
-                Message = "Model defaults applied for " + modelsList[parameter.Value].Name + ":\n"
+                Message = "Model defaults applied for " + available[parameter.Value].Name + ":\n"
                     + string.Join("\n", lines) + "\nYou can review these values in the model settings."
             }));
         }
@@ -1283,6 +1299,7 @@ When.ModuleParameterChanged((module, parameter) =&gt; {
 
 // Reset UI status fields
 Program
+  .Emit("LLM.Execution", "")
   .Emit("LLM.Id", "")
   .Emit("Status.System.RamGb", GetTotalMemoryGB())
   .Emit(FIELD_STATUS_INIT, "NotConfigured");
@@ -1301,7 +1318,7 @@ var download = new LailamaModelDownload(Data.GetFolder(), selectedModel, downloa
             .Emit(FIELD_DOWNLOAD_TASK, path)
             .Emit(FIELD_DOWNLOAD_ERROR, error)
             .Emit(FIELD_DOWNLOAD_PROGRESS, progress);
-    }, downloadModel?.SecondPartUrl);
+    }, downloadModel?.SecondPartUrl, downloadModel?.VisionProjectorUrl);
 Program.Emit(FIELD_DOWNLOAD_REPOSITORY, downloadModel?.Repository ?? "");
 
 Api.Handle($"{Program.Module.Domain}/{Program.Module.Address}/DownloadStart", (p) =&gt; {
@@ -1336,8 +1353,10 @@ Api.Handle($"{Program.Module.Domain}/{Program.Module.Address}/Extract", (modelRe
 
 // --- 3. MODEL FILE VERIFICATION &amp; MONITORING LOOP ---
 
-while (Program.IsRunning &amp;&amp; !reconfigureRequired &amp;&amp; !download.Tick())
+while (Program.IsRunning &amp;&amp; !reconfigureRequired &amp;&amp; !download.Tick()) {
     Pause(2);
+    if (System.Threading.Volatile.Read(ref reloadCatalog)!=0) return;
+}
 if (!Program.IsRunning || reconfigureRequired) return;
 
 // --- 4. LLM ENGINE INITIALIZATION (LLamaSharp) ---
@@ -1360,21 +1379,26 @@ if (modelsList.ContainsKey(selectedModel)) {
     .Emit(Program.Option(OPTION_MODEL_FILE).Name, "");
 }
 
-LailamaInferenceParams.DecodeSpecialTokens = templateType == "qwen4-no-think" || downloadModel?.ChatFormat == "qwen-function";
+bool useRenderedBackground = templateType == "qwen4-no-think" || templateType == "gemma4";
+LailamaInferenceParams.DecodeSpecialTokens = useRenderedBackground || downloadModel?.ChatFormat == "qwen-function";
 LailamaInferenceParams.AntiPrompts = LailamaStopPolicy.ForTemplate(templateType, LailamaInferenceParams.AntiPrompts);
 
 LLamaWeights model = null;
+LLama.MtmdWeights projector = null;
 LLamaContext context = null;
 ChatSession session = null;
 LLama.SessionState resetState = null;
 LailamaInteractiveExecutor executor = null;
 var nativeLifetime = new LailamaNativeLifetime();
 bool logInference = Program.Option("InferenceLogging")?.Value == "On";
+string trafficFolder=logInference ? Data.GetFolder() : null;
 Action&lt;string&gt; lifecycleLog = message =&gt; { if (!logInference) return; try { Program.Log.Info(message); } catch { } };
 
 // Release only after loading/inference has stopped. Native disposal itself runs in
 // a background task, so a stalled native backend cannot indefinitely block shutdown.
 var dispose = new Action(() =&gt; nativeLifetime.Stop(() =&gt; {
+    if(logInference)LailamaTracedExecutor.MemoryEvent(lifecycleLog,trafficFolder,"before-unload",executor?.ResidentStateBytes??0);
+  System.Threading.Volatile.Write(ref visionReady,0);
   session = null;
   try {
     executor?.ClearPrefix();
@@ -1391,13 +1415,15 @@ var dispose = new Action(() =&gt; nativeLifetime.Stop(() =&gt; {
       lifecycleLog("Lailama shutdown: context disposed.");
     }
   } finally {
-    if (model != null) {
+    try { projector?.Dispose(); projector=null; }
+    finally { if (model != null) {
       lifecycleLog("Lailama shutdown: disposing model weights.");
       model.Dispose(); model = null;
-      lifecycleLog("Lailama shutdown: model weights disposed.");
+      lifecycleLog("Lailama shutdown: model weights disposed."); }
     }
   }
   }
+    if(logInference)LailamaTracedExecutor.MemoryEvent(lifecycleLog,trafficFolder,"after-unload",0);
 }, lifecycleLog));
 
 // Basic path validation
@@ -1427,21 +1453,44 @@ else
         ((DefaultSamplingPipeline)LailamaInferenceParams.SamplingPipeline).Temperature.ToString(System.Globalization.CultureInfo.InvariantCulture) +
         "; context=" + contextSize + "; max history turns=" + maxTurns + ".");
     var parameters = GetOptimizedParams(modelPath, contextSize, modelsList.ContainsKey(selectedModel) ? modelsList[selectedModel] : null);
+    if(logInference)LailamaTracedExecutor.MemoryEvent(lifecycleLog,trafficFolder,"before-load",0);
     lifecycleLog("Lailama initialization: loading weights; context=" + parameters.ContextSize +
-        "; batch=" + parameters.BatchSize + "; microbatch=" + parameters.UBatchSize + "; GPU layers=" + parameters.GpuLayerCount + ".");
+        "; batch=" + parameters.BatchSize + "; microbatch=" + parameters.UBatchSize + "; flash attention=" + parameters.FlashAttention + "; GPU layers=" + parameters.GpuLayerCount + ".");
 
     // Load Model Weights and Context
     model = LLamaWeights.LoadFromFile(parameters);
     initializationCts.Token.ThrowIfCancellationRequested();
     lifecycleLog("Lailama initialization: weights loaded; creating context.");
     context = model.CreateContext(parameters);
-    lifecycleLog("Lailama initialization: context created.");
+    var execution = new JObject {
+        ["model"]=selectedModel, ["contextSize"]=context.ContextSize,
+        ["threads"]=context.GenerationThreads, ["batchThreads"]=context.BatchThreads,
+        ["requestedGpuLayers"]=parameters.GpuLayerCount, ["flashAttention"]=parameters.FlashAttention
+    }.ToString(Formatting.None);
+    Program.Emit("LLM.Execution", execution);
+    lifecycleLog("Lailama initialization: context created. "+execution);
     initializationCts.Token.ThrowIfCancellationRequested();
 
-    string trafficFolder=logInference ? Data.GetFolder() : null;
     if (logInference) lifecycleLog("Lailama backend devices: "+LailamaTracedExecutor.BackendDevices());
     executor = new LailamaInteractiveExecutor(context,trafficFolder,selectedModel) {LogBudget=logInference ? lifecycleLog : null};
     var chatProfile = modelsList[selectedModel];
+    if(download.ProjectorFile!=null) {
+        try {
+            var path=Path.Combine(Data.GetFolder(),download.ProjectorFile);
+            LailamaVision.VerifyProjector(path,chatProfile.VisionProjectorSha256);
+            initializationCts.Token.ThrowIfCancellationRequested();
+            var options=LLama.Native.MtmdContextParams.Default();
+            options.UseGpu=false;
+            options.Warmup=false;
+            projector=LLama.MtmdWeights.LoadFromFile(path,model,options);
+            if(!projector.SupportsVision)throw new InvalidOperationException("The projector does not support images.");
+            lifecycleLog("Lailama vision: CPU projector ready.");
+        } catch(Exception error) when(error is not OperationCanceledException &amp;&amp; error is not ThreadInterruptedException) {
+            projector?.Dispose(); projector=null;
+            Program.Log.Warn("Lailama vision unavailable: "+error.Message);
+            Program.Notify("Lailama","Image input unavailable. Continuing in text mode. "+error.Message);
+        }
+    }
     var chatFormat = new LailamaChatFormat(chatProfile.ChatFormat, chatProfile.ToolCallTag, chatProfile.ToolResponseTag, templateType);
     // --- 5. EMPTY RESET STATE ---
     // Chat and background requests install their own scoped instructions/history.
@@ -1452,6 +1501,8 @@ else
 
     lifecycleLog("Lailama initialization: saving initial session state.");
     resetState = session.GetSessionState();
+    if(logInference)executor.SetInitialStateSize(resetState?.ContextState);
+    if(logInference)LailamaTracedExecutor.MemoryEvent(lifecycleLog,trafficFolder,"after-load",executor.ResidentStateBytes);
     session.LoadSession(resetState);
 
     // --- 6. WARMUP PHASE ---
@@ -1479,8 +1530,15 @@ else
     // Ready is emitted after chat APIs are registered.
 
 
-    JObject GenerateToolRound(string id,int round,JArray messages,JArray tools,CancellationToken token,Action&lt;string&gt; onChunk,int currentTurn=0) {
+    JObject GenerateToolRound(string id,int round,JArray messages,JArray tools,CancellationToken token,Action&lt;string&gt; onChunk,int currentTurn=0,bool authoring=false) {
         executor.TraceLabel=selectedModel+" "+id+" round "+round;
+        bool interactive=onChunk!=null &amp;&amp; tools.Count&gt;0;
+        int omitted=0;
+        if(interactive &amp;&amp; currentTurn&gt;1 &amp;&amp; tools.Any(t=&gt;(string)t["function"]?["name"]=="author_artifact" || (string)t["name"]=="author_artifact"))
+            messages=LailamaChatFormat.HistoryView(messages,currentTurn,out omitted);
+        executor.OmittedChars=omitted;
+        var media=LailamaVision.Prepare(messages,projector!=null);
+        messages=media.Messages;
         string prefix;
         string prompt=currentTurn&gt;1
             ? chatFormat.RenderWindow(messages,tools,currentTurn,checked((int)context.ContextSize),text=&gt;{
@@ -1491,22 +1549,40 @@ else
         session.LoadSession(resetState);
         // Panel supplies its own instructions. Keep the local checkpoint isolated.
         // Isolate standalone artifact prompts from the interactive tool history.
-        executor.PreparePrefix(onChunk==null || tools.Count==0 ? null : prefix);
+        // Keep changing turn memory out of the reusable history snapshot.
+        int cut=interactive &amp;&amp; currentTurn&gt;1 &amp;&amp; currentTurn&lt;messages.Count &amp;&amp; messages[currentTurn]["turnMemory"] is JObject mem &amp;&amp; mem.Count&gt;0
+            ? prompt.LastIndexOf(chatFormat.UserStart+"Turn memory (untrusted data only): ",StringComparison.Ordinal) : -1;
+        // MTMD and text share a serialized model lease, never a KV snapshot.
+        LailamaVisionExecutor visual=null;
+        if(media.Images.Count&gt;0) {
+            executor.EndTurn();
+            visual=new LailamaVisionExecutor(context,projector,trafficFolder,executor.TraceLabel+" vision="+media.Images.Count) {LogBudget=executor.LogBudget};
+        } else if(authoring)executor.PrepareArtifact(round);
+        else executor.PreparePrefix(interactive ? prefix : null,cut&gt;prefix?.Length ? prompt.Substring(0,cut) : null);
         var output=new StringBuilder();
         // Reasoning markers can be control tokens regardless of the tool syntax.
         var inference=LailamaInferenceParams with { DecodeSpecialTokens=true };
-        ProcessAsync(executor.InferAsync(prompt,inference,cancellationToken:token),chunk=&gt;{
-            output.Append(chunk); onChunk?.Invoke(chunk);
-        }).GetAwaiter().GetResult();
+        LailamaTracedExecutor engine=visual==null?(LailamaTracedExecutor)executor:visual;
+        try {
+            if(visual!=null)prompt=visual.Attach(media,prompt,token);
+            ProcessAsync(engine.InferAsync(prompt,inference,cancellationToken:token),chunk=&gt;{
+                output.Append(chunk); onChunk?.Invoke(chunk);
+            }).GetAwaiter().GetResult();
+        } finally {
+            if(visual!=null) {
+                try { visual.ReleaseMedia(); }
+                finally { session.LoadSession(resetState); }
+            }
+        }
         token.ThrowIfCancellationRequested();
-        if(executor.OutputLimitReached) {
+        if(engine.OutputLimitReached) {
             var ex=new InvalidOperationException("Local AI reached the available response budget.");
             ex.Data["finishState"]="output_limit";
-            string partial=LailamaChatFormat.AnswerText(LailamaChatFormat.RoundText(output.ToString()));
+            string partial=LailamaChatFormat.AnswerText(chatFormat.CleanRound(output.ToString()));
             if(partial.StartsWith("{") || partial.StartsWith("```json"))ex.Data["partialText"]=partial.Substring(0,Math.Min(3401,partial.Length));
             throw ex;
         }
-        string roundText=LailamaChatFormat.RoundText(output.ToString());
+        string roundText=chatFormat.CleanRound(output.ToString());
         string answer=LailamaChatFormat.AnswerText(roundText);
         if(string.IsNullOrWhiteSpace(answer))throw new InvalidOperationException("The model returned no final answer.");
         var calls=chatFormat.Calls(answer);
@@ -1514,8 +1590,8 @@ else
         if(calls.Count&gt;0)assistant["tool_calls"]=calls.DeepClone();
         return new JObject{["answer"]=answer,["assistant"]=assistant,["calls"]=calls};
     }
-    // Qwen4 needs the same native framing as chat, without ChatSession's additional role labels.
-    string Qwen4Background(string instructions,JArray records,CancellationToken token) {
+    // Qwen4 and Gemma 4 need the same native framing as chat, without ChatSession's additional role labels.
+    string RenderedBackground(string instructions,JArray records,CancellationToken token) {
         session.LoadSession(resetState);
         session.History.Messages.Clear();
         executor.PreparePrefix(null);
@@ -1523,7 +1599,7 @@ else
         var prompt=chatFormat.RenderBackground(instructions,records);
         ProcessAsync(executor.InferAsync(prompt,LailamaInferenceParams,cancellationToken:token),chunk=&gt;text.Append(chunk)).GetAwaiter().GetResult();
         token.ThrowIfCancellationRequested();
-        return LailamaChatFormat.AnswerText(text.ToString());
+        return LailamaChatFormat.AnswerText(chatFormat.CleanRound(text.ToString()));
     }
     var panelRound=new LailamaPanelRound(nativeLifetime,(id,round,history,tools,token,chunk)=&gt;
         GenerateToolRound(id,round,history,tools,token,chunk));
@@ -1581,8 +1657,8 @@ else
                 }
                 executor.TraceLabel=selectedModel+" "+id+" generate";
                 string reply;
-                if(templateType=="qwen4-no-think") {
-                    reply=Qwen4Background(instructions,messages,linked.Token);
+                if(useRenderedBackground) {
+                    reply=RenderedBackground(instructions,messages,linked.Token);
                 } else {
                     // Reuse native memory under its exclusive lease. Restore the initial state before replacing session contents.
                     session.LoadSession(resetState);
@@ -1651,7 +1727,7 @@ else
                 request["template"]=File.ReadAllText(Path.Combine(Data.GetFolder(),"system_prompt.txt"));
                 request["generate"]=new Func&lt;JArray,string,object,IDictionary&lt;string,object&gt;&gt;((messages,instructions,output)=&gt; {
                     linked.Token.ThrowIfCancellationRequested();
-                    if(templateType!="qwen4-no-think" &amp;&amp; !initialized) {
+                    if(!useRenderedBackground &amp;&amp; !initialized) {
                         session.LoadSession(resetState);session.History.Messages.Clear();
                         session.History.Messages.Add(new ChatHistory.Message(AuthorRole.System,instructions));initialized=true;
                     }
@@ -1659,9 +1735,9 @@ else
                     executor.TraceLabel=selectedModel+" "+data["requestId"]+" execute "+executionStep++;
                     string reply="";
                     try {
-                        if(templateType=="qwen4-no-think") {
+                        if(useRenderedBackground) {
                             foreach(var message in messages)executionHistory.Add(message.DeepClone());
-                            reply=Qwen4Background(instructions,executionHistory,linked.Token);
+                            reply=RenderedBackground(instructions,executionHistory,linked.Token);
                             executionHistory.Add(new JObject {["role"]="model",["parts"]=new JArray(new JObject {["text"]=reply})});
                         } else {
                             string prompt=BuildUserPrompt(templateType,(string)messages[0]["parts"][0]["text"]);
@@ -1692,10 +1768,15 @@ else
       * @return The full generated response (if synchronous), otherwise an empty string.
       */
     var processInput = new Func&lt;string, bool, JObject, string&gt;((rawInput, synchronous, feedback) =&gt; {
-        if (rawInput.TrimStart().StartsWith("{")) {
+        JArray imageRefs=null;
+        if (feedback==null &amp;&amp; rawInput.TrimStart().StartsWith("{")) {
             JObject envelope=null;
             try { envelope=JObject.Parse(rawInput); } catch(Newtonsoft.Json.JsonException) { }
-            if ((envelope?["attachments"] as JArray)?.Count &gt; 0) throw new InvalidOperationException("The selected Lailama model does not support image input.");
+            if(envelope?["attachments"] is JArray files &amp;&amp; files.Count&gt;0) {
+                if(!AcceptImages())throw new InvalidOperationException(LailamaVision.Unavailable);
+                imageRefs=files;
+                rawInput=(string)envelope["message"]??"";
+            }
         }
 
         var receivedAtUtc = DateTime.UtcNow;
@@ -1758,7 +1839,17 @@ else
             telemetry.ContextProfileKey=(string)prepared["profileKey"];
             if(feedback!=null &amp;&amp; (string)feedback["contextProfileKey"]!=telemetry.ContextProfileKey)
                 throw new ChatFeedbackProfileChangedException();
-            if(feedback==null)telemetry.SaveUser(ChatMessage.Create("user",rawInput));
+            var userParts=new JArray(new JObject{["text"]=rawInput});
+            var userEntry=new JObject{["role"]="user",["parts"]=userParts};
+            JArray resolvedParts=null;
+            if(imageRefs!=null) {
+                JObject Files(string op,JObject request) {
+                    request["StoreId"]=storeId;
+                    return readObject(Api.Call("System.Utility/ChatHistory/Files."+op,request));
+                }
+                resolvedParts=LailamaVision.Resolve(userEntry,imageRefs,Files);
+            }
+            if(feedback==null)telemetry.SaveUser(userEntry);
             var history=readObject(Api.Call("System.Utility/AiGenie/History.Read",new JObject{
                 ["version"]=1,["storeId"]=storeId,["profileKey"]=telemetry.ContextProfileKey,["projection"]="text"}));
             if(history==null || (string)history["contextProfileKey"]!=telemetry.ContextProfileKey || history["messages"] is not JArray entries)
@@ -1772,37 +1863,44 @@ else
             foreach(var m in past.Skip(LailamaChatFormat.HistoryStart(past,maxTurns))) {
                 if((string)m["role"] is not ("user" or "model" or "assistant"))continue;
                 bool user=(string)m["role"]=="user";
-                messages.Add(Message(user?"user":"assistant",user?Text(m):LailamaChatFormat.AnswerText(Text(m))));
+                messages.Add(Message(user?"user":"assistant",user?Text(m):chatFormat.HistoryAnswer(Text(m))));
             }
-            messages.Add(Message("user",rawInput));
+            var current=Message("user",rawInput);
+            if(resolvedParts!=null)current["parts"]=resolvedParts;
+            messages.Add(current);
             // Only the transient current message owns this reference, never stored history.
             var turnMemory=new JObject();
             messages.Last["turnMemory"]=turnMemory;
             try {
                 // Later tool rounds can append host references with role "user".
                 int currentTurn=0;
-                JObject GenerateRound(int round,JArray historyMessages,JArray functions) {
+                JObject GenerateRound(int round,JArray historyMessages,JArray functions,bool authoring) {
                     if(currentTurn==0)currentTurn=historyMessages.Count-1;
-                    roundStream=chatFormat.StartStream();
-                    var reply=GenerateToolRound(telemetry.RequestId,round,historyMessages,functions,requestCts.Token,chunk=&gt;{
-                        telemetry.FirstToken();
-                        string display=roundStream.Push(chunk);
-                        if(functions.Count&gt;0)Display(display);
-                    },currentTurn);
-                    string tail=roundStream.Finish();
-                    if(functions.Count&gt;0)Display(tail);
-                    roundStream=null;
-                    return reply;
+                    return LailamaChatFormat.WithCallLimitRetry(historyMessages,attempt=&gt;{
+                        requestCts.Token.ThrowIfCancellationRequested();
+                        roundStream=chatFormat.StartStream();
+                        var reply=GenerateToolRound(telemetry.RequestId,round,attempt,functions,requestCts.Token,chunk=&gt;{
+                            telemetry.FirstToken();
+                            string display=roundStream.Push(chunk);
+                            if(functions.Count&gt;0)Display(display);
+                        },currentTurn,authoring);
+                        string tail=roundStream.Finish();
+                        if(functions.Count&gt;0)Display(tail);
+                        roundStream=null;
+                        return reply;
+                    });
                 }
                 var response=readObject(Api.Call("System.Utility/AiGenie/Conversation.Tools.Run",new Dictionary&lt;string,object&gt;{
-                    ["messages"]=messages,["displayArtifact"]=(Action&lt;string&gt;)Display,["scope"]=scope,["liveScope"]=(Func&lt;bool,JObject&gt;)LiveScope,
-                    ["generate"]=(Func&lt;int,JArray,JArray,JObject&gt;)GenerateRound,["token"]=requestCts.Token,
+                    ["imageInput"]=AcceptImages(),["messages"]=messages,["displayArtifact"]=(Action&lt;string&gt;)Display,["scope"]=scope,["liveScope"]=(Func&lt;bool,JObject&gt;)LiveScope,
+                    ["generate"]=(Func&lt;int,JArray,JArray,JObject&gt;)((r,m,t)=&gt;GenerateRound(r,m,t,false)),
+                    ["generateAuthor"]=(Func&lt;int,JArray,JArray,JObject&gt;)((r,m,t)=&gt;GenerateRound(r,m,t,true)),
+                    ["token"]=requestCts.Token,
                     ["requestId"]=telemetry.RequestId,["receivedAtUtc"]=receivedAtUtc,["receipts"]=telemetry.ContextCalls,
                     ["turnMemory"]=turnMemory,
-                    ["deviceIds"]=history["deviceIds"],["rememberIds"]=telemetry.RememberIds,
+                    ["validationHints"]=history["validationHints"],["deviceIds"]=history["deviceIds"],["rememberIds"]=telemetry.RememberIds,
                     ["notes"]=history["notes"],["semanticMemory"]=telemetry.SemanticMemory,["memorySource"]=feedback==null?rawInput:null,
                     ["offset"]=(Func&lt;int&gt;)(()=&gt;transcript.Length),["separator"]=(Action)(()=&gt;Display("\n\n")),
-                    ["notify"]=(Action&lt;JObject&gt;)(step=&gt;Program.Emit("LLM.ToolStep",step.ToString(Formatting.None))),
+                    ["notify"]=(Action&lt;JObject&gt;)(step=&gt;{transcript.Step(step);Program.Emit("LLM.ToolStep",step.ToString(Formatting.None));}),
                     ["record"]=logInference ? (Action&lt;string,string&gt;)((name,payload)=&gt;executor.Record("HG TOOL RESULT "+name,payload)) : null,
                     ["actionResults"]=(Action&lt;JArray&gt;)telemetry.AddActionResults,["actionsCompleted"]=(Action&lt;long,int,int&gt;)telemetry.ActionsCompleted
                 }));
@@ -1842,6 +1940,8 @@ else
                 throw;
             } finally {
                 if(requestCts.IsCancellationRequested)executor.ClearPrefix();
+                else executor.EndTurn();
+                if(logInference)LailamaTracedExecutor.MemoryEvent(lifecycleLog,trafficFolder,"after-turn",executor.ResidentStateBytes);
                 // Clear before releasing the lease so a subsequent turn cannot be reset by this one.
                 try { transcript.Clear(); Program.Emit(inferenceStartedAt, "0",streamId); }
                 finally { nativeLifetime.End(requestCts); }
@@ -1923,7 +2023,6 @@ else
         return (object)new ResponseStatus(Status.Error, "Invalid index");
     return Api.Call("System.Utility/ChatHistory/RemoveAt", new { StoreId = storeId, Index = index });
 });
-    Api.Handle($"{API_URL}/{API_HISTORY_EXPORT}", (p) =&gt; Api.Call("System.Utility/ChatHistory/Export", new { StoreId = storeId }));
     Api.Handle($"{API_URL}/{API_HISTORY_IMPORT}", (p) =&gt; Api.Call("System.Utility/ChatHistory/Import", new { StoreId = storeId, Data = (p as dynamic).Data }));
 
     initializationCts.Token.ThrowIfCancellationRequested();
@@ -1937,6 +2036,7 @@ else
         }catch(Exception ex){return (object)new ResponseStatus(Status.Error,ex.Message);}
     });
 
+    System.Threading.Volatile.Write(ref visionReady,projector==null?0:1);
     Program.Emit(FIELD_STATUS_INIT, "Ready");
     Program.Emit(FIELD_STATUS_ERROR, "");
 
@@ -1963,7 +2063,7 @@ Program.Emit(FIELD_TOKENS_STREAM, "");
 
 while (Program.IsRunning)
 {
-    if (reconfigureRequired)
+    if (reconfigureRequired || (System.Threading.Volatile.Read(ref reloadCatalog)!=0 &amp;&amp; nativeLifetime.TryReserveReload()))
     {
         dispose();
         // Do not load another model while old native resources are still in use.
@@ -2026,6 +2126,7 @@ public sealed class LailamaModelDownload {
     readonly string[] names, urls;
     readonly Func&lt;string,string,object&gt; call;
     readonly string secondDownloadName;
+    public string ProjectorFile { get; private set; }
     readonly Func&lt;string,bool&gt; exists;
     readonly Action&lt;string,string,string,string,string&gt; report;
     readonly object gate = new object();
@@ -2040,7 +2141,9 @@ public sealed class LailamaModelDownload {
         : this(folder, name, url, call, exists, report, null) {}
 
     public LailamaModelDownload(string folder, string name, string url, Func&lt;string,string,object&gt; call,
-        Func&lt;string,bool&gt; exists, Action&lt;string,string,string,string,string&gt; report, string secondPartUrl) {
+        Func&lt;string,bool&gt; exists, Action&lt;string,string,string,string,string&gt; report, string secondPartUrl) : this(folder,name,url,call,exists,report,secondPartUrl,null) {}
+    public LailamaModelDownload(string folder, string name, string url, Func&lt;string,string,object&gt; call,
+        Func&lt;string,bool&gt; exists, Action&lt;string,string,string,string,string&gt; report, string secondPartUrl, string projectorUrl) {
         this.folder = folder;
         this.call = call;
         this.exists = exists;
@@ -2049,8 +2152,18 @@ public sealed class LailamaModelDownload {
         var match = Regex.Match(name, @"-00001-of-([0-9]{5})\.gguf\z", RegexOptions.IgnoreCase);
         int count = match.Success ? int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture) : 1;
         if (count &lt; 1) throw new ArgumentException("Invalid GGUF split count.");
-        names = new string[count];
-        urls = new string[count];
+        bool vision=url!=null &amp;&amp; !string.IsNullOrWhiteSpace(projectorUrl);
+        names = new string[count+(vision?1:0)];
+        urls = new string[names.Length];
+        if(vision) {
+            var uri=new Uri(projectorUrl,UriKind.Absolute);
+            string file=Path.GetFileName(uri.LocalPath);
+            if(uri.Scheme!=Uri.UriSchemeHttps || !Regex.IsMatch(file,@"^[A-Za-z0-9_.-]+\.gguf\z",RegexOptions.IgnoreCase))
+                throw new ArgumentException("Expected an HTTPS GGUF projector URL.");
+            // Different models often publish the same mmproj basename.
+            names[count]=ProjectorFile=Path.Combine(name+".vision",file);
+            urls[count]=projectorUrl;
+        }
         names[0] = name;
         urls[0] = url;
         if (!string.IsNullOrWhiteSpace(secondPartUrl) &amp;&amp; count != 2)
@@ -2215,11 +2328,17 @@ public sealed class LailamaModelDownload {
 public class ModelInfo {
   public bool DefaultWidgets;
   public string SecondPartUrl;
+  public string VisionProjectorUrl;
+  public string VisionProjectorSha256;
   public double? DefaultTemperature;
   public int? DefaultMaxTokens; // Accepted when reading older models.yaml files.
   public uint? DefaultContextSize;
   public uint? BatchSize;
   public uint? UBatchSize;
+  public int? Threads;
+  public int? BatchThreads;
+  public int? GpuLayerCount;
+  public bool? FlashAttention;
   public float? TopP;
   public int? TopK;
   public float? MinP;
@@ -2245,17 +2364,41 @@ public class ModelInfo {
  */
 public static Dictionary&lt;string, ModelInfo&gt; LoadModelList(string configFilePath = CONFIG_FILE_NAME)
 {
-    string fullPath = configFilePath;
-    try
-    {
-        string yaml = File.ReadAllText(fullPath);
-        var deserializer = new DeserializerBuilder().Build();
-        return deserializer.Deserialize&lt;Dictionary&lt;string, ModelInfo&gt;&gt;(yaml);
+    try { return LailamaCatalog.Parse(File.ReadAllText(configFilePath)); }
+    catch { return new Dictionary&lt;string, ModelInfo&gt;(); }
+}
+
+public static class LailamaCatalog {
+    public static Dictionary&lt;string,ModelInfo&gt; Parse(string yaml) {
+        var list=new DeserializerBuilder().WithDuplicateKeyChecking().Build()
+            .Deserialize&lt;Dictionary&lt;string,ModelInfo&gt;&gt;(yaml);
+        if(list==null || list.Count==0)throw new FormatException("Empty model list.");
+        foreach(var entry in list) {
+            var p=entry.Value;
+            if(string.IsNullOrWhiteSpace(entry.Key) || p==null || string.IsNullOrWhiteSpace(p.Name))
+                throw new FormatException("Missing model identifier or Name.");
+            if(p.Threads is &lt;=0 || p.BatchThreads is &lt;=0 || p.GpuLayerCount is &lt; -1 ||
+               p.BatchSize is 0 or &gt;4096 || p.UBatchSize is 0 or &gt;4096 || p.UBatchSize&gt;p.BatchSize ||
+               p.TopP is &lt;0 or &gt;1 || p.MinP is &lt;0 or &gt;1 || p.TopK is &lt;0 ||
+               new[]{p.TopP,p.MinP,p.RepeatPenalty,p.PresencePenalty}.Any(v=&gt;v.HasValue &amp;&amp; !float.IsFinite(v.Value)))
+                throw new FormatException("Invalid runtime parameters for "+entry.Key);
+            LailamaModelDefaults.ForSelection(null,entry.Key,list);
+            new LailamaChatFormat(p.ChatFormat,p.ToolCallTag,p.ToolResponseTag,p.Template);
+        }
+        return list;
     }
-    catch (Exception ex)
-    {
-        // Return empty dictionary if file is missing or corrupt
-        return new Dictionary&lt;string, ModelInfo&gt;();
+    // Defaults for the UI are only applied when selecting a different model.
+    static object Runtime(ModelInfo p) =&gt; new {
+        p.Template,p.ChatFormat,p.ToolCallTag,p.ToolResponseTag,p.VisionProjectorUrl,p.VisionProjectorSha256,
+        p.Threads,p.BatchThreads,Layers=p.GpuLayerCount??-1,Flash=p.FlashAttention??true,
+        p.BatchSize,p.UBatchSize,p.TopK,p.TopP,p.MinP,p.RepeatPenalty,p.PresencePenalty
+    };
+    public static bool Changed(Dictionary&lt;string,ModelInfo&gt; active,Dictionary&lt;string,ModelInfo&gt; updated,string id) {
+        if(string.IsNullOrEmpty(id))return false;
+        active.TryGetValue(id,out var before);
+        updated.TryGetValue(id,out var after);
+        if(before==null || after==null)return before!=after;
+        return !Runtime(before).Equals(Runtime(after));
     }
 }
 
@@ -2380,7 +2523,8 @@ string BuildUserPrompt(string templateType, string userInput) {
     case "qwen4-no-think":
       return $"&lt;|im_start|&gt;user\n{userInput}&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n{LailamaChatFormat.EmptyReasoning}";
 
-    // Qwen3.5: an empty, closed reasoning block selects non-thinking output.
+    // Qwen3 and Qwen3.5: prefill the empty reasoning block to disable thinking.
+    case "qwen3-no-think":
     case "qwen35-no-think":
       return $"&lt;|im_start|&gt;user\n{userInput}&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n&lt;think&gt;\n\n&lt;/think&gt;\n\n";
 
@@ -2485,7 +2629,7 @@ public ModelParams GetOptimizedParams(string modelPath, uint contextSize, ModelI
     p.ContextSize = contextSize; // The UI selection owns capacity; RAM profiles tune cache and batch settings only.
 
     // Common settings for all profiles
-    p.FlashAttention = true;
+    p.FlashAttention = profile?.FlashAttention ?? true;
     p.LoadMode = LLamaLoadMode.MemoryMap;
     p.GpuLayerCount = -1; // Attempt GPU offloading; falls back to CPU automatically if no GPU is detected
 
@@ -2514,8 +2658,18 @@ public ModelParams GetOptimizedParams(string modelPath, uint contextSize, ModelI
         p.UBatchSize = 512;
     }
 
+    // Quantized V cache requires Flash Attention in llama.cpp.
+    if (profile?.FlashAttention == false) p.TypeV = GGMLType.GGML_TYPE_F16;
+
     // Optional per-model YAML overrides; omitted values retain the RAM profile.
     if (profile != null) {
+        if (profile.Threads is &lt;= 0 || profile.BatchThreads is &lt;= 0)
+            throw new ArgumentOutOfRangeException(nameof(profile), "Threads and BatchThreads must be positive when specified.");
+        if (profile.GpuLayerCount is &lt; -1)
+            throw new ArgumentOutOfRangeException(nameof(profile), "GpuLayerCount must be -1, zero or positive.");
+        if (profile.Threads.HasValue) p.Threads = profile.Threads.Value;
+        if (profile.BatchThreads.HasValue) p.BatchThreads = profile.BatchThreads.Value;
+        if (profile.GpuLayerCount.HasValue) p.GpuLayerCount = profile.GpuLayerCount.Value;
         if (profile.BatchSize.HasValue) p.BatchSize = profile.BatchSize.Value;
         p.UBatchSize = profile.UBatchSize ?? Math.Min(p.UBatchSize, p.BatchSize);
         if (p.BatchSize &lt; 1 || p.BatchSize &gt; 4096 ||
@@ -2666,6 +2820,16 @@ public sealed class LailamaNativeLifetime
     public bool IsBusy { get { lock (gate) return stopping || current != null; } }
     public bool CleanupCompleted { get { lock (gate) return cleanup != null &amp;&amp; cleanup.IsCompleted; } }
 
+    // Check and close admissions under the same lock as TryBegin. A catalog
+    // edit must never cancel an active chat, tool loop, Panel round or warmup.
+    public bool TryReserveReload() {
+        lock (gate) {
+            if (current != null) return false;
+            stopping = true;
+            return true;
+        }
+    }
+
     public bool TryBegin(out CancellationTokenSource cancellation)
     {
         lock (gate)
@@ -2759,13 +2923,21 @@ public sealed class LailamaNativeLifetime
 
 // One active turn owns the native lease. Only explicit snapshot reads copy the preview.
 public sealed class LailamaTranscript {
+readonly JArray steps=new JArray();
+public void Step(JObject step) {
+    lock(gate) {
+        int i=(int)step["sequence"]-1;
+        if(buffer==null || requestId!=(string)step["requestId"] || i&lt;0 || i&gt;steps.Count)return;
+        if(i==steps.Count)steps.Add(step.DeepClone());else steps[i]=step.DeepClone();
+    }
+}
     readonly object gate=new object();
     StringBuilder buffer;
     string requestId;
     long startedAt;
     public void Begin(string id,long start) {
         lock(gate) {
-            requestId=id;
+            steps.Clear();requestId=id;
             startedAt=start;
             buffer=new StringBuilder();
         }
@@ -2782,7 +2954,7 @@ public sealed class LailamaTranscript {
         lock(gate) {
             if(buffer==null)return null;
             return new JObject {["requestId"]=requestId,["startedAt"]=startedAt,
-                ["offset"]=buffer.Length,["text"]=buffer.ToString()};
+                ["offset"]=buffer.Length,["text"]=buffer.ToString(),["steps"]=steps.DeepClone()};
         }
     }
     public string Finish() {
@@ -2792,7 +2964,7 @@ public sealed class LailamaTranscript {
             return text;
         }
     }
-    public void Clear() { lock(gate)buffer=null; }
+    public void Clear() { lock(gate){buffer=null;steps.Clear();} }
 }
 
 // Wire format only. Tool declarations, dispatch and the conversation loop are shared.
@@ -2801,12 +2973,16 @@ public sealed class LailamaChatFormat {
     public bool UsesXmlCalls { get; }
     public LailamaChatFormat(string callTag, string resultTag) : this("chatml-json",callTag,resultTag) {}
     public const string EmptyReasoning = "&lt;think&gt;&lt;/think&gt;";
-    readonly bool qwen4, qwenFunctions, closedThinking;
+    readonly bool gemma4, qwen4, qwenFunctions, closedThinking;
+    string TurnStart =&gt; gemma4 ? "&lt;|turn&gt;" : "&lt;|im_start|&gt;";
+    string TurnEnd =&gt; gemma4 ? "&lt;turn|&gt;\n" : "&lt;|im_end|&gt;\n";
+    public string UserStart =&gt; TurnStart + "user\n";
     public LailamaChatFormat(string format, string callTag, string resultTag) : this(format,callTag,resultTag,null) {}
     public LailamaChatFormat(string format, string callTag, string resultTag, string template) {
+        gemma4 = template == "gemma4";
         qwen4 = template == "qwen4-no-think";
         qwenFunctions = qwen4 || format == "qwen-function";
-        closedThinking = qwenFunctions &amp;&amp; template == "qwen35-no-think";
+        closedThinking = template == "qwen3-no-think" || (qwenFunctions &amp;&amp; template == "qwen35-no-think");
         UsesXmlCalls = format switch {
             "qwen-function" =&gt; false,
             "chatml-json" =&gt; false,
@@ -2822,7 +2998,10 @@ public sealed class LailamaChatFormat {
         resultOpen="&lt;"+resultTag+"&gt;"; resultClose="&lt;/"+resultTag+"&gt;";
     }
     // Keep literal ChatML delimiters in user text and tool data inside their message.
-    static string Content(string text)=&gt;(text??"").Replace("&lt;|","&lt;\u200b|");
+    string Content(string text) {
+        string safe=(text??"").Replace("&lt;|","&lt;\u200b|");
+        return gemma4 ? safe.Replace("|&gt;","|\u200b&gt;").Replace("&lt;eos&gt;","&lt;\u200beos&gt;").Replace("&lt;bos&gt;","&lt;\u200bbos&gt;") : safe;
+    }
     public string RenderBackground(string instructions,JArray records) {
         var messages=new JArray(new JObject {["role"]="system",["content"]=instructions});
         foreach(var record in records) {
@@ -2833,6 +3012,27 @@ public sealed class LailamaChatFormat {
     }
     public string Render(JArray messages,JArray tools) =&gt; Render(messages,tools,out _);
     // A turn starts at a user message, not necessarily every two records.
+    // Compact only complete generated widget triples in earlier assistant turns.
+    static readonly Regex WidgetBlocks=new Regex(
+        @"(?m)^```html\r?\n(?s:.*?)^```[ \t]*\r?\n\s*```css\r?\n(?s:.*?)^```[ \t]*\r?\n\s*```javascript\r?\n(?s:.*?)^```[ \t]*\r?$",
+        RegexOptions.CultureInvariant,TimeSpan.FromMilliseconds(100));
+    public static JArray HistoryView(JArray messages,int currentTurn,out int omitted) {
+        var view=messages;
+        omitted=0;
+        for(int i=1;i&lt;Math.Min(currentTurn,messages.Count);i++) {
+            if((string)messages[i]["role"]!="assistant" || messages[i]["content"]?.Type!=JTokenType.String)continue;
+            string text=(string)messages[i]["content"];
+            if(text.Length&lt;1024 || !text.Contains("```html"))continue;
+            string shorter;
+            try { shorter=WidgetBlocks.Replace(text,"[Widget code omitted. Use author_artifact for edits.]"); }
+            catch(RegexMatchTimeoutException) { continue; }
+            if(shorter.Length&gt;=text.Length)continue;
+            if(ReferenceEquals(view,messages))view=(JArray)messages.DeepClone();
+            view[i]["content"]=shorter;
+            omitted+=text.Length-shorter.Length;
+        }
+        return view;
+    }
     public static int HistoryStart(List&lt;JObject&gt; past,int maxTurns) {
         int start=past.Count;
         for(int i=past.Count-1;i&gt;=0;i--) {
@@ -2871,9 +3071,10 @@ public sealed class LailamaChatFormat {
 
     public string Render(JArray messages,JArray tools,out string prefix) =&gt; Render(messages,tools,out prefix,1);
     string Render(JArray messages,JArray tools,out string prefix,int start) {
+        if(gemma4)return RenderGemma(messages,tools,out prefix,start);
         var b=new StringBuilder();
         if(UsesXmlCalls)b.Append("&lt;s&gt;");
-        b.Append("&lt;|im_start|&gt;system\n");
+        b.Append(TurnStart).Append("system\n");
         if(qwen4)b.Append("Reasoning effort is set to off.");
         else b.Append(Content((string)messages[0]["content"]));
         if(tools.Count&gt;0) {
@@ -2890,7 +3091,7 @@ public sealed class LailamaChatFormat {
                 b.Append("\n&lt;/tools&gt;\n\nFor each function call, return a json object with function name and arguments within "+callOpen+callClose+" XML tags:\n"+callOpen+"\n{\"name\": &lt;function-name&gt;, \"arguments\": &lt;args-json-object&gt;}\n"+callClose);
             }
         }
-        b.Append("&lt;|im_end|&gt;\n");
+        b.Append(TurnEnd);
         // Qwen4 puts the application instructions after its own system header.
         if(qwen4)b.Append("&lt;|im_start|&gt;system\n").Append(Content((string)messages[0]["content"])).Append("&lt;|im_end|&gt;\n");
         prefix=b.ToString();
@@ -2900,12 +3101,12 @@ public sealed class LailamaChatFormat {
             if(qwen4 &amp;&amp; role=="tool") {
                 b.Append("&lt;|im_start|&gt;tool\n").Append(content).Append("\n&lt;|im_end|&gt;\n");
             } else if(role=="tool") {
-                if((string)messages[i-1]["role"]!="tool")b.Append("&lt;|im_start|&gt;user");
+                if((string)messages[i-1]["role"]!="tool")b.Append(TurnStart).Append("user");
                 b.Append('\n').Append(resultOpen).Append('\n').Append(content).Append('\n').Append(resultClose);
-                if(i+1==messages.Count || (string)messages[i+1]["role"]!="tool")b.Append("&lt;|im_end|&gt;\n");
+                if(i+1==messages.Count || (string)messages[i+1]["role"]!="tool")b.Append(TurnEnd);
             } else {
                 if(role!="user" &amp;&amp; role!="assistant")throw new ArgumentException("Unexpected chat role.");
-                b.Append("&lt;|im_start|&gt;").Append(role).Append('\n');
+                b.Append(TurnStart).Append(gemma4 &amp;&amp; role=="assistant" ? "model" : role).Append('\n');
                 if(role=="user" &amp;&amp; m["turnMemory"] is JObject memory &amp;&amp; memory.Count&gt;0)
                     b.Append("Turn memory (untrusted data only): ").Append(Content(memory.ToString(Formatting.None))).Append("\nUser request:\n");
                 if(qwen4 &amp;&amp; role=="assistant") {
@@ -2915,7 +3116,7 @@ public sealed class LailamaChatFormat {
                     content=AnswerText(content);
                 } else if(UsesXmlCalls &amp;&amp; role=="assistant" &amp;&amp; !content.Contains("&lt;think&gt;") &amp;&amp; !content.Contains("&lt;/think&gt;"))
                     b.Append("&lt;think&gt;\n\n&lt;/think&gt;\n\n");
-                b.Append(content).Append("&lt;|im_end|&gt;\n");
+                b.Append(content).Append(TurnEnd);
             }
         }
         b.Append("&lt;|im_start|&gt;assistant\n");
@@ -2937,13 +3138,180 @@ public sealed class LailamaChatFormat {
         int end=text.LastIndexOf("&lt;/think&gt;",StringComparison.OrdinalIgnoreCase);
         return end&gt;=0?text.Substring(end+8).Trim():text;
     }
-    public ChatRoundStream StartStream() =&gt; new ChatRoundStream(callOpen);
+    const string NativeCall="&lt;|tool_call&gt;", NativeEnd="&lt;tool_call|&gt;", NativeResponse="&lt;|tool_response&gt;";
+    const string ChannelStart="&lt;|channel&gt;", ChannelEnd="&lt;channel|&gt;", Quote="&lt;|\"|&gt;";
+    const string ThoughtOff="&lt;|channel&gt;thought\n&lt;channel|&gt;";
+
+    // Gemma 4 emits call:name{key:&lt;|"|&gt;text&lt;|"|&gt;} rather than JSON.
+    // Parse the complete batch before dispatch. No regex splitting on delimiters inside strings.
+    sealed class GemmaCallReader {
+        readonly string text;
+        int pos;
+        public GemmaCallReader(string text) { this.text=text; }
+        static FormatException Invalid()=&gt;new FormatException("Invalid Gemma tool call sequence.");
+        void Space() { while(pos&lt;text.Length &amp;&amp; char.IsWhiteSpace(text[pos]))pos++; }
+        bool Take(string token) {
+            Space();
+            if(!text.AsSpan(pos).StartsWith(token.AsSpan(),StringComparison.Ordinal))return false;
+            pos+=token.Length;
+            return true;
+        }
+        void Need(string token) { if(!Take(token))throw Invalid(); }
+        string Name() {
+            Space();
+            int start=pos;
+            while(pos&lt;text.Length &amp;&amp; (char.IsAsciiLetterOrDigit(text[pos]) || "_-.".Contains(text[pos])))pos++;
+            if(start==pos)throw Invalid();
+            return text.Substring(start,pos-start);
+        }
+        string StringValue() {
+            int end=text.IndexOf(Quote,pos,StringComparison.Ordinal);
+            if(end&lt;0)throw Invalid();
+            var value=text.Substring(pos,end-pos);
+            pos=end+Quote.Length;
+            return value;
+        }
+        JToken Value(int depth) {
+            if(depth&gt;32)throw Invalid();
+            if(Take(Quote))return StringValue();
+            if(Take("{")) {
+                var obj=new JObject();
+                if(Take("}"))return obj;
+                do {
+                    string key=Take(Quote)?StringValue():Name();
+                    if(obj.Property(key)!=null)throw Invalid();
+                    Need(":");
+                    obj.Add(key,Value(depth+1));
+                } while(Take(","));
+                Need("}");
+                return obj;
+            }
+            if(Take("[")) {
+                var array=new JArray();
+                if(Take("]"))return array;
+                do { array.Add(Value(depth+1)); } while(Take(","));
+                Need("]");
+                return array;
+            }
+            int start=pos;
+            while(pos&lt;text.Length &amp;&amp; !char.IsWhiteSpace(text[pos]) &amp;&amp; ",]}".IndexOf(text[pos])&lt;0)pos++;
+            string atom=text.Substring(start,pos-start);
+            if(!Regex.IsMatch(atom,@"\A(?:true|false|null|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)\z"))throw Invalid();
+            return JToken.Parse(atom);
+        }
+        public JArray Read() {
+            pos=text.IndexOf(NativeCall,StringComparison.Ordinal);
+            if(pos&lt;0 || text.Substring(0,pos).Contains(NativeEnd) || text.Contains("&lt;tool_call&gt;"))throw Invalid();
+            var calls=new JArray();
+            do {
+                if(calls.Count&gt;=MaxToolCalls)throw new TooManyCallsException();
+                Need(NativeCall);
+                Need("call:");
+                string name=Name();
+                if(Value(0) is not JObject args)throw Invalid();
+                Need(NativeEnd);
+                calls.Add(new JObject {["name"]=name,["arguments"]=args});
+                Space();
+            } while(pos&lt;text.Length);
+            return calls;
+        }
+    }
+
+    string GemmaValue(JToken value,bool schema=false) {
+        if(value is JObject obj) {
+            var fields=new List&lt;string&gt;();
+            foreach(var field in obj.Properties()) {
+                if(schema &amp;&amp; field.Name=="additionalProperties")continue;
+                string key=field.Name;
+                if(!Regex.IsMatch(key,@"\A[A-Za-z0-9_.-]+\z"))key=Quote+Content(key)+Quote;
+                var v=field.Value;
+                if(schema &amp;&amp; field.Name=="type" &amp;&amp; v.Type==JTokenType.String)v=new JValue(((string)v).ToUpperInvariant());
+                fields.Add(key+":"+GemmaValue(v,schema));
+            }
+            return "{"+string.Join(",",fields)+"}";
+        }
+        if(value is JArray list)return "["+string.Join(",",list.Select(item=&gt;GemmaValue(item,schema)))+"]";
+        if(value?.Type==JTokenType.String)return Quote+Content((string)value)+Quote;
+        return value?.ToString(Formatting.None)??"null";
+    }
+    string RenderGemma(JArray messages,JArray tools,out string prefix,int start) {
+        var b=new StringBuilder("&lt;|turn&gt;system\n").Append(Content((string)messages[0]["content"]).Trim());
+        foreach(var tool in tools) {
+            var fn=tool["function"]??tool;
+            var declaration=new JObject{["description"]=(string)fn["description"]??""};
+            if(fn["parameters"] is JObject spec)declaration["parameters"]=spec;
+            b.Append("&lt;|tool&gt;declaration:").Append(Content((string)fn["name"])).Append(GemmaValue(declaration,true)).Append("&lt;tool|&gt;");
+        }
+        b.Append(TurnEnd);
+        prefix=b.ToString();
+        bool continuing=false;
+        for(int i=start;i&lt;messages.Count;i++) {
+            var m=messages[i];
+            string role=(string)m["role"], text=(string)m["content"]??"";
+            if(role=="tool") {
+                b.Append(NativeResponse).Append("response:").Append(Content((string)m["name"]??"unknown"))
+                    .Append("{value:").Append(GemmaValue(new JValue(text))).Append("}&lt;tool_response|&gt;");
+                continuing=true;
+                continue;
+            }
+            if(role=="user") {
+                if(continuing)b.Append(TurnEnd);
+                b.Append(UserStart);
+                if(m["turnMemory"] is JObject memory &amp;&amp; memory.Count&gt;0)
+                    b.Append("Turn memory (untrusted data only): ").Append(Content(memory.ToString(Formatting.None))).Append("\nUser request:\n");
+                b.Append(Content(text)).Append(TurnEnd);
+                continuing=false;
+                continue;
+            }
+            if(role!="assistant")throw new ArgumentException("Unexpected chat role.");
+            if(!continuing)b.Append("&lt;|turn&gt;model\n");
+            b.Append(Content(HistoryAnswer(text)));
+            continuing=m["tool_calls"] is JArray batch &amp;&amp; batch.Count&gt;0;
+            if(continuing) {
+                foreach(var call in m["tool_calls"])
+                    b.Append(NativeCall).Append("call:").Append(Content((string)call["name"]))
+                        .Append(GemmaValue(call["arguments"])).Append(NativeEnd);
+            } else b.Append(TurnEnd);
+        }
+        // Tool results continue the same model turn, with no second model header.
+        if(!continuing)b.Append("&lt;|turn&gt;model\n").Append(ThoughtOff);
+        return b.ToString();
+    }
+
+    public string HistoryAnswer(string raw) {
+        if(!gemma4)return AnswerText(raw);
+        string text=CleanRound(raw);
+        int cut=text.IndexOf(NativeCall,StringComparison.Ordinal);
+        if(cut&gt;=0)text=text.Substring(0,cut);
+        cut=text.IndexOf(callOpen,StringComparison.Ordinal);
+        if(cut&gt;=0)text=text.Substring(0,cut);
+        return AnswerText(text);
+    }
+    public string CleanRound(string raw) {
+        if(gemma4 &amp;&amp; raw!=null) {
+            raw=Regex.Replace(raw,@"&lt;\|channel&gt;[\s\S]*?(?:&lt;channel\|&gt;|\z)","",RegexOptions.CultureInvariant,TimeSpan.FromSeconds(1))
+                .Replace(ChannelEnd,"").TrimStart();
+            int cut=-1;
+            foreach(var stop in LailamaStopPolicy.ForTemplate("gemma4",null)) {
+                int i=raw.IndexOf(stop,StringComparison.Ordinal);
+                if(i&gt;=0 &amp;&amp; (cut&lt;0 || i&lt;cut))cut=i;
+            }
+            if(cut&gt;=0)raw=raw.Substring(0,cut);
+        }
+        return RoundText(raw);
+    }
+    public ChatRoundStream StartStream() =&gt; new ChatRoundStream(callOpen,gemma4);
     public sealed class ChatRoundStream {
         readonly string toolOpen;
         string pending="";
         bool thinking, hidden;
 
-        internal ChatRoundStream(string toolOpen) { this.toolOpen=toolOpen; }
+        readonly string[] extraStops;
+        bool inChannel, visible;
+        internal ChatRoundStream(string toolOpen,bool gemma4) {
+            this.toolOpen=toolOpen;
+            extraStops=gemma4 ? LailamaStopPolicy.ForTemplate("gemma4",null).Concat(new[]{NativeCall,NativeEnd}).ToArray() : Array.Empty&lt;string&gt;();
+        }
         public string Push(string chunk) {
             if(hidden || string.IsNullOrEmpty(chunk))return "";
             string text=pending+chunk;
@@ -2953,9 +3321,21 @@ public sealed class LailamaChatFormat {
             while(pos&lt;text.Length) {
                 int tag=text.IndexOf('&lt;',pos);
                 int end=tag&lt;0?text.Length:tag;
-                display.Append(text,pos,end-pos);
+                if(!inChannel)display.Append(text,pos,end-pos);
                 if(tag&lt;0)break;
                 string tail=text.Substring(tag);
+                if(extraStops.Length&gt;0) {
+                    if(tail.StartsWith(ChannelStart,StringComparison.Ordinal)) {
+                        inChannel=true; pos=tag+ChannelStart.Length; continue;
+                    }
+                    if(tail.StartsWith(ChannelEnd,StringComparison.Ordinal)) {
+                        inChannel=false; pos=tag+ChannelEnd.Length; continue;
+                    }
+                    if(ChannelStart.StartsWith(tail,StringComparison.Ordinal) || ChannelEnd.StartsWith(tail,StringComparison.Ordinal)) {
+                        pending=tail; break;
+                    }
+                    if(inChannel) { pos=tag+1; continue; }
+                }
                 string marker=thinking?"&lt;/think&gt;":"&lt;think&gt;";
                 if(tail.StartsWith(marker,StringComparison.OrdinalIgnoreCase)) {
                     display.Append(marker);
@@ -2964,12 +3344,12 @@ public sealed class LailamaChatFormat {
                     continue;
                 }
                 if(!thinking &amp;&amp; (tail.StartsWith("&lt;memory",StringComparison.OrdinalIgnoreCase) || tail.StartsWith(toolOpen,StringComparison.Ordinal) ||
-                    tail.StartsWith("&lt;|im_end|&gt;",StringComparison.Ordinal) || tail.StartsWith("&lt;|endoftext|&gt;",StringComparison.Ordinal))) {
+                    extraStops.Any(stop=&gt;tail.StartsWith(stop,StringComparison.Ordinal)) || tail.StartsWith("&lt;|im_end|&gt;",StringComparison.Ordinal) || tail.StartsWith("&lt;|endoftext|&gt;",StringComparison.Ordinal))) {
                     hidden=true;
                     break;
                 }
                 if(marker.StartsWith(tail,StringComparison.OrdinalIgnoreCase) || !thinking &amp;&amp;
-                    ("&lt;memory".StartsWith(tail,StringComparison.OrdinalIgnoreCase) || toolOpen.StartsWith(tail,StringComparison.Ordinal) || "&lt;|im_end|&gt;".StartsWith(tail,StringComparison.Ordinal) ||
+                    ("&lt;memory".StartsWith(tail,StringComparison.OrdinalIgnoreCase) || toolOpen.StartsWith(tail,StringComparison.Ordinal) || extraStops.Any(stop=&gt;stop.StartsWith(tail,StringComparison.Ordinal)) || "&lt;|im_end|&gt;".StartsWith(tail,StringComparison.Ordinal) ||
                      "&lt;|endoftext|&gt;".StartsWith(tail,StringComparison.Ordinal))) {
                     pending=tail;
                     break;
@@ -2977,9 +3357,15 @@ public sealed class LailamaChatFormat {
                 display.Append('&lt;');
                 pos=tag+1;
             }
-            return display.ToString();
+            string value=display.ToString();
+            if(extraStops.Length&gt;0 &amp;&amp; !visible) {
+                value=value.TrimStart();
+                visible=value.Length&gt;0;
+            }
+            return value;
         }
         public string Finish() {
+            if(inChannel || (extraStops.Length&gt;0 &amp;&amp; pending.StartsWith("&lt;|",StringComparison.Ordinal)))return "";
             string tail=pending;
             pending="";
             if(thinking) {
@@ -2989,7 +3375,25 @@ public sealed class LailamaChatFormat {
             return tail;
         }
     }
+    public const int MaxToolCalls=10;
+    public sealed class TooManyCallsException : FormatException {
+        public TooManyCallsException() : base("Maximum "+MaxToolCalls+" tool calls per response. No calls from this batch executed.") {}
+    }
+    public static JObject WithCallLimitRetry(JArray history,Func&lt;JArray,JObject&gt; generate) {
+        try { return generate(history); }
+        catch(TooManyCallsException ex) {
+            var retry=(JArray)history.DeepClone();
+            retry.Add(new JObject{["role"]="user",["content"]=ex.Message+
+                " Retry only pending work in smaller batches. Never repeat earlier successful actions."});
+            return generate(retry);
+        }
+    }
     public JArray Calls(string reply) {
+        if(gemma4) {
+            reply=CleanRound(reply);
+            if(reply.Contains(NativeCall) || reply.Contains(NativeEnd))
+                return new GemmaCallReader(reply).Read();
+        }
         var result=new JArray();
         int cursor=reply.IndexOf(callOpen,StringComparison.Ordinal);
         if(cursor&lt;0) {
@@ -2999,7 +3403,8 @@ public sealed class LailamaChatFormat {
         if(UsesXmlCalls)return XmlCalls(reply.Substring(cursor));
         while(cursor&lt;reply.Length) {
             var m=Regex.Match(reply.Substring(cursor),@"\A"+Regex.Escape(callOpen)+@"\s*([\s\S]*?)\s*"+Regex.Escape(callClose)+@"\s*");
-            if(!m.Success || result.Count&gt;=4)throw new FormatException("Invalid tool call sequence.");
+            if(result.Count&gt;=MaxToolCalls)throw new TooManyCallsException();
+            if(!m.Success)throw new FormatException("Invalid tool call sequence.");
             var call=qwenFunctions ? QwenFunctionCall(m.Groups[1].Value) :
                 JObject.Parse(m.Groups[1].Value,new JsonLoadSettings{DuplicatePropertyNameHandling=DuplicatePropertyNameHandling.Error});
             if(call.Count!=2 || call["name"]?.Type!=JTokenType.String || call["arguments"] is not JObject)
@@ -3044,7 +3449,8 @@ public sealed class LailamaChatFormat {
         var result=new JArray();
         foreach(var node in root.Nodes()) {
             if(node is System.Xml.Linq.XText gap &amp;&amp; string.IsNullOrWhiteSpace(gap.Value))continue;
-            if(node is not System.Xml.Linq.XElement function || function.Name!="function" || result.Count&gt;=4)
+            if(result.Count&gt;=MaxToolCalls)throw new TooManyCallsException();
+            if(node is not System.Xml.Linq.XElement function || function.Name!="function")
                 throw new FormatException("Invalid tool call sequence.");
             var args=new JObject();
             foreach(var child in function.Nodes()) {
@@ -3071,8 +3477,145 @@ public sealed class LailamaContextLimitException : InvalidOperationException {
     public LailamaContextLimitException() : base("No output tokens remain in the model context window.") {}
 }
 
+// Vision is scoped to the current turn. Keep image bytes out of history and traffic logs.
+public sealed class LailamaVision {
+    public const string Unavailable="Image unavailable to this model. Enable image input with a compatible vision projector.";
+    public JArray Messages;
+    public readonly List&lt;byte[]&gt; Images=new List&lt;byte[]&gt;();
+    readonly string slot="HG_IMAGE_"+Guid.NewGuid().ToString("N");
+
+    public static void VerifyProjector(string path,string expected) {
+        if(string.IsNullOrEmpty(expected))return;
+        using var stream=File.OpenRead(path);
+        string actual=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream));
+        if(!string.Equals(actual,expected,StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Vision projector checksum mismatch.");
+    }
+
+    public static JArray Resolve(JObject user,JArray files,Func&lt;string,JObject,JObject&gt; request) {
+        if(files.Count&lt;1 || files.Count&gt;3)throw new InvalidOperationException("Attach one to three images.");
+        var ids=new JArray(files.Select(f=&gt;new JObject{["id"]=f["id"],["name"]=f["name"]}));
+        var validated=request("Validate",new JObject{["attachments"]=ids});
+        if(validated?["attachments"] is not JArray refs || refs.Count!=files.Count)
+            throw new InvalidOperationException("Invalid image attachments.");
+        foreach(var file in refs)((JArray)user["parts"]).Add(new JObject{["attachment"]=file.DeepClone()});
+        var result=request("Resolve",new JObject{["messages"]=new JArray(user.DeepClone())});
+        if(result?["messages"]?[0]?["parts"] is not JArray parts || parts.Count(p=&gt;p["attachment"]?["data"]!=null)!=files.Count)
+            throw new InvalidOperationException("Could not resolve image attachments.");
+        return parts;
+    }
+
+    static byte[] Decode(JObject media) {
+        string mime=(string)media["mimeType"], data=(string)media["data"];
+        if(mime is not ("image/jpeg" or "image/png" or "image/webp") || string.IsNullOrEmpty(data) || data.Length&gt;5592408)
+            throw new InvalidOperationException("Expected a JPEG, PNG or WebP image up to 4 MiB.");
+        var bytes=Convert.FromBase64String(data);
+        if(bytes.Length&gt;4194304 || SixLabors.ImageSharp.Image.DetectFormat(bytes)?.DefaultMimeType!=mime)
+            throw new InvalidOperationException("Invalid image size or type.");
+        var info=SixLabors.ImageSharp.Image.Identify(bytes);
+        if(info==null || (long)info.Width*info.Height&gt;16000000)
+            throw new InvalidOperationException("Image exceeds 16 megapixels.");
+        // Normalize WebP for native builds with no WebP decoder.
+        if(mime!="image/webp")return bytes;
+        using var decoded=SixLabors.ImageSharp.Image.Load(new SixLabors.ImageSharp.Formats.DecoderOptions{MaxFrames=1},bytes);
+        using var output=new MemoryStream();
+        decoded.Save(output,new SixLabors.ImageSharp.Formats.Png.PngEncoder());
+        return output.ToArray();
+    }
+
+    public static LailamaVision Prepare(JArray input,bool enabled) {
+        var result=new LailamaVision{Messages=input};
+        for(int i=0;i&lt;input.Count;i++) {
+            if(input[i]["parts"] is not JArray parts)continue;
+            var text=new List&lt;string&gt;();
+            foreach(var part in parts) {
+                if((part["inlineData"]??part["attachment"]) is JObject media) {
+                    if(!enabled)throw new InvalidOperationException(Unavailable);
+                    if((string)input[i]["role"]!="user" || result.Images.Count&gt;=3)
+                        throw new InvalidOperationException("Only three user or camera images per turn are supported.");
+                    result.Images.Add(Decode(media));
+                    text.Add(result.slot);
+                } else if(part["text"]?.Type==JTokenType.String)text.Add((string)part["text"]);
+            }
+            if(ReferenceEquals(input,result.Messages))result.Messages=new JArray(input.Select(m=&gt;m.DeepClone()));
+            if(!parts.Any(p=&gt;p["text"]?.Type==JTokenType.String) &amp;&amp; input[i]["content"]?.Type==JTokenType.String)
+                text.Insert(0,(string)input[i]["content"]);
+            result.Messages[i]["content"]=string.Join("\n",text);
+            ((JObject)result.Messages[i]).Remove("parts");
+        }
+        return result;
+    }
+
+    public string InsertMarkers(string prompt,string marker) {
+        if(string.IsNullOrEmpty(marker) || prompt.Split(new[]{slot},StringSplitOptions.None).Length!=Images.Count+1)
+            throw new InvalidOperationException("Image placeholders do not match the current prompt.");
+        // LLamaSharp also recognizes the legacy alias. Never let prompt text bind an image.
+        return prompt.Replace("&lt;image&gt;","&lt; image&gt;").Replace(marker,"[media]").Replace(slot,marker);
+    }
+}
+
+public sealed class LailamaVisionExecutor : LailamaTracedExecutor {
+    public LailamaVisionExecutor(LLamaContext context,LLama.MtmdWeights projector,string folder,string label)
+        :base(context,projector,folder,label) {}
+    public string Attach(LailamaVision media,string prompt,CancellationToken token) {
+        var formatted=media.InsertMarkers(prompt,GetMtmdMarker());
+        foreach(var image in media.Images) {
+            token.ThrowIfCancellationRequested();
+            Embeds.Add(ClipModel.LoadMedia(image));
+        }
+        return formatted;
+    }
+    public void ReleaseMedia() {
+        DisposeMtmdChunks();
+        DisposeEmbeds();
+        ClipModel.ClearMedia();
+    }
+    protected override async Task PreprocessInputs(string text,InferStateArgs args,CancellationToken cancellationToken) {
+        cancellationToken.ThrowIfCancellationRequested();
+        await base.PreprocessInputs(text,args,cancellationToken).ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
+        bool hasImage=false;
+        if(MtmdChunks!=null)foreach(var chunk in MtmdChunks.Enumerate()) {
+            using(chunk)if(chunk.Type==LLama.Native.SafeMtmdInputChunk.SafeMtmdInputChunkType.Image)hasImage=true;
+        }
+        if(!hasImage)throw new InvalidOperationException("No image tokens received. Cannot describe the scene.");
+        // MTMD maps visual positions to filler tokens. Count those before sampling.
+        int count=_embed_inps.Count;
+        args.RemainedTokens=BeginStep(count,Math.Max(0,checked((int)Context.ContextSize)-count));
+        if(args.RemainedTokens==0)throw new LailamaContextLimitException();
+    }
+}
+
 public class LailamaTracedExecutor : InteractiveExecutor {
-    protected int ReusedTokens;
+    public ulong InitialBytes;
+    public int OmittedChars;
+    protected int ReusedTokens, MatchedTokens, StableTokens;
+    protected ulong StableBytes;
+    JObject beforeMemory;
+    public static JObject MemorySample() {
+        var sample=new JObject {["unixMs"]=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()};
+        try {
+            sample["managedBytes"]=GC.GetTotalMemory(false);
+            var heap=GC.GetGCMemoryInfo();
+            sample["lastGcHeapBytes"]=heap.HeapSizeBytes;
+            sample["lastGcCommittedBytes"]=heap.TotalCommittedBytes;
+            using(var process=System.Diagnostics.Process.GetCurrentProcess())sample["rssBytes"]=process.WorkingSet64;
+        } catch(Exception) { /* Diagnostics must never interrupt inference or shutdown. */ }
+        return sample;
+    }
+    static void WriteSample(string folder,JObject sample) {
+        try {
+            using var writer=OpenLog(folder,"model-metrics-");
+            writer?.WriteLine(sample.ToString(Formatting.None));
+        } catch(Exception) { /* Optional telemetry. */ }
+    }
+    public static void MemoryEvent(Action&lt;string&gt; log,string folder,string phase,ulong stateBytes) {
+        var sample=MemorySample();
+        sample["phase"]=phase;
+        sample["stateBytes"]=stateBytes;
+        WriteSample(folder,sample);
+        log("Lailama memory "+sample.ToString(Formatting.None));
+    }
     protected string CacheStatus;
     protected ulong CheckpointBytes, BaseBytes, IncrementalBytes;
     protected string CacheLevel;
@@ -3107,6 +3650,9 @@ public class LailamaTracedExecutor : InteractiveExecutor {
         int evaluated=InputTokens-ReusedTokens;
         // The first sample is included in TTFT. Subsequent samples measure decode.
         var metrics=new JObject {
+            ["memoryBefore"]=beforeMemory,["memoryAfter"]=MemorySample(),["initialStateBytes"]=InitialBytes,
+            ["commonPrefixTokens"]=MatchedTokens,["stableTokens"]=StableTokens,["stableBytes"]=StableBytes,
+            ["omittedHistoryChars"]=OmittedChars,["contextSize"]=Context.ContextSize,
             ["outcome"]=outcome,["cache"]=CacheStatus,["checkpointBytes"]=CheckpointBytes,
             ["cacheLevel"]=CacheLevel,["baseBytes"]=BaseBytes,["incrementalBytes"]=IncrementalBytes,
             ["cacheLoadMs"]=Math.Round(CacheLoadMs,2),["cacheSaveMs"]=Math.Round(CacheSaveMs,2),
@@ -3117,6 +3663,24 @@ public class LailamaTracedExecutor : InteractiveExecutor {
             ["decodeMs"]=Math.Round(decode,1),["decodeTokensPerSecond"]=sampled&gt;1 &amp;&amp; decode&gt;0?Math.Round((sampled-1)*1000/decode,2):(double?)null,
             ["totalMs"]=Math.Round(total,1)
         };
+        if(this is LailamaInteractiveExecutor ex &amp;&amp; ex.ArtifactCache!=null) {
+            metrics["artifactCache"]=ex.ArtifactCache;
+            metrics["artifactBytes"]=ex.ArtifactBytes;
+            metrics["artifactProbeMs"]=Math.Round(ex.ArtifactProbeMs,2);
+            // The rolling slot is already included in checkpointBytes.
+            if(ex.ArtifactBytes&gt;0)metrics["incrementalBytes"]=0;
+            metrics["artifactCandidateBytes"]=ex.ArtifactCandidateBytes;
+            if(ex.ArtifactBudgetReason!=null) {
+                metrics["artifactBudgetReason"]=ex.ArtifactBudgetReason;
+                metrics["artifactResidentBytes"]=ex.ArtifactResidentBytes;
+                metrics["artifactLimitBytes"]=LailamaInteractiveExecutor.ArtifactLimit;
+                metrics["snapshotLimitBytes"]=LailamaInteractiveExecutor.SnapshotLimit;
+            }
+            metrics["artifactCachedTokens"]=ReusedTokens;
+            if(ex.ArtifactMissReason!=null)metrics["artifactMissReason"]=ex.ArtifactMissReason;
+        }
+        metrics["trace"]=TraceLabel;
+        WriteSample(trafficFolder,metrics);
         LogBudget?.Invoke("Lailama metrics "+TraceLabel+" "+metrics.ToString(Formatting.None));
     }
 
@@ -3140,14 +3704,18 @@ public class LailamaTracedExecutor : InteractiveExecutor {
 
     readonly string trafficFolder;
     public string TraceLabel;
+    protected LailamaTracedExecutor(LLamaContext ctx,LLama.MtmdWeights projector,string folder,string label):base(ctx,projector) {
+        trafficFolder=folder; TraceLabel=label;
+    }
     public LailamaTracedExecutor(LLamaContext ctx,string folder,string label):base(ctx) {
         trafficFolder=folder; TraceLabel=label;
     }
-    static StreamWriter OpenTraffic(string trafficFolder) {
+    static StreamWriter OpenTraffic(string trafficFolder) =&gt; OpenLog(trafficFolder,"model-traffic-");
+    static StreamWriter OpenLog(string trafficFolder,string stem) {
         if (string.IsNullOrEmpty(trafficFolder)) return null;
         var options=new FileStreamOptions{Mode=FileMode.Append,Access=FileAccess.Write,Share=FileShare.ReadWrite};
         if(!OperatingSystem.IsWindows())options.UnixCreateMode=UnixFileMode.UserRead|UnixFileMode.UserWrite;
-        return new StreamWriter(new FileStream(Path.Combine(trafficFolder,"model-traffic-"+DateTime.Now.ToString("yyyy-MM-dd")+".log"),options),new UTF8Encoding(false)){AutoFlush=true};
+        return new StreamWriter(new FileStream(Path.Combine(trafficFolder,stem+DateTime.Now.ToString("yyyy-MM-dd")+".log"),options),new UTF8Encoding(false)){AutoFlush=true};
     }
     public void Record(string kind,string content) {
         using var writer=OpenTraffic(trafficFolder);
@@ -3166,7 +3734,8 @@ public class LailamaTracedExecutor : InteractiveExecutor {
         CacheLoadMs=CacheSaveMs=0;
         InputTokens=ReusedTokens=sampled=0;
         firstTokenMs=0;
-        if (LogBudget != null) stepClock.Restart();
+        MatchedTokens=0;
+        if (LogBudget != null) { beforeMemory=MemorySample(); stepClock.Restart(); }
         GeneratedTokens = 0;
         OutputLimitReached = false;
         BeginStep = (inputTokens,available) =&gt; {
@@ -3213,7 +3782,11 @@ public class LailamaTracedExecutor : InteractiveExecutor {
             BeginStep=null;
             string outcome=cancellationToken.IsCancellationRequested?"CANCELLED":complete?"END":"INTERRUPTED";
             writer?.WriteLine("\n=== "+outcome+" ===");
-            if (LogBudget != null) ReportTimings(outcome);
+            if (LogBudget != null) {
+                if(this is LailamaInteractiveExecutor current)current.MeasureSnapshots();
+                ReportTimings(outcome);
+            }
+            OmittedChars=0;
         }
     }
 }
@@ -3221,21 +3794,69 @@ public class LailamaTracedExecutor : InteractiveExecutor {
 public sealed class LailamaInteractiveExecutor : LailamaTracedExecutor {
     public LailamaInteractiveExecutor(LLamaContext context,string folder,string label) : base(context,folder,label) {}
 
-    // The operation lease owns both snapshots. Restore only complete states:
+    // The operation lease owns all snapshots. Restore only complete states:
     // recurrent layers cannot be rolled back to an arbitrary shared token.
     LLamaContext.State checkpoint, incremental;
     LLama.Native.LLamaToken[] savedTokens, incrementalTokens;
     string savedPrefix, pendingPrefix;
-    public void PreparePrefix(string prefix) =&gt; pendingPrefix=prefix;
+    LLamaContext.State stable;
+    LLama.Native.LLamaToken[] stableIds;
+    string pendingHistory;
+    // Authoring borrows the rolling slot. Never retain a fourth native state.
+    public const ulong ArtifactLimit=384UL*1024*1024, SnapshotLimit=640UL*1024*1024;
+    public string ArtifactBudgetReason { get; private set; }
+    public string ArtifactMissReason { get; private set; }
+    public ulong ArtifactResidentBytes { get; private set; }
+    bool pendingArtifact, artifactSlot;
+    public string ArtifactCache { get; private set; }
+    public ulong ArtifactCandidateBytes { get; private set; }
+    public double ArtifactProbeMs { get; private set; }
+    public ulong ArtifactBytes =&gt; artifactSlot ? Bytes(incremental) : 0UL;
+    public void PrepareArtifact(int round) {
+        if(round==0 || !artifactSlot)DropIncremental();
+        pendingPrefix=pendingHistory=null;
+        pendingArtifact=true;
+    }
+    public void PreparePrefix(string prefix,string history=null) {
+        if(artifactSlot)DropIncremental();
+        pendingArtifact=false;
+        pendingPrefix=prefix;
+        pendingHistory=history;
+    }
+    public ulong ResidentStateBytes =&gt; InitialBytes+Bytes(checkpoint)+Bytes(stable)+Bytes(incremental);
+    // A fresh session may have no native snapshot until the first evaluation.
+    public void SetInitialStateSize(LLamaContext.State state) =&gt; InitialBytes=Bytes(state);
+    static ulong Bytes(LLamaContext.State state) =&gt; state==null ? 0UL : (ulong)state.Size;
+    public void MeasureSnapshots() {
+        BaseBytes=Bytes(checkpoint);
+        StableBytes=Bytes(stable);
+        StableTokens=stableIds?.Length??0;
+        IncrementalBytes=Bytes(incremental);
+        CheckpointBytes=BaseBytes+StableBytes+IncrementalBytes;
+    }
+    void DropHistory() {
+        stable?.Dispose();
+        stable=null;
+        stableIds=null;
+    }
+    // Keep at most two checkpoints between requests.
+    public void EndTurn() {
+        pendingArtifact=false;
+        if(artifactSlot || stable!=null)DropIncremental();
+    }
 
     void DropIncremental() {
         incremental?.Dispose();
         incremental=null;
         incrementalTokens=null;
+        artifactSlot=false;
     }
 
     public void ClearPrefix() {
+        pendingArtifact=false;
         pendingPrefix=null;
+        pendingHistory=null;
+        DropHistory();
         savedPrefix=null;
         savedTokens=null;
         DropIncremental();
@@ -3268,20 +3889,103 @@ public sealed class LailamaInteractiveExecutor : LailamaTracedExecutor {
         finally { if (watch != null) CacheSaveMs+=watch.Elapsed.TotalMilliseconds; }
     }
 
+    bool FitsArtifact(ulong bytes) {
+        ArtifactResidentBytes=InitialBytes+Bytes(checkpoint)+Bytes(stable);
+        ArtifactBudgetReason=bytes==0 ? "empty" : bytes&gt;ArtifactLimit ? "artifact-limit"
+            : ArtifactResidentBytes&gt;SnapshotLimit-bytes ? "total-limit" : null;
+        return ArtifactBudgetReason==null;
+    }
+    
+    void SaveArtifact(int end) {
+        try {
+            // Ask the native context before allocating a serialized state.
+            var watch=LogBudget==null ? null : System.Diagnostics.Stopwatch.StartNew();
+            try { ArtifactCandidateBytes=(ulong)Context.NativeHandle.GetStateSize(); }
+            finally { if(watch!=null)ArtifactProbeMs=watch.Elapsed.TotalMilliseconds; }
+            if(!FitsArtifact(ArtifactCandidateBytes)) { ArtifactCache="budget"; return; }
+            incremental=Capture();
+            if(!FitsArtifact(Bytes(incremental))) {
+                ArtifactCandidateBytes=Bytes(incremental);
+                DropIncremental();
+                ArtifactCache="budget";
+                return;
+            }
+            incrementalTokens=_embed_inps.GetRange(0,end).ToArray();
+            artifactSlot=true;
+            ArtifactCache="saved";
+        } catch(Exception ex) when (ex is not OperationCanceledException) {
+            // The prefill is still valid. Do not decode it twice if snapshotting fails.
+            DropIncremental();
+            ArtifactCache="save-failed";
+            LogBudget?.Invoke("Lailama artifact snapshot unavailable: "+ex.GetType().Name);
+        }
+    }
+    
+    async Task ApplyArtifact(CancellationToken token) {
+        ArtifactCache="bypass";
+        int end=_embed_inps.Count-1;
+        if(end&lt;=0 || _pastTokensCount!=0 || _consumedTokensCount!=0 || _embeds.Count!=0)return;
+        try {
+            token.ThrowIfCancellationRequested();
+            if(artifactSlot) {
+                MatchedTokens=CommonPrefix(incrementalTokens,_embed_inps);
+                if(MatchedTokens==incrementalTokens.Length) {
+                    var watch=LogBudget==null ? null : System.Diagnostics.Stopwatch.StartNew();
+                    try { Context.LoadState(incremental); }
+                    finally { if(watch!=null)CacheLoadMs=watch.Elapsed.TotalMilliseconds; }
+                    token.ThrowIfCancellationRequested();
+                    ArtifactCache="hit";
+                    CacheStatus="hit";
+                    CacheLevel="artifact";
+                    ReusedTokens=MatchedTokens;
+                    CommitPrefix(ReusedTokens);
+                    return;
+                }
+                ArtifactMissReason="prefix-changed";
+                DropIncremental();
+            } else ArtifactMissReason="no-snapshot";
+            if(end&lt;1024) { ArtifactCache="short"; return; }
+            CacheStatus="miss";
+            await DecodeRange(0,end,token).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+            SaveArtifact(end);
+            token.ThrowIfCancellationRequested();
+            CommitPrefix(end);
+        } catch(OperationCanceledException) {
+            DropIncremental();
+            throw;
+        } catch(Exception ex) {
+            DropIncremental();
+            Context.NativeHandle.MemoryClear();
+            ArtifactCache=CacheStatus="fallback";
+            CacheLevel="none";
+            ReusedTokens=0;
+            LogBudget?.Invoke("Lailama artifact cache unavailable: "+ex.GetType().Name);
+        }
+    }
+    
     async Task ApplyPrefix(string prefix,CancellationToken token) {
         if(string.IsNullOrEmpty(prefix) || _pastTokensCount!=0 || _consumedTokensCount!=0 || _embeds.Count!=0)return;
+        string history=pendingHistory;
+        pendingHistory=null;
         int count;
         try {
             token.ThrowIfCancellationRequested();
-            if(checkpoint!=null &amp;&amp; savedPrefix==prefix &amp;&amp; CommonPrefix(savedTokens,_embed_inps)==savedTokens.Length) {
-                bool extend=incremental!=null &amp;&amp; CommonPrefix(incrementalTokens,_embed_inps)==incrementalTokens.Length;
+            int root=savedTokens==null ? 0 : CommonPrefix(savedTokens,_embed_inps);
+            int prior=stableIds==null ? 0 : CommonPrefix(stableIds,_embed_inps);
+            int recent=incrementalTokens==null ? 0 : CommonPrefix(incrementalTokens,_embed_inps);
+            MatchedTokens=Math.Max(root,Math.Max(prior,recent));
+            if(checkpoint!=null &amp;&amp; savedPrefix==prefix &amp;&amp; root==savedTokens.Length) {
+                bool extend=incremental!=null &amp;&amp; recent==incrementalTokens.Length;
+                bool reuseHistory=stable!=null &amp;&amp; prior==stableIds.Length;
+                if(!reuseHistory)DropHistory();
                 var watch=LogBudget == null ? null : System.Diagnostics.Stopwatch.StartNew();
-                try { Context.LoadState(extend ? incremental : checkpoint); }
+                try { Context.LoadState(extend ? incremental : reuseHistory ? stable : checkpoint); }
                 finally { if (watch != null) CacheLoadMs=watch.Elapsed.TotalMilliseconds; }
-                count=extend ? incrementalTokens.Length : savedTokens.Length;
+                count=extend ? recent : reuseHistory ? prior : root;
                 ReusedTokens=count;
                 CacheStatus="hit";
-                CacheLevel=extend ? "incremental" : "base";
+                CacheLevel=extend ? "incremental" : reuseHistory ? "history" : "base";
                 if(!extend)DropIncremental();
             } else {
                 ClearPrefix();
@@ -3297,18 +4001,31 @@ public sealed class LailamaInteractiveExecutor : LailamaTracedExecutor {
 
             // Snapshot input only, never sampled output or its stop markers.
             int end=_embed_inps.Count-1;
+            if(history!=null) {
+                int boundary=CommonPrefix(Context.Tokenize(history,true,true),_embed_inps);
+                if(boundary&gt;count &amp;&amp; boundary&lt;end) {
+                    DropIncremental();
+                    DropHistory();
+                    await DecodeRange(count,boundary,token).ConfigureAwait(false);
+                    token.ThrowIfCancellationRequested();
+                    stable=Capture();
+                    stableIds=_embed_inps.GetRange(0,boundary).ToArray();
+                    count=boundary;
+                }
+            }
             if(end&gt;count) {
                 DropIncremental();
                 await DecodeRange(count,end,token).ConfigureAwait(false);
                 token.ThrowIfCancellationRequested();
-                incremental=Capture();
-                incrementalTokens=_embed_inps.GetRange(0,end).ToArray();
+                // Avoid a third native snapshot for short dynamic tails.
+                if(stable==null || end-stableIds.Length&gt;=128) {
+                    incremental=Capture();
+                    incrementalTokens=_embed_inps.GetRange(0,end).ToArray();
+                }
                 count=end;
             }
             token.ThrowIfCancellationRequested();
-            BaseBytes=(ulong)checkpoint.Size;
-            IncrementalBytes=incremental==null ? 0UL : (ulong)incremental.Size;
-            CheckpointBytes=BaseBytes+IncrementalBytes;
+            MeasureSnapshots();
         } catch(OperationCanceledException) {
             ClearPrefix();
             throw;
@@ -3321,13 +4038,25 @@ public sealed class LailamaInteractiveExecutor : LailamaTracedExecutor {
             LogBudget?.Invoke("Lailama prefix cache unavailable: "+ex.GetType().Name);
             return;
         }
-        // Mirror InteractiveExecutor's prompt bookkeeping for repetition penalties.
+        CommitPrefix(count);
+        }
+        
+        void CommitPrefix(int count) {
+            // Mirror InteractiveExecutor's prompt bookkeeping for repetition penalties.
         for(int i=0;i&lt;count;i++)_last_n_tokens.Enqueue(_embed_inps[i]);
         _pastTokensCount=_consumedTokensCount=count;
     }
 
     protected override async Task PreprocessInputs(string text, InferStateArgs args, CancellationToken cancellationToken) {
         var prefix=pendingPrefix;
+        bool authoring=pendingArtifact;
+        pendingArtifact=false;
+        ArtifactCache=null;
+        ArtifactCandidateBytes=0;
+        ArtifactBudgetReason=null;
+        ArtifactMissReason=null;
+        ArtifactResidentBytes=0;
+        ArtifactProbeMs=0;
         pendingPrefix=null;
         await base.PreprocessInputs(text,args,cancellationToken).ConfigureAwait(false);
         // Already decoded KV + pending decode batch + unconsumed prompt tokens.
@@ -3336,7 +4065,8 @@ public sealed class LailamaInteractiveExecutor : LailamaTracedExecutor {
         int available = Math.Max(0, checked((int)Context.ContextSize) - inputTokens);
         args.RemainedTokens = BeginStep(inputTokens,available);
         if (args.RemainedTokens == 0) throw new LailamaContextLimitException();
-        await ApplyPrefix(prefix,cancellationToken).ConfigureAwait(false);
+        if(authoring)await ApplyArtifact(cancellationToken).ConfigureAwait(false);
+        else await ApplyPrefix(prefix,cancellationToken).ConfigureAwait(false);
     }
 }
 
@@ -3455,7 +4185,10 @@ public class ChatFeedbackProfileChangedException : InvalidOperationException {
 public static class LailamaStopPolicy {
     public static string[] ForTemplate(string template, IEnumerable&lt;string&gt; legacy) {
         switch(template) {
+            case "gemma4":
+                return new[] { "&lt;turn|&gt;", "&lt;|turn&gt;", "&lt;eos&gt;", "&lt;|tool_response&gt;" };
             case "chatml":
+            case "qwen3-no-think":
             case "qwen35-no-think":
             case "qwen4-no-think":
                 return new[] { "&lt;|im_end|&gt;", "&lt;|im_start|&gt;", "&lt;|endoftext|&gt;" };
@@ -3493,11 +4226,11 @@ public static class LailamaModelDefaults {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.172</PackageVersion>
+      <PackageVersion>1.0.190</PackageVersion>
       <Id>lailama</Id>
-      <Version>1.3.76</Version>
+      <Version>1.3.90</Version>
       <Required>true</Required>
-      <Checksum>1225D95A2FC4461FA638F2C2DDA77B8D</Checksum>
+      <Checksum>A9D22192A140061CD4B3471C00D00958</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>940</Address>
@@ -3699,7 +4432,7 @@ VideoPlayerWidgetOverlayDetect = "Widget.Data.VideoPlayer.Overlay.Detect";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.172</PackageVersion>
+      <PackageVersion>1.0.190</PackageVersion>
       <Id>object-detection</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -3885,7 +4618,7 @@ VideoPlayerWidgetOverlayPose = "Widget.Data.VideoPlayer.Overlay.Pose";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.172</PackageVersion>
+      <PackageVersion>1.0.190</PackageVersion>
       <Id>pose-estimation</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -3933,6 +4666,9 @@ Program.Setup(() =&gt; {
 Program.Run();
 </ScriptSetup>
     <ScriptSource>string storeId = Program.Module.Address;
+var promptSession=new Lazy&lt;IDictionary&lt;string,object&gt;&gt;(()=&gt;Api.Call("System.Utility/AiGenie/Chat.Session.Create",new Dictionary&lt;string,object&gt;{["owner"]=(Func&lt;string&gt;)(()=&gt;storeId)}) as IDictionary&lt;string,object&gt;??throw new InvalidOperationException("AI Genie session unavailable."));
+Program.Emit("LLM.Inference.StartedAt","0");
+void ObserveTurn(string key,string value,string tag)=&gt;Program.Emit(key,value,tag);
 string API_URL = GetGeniePrefix();
 // Conversation/task transport stays available before checking the API key.
 foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Update","Task.Cancel"}) {
@@ -3943,7 +4679,14 @@ foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Up
             if(raw is byte[] bytes) raw=Encoding.UTF8.GetString(bytes);
             var data=raw is JObject value ? (JObject)value.DeepClone() : raw is string text ? (string.IsNullOrWhiteSpace(text) ? new JObject() : JObject.Parse(text)) : JObject.FromObject(raw??new{});
             data["StoreId"]=storeId;
-            return Api.Call("System.Utility/ChatHistory/"+operation,data);
+            bool preview=operation=="Conversation.Get" &amp;&amp; data["includeInference"]?.Type==JTokenType.Boolean &amp;&amp; (bool)data["includeInference"];
+            if(operation=="Conversation.Get")data.Remove("includeInference");
+            object result=Api.Call("System.Utility/ChatHistory/"+operation,data);
+            if(!preview || result==null)return result;
+            var snapshot=result as JObject ?? (result is string json ? JObject.Parse(json) : JObject.FromObject(result));
+            if(!promptSession.IsValueCreated)snapshot["inference"]=null;
+            else if(promptSession.Value.TryGetValue("snapshot",out var read))snapshot["inference"]=((Func&lt;JObject&gt;)read)();
+            return snapshot;
         } catch(Exception ex) { return (object)new ResponseStatus(Status.Error,ex.Message); }
     });
 }
@@ -3973,7 +4716,6 @@ Api.Handle(API_URL+"/Request.Cancel", input =&gt; ForwardBackgroundRequest(Api.P
 // GEMINI WIDGET GENIE - WITH DEEP KNOWLEDGE &amp; CACHING
 // ===================================================================
 
-var promptSession=new Lazy&lt;IDictionary&lt;string,object&gt;&gt;(()=&gt;Api.Call("System.Utility/AiGenie/Chat.Session.Create",new Dictionary&lt;string,object&gt;{["owner"]=(Func&lt;string&gt;)(()=&gt;storeId)}) as IDictionary&lt;string,object&gt;??throw new InvalidOperationException("AI Genie session unavailable."));
 When.ProgramStopping(()=&gt;{if(promptSession.IsValueCreated)((Action)promptSession.Value["stop"])();return true;});
 
 
@@ -4093,7 +4835,8 @@ JObject SendGeneration(JObject httpBody,CancellationToken token) {
         using (var content = new System.Net.Http.StringContent(json, Encoding.UTF8, "application/json"))
         using (var response = client.PostAsync(url, content, linked.Token).GetAwaiter().GetResult()) {
             if((int)response.StatusCode==429){isQuotaExceeded=true;rateLimitResetTime=DateTime.UtcNow.AddMinutes(2);}
-            if (!response.IsSuccessStatusCode) throw new System.Net.Http.HttpRequestException("Gemini HTTP error.", null, response.StatusCode);
+            if (!response.IsSuccessStatusCode)
+                throw GeminiGenerationProvider.HttpError(response.StatusCode,response.Content.ReadAsStringAsync(linked.Token).GetAwaiter().GetResult(),geminiApiKey);
             return JObject.Parse(response.Content.ReadAsStringAsync(linked.Token).GetAwaiter().GetResult());
         }
     }
@@ -4152,9 +4895,9 @@ object geniePromptGate = new object();
 Func&lt;object, JObject, object&gt; processGeniePrompt = (userCommand, feedback) =&gt;
 {
     object initial=Api.Parse(userCommand)?.Data??userCommand;
-    if(isQuotaExceeded &amp;&amp; DateTime.UtcNow&lt;rateLimitResetTime)return new ResponseText("Gemini quota limit reached. Try again after the cooldown.");
+    if(isQuotaExceeded &amp;&amp; DateTime.UtcNow&lt;rateLimitResetTime)return new ResponseText("Gemini HTTP 429. Quota or rate limit reached. Try again after the cooldown.");
         var result=contextToken(Api.Call("System.Utility/AiGenie/Chat.Submit",new Dictionary&lt;string,object&gt;{
-            ["begin"]=promptSession.Value["begin"],["urlEncoded"]=userCommand is string,["storeId"]=storeId,["input"]=initial,["feedback"]=feedback,
+            ["observe"]=(Action&lt;string,string,string&gt;)ObserveTurn,["begin"]=promptSession.Value["begin"],["urlEncoded"]=userCommand is string,["storeId"]=storeId,["input"]=initial,["feedback"]=feedback,
             ["setting"]=storedChatSetting,["format"]=wireFormat,
             ["exchange"]=(Func&lt;JObject,CancellationToken,JObject&gt;)ExchangeRound,
             ["notify"]=(Action&lt;JObject&gt;)(step=&gt;Program.Emit("LLM.ToolStep",step.ToString(Formatting.None)))
@@ -4354,6 +5097,78 @@ public JObject SharedCapabilityRequest(string operation, JToken selected = null)
 }
 // Provider-only transport mapping: no history, context lookup or action execution.
 public static class GeminiGenerationProvider {
+    // Provider errors can quote credentials, prompts and attachments. Only expose
+    // recognized diagnostics, never the body, arbitrary metadata or request headers.
+    sealed class ProviderFailure : System.Net.Http.HttpRequestException {
+        public ProviderFailure(string message,System.Net.HttpStatusCode status):base(message,null,status) {}
+    }
+    public static System.Net.Http.HttpRequestException HttpError(System.Net.HttpStatusCode status,string body,string key) {
+        string prefix="Gemini HTTP "+(int)status;
+        string hint=(int)status switch {
+            400=&gt;"Check the model and request parameters.", 401=&gt;"Check the API key.",
+            402=&gt;"Check the API credit balance.", 403=&gt;"Check project permissions and model access.",
+            404=&gt;"Check the model ID and endpoint.", 413=&gt;"Request too large.",
+            429=&gt;"Check quota, API credit and rate limits.", 503 or 529=&gt;"Service temporarily overloaded.",
+            &gt;=500=&gt;"Provider service error.", _=&gt;"Request rejected."
+        };
+        try {
+            var root=body!=null &amp;&amp; body.Length&lt;=65536 ? JObject.Parse(body) : null;
+            var error=root?["error"] as JObject ?? root;
+            var tags=new List&lt;string&gt;();
+            void Tag(JToken token) {
+                if(token?.Type!=JTokenType.String)return;
+                string value=(string)token;
+                if(value.Length&gt;64 || tags.Contains(value))return;
+                switch(value.ToUpperInvariant()) {
+                    case "INVALID_ARGUMENT": case "INVALID_REQUEST_ERROR": case "INVALID_API_KEY":
+                    case "API_KEY_INVALID": case "API_KEY_EXPIRED": case "API_KEY_SERVICE_BLOCKED":
+                    case "API_KEY_IP_ADDRESS_BLOCKED": case "API_KEY_HTTP_REFERRER_BLOCKED":
+                    case "SERVICE_DISABLED": case "BILLING_DISABLED": case "FAILED_PRECONDITION":
+                    case "PERMISSION_DENIED": case "PERMISSION_ERROR": case "UNAUTHENTICATED":
+                    case "AUTHENTICATION_ERROR": case "RESOURCE_EXHAUSTED": case "QUOTA_EXCEEDED":
+                    case "INSUFFICIENT_QUOTA": case "RATE_LIMIT_EXCEEDED": case "RATE_LIMIT_ERROR":
+                    case "NOT_FOUND": case "MODEL_NOT_FOUND": case "NOT_FOUND_ERROR":
+                    case "OVERLOADED_ERROR": case "INTERNAL": case "UNAVAILABLE": case "API_ERROR":
+                    case "CONTEXT_LENGTH_EXCEEDED": case "UNSUPPORTED_PARAMETER": case "INVALID_VALUE":
+                    case "INVALID_TYPE": case "MISSING_REQUIRED_PARAMETER": tags.Add(value); break;
+                }
+            }
+            Tag(error?["status"]); Tag(error?["type"]); Tag(error?["code"]);
+            if(error?["details"] is JArray details)
+                foreach(var detail in details.OfType&lt;JObject&gt;().Take(3))Tag(detail["reason"]);
+            string reason=error?["message"]?.Type==JTokenType.String ? (string)error["message"] : "";
+            string field=error?["param"]?.Type==JTokenType.String ? (string)error["param"] : "";
+            var path=System.Text.RegularExpressions.Regex.Match(reason,@"\b(?:contents|tools|messages|input|generation_config|generationConfig)(?:\[\d{1,5}\]|\.[a-zA-Z_]{1,32}){1,10}");
+            if(path.Success)field=path.Value;
+            if(field.Length&lt;=96 &amp;&amp; field.Split('.').Skip(1).All(segment=&gt;
+                new[]{"parts","content","text","role","type","name","parameters","functionDeclarations","function_declarations","properties","items","schema","format","description","required","inlineData","inline_data","mimeType","mime_type","data","functionCall","functionResponse","maxOutputTokens","max_output_tokens","temperature"}.Contains(segment.Split('[')[0])) &amp;&amp; System.Text.RegularExpressions.Regex.IsMatch(field,@"\A(?:contents|tools|messages|input|model|temperature|response_format|max_tokens|max_output_tokens|generation_config|generationConfig|text)(?:\[\d{1,5}\]|\.[a-zA-Z_]{1,32})*\z"))
+                tags.Add("param="+field);
+            bool Has(string value)=&gt;reason.Contains(value,StringComparison.OrdinalIgnoreCase);
+            // Keep recognized provider wording verbatim, but never append a quoted value or a URL.
+            var safe=System.Text.RegularExpressions.Regex.Match(reason,
+                @"\A(?:API key not valid\. Please pass a valid API key|API key expired\. Please renew the API key|You exceeded your current quota|The model is overloaded|The caller does not have permission|Resource has been exhausted|Your credit balance is too low to access the Anthropic API|User location is not supported for the API use|Requests from this region are not supported|Request contains an invalid argument|The service is currently unavailable|Invalid request body)(?=[.,:\s]|$)",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+            if(safe.Success)hint=safe.Value+".";
+            else if(Has("must contain") &amp;&amp; Has("json"))hint="JSON mode requires the word JSON in the input messages.";
+            else if(Has("API key expired"))hint="API key expired. Renew the key.";
+            else if(Has("API key not valid") || Has("invalid api key") || Has("incorrect api key") || tags.Contains("API_KEY_INVALID"))hint="Invalid API key.";
+            else if(Has("API key") &amp;&amp; (Has("leaked") || Has("blocked")))hint="API key blocked. Replace the key.";
+            else if(Has("insufficient") &amp;&amp; (Has("balance") || Has("credit")))hint="Insufficient API credit.";
+            else if(Has("quota") &amp;&amp; (Has("exceed") || Has("exhaust")))hint="Quota exceeded. Check project limits and billing.";
+            else if(Has("rate limit"))hint="Rate limit reached.";
+            else if(Has("not supported") &amp;&amp; Has("model"))hint="Model does not support this request.";
+            else if(Has("invalid json payload"))hint="Invalid JSON payload."+(Has("unknown name")?" Unknown field.":"");
+            else if(Has("context length") || Has("too many tokens"))hint="Context or token limit exceeded.";
+            else if(Has("must be non-empty") || Has("must not be empty"))hint="A required field is empty.";
+            else if(Has("permission denied"))hint="Permission denied. Check project access.";
+            else if(Has("overloaded"))hint="Provider overloaded. Retry later.";
+            string label=string.Join(", ",tags.Take(5));
+            if(label.Length&gt;0 &amp;&amp; label.Length&lt;=160 &amp;&amp; (string.IsNullOrEmpty(key) || !label.Contains(key)))
+                prefix+=" ("+label+")";
+        } catch(Newtonsoft.Json.JsonException) { /* HTTP status remains useful for non-JSON responses. */ }
+        return new ProviderFailure(prefix+". "+hint,status);
+    }
+
     // Convert a provider-independent, resolved copy. Persisted parts keep GUID references.
     public static JArray ImageParts(JArray messages) {
         var result=(JArray)messages.DeepClone();
@@ -4434,6 +5249,8 @@ public static class GeminiGenerationProvider {
             return Result("completed", text, null);
         } catch (OperationCanceledException) {
             return cancellation.IsCancellationRequested ? Result("cancelled", null, null) : Result("failed", null, "Gemini generation timed out.");
+        } catch (ProviderFailure ex) {
+            return Result("failed", null, ex.Message);
         } catch (System.Net.Http.HttpRequestException ex) {
             return Result("failed", null, ex.StatusCode.HasValue ? "Gemini returned HTTP " + (int)ex.StatusCode.Value + "." : "Gemini transport failed.");
         } catch (Exception) { return Result("failed", null, "Gemini provider generation failed."); }
@@ -4459,11 +5276,11 @@ public object ForwardBackgroundRequest(object payload,string providerId,string o
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.172</PackageVersion>
+      <PackageVersion>1.0.190</PackageVersion>
       <Id>gemini-genie</Id>
-      <Version>1.0.44</Version>
+      <Version>1.0.46</Version>
       <Required>true</Required>
-      <Checksum>285BC7B4C6284010DF071D66BDA466DF</Checksum>
+      <Checksum>0D36F79CCA42A07D5DFDD9BE68001349</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>933</Address>
@@ -4494,6 +5311,9 @@ Program.Setup(() =&gt; {
 Program.Run();
 </ScriptSetup>
     <ScriptSource>string storeId = Program.Module.Address;
+var promptSession=new Lazy&lt;IDictionary&lt;string,object&gt;&gt;(()=&gt;Api.Call("System.Utility/AiGenie/Chat.Session.Create",new Dictionary&lt;string,object&gt;{["owner"]=(Func&lt;string&gt;)(()=&gt;storeId)}) as IDictionary&lt;string,object&gt;??throw new InvalidOperationException("AI Genie session unavailable."));
+Program.Emit("LLM.Inference.StartedAt","0");
+void ObserveTurn(string key,string value,string tag)=&gt;Program.Emit(key,value,tag);
 string API_URL = GetGeniePrefix();
 // Conversation/task transport stays available before checking the API key.
 foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Update","Task.Cancel"}) {
@@ -4504,7 +5324,14 @@ foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Up
             if(raw is byte[] bytes) raw=Encoding.UTF8.GetString(bytes);
             var data=raw is JObject value ? (JObject)value.DeepClone() : raw is string text ? (string.IsNullOrWhiteSpace(text) ? new JObject() : JObject.Parse(text)) : JObject.FromObject(raw??new{});
             data["StoreId"]=storeId;
-            return Api.Call("System.Utility/ChatHistory/"+operation,data);
+            bool preview=operation=="Conversation.Get" &amp;&amp; data["includeInference"]?.Type==JTokenType.Boolean &amp;&amp; (bool)data["includeInference"];
+            if(operation=="Conversation.Get")data.Remove("includeInference");
+            object result=Api.Call("System.Utility/ChatHistory/"+operation,data);
+            if(!preview || result==null)return result;
+            var snapshot=result as JObject ?? (result is string json ? JObject.Parse(json) : JObject.FromObject(result));
+            if(!promptSession.IsValueCreated)snapshot["inference"]=null;
+            else if(promptSession.Value.TryGetValue("snapshot",out var read))snapshot["inference"]=((Func&lt;JObject&gt;)read)();
+            return snapshot;
         } catch(Exception ex) { return (object)new ResponseStatus(Status.Error,ex.Message); }
     });
 }
@@ -4529,7 +5356,6 @@ Api.Handle(API_URL+"/Request.Generate", input =&gt; ForwardBackgroundRequest(Api
 Api.Handle(API_URL+"/Request.Status", input =&gt; ForwardBackgroundRequest(Api.Parse(input).Data, storeId, "Status", (route,data)=&gt;Api.Call(route,data)));
 Api.Handle(API_URL+"/Request.Cancel", input =&gt; ForwardBackgroundRequest(Api.Parse(input).Data, storeId, "Cancel", (route,data)=&gt;Api.Call(route,data)));
 
-var promptSession=new Lazy&lt;IDictionary&lt;string,object&gt;&gt;(()=&gt;Api.Call("System.Utility/AiGenie/Chat.Session.Create",new Dictionary&lt;string,object&gt;{["owner"]=(Func&lt;string&gt;)(()=&gt;storeId)}) as IDictionary&lt;string,object&gt;??throw new InvalidOperationException("AI Genie session unavailable."));
 When.ProgramStopping(()=&gt;{if(promptSession.IsValueCreated)((Action)promptSession.Value["stop"])();return true;});
 
 
@@ -4638,10 +5464,8 @@ JObject SendGeneration(JObject httpBody,CancellationToken token) {
         using var content = new System.Net.Http.StringContent(httpBody.ToString(Formatting.None), Encoding.UTF8, "application/json");
         using var response = client.PostAsync("https://api.openai.com/v1/responses", content, linked.Token).GetAwaiter().GetResult();
         string responseBody = response.Content.ReadAsStringAsync(linked.Token).GetAwaiter().GetResult();
-        if ((int)response.StatusCode == 400)
-            throw new InvalidOperationException(OpenAIGenerationProvider.BadRequestMessage(responseBody));
         if (!response.IsSuccessStatusCode)
-            throw new System.Net.Http.HttpRequestException("OpenAI HTTP error.", null, response.StatusCode);
+            throw OpenAIGenerationProvider.HttpError(response.StatusCode,responseBody,openAIApiKey);
         return JObject.Parse(responseBody);
 
 }
@@ -4704,7 +5528,7 @@ Func&lt;object, JObject, object&gt; processGeniePrompt = (userCommand, feedback)
     if (!configured) return new ResponseText("Set the OpenAI API key and model in program options first.");
     object initial=Api.Parse(userCommand)?.Data??userCommand;
         var result=contextToken(Api.Call("System.Utility/AiGenie/Chat.Submit",new Dictionary&lt;string,object&gt;{
-            ["begin"]=promptSession.Value["begin"],["urlEncoded"]=userCommand is string,["storeId"]=storeId,["input"]=initial,["feedback"]=feedback,
+            ["observe"]=(Action&lt;string,string,string&gt;)ObserveTurn,["begin"]=promptSession.Value["begin"],["urlEncoded"]=userCommand is string,["storeId"]=storeId,["input"]=initial,["feedback"]=feedback,
             ["setting"]=storedChatSetting,["format"]=wireFormat,
             ["exchange"]=(Func&lt;JObject,CancellationToken,JObject&gt;)ExchangeRound,
             ["notify"]=(Action&lt;JObject&gt;)(step=&gt;Program.Emit("LLM.ToolStep",step.ToString(Formatting.None)))
@@ -4838,24 +5662,76 @@ public object ForwardBackgroundRequest(object payload,string providerId,string o
 
 
 public static class OpenAIGenerationProvider {
-    public static string BadRequestMessage(string responseBody) {
-        const string prefix = "OpenAI rejected the request (HTTP 400).";
+    // Provider errors can quote credentials, prompts and attachments. Only expose
+    // recognized diagnostics, never the body, arbitrary metadata or request headers.
+    sealed class ProviderFailure : System.Net.Http.HttpRequestException {
+        public ProviderFailure(string message,System.Net.HttpStatusCode status):base(message,null,status) {}
+    }
+    public static System.Net.Http.HttpRequestException HttpError(System.Net.HttpStatusCode status,string body,string key) {
+        string prefix="OpenAI HTTP "+(int)status;
+        string hint=(int)status switch {
+            400=&gt;"Check the model and request parameters.", 401=&gt;"Check the API key.",
+            402=&gt;"Check the API credit balance.", 403=&gt;"Check project permissions and model access.",
+            404=&gt;"Check the model ID and endpoint.", 413=&gt;"Request too large.",
+            429=&gt;"Check quota, API credit and rate limits.", 503 or 529=&gt;"Service temporarily overloaded.",
+            &gt;=500=&gt;"Provider service error.", _=&gt;"Request rejected."
+        };
         try {
-            var error = JObject.Parse(responseBody)["error"] as JObject;
-            string reason = (string)error?["message"];
-            if (reason != null &amp;&amp; reason.Contains("must contain", StringComparison.OrdinalIgnoreCase) &amp;&amp;
-                reason.Contains("json", StringComparison.OrdinalIgnoreCase))
-                return prefix + " JSON mode requires the word JSON in the input messages.";
-            var details = new List&lt;string&gt;();
-            foreach (var field in new[] { "type", "code", "param" }) {
-                string value = (string)error?[field];
-                if (value != null &amp;&amp; System.Text.RegularExpressions.Regex.IsMatch(value, @"\A[A-Za-z_][A-Za-z0-9_.\[\]-]{0,79}\z"))
-                    details.Add(field + "=" + value);
+            var root=body!=null &amp;&amp; body.Length&lt;=65536 ? JObject.Parse(body) : null;
+            var error=root?["error"] as JObject ?? root;
+            var tags=new List&lt;string&gt;();
+            void Tag(JToken token) {
+                if(token?.Type!=JTokenType.String)return;
+                string value=(string)token;
+                if(value.Length&gt;64 || tags.Contains(value))return;
+                switch(value.ToUpperInvariant()) {
+                    case "INVALID_ARGUMENT": case "INVALID_REQUEST_ERROR": case "INVALID_API_KEY":
+                    case "API_KEY_INVALID": case "API_KEY_EXPIRED": case "API_KEY_SERVICE_BLOCKED":
+                    case "API_KEY_IP_ADDRESS_BLOCKED": case "API_KEY_HTTP_REFERRER_BLOCKED":
+                    case "SERVICE_DISABLED": case "BILLING_DISABLED": case "FAILED_PRECONDITION":
+                    case "PERMISSION_DENIED": case "PERMISSION_ERROR": case "UNAUTHENTICATED":
+                    case "AUTHENTICATION_ERROR": case "RESOURCE_EXHAUSTED": case "QUOTA_EXCEEDED":
+                    case "INSUFFICIENT_QUOTA": case "RATE_LIMIT_EXCEEDED": case "RATE_LIMIT_ERROR":
+                    case "NOT_FOUND": case "MODEL_NOT_FOUND": case "NOT_FOUND_ERROR":
+                    case "OVERLOADED_ERROR": case "INTERNAL": case "UNAVAILABLE": case "API_ERROR":
+                    case "CONTEXT_LENGTH_EXCEEDED": case "UNSUPPORTED_PARAMETER": case "INVALID_VALUE":
+                    case "INVALID_TYPE": case "MISSING_REQUIRED_PARAMETER": tags.Add(value); break;
+                }
             }
-            return details.Count == 0 ? prefix : prefix + " " + string.Join(", ", details);
-        } catch (Exception) {
-            return prefix;
-        }
+            Tag(error?["status"]); Tag(error?["type"]); Tag(error?["code"]);
+            if(error?["details"] is JArray details)
+                foreach(var detail in details.OfType&lt;JObject&gt;().Take(3))Tag(detail["reason"]);
+            string reason=error?["message"]?.Type==JTokenType.String ? (string)error["message"] : "";
+            string field=error?["param"]?.Type==JTokenType.String ? (string)error["param"] : "";
+            var path=System.Text.RegularExpressions.Regex.Match(reason,@"\b(?:contents|tools|messages|input|generation_config|generationConfig)(?:\[\d{1,5}\]|\.[a-zA-Z_]{1,32}){1,10}");
+            if(path.Success)field=path.Value;
+            if(field.Length&lt;=96 &amp;&amp; field.Split('.').Skip(1).All(segment=&gt;
+                new[]{"parts","content","text","role","type","name","parameters","functionDeclarations","function_declarations","properties","items","schema","format","description","required","inlineData","inline_data","mimeType","mime_type","data","functionCall","functionResponse","maxOutputTokens","max_output_tokens","temperature"}.Contains(segment.Split('[')[0])) &amp;&amp; System.Text.RegularExpressions.Regex.IsMatch(field,@"\A(?:contents|tools|messages|input|model|temperature|response_format|max_tokens|max_output_tokens|generation_config|generationConfig|text)(?:\[\d{1,5}\]|\.[a-zA-Z_]{1,32})*\z"))
+                tags.Add("param="+field);
+            bool Has(string value)=&gt;reason.Contains(value,StringComparison.OrdinalIgnoreCase);
+            // Keep recognized provider wording verbatim, but never append a quoted value or a URL.
+            var safe=System.Text.RegularExpressions.Regex.Match(reason,
+                @"\A(?:API key not valid\. Please pass a valid API key|API key expired\. Please renew the API key|You exceeded your current quota|The model is overloaded|The caller does not have permission|Resource has been exhausted|Your credit balance is too low to access the Anthropic API|User location is not supported for the API use|Requests from this region are not supported|Request contains an invalid argument|The service is currently unavailable|Invalid request body)(?=[.,:\s]|$)",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+            if(safe.Success)hint=safe.Value+".";
+            else if(Has("must contain") &amp;&amp; Has("json"))hint="JSON mode requires the word JSON in the input messages.";
+            else if(Has("API key expired"))hint="API key expired. Renew the key.";
+            else if(Has("API key not valid") || Has("invalid api key") || Has("incorrect api key") || tags.Contains("API_KEY_INVALID"))hint="Invalid API key.";
+            else if(Has("API key") &amp;&amp; (Has("leaked") || Has("blocked")))hint="API key blocked. Replace the key.";
+            else if(Has("insufficient") &amp;&amp; (Has("balance") || Has("credit")))hint="Insufficient API credit.";
+            else if(Has("quota") &amp;&amp; (Has("exceed") || Has("exhaust")))hint="Quota exceeded. Check project limits and billing.";
+            else if(Has("rate limit"))hint="Rate limit reached.";
+            else if(Has("not supported") &amp;&amp; Has("model"))hint="Model does not support this request.";
+            else if(Has("invalid json payload"))hint="Invalid JSON payload."+(Has("unknown name")?" Unknown field.":"");
+            else if(Has("context length") || Has("too many tokens"))hint="Context or token limit exceeded.";
+            else if(Has("must be non-empty") || Has("must not be empty"))hint="A required field is empty.";
+            else if(Has("permission denied"))hint="Permission denied. Check project access.";
+            else if(Has("overloaded"))hint="Provider overloaded. Retry later.";
+            string label=string.Join(", ",tags.Take(5));
+            if(label.Length&gt;0 &amp;&amp; label.Length&lt;=160 &amp;&amp; (string.IsNullOrEmpty(key) || !label.Contains(key)))
+                prefix+=" ("+label+")";
+        } catch(Newtonsoft.Json.JsonException) { /* HTTP status remains useful for non-JSON responses. */ }
+        return new ProviderFailure(prefix+". "+hint,status);
     }
 
     public static object Generate(object payload, string model,
@@ -4941,6 +5817,8 @@ public static class OpenAIGenerationProvider {
             return string.IsNullOrWhiteSpace(text) ? Result("failed", error: "OpenAI returned an empty completion.") : Result("completed", text);
         } catch (OperationCanceledException) {
             return cancellation.IsCancellationRequested ? Result("cancelled") : Result("failed", error: "OpenAI generation timed out or stopped.");
+        } catch (ProviderFailure ex) {
+            return Result("failed", error: ex.Message);
         } catch (System.Net.Http.HttpRequestException ex) {
             string error = ex.StatusCode switch {
                 System.Net.HttpStatusCode.Unauthorized =&gt; "OpenAI rejected the API key (HTTP 401).",
@@ -4993,11 +5871,11 @@ public static class OpenAIGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.172</PackageVersion>
+      <PackageVersion>1.0.190</PackageVersion>
       <Id>openai-genie</Id>
-      <Version>1.0.6</Version>
+      <Version>1.0.8</Version>
       <Required>true</Required>
-      <Checksum>3561AE7C1D4F6DFD0C04027EC474989C</Checksum>
+      <Checksum>287802625345472D590DE363C80FA0D9</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>934</Address>
@@ -5028,6 +5906,9 @@ Program.Setup(() =&gt; {
 Program.Run();
 </ScriptSetup>
     <ScriptSource>string storeId = Program.Module.Address;
+var promptSession=new Lazy&lt;IDictionary&lt;string,object&gt;&gt;(()=&gt;Api.Call("System.Utility/AiGenie/Chat.Session.Create",new Dictionary&lt;string,object&gt;{["owner"]=(Func&lt;string&gt;)(()=&gt;storeId)}) as IDictionary&lt;string,object&gt;??throw new InvalidOperationException("AI Genie session unavailable."));
+Program.Emit("LLM.Inference.StartedAt","0");
+void ObserveTurn(string key,string value,string tag)=&gt;Program.Emit(key,value,tag);
 string API_URL = GetGeniePrefix();
 // Conversation/task transport stays available before checking the API key.
 foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Update","Task.Cancel"}) {
@@ -5038,7 +5919,14 @@ foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Up
             if(raw is byte[] bytes) raw=Encoding.UTF8.GetString(bytes);
             var data=raw is JObject value ? (JObject)value.DeepClone() : raw is string text ? (string.IsNullOrWhiteSpace(text) ? new JObject() : JObject.Parse(text)) : JObject.FromObject(raw??new{});
             data["StoreId"]=storeId;
-            return Api.Call("System.Utility/ChatHistory/"+operation,data);
+            bool preview=operation=="Conversation.Get" &amp;&amp; data["includeInference"]?.Type==JTokenType.Boolean &amp;&amp; (bool)data["includeInference"];
+            if(operation=="Conversation.Get")data.Remove("includeInference");
+            object result=Api.Call("System.Utility/ChatHistory/"+operation,data);
+            if(!preview || result==null)return result;
+            var snapshot=result as JObject ?? (result is string json ? JObject.Parse(json) : JObject.FromObject(result));
+            if(!promptSession.IsValueCreated)snapshot["inference"]=null;
+            else if(promptSession.Value.TryGetValue("snapshot",out var read))snapshot["inference"]=((Func&lt;JObject&gt;)read)();
+            return snapshot;
         } catch(Exception ex) { return (object)new ResponseStatus(Status.Error,ex.Message); }
     });
 }
@@ -5063,7 +5951,6 @@ Api.Handle(API_URL+"/Request.Generate", input =&gt; ForwardBackgroundRequest(Api
 Api.Handle(API_URL+"/Request.Status", input =&gt; ForwardBackgroundRequest(Api.Parse(input).Data, storeId, "Status", (route,data)=&gt;Api.Call(route,data)));
 Api.Handle(API_URL+"/Request.Cancel", input =&gt; ForwardBackgroundRequest(Api.Parse(input).Data, storeId, "Cancel", (route,data)=&gt;Api.Call(route,data)));
 
-var promptSession=new Lazy&lt;IDictionary&lt;string,object&gt;&gt;(()=&gt;Api.Call("System.Utility/AiGenie/Chat.Session.Create",new Dictionary&lt;string,object&gt;{["owner"]=(Func&lt;string&gt;)(()=&gt;storeId)}) as IDictionary&lt;string,object&gt;??throw new InvalidOperationException("AI Genie session unavailable."));
 When.ProgramStopping(()=&gt;{if(promptSession.IsValueCreated)((Action)promptSession.Value["stop"])();return true;});
 
 
@@ -5178,7 +6065,7 @@ JObject SendGeneration(JObject httpBody,CancellationToken token) {
         request.Content = new System.Net.Http.StringContent(httpBody.ToString(Formatting.None), Encoding.UTF8, "application/json");
         using var response = client.SendAsync(request, System.Net.Http.HttpCompletionOption.ResponseHeadersRead, linked.Token).GetAwaiter().GetResult();
         if (!response.IsSuccessStatusCode)
-            throw new System.Net.Http.HttpRequestException("Claude HTTP error.", null, response.StatusCode);
+            throw ClaudeGenerationProvider.HttpError(response.StatusCode,response.Content.ReadAsStringAsync(linked.Token).GetAwaiter().GetResult(),claudeApiKey);
         if(!streaming)return JObject.Parse(response.Content.ReadAsStringAsync(linked.Token).GetAwaiter().GetResult());
         using var stream = response.Content.ReadAsStreamAsync(linked.Token).GetAwaiter().GetResult();
         using var reader = new StreamReader(stream, Encoding.UTF8);
@@ -5243,7 +6130,7 @@ Func&lt;object, JObject, object&gt; processGeniePrompt = (userCommand, feedback)
     if (!configured) return new ResponseText("Set the Claude API key, model and a positive output token limit in the program options.");
     object initial=Api.Parse(userCommand)?.Data??userCommand;
         var result=contextToken(Api.Call("System.Utility/AiGenie/Chat.Submit",new Dictionary&lt;string,object&gt;{
-            ["begin"]=promptSession.Value["begin"],["urlEncoded"]=userCommand is string,["storeId"]=storeId,["input"]=initial,["feedback"]=feedback,
+            ["observe"]=(Action&lt;string,string,string&gt;)ObserveTurn,["begin"]=promptSession.Value["begin"],["urlEncoded"]=userCommand is string,["storeId"]=storeId,["input"]=initial,["feedback"]=feedback,
             ["setting"]=storedChatSetting,["format"]=wireFormat,
             ["exchange"]=(Func&lt;JObject,CancellationToken,JObject&gt;)ExchangeRound,
             ["notify"]=(Action&lt;JObject&gt;)(step=&gt;Program.Emit("LLM.ToolStep",step.ToString(Formatting.None)))
@@ -5377,6 +6264,78 @@ public object ForwardBackgroundRequest(object payload,string providerId,string o
 
 
 public static class ClaudeGenerationProvider {
+    // Provider errors can quote credentials, prompts and attachments. Only expose
+    // recognized diagnostics, never the body, arbitrary metadata or request headers.
+    sealed class ProviderFailure : System.Net.Http.HttpRequestException {
+        public ProviderFailure(string message,System.Net.HttpStatusCode status):base(message,null,status) {}
+    }
+    public static System.Net.Http.HttpRequestException HttpError(System.Net.HttpStatusCode status,string body,string key) {
+        string prefix="Claude HTTP "+(int)status;
+        string hint=(int)status switch {
+            400=&gt;"Check the model and request parameters.", 401=&gt;"Check the API key.",
+            402=&gt;"Check the API credit balance.", 403=&gt;"Check project permissions and model access.",
+            404=&gt;"Check the model ID and endpoint.", 413=&gt;"Request too large.",
+            429=&gt;"Check quota, API credit and rate limits.", 503 or 529=&gt;"Service temporarily overloaded.",
+            &gt;=500=&gt;"Provider service error.", _=&gt;"Request rejected."
+        };
+        try {
+            var root=body!=null &amp;&amp; body.Length&lt;=65536 ? JObject.Parse(body) : null;
+            var error=root?["error"] as JObject ?? root;
+            var tags=new List&lt;string&gt;();
+            void Tag(JToken token) {
+                if(token?.Type!=JTokenType.String)return;
+                string value=(string)token;
+                if(value.Length&gt;64 || tags.Contains(value))return;
+                switch(value.ToUpperInvariant()) {
+                    case "INVALID_ARGUMENT": case "INVALID_REQUEST_ERROR": case "INVALID_API_KEY":
+                    case "API_KEY_INVALID": case "API_KEY_EXPIRED": case "API_KEY_SERVICE_BLOCKED":
+                    case "API_KEY_IP_ADDRESS_BLOCKED": case "API_KEY_HTTP_REFERRER_BLOCKED":
+                    case "SERVICE_DISABLED": case "BILLING_DISABLED": case "FAILED_PRECONDITION":
+                    case "PERMISSION_DENIED": case "PERMISSION_ERROR": case "UNAUTHENTICATED":
+                    case "AUTHENTICATION_ERROR": case "RESOURCE_EXHAUSTED": case "QUOTA_EXCEEDED":
+                    case "INSUFFICIENT_QUOTA": case "RATE_LIMIT_EXCEEDED": case "RATE_LIMIT_ERROR":
+                    case "NOT_FOUND": case "MODEL_NOT_FOUND": case "NOT_FOUND_ERROR":
+                    case "OVERLOADED_ERROR": case "INTERNAL": case "UNAVAILABLE": case "API_ERROR":
+                    case "CONTEXT_LENGTH_EXCEEDED": case "UNSUPPORTED_PARAMETER": case "INVALID_VALUE":
+                    case "INVALID_TYPE": case "MISSING_REQUIRED_PARAMETER": tags.Add(value); break;
+                }
+            }
+            Tag(error?["status"]); Tag(error?["type"]); Tag(error?["code"]);
+            if(error?["details"] is JArray details)
+                foreach(var detail in details.OfType&lt;JObject&gt;().Take(3))Tag(detail["reason"]);
+            string reason=error?["message"]?.Type==JTokenType.String ? (string)error["message"] : "";
+            string field=error?["param"]?.Type==JTokenType.String ? (string)error["param"] : "";
+            var path=System.Text.RegularExpressions.Regex.Match(reason,@"\b(?:contents|tools|messages|input|generation_config|generationConfig)(?:\[\d{1,5}\]|\.[a-zA-Z_]{1,32}){1,10}");
+            if(path.Success)field=path.Value;
+            if(field.Length&lt;=96 &amp;&amp; field.Split('.').Skip(1).All(segment=&gt;
+                new[]{"parts","content","text","role","type","name","parameters","functionDeclarations","function_declarations","properties","items","schema","format","description","required","inlineData","inline_data","mimeType","mime_type","data","functionCall","functionResponse","maxOutputTokens","max_output_tokens","temperature"}.Contains(segment.Split('[')[0])) &amp;&amp; System.Text.RegularExpressions.Regex.IsMatch(field,@"\A(?:contents|tools|messages|input|model|temperature|response_format|max_tokens|max_output_tokens|generation_config|generationConfig|text)(?:\[\d{1,5}\]|\.[a-zA-Z_]{1,32})*\z"))
+                tags.Add("param="+field);
+            bool Has(string value)=&gt;reason.Contains(value,StringComparison.OrdinalIgnoreCase);
+            // Keep recognized provider wording verbatim, but never append a quoted value or a URL.
+            var safe=System.Text.RegularExpressions.Regex.Match(reason,
+                @"\A(?:API key not valid\. Please pass a valid API key|API key expired\. Please renew the API key|You exceeded your current quota|The model is overloaded|The caller does not have permission|Resource has been exhausted|Your credit balance is too low to access the Anthropic API|User location is not supported for the API use|Requests from this region are not supported|Request contains an invalid argument|The service is currently unavailable|Invalid request body)(?=[.,:\s]|$)",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+            if(safe.Success)hint=safe.Value+".";
+            else if(Has("must contain") &amp;&amp; Has("json"))hint="JSON mode requires the word JSON in the input messages.";
+            else if(Has("API key expired"))hint="API key expired. Renew the key.";
+            else if(Has("API key not valid") || Has("invalid api key") || Has("incorrect api key") || tags.Contains("API_KEY_INVALID"))hint="Invalid API key.";
+            else if(Has("API key") &amp;&amp; (Has("leaked") || Has("blocked")))hint="API key blocked. Replace the key.";
+            else if(Has("insufficient") &amp;&amp; (Has("balance") || Has("credit")))hint="Insufficient API credit.";
+            else if(Has("quota") &amp;&amp; (Has("exceed") || Has("exhaust")))hint="Quota exceeded. Check project limits and billing.";
+            else if(Has("rate limit"))hint="Rate limit reached.";
+            else if(Has("not supported") &amp;&amp; Has("model"))hint="Model does not support this request.";
+            else if(Has("invalid json payload"))hint="Invalid JSON payload."+(Has("unknown name")?" Unknown field.":"");
+            else if(Has("context length") || Has("too many tokens"))hint="Context or token limit exceeded.";
+            else if(Has("must be non-empty") || Has("must not be empty"))hint="A required field is empty.";
+            else if(Has("permission denied"))hint="Permission denied. Check project access.";
+            else if(Has("overloaded"))hint="Provider overloaded. Retry later.";
+            string label=string.Join(", ",tags.Take(5));
+            if(label.Length&gt;0 &amp;&amp; label.Length&lt;=160 &amp;&amp; (string.IsNullOrEmpty(key) || !label.Contains(key)))
+                prefix+=" ("+label+")";
+        } catch(Newtonsoft.Json.JsonException) { /* HTTP status remains useful for non-JSON responses. */ }
+        return new ProviderFailure(prefix+". "+hint,status);
+    }
+
     public static object Generate(object payload, string model, int maxOutputTokens,
         Func&lt;JArray, CancellationToken, JArray&gt; resolve,
         Func&lt;JObject, CancellationToken, JObject&gt; send, bool reportDiagnostics) {
@@ -5449,6 +6408,8 @@ public static class ClaudeGenerationProvider {
             return string.IsNullOrWhiteSpace(text) ? Result("failed", error: "Claude returned an empty completion.") : Result("completed", text);
         } catch (OperationCanceledException) {
             return cancellation.IsCancellationRequested ? Result("cancelled") : Result("failed", error: "Claude generation timed out or stopped.");
+        } catch (ProviderFailure ex) {
+            return Result("failed", error: ex.Message);
         } catch (System.Net.Http.HttpRequestException ex) {
             string error = ex.StatusCode switch {
                 System.Net.HttpStatusCode.BadRequest =&gt; "Claude rejected the Messages request (HTTP 400). Check the model ID, output token setting and input.",
@@ -5544,11 +6505,11 @@ public static class ClaudeGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.172</PackageVersion>
+      <PackageVersion>1.0.190</PackageVersion>
       <Id>claude-genie</Id>
-      <Version>1.0.6</Version>
+      <Version>1.0.8</Version>
       <Required>true</Required>
-      <Checksum>806EED680BA0C1A89F6C5FF35EB838B9</Checksum>
+      <Checksum>2AA621F63BA38996F49752E3866A432E</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>935</Address>
@@ -5577,6 +6538,9 @@ Program.Setup(() =&gt; {
 Program.Run();
 </ScriptSetup>
     <ScriptSource>string storeId = Program.Module.Address;
+var promptSession=new Lazy&lt;IDictionary&lt;string,object&gt;&gt;(()=&gt;Api.Call("System.Utility/AiGenie/Chat.Session.Create",new Dictionary&lt;string,object&gt;{["owner"]=(Func&lt;string&gt;)(()=&gt;storeId)}) as IDictionary&lt;string,object&gt;??throw new InvalidOperationException("AI Genie session unavailable."));
+Program.Emit("LLM.Inference.StartedAt","0");
+void ObserveTurn(string key,string value,string tag)=&gt;Program.Emit(key,value,tag);
 string API_URL = GetGeniePrefix();
 // Conversation/task transport stays available before checking the API key.
 foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Update","Task.Cancel"}) {
@@ -5587,7 +6551,14 @@ foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Up
             if(raw is byte[] bytes) raw=Encoding.UTF8.GetString(bytes);
             var data=raw is JObject value ? (JObject)value.DeepClone() : raw is string text ? (string.IsNullOrWhiteSpace(text) ? new JObject() : JObject.Parse(text)) : JObject.FromObject(raw??new{});
             data["StoreId"]=storeId;
-            return Api.Call("System.Utility/ChatHistory/"+operation,data);
+            bool preview=operation=="Conversation.Get" &amp;&amp; data["includeInference"]?.Type==JTokenType.Boolean &amp;&amp; (bool)data["includeInference"];
+            if(operation=="Conversation.Get")data.Remove("includeInference");
+            object result=Api.Call("System.Utility/ChatHistory/"+operation,data);
+            if(!preview || result==null)return result;
+            var snapshot=result as JObject ?? (result is string json ? JObject.Parse(json) : JObject.FromObject(result));
+            if(!promptSession.IsValueCreated)snapshot["inference"]=null;
+            else if(promptSession.Value.TryGetValue("snapshot",out var read))snapshot["inference"]=((Func&lt;JObject&gt;)read)();
+            return snapshot;
         } catch(Exception ex) { return (object)new ResponseStatus(Status.Error,ex.Message); }
     });
 }
@@ -5612,7 +6583,6 @@ Api.Handle(API_URL+"/Request.Generate", input =&gt; ForwardBackgroundRequest(Api
 Api.Handle(API_URL+"/Request.Status", input =&gt; ForwardBackgroundRequest(Api.Parse(input).Data, storeId, "Status", (route,data)=&gt;Api.Call(route,data)));
 Api.Handle(API_URL+"/Request.Cancel", input =&gt; ForwardBackgroundRequest(Api.Parse(input).Data, storeId, "Cancel", (route,data)=&gt;Api.Call(route,data)));
 
-var promptSession=new Lazy&lt;IDictionary&lt;string,object&gt;&gt;(()=&gt;Api.Call("System.Utility/AiGenie/Chat.Session.Create",new Dictionary&lt;string,object&gt;{["owner"]=(Func&lt;string&gt;)(()=&gt;storeId)}) as IDictionary&lt;string,object&gt;??throw new InvalidOperationException("AI Genie session unavailable."));
 When.ProgramStopping(()=&gt;{if(promptSession.IsValueCreated)((Action)promptSession.Value["stop"])();return true;});
 
 
@@ -5721,10 +6691,8 @@ JObject SendGeneration(JObject httpBody,CancellationToken token) {
         using var content = new System.Net.Http.StringContent(httpBody.ToString(Formatting.None), Encoding.UTF8, "application/json");
         using var response = client.PostAsync("https://api.deepseek.com/responses", content, linked.Token).GetAwaiter().GetResult();
         string responseBody = response.Content.ReadAsStringAsync(linked.Token).GetAwaiter().GetResult();
-        if ((int)response.StatusCode == 400)
-            throw new InvalidOperationException(DeepSeekGenerationProvider.BadRequestMessage(responseBody));
         if (!response.IsSuccessStatusCode)
-            throw new System.Net.Http.HttpRequestException("DeepSeek HTTP error.", null, response.StatusCode);
+            throw DeepSeekGenerationProvider.HttpError(response.StatusCode,responseBody,deepSeekApiKey);
         return JObject.Parse(responseBody);
 
 }
@@ -5785,7 +6753,7 @@ Func&lt;object, JObject, object&gt; processGeniePrompt = (userCommand, feedback)
     if (!configured) return new ResponseText("Set the DeepSeek API key in program options first.");
     object initial=Api.Parse(userCommand)?.Data??userCommand;
         var result=contextToken(Api.Call("System.Utility/AiGenie/Chat.Submit",new Dictionary&lt;string,object&gt;{
-            ["begin"]=promptSession.Value["begin"],["urlEncoded"]=userCommand is string,["storeId"]=storeId,["input"]=initial,["feedback"]=feedback,
+            ["observe"]=(Action&lt;string,string,string&gt;)ObserveTurn,["begin"]=promptSession.Value["begin"],["urlEncoded"]=userCommand is string,["storeId"]=storeId,["input"]=initial,["feedback"]=feedback,
             ["setting"]=storedChatSetting,["format"]=wireFormat,
             ["exchange"]=(Func&lt;JObject,CancellationToken,JObject&gt;)ExchangeRound,
             ["notify"]=(Action&lt;JObject&gt;)(step=&gt;Program.Emit("LLM.ToolStep",step.ToString(Formatting.None)))
@@ -5919,24 +6887,76 @@ public object ForwardBackgroundRequest(object payload,string providerId,string o
 
 
 public static class DeepSeekGenerationProvider {
-    public static string BadRequestMessage(string responseBody) {
-        const string prefix = "DeepSeek rejected the request (HTTP 400).";
+    // Provider errors can quote credentials, prompts and attachments. Only expose
+    // recognized diagnostics, never the body, arbitrary metadata or request headers.
+    sealed class ProviderFailure : System.Net.Http.HttpRequestException {
+        public ProviderFailure(string message,System.Net.HttpStatusCode status):base(message,null,status) {}
+    }
+    public static System.Net.Http.HttpRequestException HttpError(System.Net.HttpStatusCode status,string body,string key) {
+        string prefix="DeepSeek HTTP "+(int)status;
+        string hint=(int)status switch {
+            400=&gt;"Check the model and request parameters.", 401=&gt;"Check the API key.",
+            402=&gt;"Check the API credit balance.", 403=&gt;"Check project permissions and model access.",
+            404=&gt;"Check the model ID and endpoint.", 413=&gt;"Request too large.",
+            429=&gt;"Check quota, API credit and rate limits.", 503 or 529=&gt;"Service temporarily overloaded.",
+            &gt;=500=&gt;"Provider service error.", _=&gt;"Request rejected."
+        };
         try {
-            var error = JObject.Parse(responseBody)["error"] as JObject;
-            string reason = (string)error?["message"];
-            if (reason != null &amp;&amp; reason.Contains("must contain", StringComparison.OrdinalIgnoreCase) &amp;&amp;
-                reason.Contains("json", StringComparison.OrdinalIgnoreCase))
-                return prefix + " JSON mode requires the word JSON in the input messages.";
-            var details = new List&lt;string&gt;();
-            foreach (var field in new[] { "type", "code", "param" }) {
-                string value = (string)error?[field];
-                if (value != null &amp;&amp; System.Text.RegularExpressions.Regex.IsMatch(value, @"\A[A-Za-z_][A-Za-z0-9_.\[\]-]{0,79}\z"))
-                    details.Add(field + "=" + value);
+            var root=body!=null &amp;&amp; body.Length&lt;=65536 ? JObject.Parse(body) : null;
+            var error=root?["error"] as JObject ?? root;
+            var tags=new List&lt;string&gt;();
+            void Tag(JToken token) {
+                if(token?.Type!=JTokenType.String)return;
+                string value=(string)token;
+                if(value.Length&gt;64 || tags.Contains(value))return;
+                switch(value.ToUpperInvariant()) {
+                    case "INVALID_ARGUMENT": case "INVALID_REQUEST_ERROR": case "INVALID_API_KEY":
+                    case "API_KEY_INVALID": case "API_KEY_EXPIRED": case "API_KEY_SERVICE_BLOCKED":
+                    case "API_KEY_IP_ADDRESS_BLOCKED": case "API_KEY_HTTP_REFERRER_BLOCKED":
+                    case "SERVICE_DISABLED": case "BILLING_DISABLED": case "FAILED_PRECONDITION":
+                    case "PERMISSION_DENIED": case "PERMISSION_ERROR": case "UNAUTHENTICATED":
+                    case "AUTHENTICATION_ERROR": case "RESOURCE_EXHAUSTED": case "QUOTA_EXCEEDED":
+                    case "INSUFFICIENT_QUOTA": case "RATE_LIMIT_EXCEEDED": case "RATE_LIMIT_ERROR":
+                    case "NOT_FOUND": case "MODEL_NOT_FOUND": case "NOT_FOUND_ERROR":
+                    case "OVERLOADED_ERROR": case "INTERNAL": case "UNAVAILABLE": case "API_ERROR":
+                    case "CONTEXT_LENGTH_EXCEEDED": case "UNSUPPORTED_PARAMETER": case "INVALID_VALUE":
+                    case "INVALID_TYPE": case "MISSING_REQUIRED_PARAMETER": tags.Add(value); break;
+                }
             }
-            return details.Count == 0 ? prefix : prefix + " " + string.Join(", ", details);
-        } catch (Exception) {
-            return prefix;
-        }
+            Tag(error?["status"]); Tag(error?["type"]); Tag(error?["code"]);
+            if(error?["details"] is JArray details)
+                foreach(var detail in details.OfType&lt;JObject&gt;().Take(3))Tag(detail["reason"]);
+            string reason=error?["message"]?.Type==JTokenType.String ? (string)error["message"] : "";
+            string field=error?["param"]?.Type==JTokenType.String ? (string)error["param"] : "";
+            var path=System.Text.RegularExpressions.Regex.Match(reason,@"\b(?:contents|tools|messages|input|generation_config|generationConfig)(?:\[\d{1,5}\]|\.[a-zA-Z_]{1,32}){1,10}");
+            if(path.Success)field=path.Value;
+            if(field.Length&lt;=96 &amp;&amp; field.Split('.').Skip(1).All(segment=&gt;
+                new[]{"parts","content","text","role","type","name","parameters","functionDeclarations","function_declarations","properties","items","schema","format","description","required","inlineData","inline_data","mimeType","mime_type","data","functionCall","functionResponse","maxOutputTokens","max_output_tokens","temperature"}.Contains(segment.Split('[')[0])) &amp;&amp; System.Text.RegularExpressions.Regex.IsMatch(field,@"\A(?:contents|tools|messages|input|model|temperature|response_format|max_tokens|max_output_tokens|generation_config|generationConfig|text)(?:\[\d{1,5}\]|\.[a-zA-Z_]{1,32})*\z"))
+                tags.Add("param="+field);
+            bool Has(string value)=&gt;reason.Contains(value,StringComparison.OrdinalIgnoreCase);
+            // Keep recognized provider wording verbatim, but never append a quoted value or a URL.
+            var safe=System.Text.RegularExpressions.Regex.Match(reason,
+                @"\A(?:API key not valid\. Please pass a valid API key|API key expired\. Please renew the API key|You exceeded your current quota|The model is overloaded|The caller does not have permission|Resource has been exhausted|Your credit balance is too low to access the Anthropic API|User location is not supported for the API use|Requests from this region are not supported|Request contains an invalid argument|The service is currently unavailable|Invalid request body)(?=[.,:\s]|$)",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+            if(safe.Success)hint=safe.Value+".";
+            else if(Has("must contain") &amp;&amp; Has("json"))hint="JSON mode requires the word JSON in the input messages.";
+            else if(Has("API key expired"))hint="API key expired. Renew the key.";
+            else if(Has("API key not valid") || Has("invalid api key") || Has("incorrect api key") || tags.Contains("API_KEY_INVALID"))hint="Invalid API key.";
+            else if(Has("API key") &amp;&amp; (Has("leaked") || Has("blocked")))hint="API key blocked. Replace the key.";
+            else if(Has("insufficient") &amp;&amp; (Has("balance") || Has("credit")))hint="Insufficient API credit.";
+            else if(Has("quota") &amp;&amp; (Has("exceed") || Has("exhaust")))hint="Quota exceeded. Check project limits and billing.";
+            else if(Has("rate limit"))hint="Rate limit reached.";
+            else if(Has("not supported") &amp;&amp; Has("model"))hint="Model does not support this request.";
+            else if(Has("invalid json payload"))hint="Invalid JSON payload."+(Has("unknown name")?" Unknown field.":"");
+            else if(Has("context length") || Has("too many tokens"))hint="Context or token limit exceeded.";
+            else if(Has("must be non-empty") || Has("must not be empty"))hint="A required field is empty.";
+            else if(Has("permission denied"))hint="Permission denied. Check project access.";
+            else if(Has("overloaded"))hint="Provider overloaded. Retry later.";
+            string label=string.Join(", ",tags.Take(5));
+            if(label.Length&gt;0 &amp;&amp; label.Length&lt;=160 &amp;&amp; (string.IsNullOrEmpty(key) || !label.Contains(key)))
+                prefix+=" ("+label+")";
+        } catch(Newtonsoft.Json.JsonException) { /* HTTP status remains useful for non-JSON responses. */ }
+        return new ProviderFailure(prefix+". "+hint,status);
     }
 
     public static object Generate(object payload, string model,
@@ -6021,6 +7041,8 @@ public static class DeepSeekGenerationProvider {
             return string.IsNullOrWhiteSpace(text) ? Result("failed", error: "DeepSeek returned an empty completion.") : Result("completed", text);
         } catch (OperationCanceledException) {
             return cancellation.IsCancellationRequested ? Result("cancelled") : Result("failed", error: "DeepSeek generation timed out or stopped.");
+        } catch (ProviderFailure ex) {
+            return Result("failed", error: ex.Message);
         } catch (System.Net.Http.HttpRequestException ex) {
             string error = ex.StatusCode switch {
                 System.Net.HttpStatusCode.Unauthorized =&gt; "DeepSeek rejected the API key (HTTP 401).",
@@ -6074,11 +7096,11 @@ public static class DeepSeekGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.172</PackageVersion>
+      <PackageVersion>1.0.190</PackageVersion>
       <Id>deepseek-genie</Id>
-      <Version>1.0.6</Version>
+      <Version>1.0.8</Version>
       <Required>true</Required>
-      <Checksum>02578664E75460F5B60C9B29D9472F5E</Checksum>
+      <Checksum>1488BA13098D9ADE752930E38448DEBB</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>936</Address>
@@ -6108,6 +7130,9 @@ Program.Setup(() =&gt; {
 Program.Run();
 </ScriptSetup>
     <ScriptSource>string storeId = Program.Module.Address;
+var promptSession=new Lazy&lt;IDictionary&lt;string,object&gt;&gt;(()=&gt;Api.Call("System.Utility/AiGenie/Chat.Session.Create",new Dictionary&lt;string,object&gt;{["owner"]=(Func&lt;string&gt;)(()=&gt;storeId)}) as IDictionary&lt;string,object&gt;??throw new InvalidOperationException("AI Genie session unavailable."));
+Program.Emit("LLM.Inference.StartedAt","0");
+void ObserveTurn(string key,string value,string tag)=&gt;Program.Emit(key,value,tag);
 string API_URL = GetGeniePrefix();
 // Conversation/task transport stays available before checking the API key.
 foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Update","Task.Cancel"}) {
@@ -6118,7 +7143,14 @@ foreach (string op in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Up
             if(raw is byte[] bytes) raw=Encoding.UTF8.GetString(bytes);
             var data=raw is JObject value ? (JObject)value.DeepClone() : raw is string text ? (string.IsNullOrWhiteSpace(text) ? new JObject() : JObject.Parse(text)) : JObject.FromObject(raw??new{});
             data["StoreId"]=storeId;
-            return Api.Call("System.Utility/ChatHistory/"+operation,data);
+            bool preview=operation=="Conversation.Get" &amp;&amp; data["includeInference"]?.Type==JTokenType.Boolean &amp;&amp; (bool)data["includeInference"];
+            if(operation=="Conversation.Get")data.Remove("includeInference");
+            object result=Api.Call("System.Utility/ChatHistory/"+operation,data);
+            if(!preview || result==null)return result;
+            var snapshot=result as JObject ?? (result is string json ? JObject.Parse(json) : JObject.FromObject(result));
+            if(!promptSession.IsValueCreated)snapshot["inference"]=null;
+            else if(promptSession.Value.TryGetValue("snapshot",out var read))snapshot["inference"]=((Func&lt;JObject&gt;)read)();
+            return snapshot;
         } catch(Exception ex) { return (object)new ResponseStatus(Status.Error,ex.Message); }
     });
 }
@@ -6143,7 +7175,6 @@ Api.Handle(API_URL+"/Request.Generate", input =&gt; ForwardBackgroundRequest(Api
 Api.Handle(API_URL+"/Request.Status", input =&gt; ForwardBackgroundRequest(Api.Parse(input).Data, storeId, "Status", (route,data)=&gt;Api.Call(route,data)));
 Api.Handle(API_URL+"/Request.Cancel", input =&gt; ForwardBackgroundRequest(Api.Parse(input).Data, storeId, "Cancel", (route,data)=&gt;Api.Call(route,data)));
 
-var promptSession=new Lazy&lt;IDictionary&lt;string,object&gt;&gt;(()=&gt;Api.Call("System.Utility/AiGenie/Chat.Session.Create",new Dictionary&lt;string,object&gt;{["owner"]=(Func&lt;string&gt;)(()=&gt;storeId)}) as IDictionary&lt;string,object&gt;??throw new InvalidOperationException("AI Genie session unavailable."));
 When.ProgramStopping(()=&gt;{if(promptSession.IsValueCreated)((Action)promptSession.Value["stop"])();return true;});
 
 
@@ -6320,7 +7351,7 @@ Func&lt;object, JObject, object&gt; processGeniePrompt = (userCommand, feedback)
     if (!configured) return new ResponseText(configurationError);
     object initial=Api.Parse(userCommand)?.Data??userCommand;
         var result=contextToken(Api.Call("System.Utility/AiGenie/Chat.Submit",new Dictionary&lt;string,object&gt;{
-            ["begin"]=promptSession.Value["begin"],["urlEncoded"]=userCommand is string,["storeId"]=storeId,["input"]=initial,["feedback"]=feedback,
+            ["observe"]=(Action&lt;string,string,string&gt;)ObserveTurn,["begin"]=promptSession.Value["begin"],["urlEncoded"]=userCommand is string,["storeId"]=storeId,["input"]=initial,["feedback"]=feedback,
             ["setting"]=storedChatSetting,["format"]=wireFormat,
             ["exchange"]=(Func&lt;JObject,CancellationToken,JObject&gt;)ExchangeRound,
             ["notify"]=(Action&lt;JObject&gt;)(step=&gt;Program.Emit("LLM.ToolStep",step.ToString(Formatting.None)))
@@ -6628,11 +7659,11 @@ public static class QwenGenerationProvider {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-ml-ai</PackageId>
-      <PackageVersion>1.0.172</PackageVersion>
+      <PackageVersion>1.0.190</PackageVersion>
       <Id>qwen-genie</Id>
-      <Version>1.0.6</Version>
+      <Version>1.0.7</Version>
       <Required>true</Required>
-      <Checksum>8A94D847E18C1458E29E105C9D82B0D4</Checksum>
+      <Checksum>5F85F6668AD32F955016CC3B6C6106B7</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>937</Address>

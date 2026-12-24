@@ -1,3 +1,3 @@
-- kind=program: language is csharp/python/javascript; automation contains action=create/update, program_id (empty for create, exact existing ID for update), name, setup, complete main and optional context. The host creates or updates, compiles and enables/restores the previous enabled state through the shared executor.
-Use server.scripting for implementation details, api.index to discover APIs, and server.orchestration only for background coordination. Never modify a different program during repair.
+- kind=program: language csharp/python/javascript. automation: action=create/update, program_id (empty for create, exact ID for update), name, setup, complete main, optional context. Host compiles and enables new programs or restores prior enabled state.
+- server.scripting for implementation, api.index for APIs, server.orchestration for background coordination.
 #use-kb homegenie-genie/references/author-program-rules.md

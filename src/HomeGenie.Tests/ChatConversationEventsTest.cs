@@ -37,7 +37,7 @@ public class FakeApi {
 public class FakeProgram {
     public string Address;public FakeProgram Module=>this;public void GoBackground(){}
     public readonly Dictionary<string,string> Properties=new Dictionary<string,string>();
-    public void Emit(string key,string value)=>Properties[key]=value;
+    public void Emit(string key,string value,string tag=null)=>Properties[key]=value;
 }
 public class FakeData {public string Folder;public string GetFolder()=>Folder;}
 public class FakeModules {
@@ -69,7 +69,7 @@ public class HistoryRuntime {
                 ? context.DescendantNodes().OfType<MethodDeclarationSyntax>()
                     .Single(method=>method.Identifier.Text=="GetGeniePrefix").ToFullString()
                 : string.Concat(context.DescendantNodes().OfType<FieldDeclarationSyntax>()
-                    .Where(field=>field.Declaration.Variables.Any(variable=>variable.Identifier.Text is "API_URL" or "API_HISTORY_GET"))
+                    .Where(field=>field.Declaration.Variables.Any(variable=>variable.Identifier.Text is "API_URL" or "API_HISTORY_GET" or "API_HISTORY_EXPORT"))
                     .Select(field=>field.ToFullString()));
             if(id=="940") helpers+=context.DescendantNodes().OfType<ClassDeclarationSyntax>()
                 .Single(c=>c.Identifier.Text=="LailamaTranscript").ToFullString();
@@ -133,6 +133,14 @@ public class HistoryRuntime {
         }
         var api=wrapper.GetType().GetField("Api").GetValue(wrapper);
         var routes=(System.Collections.IDictionary)api.GetType().GetField("Routes").GetValue(api);
+        if(wrapperId=="940") {
+            var export=(Delegate)routes["AI.Genies/"+name+"/History.Export"];
+            Assert.That(export,Is.Not.Null);
+            export.DynamicInvoke(new JObject{["StoreId"]="another-owner"});
+            Assert.That(api.GetType().GetField("LastRoute").GetValue(api),Is.EqualTo("System.Utility/ChatHistory/Export"));
+            var owner=JObject.FromObject(api.GetType().GetField("LastData").GetValue(api));
+            Assert.That((string)owner["StoreId"],Is.EqualTo(id));
+        }
         foreach(string operation in new[]{"Conversation.Get","Task.Create","Task.Get","Task.Update","Task.Cancel"}) {
             var input=new JObject{["StoreId"]="another-owner",["conversationId"]="conversation"};
             var request=Activator.CreateInstance(assembly.GetType("FakeRequest"));request.GetType().GetField("Data").SetValue(request,input);

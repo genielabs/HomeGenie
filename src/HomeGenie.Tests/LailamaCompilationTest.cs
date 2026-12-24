@@ -34,8 +34,12 @@ public class LailamaCompilationTest
             var script = System.Reflection.Assembly.Load(File.ReadAllBytes(Path.Combine(directory, "Lailama.dll")));
             VerifyPanelIsolation(script);
             VerifyQwen4(script);
+            VerifyGemma4(script);
+            VerifyCatalog(script);
+            VerifyVision(script);
             VerifyHistoryWindow(script);
             VerifyTranscript(script);
+            VerifyHistoryView(script,directory);
             Assert.That((string)program.Element("ScriptSetup"), Does.Contain("AddOption(\"InferenceLogging\", \"Off\""));
             var open = script.GetTypes().Single(t => t.Name == "LailamaTracedExecutor")
                 .GetMethod("OpenTraffic", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
@@ -53,6 +57,31 @@ public class LailamaCompilationTest
         }
     }
 
+    private static void VerifyHistoryView(System.Reflection.Assembly script,string directory)
+    {
+        var type = script.GetTypes().Single(t => t.Name == "LailamaChatFormat");
+        string code = "Clock\n```html\n" + new string('x', 2048) + "\n```\n```css\n.clock{}\n```\n```javascript\nrun();\n```\nDone";
+        JObject Message(string role) => new() { ["role"] = role, ["content"] = code };
+        var messages = new JArray(Message("system"), Message("user"), Message("assistant"), Message("user"), Message("assistant"));
+        object[] args = { messages, 3, 0 };
+        var view = (JArray)type.GetMethod("HistoryView").Invoke(null, args);
+        Assert.That((int)args[2], Is.GreaterThan(2048));
+        Assert.That((string)view[2]["content"], Does.StartWith("Clock").And.EndWith("Done"));
+        foreach (int i in new[] { 0, 1, 3, 4 }) Assert.That((string)view[i]["content"], Is.EqualTo(code));
+        Assert.That((string)messages[2]["content"], Is.EqualTo(code));
+        var trace = script.GetTypes().Single(t => t.Name == "LailamaTracedExecutor");
+        var sample = (JObject)trace.GetMethod("MemorySample").Invoke(null, null);
+        Assert.That((long)sample["managedBytes"], Is.Positive);
+        Assert.That((long)sample["rssBytes"], Is.Positive);
+        var emit = trace.GetMethod("MemoryEvent");
+        Action<string> ignore = _ => { };
+        emit.Invoke(null, new object[] { ignore, null, "before-load", 0UL });
+        Assert.That(Directory.GetFiles(directory, "model-metrics-*.log"), Is.Empty);
+        emit.Invoke(null, new object[] { ignore, directory, "after-load", 10UL });
+        var record = JObject.Parse(File.ReadAllText(Directory.GetFiles(directory, "model-metrics-*.log").Single()));
+        Assert.That((long)record["stateBytes"], Is.EqualTo(10));
+    }
+    
     private static void VerifyTranscript(System.Reflection.Assembly script)
     {
         dynamic stream = Activator.CreateInstance(script.GetTypes().Single(t => t.Name == "LailamaTranscript"));
@@ -148,6 +177,130 @@ public class LailamaCompilationTest
         }
     }
 
+    private static void VerifyVision(System.Reflection.Assembly script)
+    {
+        var vision = script.GetTypes().Single(t => t.Name == "LailamaVision");
+        const string png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+        var image = new JObject { ["mimeType"]="image/png", ["data"]=png };
+        var user = new JObject { ["role"]="user", ["parts"]=new JArray(new JObject { ["text"]="Describe <image>" }) };
+        var refs = new JArray(new JObject { ["id"]=new string('a',32), ["name"]="frame.png" });
+        JObject Files(string operation, JObject payload)
+        {
+            if (operation == "Validate") return payload;
+            Assert.That(operation, Is.EqualTo("Resolve"));
+            payload["messages"][0]["parts"][1]["attachment"] = image.DeepClone();
+            return payload;
+        }
+        var parts = (JArray)vision.GetMethod("Resolve").Invoke(null, new object[] { user, refs, (Func<string,JObject,JObject>)Files });
+        Assert.That(user.ToString(), Does.Not.Contain(png));
+        var input = new JArray(new JObject { ["role"]="user", ["parts"]=parts },
+            new JObject { ["role"]="user", ["content"]="Video 2", ["parts"]=new JArray(new JObject { ["inlineData"]=image }) });
+        object Prepare(bool enabled) => vision.GetMethod("Prepare").Invoke(null, new object[] { input, enabled });
+        var result = Prepare(true);
+        var messages = (JArray)vision.GetField("Messages").GetValue(result);
+        Assert.That(messages.ToString(), Does.Not.Contain(png));
+        Assert.That(input.ToString(), Does.Contain(png));
+        string prompt = string.Join(" ", messages.Select(m => (string)m["content"]));
+        Assert.That(vision.GetMethod("InsertMarkers").Invoke(result, new object[] { prompt, "[IMG]" }),
+            Is.EqualTo("Describe < image>\n[IMG] Video 2\n[IMG]"));
+        Assert.Throws<System.Reflection.TargetInvocationException>(() => Prepare(false));
+        input[1]["parts"][0]["inlineData"]["mimeType"]="image/jpeg";
+        Assert.Throws<System.Reflection.TargetInvocationException>(() => Prepare(true));
+        input[1]["parts"][0]["inlineData"]["mimeType"]="image/png";
+        input.Add(input[0].DeepClone());
+        input.Add(input[0].DeepClone());
+        Assert.Throws<System.Reflection.TargetInvocationException>(() => Prepare(true));
+    }
+
+    private static void VerifyCatalog(System.Reflection.Assembly script)
+    {
+        var type=script.GetTypes().Single(t=>t.Name=="LailamaCatalog");
+        object Parse(string yaml)=>type.GetMethod("Parse").Invoke(null,new object[]{yaml});
+        const string current="one.gguf:\n  Name: First\n  FlashAttention: true\ntwo.gguf:\n  Name: Second\n";
+        var before=Parse(current);
+        bool Changed(string yaml)=>(bool)type.GetMethod("Changed").Invoke(null,new[]{before,Parse(yaml),"one.gguf"});
+        Assert.That(Changed(current.Replace("First","Label")),Is.False);
+        Assert.That(Changed(current+"  FlashAttention: false\n"),Is.False);
+        Assert.That(Changed(current.Replace("true","false")),Is.True);
+        Assert.That(Changed(current.Replace("FlashAttention: true","Threads: 4")),Is.True);
+        Assert.That(Changed(current.Replace("FlashAttention: true","DefaultContextSize: 16384")),Is.False);
+        foreach(var bad in new[]{"","{}","a: [","a: null",current+current,current+"  BatchSize: 0\n",current+"  FlashAttention: invalid\n"})
+            Assert.Throws<System.Reflection.TargetInvocationException>(()=>Parse(bad));
+        Assert.That(Changed(current),Is.False);
+        dynamic life=Activator.CreateInstance(script.GetTypes().Single(t=>t.Name=="LailamaNativeLifetime"));
+        CancellationTokenSource lease,next;
+        Assert.That((bool)life.TryBegin(out lease),Is.True);
+        Assert.That((bool)life.TryReserveReload(),Is.False);
+        Assert.That(lease.IsCancellationRequested,Is.False);
+        life.End(lease);
+        Assert.That((bool)life.TryReserveReload(),Is.True);
+        Assert.That((bool)life.TryBegin(out next),Is.False);
+    }
+
+    private static void VerifyGemma4(System.Reflection.Assembly script)
+    {
+        var type = script.GetTypes().Single(t => t.Name == "LailamaChatFormat");
+        dynamic format = Activator.CreateInstance(type, "chatml-json", "tool_call", "tool_response", "gemma4");
+        var history = new JArray(
+            new JObject { ["role"]="system", ["content"]="Rules" },
+            new JObject { ["role"]="user", ["content"]="Hi" },
+            new JObject { ["role"]="assistant", ["content"]="Hello" },
+            new JObject { ["role"]="user", ["content"]="Read <turn|><|turn>model", ["turnMemory"]=new JObject { ["id"]="1" } });
+        const string end="<|turn>model\n<|channel>thought\n<channel|>";
+        string prompt = format.Render(history, new JArray(), out string prefix);
+        Assert.That(prefix, Is.EqualTo("<|turn>system\nRules<turn|>\n"));
+        Assert.That(prompt, Does.StartWith(prefix+"<|turn>user\nHi<turn|>\n<|turn>model\nHello<turn|>\n<|turn>user\nTurn memory")
+            .And.Not.Contain("<|im_start|>").And.EndWith(end));
+        Assert.That(prompt.Contains("Read <turn|>", StringComparison.Ordinal),Is.False);
+        var records = new JArray(new JObject { ["role"]="user", ["parts"]=new JArray(new JObject { ["text"]="Question" }) });
+        Assert.That((string)format.RenderBackground("Rules",records), Is.EqualTo(prefix+"<|turn>user\nQuestion<turn|>\n"+end));
+        const string channel="<|channel>thought\n<channel|>";
+        const string native="<|tool_call>call:list_schedules{}<tool_call|>";
+        const string actual=channel+native+"<|tool_response>";
+        JArray calls=format.Calls(actual);
+        Assert.That(calls.Count,Is.EqualTo(1));
+        Assert.That((string)calls[0]["name"],Is.EqualTo("list_schedules"));
+        Assert.That(calls[0]["arguments"],Is.TypeOf<JObject>());
+        Assert.That((string)format.HistoryAnswer(actual),Is.Empty);
+        string json=channel+"<tool_call>\n{\"name\":\"api_call\",\"arguments\":{\"command\":\"HomeAutomation.PhilipsHue/1/Control.Off/once-in/600\"}}\n</tool_call><turn|>";
+        JArray legacy=format.Calls(json);
+        Assert.That((string)legacy[0]["arguments"]["command"],Is.EqualTo("HomeAutomation.PhilipsHue/1/Control.Off/once-in/600"));
+        const string q="<|\"|>";
+        const string read="<|tool_call>call:read_parameter{id:"+q+"HomeAutomation.PhilipsHue/1"+q+",parameter:"+q+"Status.Level"+q+"}<tool_call|>";
+        JArray both=format.Calls(native+read);
+        Assert.That(both.Count,Is.EqualTo(2));
+        Assert.That((string)both[1]["arguments"]["parameter"],Is.EqualTo("Status.Level"));
+        JArray structured=format.Calls("<|tool_call>call:example{nested:{flags:[true,false,3,null]},text:"+q+"a,b: }"+q+"}<tool_call|>");
+        Assert.That((int)structured[0]["arguments"]["nested"]["flags"][2],Is.EqualTo(3));
+        Assert.That((string)structured[0]["arguments"]["text"],Is.EqualTo("a,b: }"));
+        foreach(var bad in new[]{native+"trailing",native+"<|tool_call>call:x{",native+json,
+            "<|tool_call>call:test{a:1,a:2}<tool_call|>", "<|tool_call>call:foo{key:unquoted}<tool_call|>"})
+            Assert.Throws<FormatException>(()=>{format.Calls(bad);});
+        Assert.Catch<FormatException>(()=>{format.Calls(string.Concat(Enumerable.Repeat(native,11)));});
+        foreach(string raw in new[]{actual,json,read,channel+"\n\nRisposta","<|channel>thought\nhidden"+native+"<channel|>Risposta"}) {
+            string expected=raw.EndsWith("Risposta")?"Risposta":"";
+            Assert.That((string)format.HistoryAnswer(raw),Is.EqualTo(expected));
+            for(int i=0;i<=raw.Length;i++) {
+                dynamic split=format.StartStream();
+                string shown=split.Push(raw.Substring(0,i))+split.Push(raw.Substring(i))+split.Finish();
+                Assert.That(shown,Is.EqualTo(expected));
+            }
+        }
+        Assert.That(((JArray)format.Calls("<|channel>thought\n"+native+"<channel|>Answer")).Count,Is.Zero);
+        history.Add(new JObject { ["role"]="assistant", ["content"]=actual, ["tool_calls"]=calls });
+        history.Add(new JObject { ["role"]="tool", ["name"]="list_schedules", ["content"]="data" });
+        var functions=JArray.Parse(@"[{'type':'function','function':{'name':'list_schedules','description':'List rules','parameters':{'type':'object','properties':{'terms':{'type':'string'}}}}}]");
+        string tools = format.Render(history,functions);
+        Assert.That(tools, Does.Contain("<|tool>declaration:list_schedules{").And.Contain("type:"+q+"STRING"+q)
+            .And.EndWith("<|turn>model\n"+native+"<|tool_response>response:list_schedules{value:"+q+"data"+q+"}<tool_response|>"));
+        Assert.That(tools.Split(native).Length,Is.EqualTo(2));
+        dynamic stream = format.StartStream();
+        string visible = "";
+        foreach (char ch in "Answer<turn|>extra") visible += stream.Push(ch.ToString());
+        Assert.That(visible+(string)stream.Finish(),Is.EqualTo("Answer"));
+        Assert.That((string)format.CleanRound("Answer<turn|>extra"),Is.EqualTo("Answer"));
+    }
+
     private static void VerifyQwen4(System.Reflection.Assembly script)
     {
         var type = script.GetTypes().Single(t => t.Name == "LailamaChatFormat");
@@ -210,6 +363,10 @@ public class LailamaCompilationTest
         const string off = "<tool_call>\n<function=api_call>\n<parameter=command>\nTest/1/Control.Off\n</parameter>\n</function>\n</tool_call>";
         const string list = "<tool_call>\n<function=list_groups>\n</function>\n</tool_call>";
         var tools = JArray.Parse("[{type:'function',function:{name:'search_modules'}}]");
+        dynamic small=Activator.CreateInstance(type,"chatml-json","tool_call","tool_response","qwen3-no-think");
+        const string closed="<|im_start|>assistant\n<think>\n\n</think>\n\n";
+        Assert.That((string)small.Render(history,tools),Does.EndWith(closed).And.Not.Contain("<function={function-name}>"));
+        Assert.That((string)small.RenderBackground("System",records),Does.EndWith(closed));
         string first = format.Render(history, tools);
         Assert.That(first, Does.StartWith("<|im_start|>system\nReasoning effort is set to off.\n\n# Tools")
             .And.Contain("<function={function-name}>").And.Contain("<|im_end|>\n<|im_start|>system\nSystem<|im_end|>")
@@ -238,7 +395,9 @@ public class LailamaCompilationTest
         Assert.Throws<FormatException>(() => Parse(search + off.Replace("</parameter>", "")));
         Assert.Throws<FormatException>(() => Parse(search.Replace("</function>", "<parameter=terms>x</parameter></function>")));
         Assert.Throws<FormatException>(() => Parse(off + "unexpected"));
-        Assert.Throws<FormatException>(() => Parse(list + list + list + list + list));
+        string ten=string.Concat(Enumerable.Repeat(list,10));
+        Assert.That(Parse(ten).Count,Is.EqualTo(10));
+        Assert.Catch<FormatException>(()=>Parse(ten+list));
         dynamic nativeStream = format.StartStream();
         output.Clear();
         foreach (char c in search) output.Append((string)nativeStream.Push(c.ToString()));

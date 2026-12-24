@@ -23,6 +23,10 @@ public class AiGenieTextContextTest {
         var block=XDocument.Load(Path.Combine(root.FullName,"assets/build/all/data/packages/homegenie/homegenie-base/programs.xml")).Root.Elements().Single(n=>(string)n.Element("Address")=="583");
         var tree=CSharpSyntaxTree.ParseText("class Holder {"+(string)block.Element("ScriptContext")+"}").GetRoot();
         var code=tree.DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n=>n.Identifier.Text=="AiGenieTextContext").ToFullString();
+        var toolHints=tree.DescendantNodes().OfType<ClassDeclarationSyntax>()
+            .Single(n=>n.Identifier.Text=="AiGenieChatTools").Members.OfType<FieldDeclarationSyntax>()
+            .Where(f=>f.Declaration.Variables.Any(v=>v.Identifier.Text=="OneTime" || v.Identifier.Text=="ColorHint"));
+        code+="public static class AiGenieChatTools{"+string.Join("\n",toolHints.Select(f=>f.ToFullString()))+"}";
         var instructions=tree.DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n=>n.Identifier.Text=="AiGenieTextPrograms").Members.OfType<FieldDeclarationSyntax>().Single().ToFullString();
         code+="public static class AiGenieTextPrograms{"+instructions+"}";
         var widgetInstructions=tree.DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n=>n.Identifier.Text=="AiGenieTextArtifacts").Members.OfType<FieldDeclarationSyntax>();

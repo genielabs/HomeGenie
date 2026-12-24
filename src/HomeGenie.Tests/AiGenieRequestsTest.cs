@@ -167,4 +167,35 @@ public class AiGenieRequestsTest {
   input["wait"]=true;input["timeoutSeconds"]=0;
   Assert.That((string)Execute(service,input,(r,p)=>throw new AssertionException("Must not dispatch"))["state"],Is.EqualTo("failed"));
  }
+
+ [TestCase(true)]
+ [TestCase(false)]
+ public void WidgetRepairCanBeRecoveredAndStoppedOnlyByMatchingRequest(bool cancel) {
+  using var service=(IDisposable)Activator.CreateInstance(type);
+  using var started=new ManualResetEventSlim();using var release=new ManualResetEventSlim();
+  using var done=new ManualResetEventSlim();
+  bool saved=false;
+  JObject Current(string provider)=>(JObject)type.GetMethod("RepairStatus").Invoke(service,new object[]{new JObject{["version"]=1,["providerId"]=provider}});
+  Func<string,CancellationToken,Action,JObject> work=(id,token,commit)=>{
+   started.Set();if(!release.Wait(10000,token))throw new TimeoutException();
+   commit();saved=true;return new JObject{["Status"]="Ok",["javascript"]="private"};
+  };
+  Action<JObject> emit=s=>{if((string)s["state"]!="running")done.Set();};
+  var accepted=(JObject)type.GetMethod("StartRepair").Invoke(service,new object[]{"940",work,emit});
+  try {
+   Assert.That(started.Wait(5000),Is.True);
+   var active=Current("940");
+   Assert.That((string)active["requestId"],Is.EqualTo((string)accepted["requestId"]));
+   Assert.That((string)active["createdAt"],Is.EqualTo((string)accepted["createdAt"]));
+   Assert.That((string)Current("934")["state"],Is.EqualTo("idle"));
+   Assert.That((string)Status(service,new JObject{["requestId"]="old"},true)["state"],Is.EqualTo("not_found"));
+   if(cancel)Status(service,accepted,true);
+  } finally {release.Set();}
+  Assert.That(done.Wait(5000),Is.True);
+  var final=Wait(service,accepted);
+  Assert.That((string)final["state"],Is.EqualTo(cancel?"cancelled":"completed"));
+  Assert.That(saved,Is.EqualTo(!cancel));
+  Assert.That(final.ToString(),Does.Not.Contain("private"));
+  Assert.That((string)Current("940")["state"],Is.EqualTo("idle"));
+ }
 }

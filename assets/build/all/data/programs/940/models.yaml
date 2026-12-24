@@ -1,25 +1,34 @@
-# Larger models first, followed by lightweight and legacy profiles.
+# VisionProjectorUrl: optional HTTPS URL of a compatible GGUF projector.
+# Lailama downloads missing projectors and loads them automatically on CPU.
+# VisionProjectorSha256: optional SHA-256 checksum verified before loading.
+# For text only, omit or comment out VisionProjectorUrl.
+# Profiles are listed by intended use. RAM figures are estimates for the whole system.
 # Status and notes refer to these GGUF files, not every model in a family.
-# Timings are observations on the development host, not performance guarantees.
 # Requirements are guidance, not measured minimum RAM or compatibility guarantees.
 # Memory includes model weights, context cache, native buffers and other applications.
 # Qwen4 uses a local temperature of 0.4. DefaultWidgets applies only to an unset preference.
 # DefaultTemperature is emitted to the UI only when switching to a different model.
+# Optional per-model execution settings (omit for LLamaSharp thread defaults):
+#   Threads: 6        # CPU threads for generation, positive integer
+#   BatchThreads: 6   # CPU threads for batch processing, positive integer
+#   GpuLayerCount: -1 # request all layers (default), 0 for none, N for up to N
 # Output uses the space remaining in the configured context at each step.
 # DefaultContextSize (1024..32768, step 1024) is optional.
 # RepeatPenalty 1.0 disables HG's former extra 1.2 penalty; Qwen3 generation configs do not request that penalty.
 
 "unsloth/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf":
-  Name: "Qwen4 35B · UD-Q3_K_XL (64 GB RAM)"
-  Status: "Suggested"
-  Requirements: "30.88 GB download. Recommended system RAM: 64 GB including headroom for context and runtime buffers."
-  TestNotes: "Two automatic downloads. Non-thinking mode. Check device names, actions and generated code before use."
+  Name: "Qwen4 35B · 64 GB RAM"
+  Status: "Advanced + Vision"
+  Requirements: "UD-Q3_K_XL. 30.88 GB download plus a 900 MB vision projector. Recommended system RAM: 64 GB."
+  TestNotes: "Create widgets, write code and build multi-step automations. Analyze images and camera frames. Review generated code and device commands before use."
   Repository: "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
   Url: "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf?download=true"
+  VisionProjectorUrl: "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf?download=true"
+  VisionProjectorSha256: "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
   Template: "qwen4-no-think"
   ChatFormat: "qwen-function"
   DefaultWidgets: true
-  DefaultContextSize: 32768
+  DefaultContextSize: 16384
   DefaultTemperature: 0.4
   TopP: 0.8
   TopK: 20
@@ -29,96 +38,31 @@
   BatchSize: 512
   UBatchSize: 512
 
-"SC117/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf":
-  Name: "Qwen4 35B · SC117 Abliterated UD-Q4_K_M (64 GB RAM)"
-  Status: "Experimental"
-  Requirements: "35.2 GB download. Recommended system RAM: 64 GB including headroom for context and runtime buffers."
-  TestNotes: "Two automatic downloads. Non-thinking mode. Check device names, actions and generated code before use."
-  Repository: "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF"
-  Url: "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf?download=true"
-  Template: "qwen4-no-think"
-  ChatFormat: "qwen-function"
-  DefaultWidgets: true
-  DefaultContextSize: 32768
-  DefaultTemperature: 0.4
-  TopP: 0.8
-  TopK: 20
-  MinP: 0.0
-  RepeatPenalty: 1.0
-  PresencePenalty: 1.5
-  BatchSize: 512
-  UBatchSize: 512
-
-"ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf":
-  Name: "Qwen4 35B · ISTA GSQ-RCO Q3_K (64 GB RAM)"
-  Status: "Experimental"
-  Requirements: "38.38 GB download. Recommended system RAM: 64 GB including headroom for context and runtime buffers."
-  TestNotes: "Two automatic downloads including the Q8_0 n-gram table. HomeGenie compatibility awaits live testing."
-  Repository: "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
-  Url: "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf?download=true"
-  SecondPartUrl: "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf?download=true"
-  Template: "qwen4-no-think"
-  ChatFormat: "qwen-function"
-  DefaultWidgets: true
-  DefaultContextSize: 32768
-  DefaultTemperature: 0.4
-  TopP: 0.8
-  TopK: 20
-  MinP: 0.0
-  RepeatPenalty: 1.0
-  PresencePenalty: 1.5
-  BatchSize: 512
-  UBatchSize: 512
-
-"unsloth/Qwen3-4B-Instruct-2507-UD-Q5_K_XL.gguf":
-  # Official settings: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507
-  # Mode: non-thinking; native output guidance is documented, not applied as an oversized HG limit.
-  DefaultTemperature: 0.7
-  TopP: 0.8
-  TopK: 20
-  MinP: 0.0
-  RepeatPenalty: 1.0
-  PresencePenalty: 0
-  Name: unsloth/Qwen3-4B-Instruct-2507-GGUF
-  Repository: https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF
-  Url: https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-UD-Q5_K_XL.gguf?download=true
-  Template: chatml
-  Status: "Recommended"
-  Requirements: "CPU tested. Reserve RAM for the GGUF weights and context cache. GPU optional."
-  TestNotes: "Fresh parameter reads and device control passed. Reads took 46-48 s; control took 32 s on the test PC. A command emitted with device control disabled was blocked by the backend."
-
-"openbmb/MiniCPM5-2B-Q4_K_M.gguf":
-  ChatFormat: "minicpm5-xml"
+"google/gemma-4-12b-it-qat-q4_0.gguf":
+  Name: "Gemma 4 12B · 16 GB RAM"
+  Status: "General Purpose"
+  Requirements: "QAT Q4_0. 6.98 GB download. Suggested system RAM: 16 GB. Text only."
+  TestNotes: "Chat, control devices and check schedules. Verify dates and times before relying on scheduled actions."
+  Repository: "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf"
+  Url: "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf?download=true"
+  Template: "gemma4"
+  ChatFormat: "chatml-json"
+  DefaultWidgets: false
+  FlashAttention: false
+  DefaultContextSize: 8192
   DefaultTemperature: 1.0
   TopP: 0.95
+  TopK: 64
   MinP: 0.0
   RepeatPenalty: 1.0
-  Name: "OpenBMB/MiniCPM5-2B (Q4_K_M)"
-  Repository: "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF"
-  Url: "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/resolve/main/MiniCPM5-2B-Q4_K_M.gguf?download=true"
-  Template: "chatml"
-  Status: "Recommended"
-  Requirements: "GGUF 1.56 GB; additional RAM/VRAM required for context and runtime buffers."
-  TestNotes: "Recommended lightweight model for device control. Device commands were verified with Lailama on the Vulkan test system."
-
-"Qwen/Qwen3-1.7B-Q8_0.gguf":
-  # Official settings: https://huggingface.co/Qwen/Qwen3-1.7B
-  # Mode: thinking/default; native output guidance is documented, not applied as an oversized HG limit.
-  DefaultTemperature: 0.6
-  TopP: 0.95
-  TopK: 20
-  MinP: 0.0
-  RepeatPenalty: 1.0
-  PresencePenalty: 0
-  Name: Qwen/Qwen3-1.7B-GGUF
-  Repository: https://huggingface.co/Qwen/Qwen3-1.7B-GGUF
-  Url: https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q8_0.gguf?download=true
-  Template: chatml
-  Status: "Limited"
-  Requirements: "Lightweight option for CPU use. RAM use still depends on context size."
-  TestNotes: "Simple device control and reports worked. Feature discovery and parameter follow-up requests were unreliable; verify results."
+  BatchSize: 128
+  UBatchSize: 128
 
 "Qwen/Qwen3-4B-Q5_K_M.gguf":
+  Name: "Qwen3 4B · 8 GB RAM"
+  Status: "Lightweight"
+  Requirements: "Q5_K_M. 2.89 GB download. Suggested system RAM: 8 GB with a short context."
+  TestNotes: "For short conversations and simple commands on smaller systems. Check device responses. Tool use and multi-step tasks are less reliable."
   # Official settings: https://huggingface.co/Qwen/Qwen3-4B
   # Mode: thinking/default; native output guidance is documented, not applied as an oversized HG limit.
   DefaultTemperature: 0.6
@@ -127,46 +71,6 @@
   MinP: 0.0
   RepeatPenalty: 1.0
   PresencePenalty: 0
-  Name: Qwen/Qwen3-4B-GGUF
   Repository: https://huggingface.co/Qwen/Qwen3-4B-GGUF
   Url: https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q5_K_M.gguf?download=true
   Template: chatml
-  Status: "Experimental"
-  Requirements: "Reserve RAM for GGUF weights, context and native buffers; GPU acceleration is optional."
-  TestNotes: "Local 1028 session: 17/30 strict passes, including 17/18 JSON-only cases. Explanation-format cases often omitted the requested explanation/code fence. Device integration requires separate acceptance."
-
-"unsloth/Qwen3-30B-A3B-Thinking-2507-UD-Q4_K_XL.gguf":
-  # Official settings: https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507
-  # Mode: thinking/default; native output guidance is documented, not applied as an oversized HG limit.
-  DefaultTemperature: 0.6
-  TopP: 0.95
-  TopK: 20
-  MinP: 0.0
-  RepeatPenalty: 1.0
-  PresencePenalty: 0
-  Name: "unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF (UD-Q4_K_XL)"
-  Repository: "https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF"
-  Url: "https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF/resolve/main/Qwen3-30B-A3B-Thinking-2507-UD-Q4_K_XL.gguf?download=true"
-  Template: "chatml"
-  Status: "Experimental"
-  Requirements: "GGUF 17.72 GB (17715663264 bytes); reserve additional RAM/VRAM for context and runtime buffers. Loaded and used for manual inference on LLamaSharp 0.30.0/Vulkan; practical memory use depends on context and host load."
-  TestNotes: "Complete original GGUF corresponding to the requested meshllm/Qwen3-30B-A3B-Thinking-2507-UD-Q4_K_XL-layers package. The Mesh LLM per-layer package cannot be loaded directly by Lailama. MoE: 30B total parameters with approximately 3B active; full model storage/memory still required. Extended reasoning may exhaust the benchmark token budget. Manual reasoning and home-context replies were useful; no comparable completed 30-case suite is available. Loading was slow on the development host."
-
-"unsloth/Qwen3.8-27B-UD-Q4_K_M.gguf":
-  # Official settings: https://huggingface.co/Qwen/Qwen3.8-27B
-  # Mode: non-thinking; native output guidance is documented, not applied as an oversized HG limit.
-  DefaultTemperature: 0.7
-  TopP: 0.8
-  TopK: 20
-  MinP: 0.0
-  RepeatPenalty: 1.0
-  PresencePenalty: 1.5
-  BatchSize: 64
-  UBatchSize: 64
-  Name: "unsloth/Qwen3.8-27B-GGUF (UD-Q4_K_M)"
-  Repository: "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF"
-  Url: "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/Qwen3.8-27B-UD-Q4_K_M.gguf?download=true"
-  Template: "qwen35-no-think"
-  Status: "Experimental"
-  Requirements: "GGUF 16.46 GB (16464440224 bytes); additional RAM/VRAM required for context and runtime buffers. Dense 27B model. Loading/inference confirmed on LLamaSharp 0.30.0/Vulkan; slow and variable on the development host. Intel GPU hangs/native failures occurred during large-model trials."
-  TestNotes: "Provisional large-model option. GGUF metadata: general.architecture=qwen35, block_count=65, nextn_predict_layers=1. Earlier loading failures were observed with the older backend; 0.30.0 loaded this model. Full benchmark acceptance is pending. Publisher supports enable_thinking, reasoning_effort and preserve_thinking through its official template; these controls are not implemented by the existing generic ChatML template. The YAML sampling and batch overrides are applied; temperature remains owned by the Lailama UI option (non-thinking reference: 0.7)."

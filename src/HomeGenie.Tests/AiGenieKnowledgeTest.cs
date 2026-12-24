@@ -163,6 +163,30 @@ public class AiGenieKnowledgeTest
         const string jsonCall="<tool_call>{\"name\":\"search_modules_by_type\",\"arguments\":{\"type\":\"thermostat\"}}</tool_call>";
         JArray Calls(object wire,string text)=>(JArray)format.GetMethod("Calls").Invoke(wire,new object[]{text});
         Assert.That(JToken.DeepEquals(Calls(xml,call),Calls(json,jsonCall)),Is.True);
+        var qwen=Activator.CreateInstance(format,"qwen-function","tool_call","tool_response");
+        const string qwenCall="<tool_call><function=list_schedule_occurrences>\n<parameter=date>\ntomorrow\n</parameter>\n</function></tool_call>";
+        foreach(var (wire,fragment) in new[]{(xml,call),(json,jsonCall),(qwen,qwenCall)}) {
+            Assert.That(Calls(wire,string.Concat(Enumerable.Repeat(fragment,10))).Count,Is.EqualTo(10));
+            var limit=Assert.Throws<TargetInvocationException>(()=>Calls(wire,string.Concat(Enumerable.Repeat(fragment,11)))).InnerException;
+            Assert.That(limit.Message,Does.Contain("Maximum 10").And.Contain("No calls"));
+        }
+        var original=JArray.Parse("[{role:'user',content:'agenda'}]");
+        int tries=0;
+        Func<JArray,JObject> retry=history=>{
+            tries++;
+            if(tries==1)throw (Exception)Activator.CreateInstance(format.GetNestedType("TooManyCallsException"));
+            Assert.That((string)history.Last["content"],Does.Contain("Maximum 10"));
+            return new JObject();
+        };
+        format.GetMethod("WithCallLimitRetry").Invoke(null,new object[]{original,retry});
+        Assert.That(tries,Is.EqualTo(2));
+        Assert.That(original.Count,Is.EqualTo(1));
+        Func<JArray,JObject> overflow=history=>{
+            tries++;
+            throw (Exception)Activator.CreateInstance(format.GetNestedType("TooManyCallsException"));
+        };
+        Assert.Throws<TargetInvocationException>(()=>format.GetMethod("WithCallLimitRetry").Invoke(null,new object[]{original,overflow}));
+        Assert.That(tries,Is.EqualTo(4));
         Func<string,string,JObject> list=(t,g)=>new JObject{["requested"]=t,["group"]=g};
         var result=(JObject)tools.GetMethod("Dispatch").Invoke(null,new object[]{Calls(xml,call)[0],null,null,list,null,null,null,null,null});
         Assert.That((string)result["requested"],Is.EqualTo("thermostat"));
@@ -224,14 +248,32 @@ public class AiGenieKnowledgeTest
     }
 
     [TestCase("Hue/1/Control.On")]
+    [TestCase("Hue/1/Control.On/once-in/600")]
+    [TestCase("Hue/1/Control.Off/once-at/2099-12-21T14:13")]
     [TestCase("HomeAutomation.HomeGenie/Config/Modules.ParameterSet/Hue/1/HomeGenie.SmartLights.SwitchOffTimeout/30")]
-    public void LocalDeviceToolUsesSharedDispatcherAndReturnsItsReceipt(string route)
+    [TestCase("Hue/1/Control.On",true)]
+    [TestCase("Hue/1/Control.Level/35",true)]
+    public void LocalDeviceToolUsesSharedDispatcherAndReturnsItsReceipt(string route,bool split=false)
     {
         var local=service.GetTypes().Single(t=>t.Name=="AiGenieChatTools");
         var device=service.GetTypes().Single(t=>t.Name=="AiGenieDeviceActions").GetMethod("Dispatch");
         var normalize=Compile("homegenie-base","581").GetTypes().Single(t=>t.Name=="GenieResponseContract").GetMethod("Normalize");
         var settings=JObject.Parse(File.ReadAllText(Path.Combine(data,"programs","940","chat_prompt.json")));
         JArray Tools(bool share,bool control)=>(JArray)local.GetMethod("Definitions").Invoke(null,new object[]{settings,share,false,control});
+        string ReadHelp()=>Tools(true,false).Single(f=>(string)f["function"]["name"]=="read_parameter")["function"]["description"].ToString();
+        var readHelp=ReadHelp();
+        Assert.That(readHelp,Does.EndWith("Light/switch state and brightness → Status.Level"));
+        settings["tools"]["read_parameter"]["description"]=readHelp;
+        Assert.That(ReadHelp(),Is.EqualTo(readHelp));
+        string Help()=>Tools(true,true).Single(f=>(string)f["function"]["name"]=="api_call")["function"]["description"].ToString();
+        Assert.That(Help(),Does.Contain("search_modules first").And.Contain("full domain/address"));
+        Assert.That(Help(),Does.Contain("hue,saturation,brightness").And.Contain("preserve Status.Level as B").And.Contain("Control.ColorHsb/0,1,0.5"));
+        Assert.That(Help(),Does.Contain("One-time: Devices + Device control only").And.Contain("Recurring schedules require Automation"));
+        Assert.That(Help(),Does.Contain("/once-in/600").And.Contain("/once-at/").And.Not.Contain("Immediate device action."));
+        settings["tools"]["api_call"]["description"]="Immediate device action. Verified ID. Standard commands need no lookup. Color + brightness → ColorHsb only.";
+        Assert.That(Help(),Does.Contain("/once-in/600").And.Not.Contain("Immediate device action."));
+        settings["tools"]["api_call"]["description"]="Custom device rules.";
+        Assert.That(Help(),Does.StartWith("Custom device rules.").And.Contain("search_modules first").And.Contain("/once-in/600"));
         Assert.That(Tools(true,true).Select(f=>(string)f["function"]["name"]),Does.Contain("api_call"));
         Assert.That(Tools(true,false).Select(f=>(string)f["function"]["name"]),Does.Contain("read_parameter").And.Not.Contain("api_call"));
         Assert.That(Tools(false,true).Select(f=>(string)f["function"]["name"]),Does.Not.Contain("api_call"));
@@ -257,7 +299,8 @@ public class AiGenieKnowledgeTest
             return (JObject)device.Invoke(null,new object[]{request,executor,exists});
         };
         Func<string,JObject> execute=command=>(JObject)local.GetMethod("ExecuteDevice").Invoke(null,new object[]{command,id,DateTime.UtcNow,scope,bridge});
-        var call=new JObject{["name"]="api_call",["arguments"]=new JObject{["command"]=route}};
+        var args=split?new JObject{["id"]="Hue/1",["command"]=route.Substring("Hue/1/".Length)}:new JObject{["command"]=route};
+        var call=new JObject{["name"]="api_call",["arguments"]=args};
         JObject Run()=>(JObject)local.GetMethod("Dispatch").Invoke(null,new object[]{call,null,null,null,null,null,execute,null,null});
         Assert.That((string)Run()["outcome"],Is.EqualTo("completed"));
         success=false;
@@ -367,6 +410,7 @@ public class AiGenieKnowledgeTest
         }
         var definitions=(JArray)Run("Definitions",promptSettings,true,true,false);
         Assert.That(definitions.Select(d=>(string)d["function"]["name"]),Is.EqualTo(new[]{"search_modules_by_type","search_modules","search_parameter","read_parameter","search_knowledge","list_module_features","list_groups","get_system_snapshot"}));
+        Assert.That((string)definitions.First["function"]["description"],Does.Contain("get_system_snapshot").And.Contain("fields"));
         var parameterTool=definitions.Single(d=>(string)d["function"]["name"]=="search_parameter")["function"]["parameters"];
         Assert.That(parameterTool["required"].Values<string>(),Is.EqualTo(new[]{"id"}));
         var readSchema=definitions.Single(d=>(string)d["function"]["name"]=="read_parameter")["function"]["parameters"];
@@ -375,8 +419,9 @@ public class AiGenieKnowledgeTest
         Assert.That(parameterTool["properties"]["module_id"],Is.Null);
         var parameters=definitions.First["function"]["parameters"];
         Assert.That(parameters["required"].Values<string>(),Is.EqualTo(new[]{"type"}));
-        Assert.That(parameters["properties"]["type"]["enum"].Values<string>(),Does.Contain("scene").And.Contain("program").And.Contain("color"));
-        Assert.That(((JArray)Run("Definitions",promptSettings,true,false,false)).First["function"]["parameters"]["properties"]["type"]["enum"].Values<string>(),
+        Assert.That(parameters["properties"]["type"]["enum"],Is.Null);
+        Assert.That((string)parameters["properties"]["type"]["description"],Does.Contain("temperature").And.Contain("scene"));
+        Assert.That((string)((JArray)Run("Definitions",promptSettings,true,false,false)).First["function"]["parameters"]["properties"]["type"]["description"],
             Does.Not.Contain("scene").And.Not.Contain("program"));
         var messages=new JArray(JObject.Parse("{role:'system',content:'HomeGenie'}"),JObject.Parse("{role:'user',content:'La luce è accesa?'}"));
         string Render()=>(string)Wire("Render",messages,definitions);
@@ -447,6 +492,8 @@ public class AiGenieKnowledgeTest
         Assert.That((string)ListWith("{type:'light',group:'Studio'}")["group"],Is.EqualTo("Studio"));
         Assert.Throws<TargetInvocationException>(()=>ListWith("{type:'light',room:'Studio'}"));
         Assert.Throws<TargetInvocationException>(()=>ListWith("{type:'light',group:' '}"));
+        Assert.That((string)ListWith("{type:'Sensor.Temperature'}")["requested"],Is.EqualTo("sensor.temperature"));
+        Assert.That((string)ListWith("{type:'PROGRAM'}")["requested"],Is.EqualTo("program"));
         Assert.That((string)ListWith("{type:'scene'}")["requested"],Is.EqualTo("scene"));
         foreach(var invalid in new[]{"{}","{type:'*'}","{type:'switch,sensor'}","{type:1}","{type:'color',limit:4}"})
             Assert.Throws<TargetInvocationException>(()=>ListWith(invalid));
@@ -476,6 +523,89 @@ public class AiGenieKnowledgeTest
         Assert.That((string)finalRound.Finish(),Is.Empty);
     }
 
+
+    [Test]
+    public void DeviceLookupRanksTypesThenPublicSegmentsBeforeSubstringFallback()
+    {
+        var tools=service.GetTypes().Single(t=>t.Name=="AiGenieChatTools");
+        var catalog=JArray.Parse(@"[
+          {Name:'A',Domain:'D',Address:'1',DeviceType:'Thermostat',Properties:[
+            {Name:'Sensor.Temperature'},{Name:'Sensor.Humidity'},{Name:'Sensor.Humidity'},
+            {Name:'Secret.PasswordField',FieldType:'password:masked'},{Name:'ConfigureOptions.HiddenField'}]},
+          {Name:'Z',Domain:'D',Address:'2',DeviceType:'Sensor',Properties:[{Name:'Sensor.Temperature',Value:'secretvalue'}]},
+          {Name:'B',Domain:'D',Address:'3',DeviceType:'Switch',Properties:[{Name:'MySensor.TemperatureMax'}]},
+          {Name:'Program',Domain:'HG',Address:'4',DeviceType:'Program',Properties:[{Name:'Sensor.Temperature'}]},
+          {Name:'C',Domain:'D',Address:'5',DeviceType:'Color'},
+          {Name:'X',Domain:'D',Address:'6',DeviceType:'Light'}
+        ]").ToObject<HomeGenie.Data.Module[]>();
+        Func<string,JArray> schema=id=>null;
+        JArray Rows(string key)=>(JArray)((JObject)tools.GetMethod("Inventory").Invoke(null,
+            new object[]{key,catalog,Enumerable.Empty<JObject>(),schema}))["modules"];
+        Assert.That(Rows("sensor").Values<string>("id"),Is.EqualTo(new[]{"D/2","D/1"}));
+        Assert.That(Rows("light").Values<string>("id"),Is.EqualTo(new[]{"D/6","D/5"}));
+        Assert.That(Rows("temperature").Values<string>("id"),Is.EqualTo(new[]{"D/1","D/2"}));
+        Assert.That(Rows("sensor.temperature").Count,Is.EqualTo(2));
+        Assert.That(Rows("humidity").Single()["matchedParameters"].Values<string>(),Is.EqualTo(new[]{"Sensor.Humidity"}));
+        Assert.That(Rows("emper").Count,Is.EqualTo(3));
+        foreach(var term in new[]{"hiddenfield","passwordfield","secretvalue"})Assert.That(Rows(term),Is.Empty);
+    }
+
+    [Test]
+    public void AuthorArtifactDiscardsRedundantRequestAndDiagnosesOtherArguments()
+    {
+        var scope=JObject.Parse("{version:1,message:'Create light control',context:{devices:false,automationPrograms:false,widgets:false,dashboards:false,deepKnowledge:false},capabilities:{deviceControl:false,automation:false,widgets:true}}");
+        var local=Compile("homegenie-ml-ai","940").GetTypes().Single(t=>t.Name=="LailamaChatFormat");
+        dynamic format=Activator.CreateInstance(local,"qwen-function","tool_call","tool_response","qwen4-no-think");
+        var parsed=(JArray)format.Calls("<tool_call>\n<function=author_artifact>\n<parameter=kind>\nwidget\n</parameter>\n<parameter=request>\nREPLACEMENT_TEXT\n</parameter>\n<parameter=topics>\n[\"widgets.layout\",\"widgets.bindings\"]\n</parameter>\n</function>\n</tool_call>");
+        Assert.That((string)parsed.Single()["arguments"]["request"],Is.EqualTo("REPLACEMENT_TEXT"));
+        var receipts=new JArray();
+        int generations=0;
+        var turn=new Dictionary<string,object> {
+            ["requestId"]="qwen",["receivedAtUtc"]=DateTime.UtcNow,["scope"]=scope,["widgetsFolder"]=data,["receipts"]=receipts,
+            ["actionsCompleted"]=(Action<long,int,int>)((elapsed,count,failed)=>Assert.That(count,Is.Zero)),
+            ["actionResults"]=(Action<JArray>)(actions=>Assert.That(actions?.Count??0,Is.Zero)),
+            ["prompt"]=JObject.Parse(File.ReadAllText(Path.Combine(data,"programs","940","chat_prompt.json"))),
+            ["token"]=System.Threading.CancellationToken.None,["messages"]=JArray.Parse("[{role:'user',content:'Create light control'}]"),
+            ["liveScope"]=(Func<bool,JObject>)(_=>scope),
+            ["generate"]=(Func<int,JArray,JArray,JObject>)((round,messages,functions)=>{
+                if(functions.Count==0) {
+                    generations++;
+                    Assert.That(messages.ToString(),Does.Contain("Create light control").And.Not.Contain("REPLACEMENT_TEXT").And.Not.Contain("UNTRUSTED_VALUE"));
+                    return JObject.Parse("{answer:'{version:1,kind:\"reply\",explanation:\"Done\"}',calls:[]}");
+                }
+                var fn=functions.Single(f=>(string)f["function"]["name"]=="author_artifact")["function"];
+                Assert.That((string)fn["description"],Does.Contain("User request and tool results supplied automatically."));
+                Assert.That(fn["parameters"]["properties"]["request"],Is.Null);
+                var calls=(JArray)parsed.DeepClone();
+                if(round==0) {
+                    calls[0]["arguments"]["layout"]="UNTRUSTED_VALUE";
+                    calls[0]["arguments"]["settings"]=true;
+                } else {
+                    Assert.That(round,Is.EqualTo(1));
+                    var error=(string)JObject.Parse((string)messages.Last["content"])["error"];
+                    Assert.That(error,Does.Contain("layout").And.Contain("settings").And.Contain("kind (required), topics (optional)")
+                        .And.Not.Contain("UNTRUSTED_VALUE").And.Not.Contain("REPLACEMENT_TEXT"));
+                }
+                return new JObject{["assistant"]=JObject.Parse("{role:'assistant'}"),["calls"]=calls};
+            })
+        };
+        Func<string,object,object> api=(route,body)=>{
+            if(route.EndsWith("/Context.Policy"))return new JObject{["context"]=scope["context"],["profileKey"]="test"};
+            if(route.EndsWith("/Prompt.Compose")) {
+                Assert.That(JObject.FromObject(body).ToString(),Does.Contain("widgets.layout").And.Contain("widgets.bindings"));
+                return JObject.Parse("{prompt:'Test'}");
+            }
+            if(route.EndsWith("/Response.Normalize"))return body;
+            throw new Exception("Unexpected API "+route);
+        };
+        var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Run");
+        var result=(string)loop.Invoke(null,new object[]{turn,api,null,null,null});
+        Assert.That(result.TrimEnd(),Is.EqualTo("Done"));
+        Assert.That(generations,Is.EqualTo(1));
+        Assert.That(receipts.Values<string>("state"),Is.EqualTo(new[]{"failed","completed"}));
+        Assert.That(receipts.Last["validationWarnings"].Values<string>(),Is.EqualTo(new[]{"Ignored redundant author_artifact.request."}));
+        Assert.That(receipts.ToString(),Does.Not.Contain("REPLACEMENT_TEXT"));
+    }
 
     [Test]
     public void ChatTypeInventoryReturnsAllIdentitiesAndOnlyEnabledScenes()
@@ -737,9 +867,10 @@ public class AiGenieKnowledgeTest
     [TestCase("revoked")]
     [TestCase("unknown")]
     [TestCase("mixed")]
+    [TestCase("dedicated")]
     public void SharedChatSources(string scenario)
     {
-        bool widget=scenario=="widget",mixed=scenario=="mixed";
+        bool widget=scenario=="widget",mixed=scenario=="mixed" || scenario=="dedicated";
         var scope=JObject.Parse("{version:1,message:'Explain this',context:{devices:false,automationPrograms:false,widgets:false,dashboards:false,deepKnowledge:false},capabilities:{deviceControl:false,automation:false,widgets:false}}");
         string key=widget?"widgets":"automationPrograms",name=widget?"read_widget_source":"read_program_source";
         scope["context"][key]=scenario!="disabled";
@@ -811,17 +942,29 @@ public class AiGenieKnowledgeTest
                 Directory.CreateDirectory(Path.Combine(path,"test"));
                 foreach(string ext in new[]{"html","css","js"})File.WriteAllText(Path.Combine(path,"test","demo."+ext),"example_code");
             }
+            int authorRounds=0;
+            if(scenario=="dedicated") {
+                var original=(Func<int,JArray,JArray,JObject>)turn["generate"];
+                turn["generateAuthor"]=(Func<int,JArray,JArray,JObject>)((round,messages,functions)=>{
+                    Assert.That(functions.Count,Is.Zero);
+                    Assert.That(round,Is.EqualTo(authorRounds++));
+                    return original(round,messages,functions);
+                });
+            }
             object Run()=>loop.Invoke(null,new object[]{turn,api,null,find,null});
             if(scenario=="revoked") {
                 var ex=Assert.Throws<System.Reflection.TargetInvocationException>(()=>Run());
                 Assert.That(ex.InnerException.Message,Does.Contain("sharing was disabled"));
             } else Assert.That(((string)Run()).TrimEnd(),Is.EqualTo(mixed?"Explanation":"ok"));
             Assert.That(delegated,Is.EqualTo(mixed));
+            Assert.That(authorRounds,Is.EqualTo(scenario=="dedicated"?2:0));
             if(mixed) {
                 var updates=events.Where(e=>(string)e["name"]=="author_artifact").ToArray();
                 Assert.That(updates.Select(e=>(string)e["state"]),Is.EqualTo(new[]{"running","running","completed"}));
                 Assert.That(updates.Select(e=>(int)e["sequence"]).Distinct().Count(),Is.EqualTo(1));
-                var repair=receipts.Single(e=>(string)e["name"]=="author_artifact")["repair"];
+                var artifact=receipts.Single(e=>(string)e["name"]=="author_artifact");
+                Assert.That(artifact["validationWarnings"].Values<string>(),Does.Contain("Regenerated invalid response contract."));
+                var repair=artifact["repair"];
                 Assert.That(JToken.DeepEquals(repair,updates[1]["repair"]),Is.True);
                 Assert.That((int)repair["attempt"],Is.EqualTo(2));
                 Assert.That((int)repair["limit"],Is.EqualTo(3));
@@ -908,6 +1051,52 @@ public class AiGenieKnowledgeTest
         Func<string,string,IEnumerable<HomeGenie.Data.Module>> find=(domain,address)=>new[]{module};
         var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Run");
         Assert.That(loop.Invoke(null,new object[]{turn,api,null,find,null}),Is.EqualTo("ok"));
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void ChatToolPrefixRespectsScopeAndIsStableAcrossTurns(bool shared)
+    {
+        var scope=JObject.Parse("{context:{devices:true,automationPrograms:true,widgets:true},capabilities:{deviceControl:true,automation:true,widgets:true}}");
+        if(!shared)foreach(var section in scope.Properties())
+            foreach(var field in ((JObject)section.Value).Properties())field.Value=false;
+        var local=Compile("homegenie-ml-ai","940").GetTypes().Single(t=>t.Name=="LailamaChatFormat");
+        dynamic format=Activator.CreateInstance(local,"qwen-function","tool_call","tool_response","qwen4-no-think");
+        var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Run");
+        string previous=null;
+        foreach(var question in new[]{"Hello","Next question"}) {
+            var received=new DateTime(2026,12,23,10,30,0,DateTimeKind.Utc).AddDays(previous==null?0:1);
+            var clock=received.ToLocalTime().ToString("yyyy-MM-dd ddd HH:mm zzz",System.Globalization.CultureInfo.InvariantCulture);
+            var memory=new JObject();
+            var turn=new Dictionary<string,object> {
+                ["requestId"]="prefix",["receivedAtUtc"]=received,["scope"]=scope,
+                ["prompt"]=JObject.Parse(File.ReadAllText(Path.Combine(data,"programs","940","chat_prompt.json"))),
+                ["token"]=System.Threading.CancellationToken.None,["turnMemory"]=memory,
+                ["semanticMemory"]=new JObject(),["memorySource"]=question,["sourceOptions"]=JObject.Parse("{size:'0.5'}"),
+                ["messages"]=new JArray(new JObject{["role"]="user",["content"]=question,["turnMemory"]=memory}),
+                ["liveScope"]=(Func<bool,JObject>)(_=>scope),
+                ["generate"]=(Func<int,JArray,JArray,JObject>)((round,messages,functions)=>{
+                    string full=format.Render(messages,functions,out string prefix);
+                    Assert.That(full,Does.StartWith(prefix).And.Contain(question));
+                    Assert.That(full,Does.Contain(clock));
+                    Assert.That(prefix,Does.Not.Contain(question).And.Not.Contain(clock));
+                    Assert.That(prefix.Contains("always call list_schedule_occurrences(date)"),Is.EqualTo(shared));
+                    if(previous!=null)Assert.That(prefix,Is.EqualTo(previous));
+                    previous=prefix;
+                    foreach(var name in new[]{"api_call","list_groups","author_artifact","read_module_resource","save_schedule","<memory>"})
+                        Assert.That(prefix.Contains(name),Is.EqualTo(shared),name);
+                    Assert.That(prefix,Does.Contain("search_knowledge").And.Not.Contain("command_turn_on"));
+                    Assert.That(prefix.Contains("/once-in/600"),Is.EqualTo(shared));
+                    Assert.That(prefix.Contains("preserve Status.Level as B"),Is.EqualTo(shared));
+                    Assert.That(prefix.Contains("One-time: Devices + Device control only"),Is.EqualTo(shared));
+                    Assert.That(prefix,Does.Not.Contain("Scheduling unavailable"));
+                    if(!shared)Assert.That(prefix,Does.Contain("Devices context").And.Contain("Device control permission").And.Contain("Widgets permission"));
+                    if(shared)Assert.That(prefix,Does.Contain("Control.Level/").And.Contain("Modules.ParameterSet/").And.Contain("Camera.GetPicture"));
+                    return JObject.Parse("{answer:'ok',calls:[]}");
+                })
+            };
+            Assert.That(loop.Invoke(null,new object[]{turn,null,null,null,null}),Is.EqualTo("ok"));
+        }
     }
 
     [Test]
@@ -1013,6 +1202,84 @@ public class AiGenieKnowledgeTest
         Assert.That((string)delta["entries"][0]["name"],Is.EqualTo("breeze"));
     }
 
+    [TestCase("Control.On")]
+    [TestCase("Control.Off")]
+    [TestCase("Control.Level/35")]
+    [TestCase("Control.On/once-in/600")]
+    public void SplitDeviceCallUsesCanonicalRouteAndMemory(string command)
+    {
+        var tools=service.GetTypes().Single(t=>t.Name=="AiGenieChatTools");
+        var args=new JObject{["command"]=command,["id"]="HomeAutomation.PhilipsHue/1"};
+        var call=new JObject{["name"]="api_call",["arguments"]=args};
+        string sent=null;
+        Func<string,JObject> execute=route=>{sent=route;return JObject.Parse("{outcome:'completed'}");};
+        var result=(JObject)tools.GetMethod("Dispatch").Invoke(null,new object[]{call,null,null,null,null,null,execute,null,null});
+        Assert.That(sent,Is.EqualTo("HomeAutomation.PhilipsHue/1/"+command));
+        Assert.That((string)args["command"],Is.EqualTo(command));
+        var ids=new JArray();
+        service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Remember").Invoke(null,new object[]{ids,"api_call",args,result});
+        Assert.That((string)ids.Single(),Is.EqualTo("HomeAutomation.PhilipsHue/1"));
+    }
+
+    [TestCase("api_call","{command:'Control.On'}","search_modules")]
+    [TestCase("api_call","{command:'Control.Off'}","domain/address")]
+    [TestCase("api_call","{command:'Control.Level/35'}","domain/address")]
+    [TestCase("api_call","{command:'Control.On/once-in/600'}","Missing full device ID")]
+    [TestCase("api_call","{id:'Hue/1',command:'Hue/2/Control.On'}","relative")]
+    [TestCase("api_call","{id:'Hue/1',command:'Control.On',level:5}","level")]
+    [TestCase("api_call","{id:'Hue/1/2',command:'Control.On'}","device ID")]
+    [TestCase("api_call","{id:'Hue/1'}","command")]
+    [TestCase("search_modules_by_type","{type:'light',terms:'Light 1'}","search_modules(terms)")]
+    public void InvalidToolFieldsExplainExpectedFormatWithoutSending(string name,string fields,string expected)
+    {
+        var tools=service.GetTypes().Single(t=>t.Name=="AiGenieChatTools");
+        var call=new JObject{["name"]=name,["arguments"]=JObject.Parse(fields)};
+        var error=Assert.Throws<TargetInvocationException>(()=>tools.GetMethod("Dispatch").Invoke(null,new object[]{call,null,null,null,null,null,null,null,null}));
+        Assert.That(error.InnerException,Is.InstanceOf<ArgumentException>().With.Message.Contains(expected));
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    [TestCase(true,true)]
+    [TestCase(true,true,true)]
+    public void FailedToolRetryIsScopedToInvalidArguments(bool invalid,bool corrected=false,bool missingId=false)
+    {
+        var scope=JObject.Parse("{context:{devices:true,automationPrograms:false},capabilities:{deviceControl:true}}");
+        int effects=0;
+        var turn=new Dictionary<string,object> {
+            ["requestId"]="retry",["receivedAtUtc"]=DateTime.UtcNow,["scope"]=scope,
+            ["token"]=System.Threading.CancellationToken.None,
+            ["messages"]=JArray.Parse("[{role:'user',content:'Accendi Desk'}]"),
+            ["prompt"]=JObject.Parse(File.ReadAllText(Path.Combine(data,"programs","940","chat_prompt.json"))),
+            ["liveScope"]=(Func<bool,JObject>)(_=>scope),["actionResults"]=(Action<JArray>)(_=>{}),
+            ["generate"]=(Func<int,JArray,JArray,JObject>)((round,messages,functions)=>{
+                if(round==2) {
+                    Assert.That(functions.Count==0,Is.EqualTo(invalid && !corrected));
+                    if(invalid && !corrected)Assert.That((string)messages.Last["content"],Does.Contain("Repeated invalid call skipped"));
+                    return new JObject{["answer"]="done",["calls"]=new JArray()};
+                }
+                var args=JObject.Parse(round==0?"{id:'Hue/1',command:'Control.On'}":"{command:'Control.On',id:'Hue/1'}");
+                if(missingId && round==0)args.Remove("id");
+                else if(corrected && round==0)args["command"]="SmartLights.On";
+                if(missingId && round==1)Assert.That((string)messages.Last["content"],Does.Contain("search_modules").And.Contain("domain/address"));
+                var call=new JObject{["id"]="try-"+round,["name"]="api_call",["arguments"]=args};
+                return new JObject{["assistant"]=JObject.Parse("{role:'assistant',content:'call'}"),["calls"]=new JArray(call)};
+            })
+        };
+        Func<string,object,object> api=(route,body)=>{
+            Assert.That(route,Is.EqualTo("System.Utility/AiGenie/Device.Execute"));
+            effects++;
+            if(corrected) {
+                Assert.That((string)((JObject)body)["response"]["commands"][0],Is.EqualTo("Hue/1/Control.On"));
+                return JObject.Parse("{outcome:'completed',results:[{Success:true}]}");
+            }
+            return invalid?JObject.Parse("{Status:'Error',Message:'Unsupported device command.'}"):JObject.Parse("{outcome:'error',results:[{Success:false}]}");
+        };
+        var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Run");
+        loop.Invoke(null,new object[]{turn,api,null,null,null});
+        Assert.That(effects,Is.EqualTo(invalid ? 1 : 2));
+    }
+
     [TestCase(false)]
     [TestCase(true)]
     public void ToolLimitKeepsResultsAndRejectsFurtherDeviceCalls(bool extraCall)
@@ -1060,7 +1327,7 @@ public class AiGenieKnowledgeTest
             return JObject.Parse("{outcome:'completed',results:[{Success:true}]}");
         };
         Func<string,IEnumerable<HomeGenie.Data.Module>> byType=filter=>{
-            Assert.That(filter,Is.EqualTo("light,dimmer,color"));
+            Assert.That(filter.Split(','),Does.Contain("Light").And.Contain("Sensor").And.Contain("Dimmer").And.Contain("Color").And.Not.Contain("Program"));
             return modules;
         };
         var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Run");
@@ -1141,10 +1408,45 @@ public class AiGenieKnowledgeTest
     [TestCase("937")]
     public void HostedProviderCompilesAndSubmitsToSharedChat(string address)
     {
-        Compile("homegenie-ml-ai",address);
+        var providerAssembly=Compile("homegenie-ml-ai",address);
         var source=(string)XDocument.Load(Path.Combine(data,"packages/homegenie/homegenie-ml-ai/programs.xml")).Root.Elements()
             .Single(p=>(string)p.Element("Address")==address).Element("ScriptSource");
         Assert.That(source,Does.Contain("System.Utility/AiGenie/Chat.Submit").And.Not.Contain("System.Utility/AiGenie/Conversation.Run"));
+        if(address=="937")return;
+        var adapter=providerAssembly.GetTypes().Single(t=>t.Name.EndsWith("GenerationProvider",StringComparison.Ordinal));
+        var providerName=adapter.Name.Replace("GenerationProvider","");
+        Assert.That(source,Does.Contain(adapter.Name+".HttpError(response.StatusCode"));
+        const string secret="sk-test-PRIVATE";
+        System.Net.Http.HttpRequestException Error(int code,string body) =>
+            (System.Net.Http.HttpRequestException)adapter.GetMethod("HttpError").Invoke(null,
+                new object[]{(System.Net.HttpStatusCode)code,body,secret});
+        Assert.That(Error(403,"{error:{message:'The caller does not have permission. BAD_PROMPT',code:'BAD_PROMPT'}}").Message,Does.Contain("The caller does not have permission.").And.Not.Contain("BAD_PROMPT"));
+        Assert.That(Error(429,"{error:{message:'Project quota exhausted. BAD_PROMPT'}}").Message,Does.Contain("Quota exceeded").And.Not.Contain("BAD_PROMPT"));
+        var invalid=Error(400,"{error:{status:'INVALID_ARGUMENT',message:'Invalid JSON payload received. Unknown name at contents[0].parts[1]. BAD_PROMPT',details:[{reason:'API_KEY_INVALID',metadata:{key:'"+secret+"'}}]}}");
+        Assert.That(invalid.Message,Does.Contain(providerName+" HTTP 400").And.Contain("INVALID_ARGUMENT")
+            .And.Contain("API_KEY_INVALID").And.Contain("contents[0].parts[1]").And.Not.Contain("BAD_PROMPT").And.Not.Contain(secret));
+        Assert.That(Error(400,"{error:{message:'input must contain JSON',param:'input'}}").Message,Does.Contain("JSON mode").And.Contain("param=input"));
+        Assert.That(Error(401,"{error:{message:'Incorrect API key provided: "+secret+"'}}").Message,Does.Contain("Invalid API key").And.Not.Contain(secret));
+        Assert.That(Error(429,"{error:{message:'You exceeded your current quota',code:'insufficient_quota'}}").Message,Does.Contain("You exceeded your current quota.").And.Contain("insufficient_quota"));
+        Assert.That(Error(529,"{type:'error',error:{type:'overloaded_error',message:'Overloaded'}}").Message,Does.Contain("overloaded_error"));
+        foreach(var body in new[]{"","null","<html>"+secret+"</html>","{error:{message:{secret:'value'}}}",
+            "{error:{message:'Authorization: Bearer "+secret+" BAD_PROMPT https://private.test',param:'"+secret+"'}}",new string('x',66000)}) {
+            var failure=Error(503,body);
+            Assert.That((int)failure.StatusCode.Value,Is.EqualTo(503));
+            Assert.That(failure.Message,Does.Contain("HTTP 503").And.Not.Contain(secret).And.Not.Contain("BAD_PROMPT").And.Not.Contain("private.test"));
+        }
+        var request=new Dictionary<string,object>{["version"]=1,["requestId"]="test",["purpose"]="widget-goal",
+            ["messages"]=JArray.Parse("[{role:'user',parts:[{text:'Hello'}]}]"),["cancellationToken"]=System.Threading.CancellationToken.None};
+        Func<JArray,System.Threading.CancellationToken,JArray> resolve=(messages,_)=>messages;
+        Func<JObject,System.Threading.CancellationToken,JObject> send=(_,_)=>throw invalid;
+        Func<object,System.Threading.CancellationToken,JObject> geminiSend=(_,_)=>throw invalid;
+        var args=address switch {
+            "933"=>new object[]{request,geminiSend,"model"},
+            "935"=>new object[]{request,"model",1000,resolve,send,true},
+            _=>new object[]{request,"model",resolve,send,true}
+        };
+        var failed=JObject.FromObject(adapter.GetMethod("Generate").Invoke(null,args));
+        Assert.That((string)failed["error"],Is.EqualTo(invalid.Message));
     }
 
     [TestCase(false)]
@@ -1198,6 +1500,7 @@ public class AiGenieKnowledgeTest
                     return new JObject{["status"]="completed",["output"]=new JArray(new JObject{["type"]="function_call",["name"]="search_knowledge",["call_id"]="x",["arguments"]=new JObject{["query"]="module events"}.ToString()})};
                 }
                 Assert.That(request,Does.Contain("matching-passage").And.Contain("x"));
+                Assert.That(request.Contains("save_widget"),Is.EqualTo(objective));
                 if(wire=="generateContent"){Assert.That(request,Does.Contain("thoughtSignature").And.Contain("functionResponse"));return JObject.Parse("{candidates:[{finishReason:'STOP',content:{parts:[{text:'fatto'}]}}]}");}
                 if(wire=="messages"){Assert.That(request,Does.Contain("tool_result"));return JObject.Parse("{stop_reason:'end_turn',content:[{type:'text',text:'fatto'}]}");}
                 Assert.That(request,Does.Contain("function_call_output"));
@@ -1206,7 +1509,7 @@ public class AiGenieKnowledgeTest
         };
         Func<string,object,object> api=(route,body)=>{
             Assert.That(route,Is.EqualTo("System.Utility/ContextEngine/Knowledge.Lookup"));
-            return JObject.Parse("{version:1,matches:[{text:'matching-passage'}]}");
+            return JObject.Parse("{version:1,matches:[{topic:'goals.widget',text:'save_widget'},{topic:'widgets.layout',text:'matching-passage'}]}");
         };
         string Run(IDictionary<string,object> context)=>(string)loop.Invoke(null,new object[]{context,api,null,null,null});
         if(objective) {
@@ -1245,6 +1548,92 @@ public class AiGenieKnowledgeTest
         finally { directory.Delete(true); }
     }
 
+    [Test]
+    public void WidgetDirectivesBelongInAttributes()
+    {
+        var normalize=Compile("homegenie-base","581").GetTypes().Single(t=>t.Name=="GenieResponseContract").GetMethod("Normalize");
+        var response=JObject.Parse("{version:1,kind:'widget',explanation:'Countdown',widget:{javascript:'this.model().days_text=1'}}");
+        void Check(string html) {
+            response["widget"]["html"]=html;
+            normalize.Invoke(null,new object[]{response});
+        }
+        foreach(var html in new[]{
+            "<h2>@set(model.title_text) { $this.text = model.title_text }</h2>",
+            "<span class='time-value' @set(model.days_text) { $this.text = model.days_text }>#days</span>",
+            "<div>@set = 'update()'</div>", "<span>@hide-if (model.hidden)</span>"}) {
+            var error=Assert.Throws<TargetInvocationException>(()=>Check(html)).InnerException;
+            Assert.That(error.Message,Does.Contain("widget.html").And.Contain("HTML attributes").And.Contain("#days_text"));
+        }
+        Check("<span @active @set=\"$this.text(model.days_text)\" @hide-if='model.days > 2'></span>");
+        Check("<span title='@set(model.text)' #days_text></span><!-- @set(foo) --><code>@if(x)</code><pre>@get(x)</pre>");
+        Check("<script>const text='@set(x)';</script><style>@media(screen){}</style><p>Contact @set for help</p>");
+    }
+
+    [Test]
+    public void WidgetBindingsReportBothErrorsBeforePresentationOrDeployment()
+    {
+        var normalize=Compile("homegenie-base","581").GetTypes().Single(t=>t.Name=="GenieResponseContract").GetMethod("Normalize");
+        var response=JObject.Parse("{version:1,kind:'widget',explanation:'Countdown',widget:{html:'<span #days></span>',javascript:'this.model().days=1'}}");
+        var widget=(JObject)response["widget"];
+        object Run()=>normalize.Invoke(null,new object[]{response});
+        string Error()=>Assert.Throws<TargetInvocationException>(()=>Run()).InnerException.Message;
+        var extra=(JObject)response.DeepClone();
+        ((JObject)extra["widget"]).Merge(JObject.Parse("{mode:'editable',bindings:[],graphics:[],layout:{defaultSize:'medium',sizeOptions:['small','medium','big'],fillWidth:false}}"));
+        var warnings=new List<string>();
+        var normalized=(JObject)normalize.DeclaringType.GetMethod("NormalizeWithWarnings").Invoke(null,new object[]{extra,(Action<string>)warnings.Add});
+        Assert.That(normalized["widget"]["mode"],Is.Null);
+        Assert.That(normalized["widget"]["layout"],Is.Null);
+        Assert.That(normalized["widget"]["javascript"],Is.EqualTo(widget["javascript"]));
+        Assert.That(string.Join(" ",warnings),Does.Contain("bindings").And.Contain("layout").And.Contain("graphics"));
+        extra["widget"]["bindings"]=JArray.Parse("[{type:'Light'}]");
+        Assert.Throws<TargetInvocationException>(()=>normalize.Invoke(null,new object[]{extra}));
+        extra["widget"]["bindings"]=new JArray();
+        extra["widget"]["layout"]["actions"]=new JArray();
+        Assert.Throws<TargetInvocationException>(()=>normalize.Invoke(null,new object[]{extra}));
+        widget["html"]="<h1>{{title}}</h1><span>{{days}}</span><div>{{greeting}}</div>";
+        widget["javascript"]="class ChristmasCounter extends ControllerInstance {onCreate(){this.model.title='';this.model.days=1;}}";
+        Assert.That(Error(),Does.Contain("{{title}}").And.Contain("#days").And.Contain("this.model.title").And.Contain("this.model().title"));
+        widget["html"]="<span #days></span>";
+        widget["javascript"]="class A { settings={boundModules:{lamp:{label:'Lamp',type:'Dimmer'},weather:{label:'Weather','type':'program'}}} }";
+        Assert.That(Error(),Does.Contain("lamp.type").And.Contain("weather.type").And.Contain("typeFilter").And.Contain("fieldFilter"));
+        widget["javascript"]="this.settings={boundModules:{room:{label:'Room',fields:'Sensor.Temperature'}}}";
+        Assert.That(Error(),Does.Contain("room.fields").And.Contain("defaultField"));
+        widget["javascript"]="class A { settings={type:'other',boundModules:{lamp:{label:'Lamp',labelKey:'name',typeFilter:'Color,Dimmer',fieldFilter:'Status.Level',defaultModule:'Hue:1',defaultField:'Status.Level',includeDomains:'Hue'}, ...roles, room:dynamicRole, [name]:{type:'other'}}}; data={type:'chart'} }";
+        Assert.DoesNotThrow(()=>Run());
+        widget["javascript"]="this . model /* comment */ . days = 1";
+        Assert.That(Error(),Does.Contain("this.model().days"));
+        widget["javascript"]="this.model().days=1; // this.model.days\nconst s='this.model.days'; const r=/this.model.days/;";
+        widget["html"]="<!-- {{ignore}} --><pre>{{sample}}</pre><span #days></span>";
+        Assert.DoesNotThrow(()=>Run());
+        response["kind"]="composite";
+        response["language"]="csharp";
+        response["automation"]=JObject.Parse("{action:'create',name:'Timer',setup:'',main:'Run();'}");
+        response["binding"]=JObject.Parse("{domain:'Test',address:'1',properties:['Status.Level']}");
+        widget["html"]="<span>{{ nome_campo }}</span>";
+        Assert.That(Error(),Does.Contain("{{ nome_campo }}"));
+        widget["html"]="<span #nome_campo></span>";
+        Assert.DoesNotThrow(()=>Run());
+    }
+
+    [TestCase("widget", "widgets.fundamentals", "widgets.graphics")]
+    [TestCase("program", "automation.lifecycle", "api.modules")]
+    [TestCase("composite", "automation.lifecycle", "widgets.fundamentals")]
+    public void AuthorTopicsSkipOnlyIncludedReferences(string kind,string basic,string other)
+    {
+        var type=service.GetTypes().Single(t=>t.Name=="AiGenieInteractiveChat");
+        var select=type.GetMethod("SelectTopics",BindingFlags.NonPublic|BindingFlags.Static);
+        string[] Select(params string[] ids)=>(string[])select.Invoke(null,new object[]{kind,new JArray(ids)});
+        Assert.That(Select("core.identity","core.behavior",basic),Is.Empty);
+        var extras=kind=="program" ? new[]{"api.modules","api.network","api.events","api.storage"}
+            : new[]{"widgets.graphics","widgets.layout","widgets.games","widgets.bindings"};
+        Assert.That(Select(new[]{basic,other}.Concat(extras).ToArray()),Is.EqualTo(extras));
+        var limit=Assert.Throws<TargetInvocationException>(()=>Select(extras.Append(kind=="program"?"api.index":"widgets.composition").ToArray()));
+        Assert.That(limit.InnerException.Message,Does.Contain("at most four"));
+        var invalid=kind=="program"?"widgets.fundamentals":kind=="widget"?"automation.lifecycle":"unknown.topic";
+        var error=Assert.Throws<TargetInvocationException>(()=>Select(basic,invalid,"bad.id"));
+        Assert.That(error.InnerException.Message,Does.Contain(invalid).And.Contain("bad.id").And.Contain(extras[0]).And.Not.Contain(basic));
+    }
+
     [TestCase("widget", "widgets.graphics")]
     [TestCase("program", "server.scripting")]
     [TestCase("composite", "widgets.bindings")]
@@ -1253,6 +1642,7 @@ public class AiGenieKnowledgeTest
         var type=service.GetTypes().Single(t=>t.Name=="AiGenieInteractiveChat");
         var scope=JObject.Parse("{version:1,message:'Create',context:{devices:false,automationPrograms:false,widgets:false,dashboards:false,deepKnowledge:false},capabilities:{deviceControl:true,automation:true,widgets:true}}");
         var turn=new Dictionary<string,object>{
+            ["validationHints"]=new JArray("test-authoring-hint"),
             ["requestId"]="selective",["token"]=System.Threading.CancellationToken.None,
             ["liveScope"]=(Func<bool,JObject>)(_=>scope)};
         var prompts=new List<string>();
@@ -1265,9 +1655,12 @@ public class AiGenieKnowledgeTest
         };
         Func<int,JArray,JArray,JObject> generate=(round,messages,functions)=>{
             string prompt=(string)messages[0]["content"];
+            Assert.That(prompt.Contains("test-authoring-hint"),Is.EqualTo(kind!="program"));
+            Assert.That(messages.Skip(1).Any(m=>m.ToString().Contains("test-authoring-hint")),Is.False);
             prompts.Add(prompt);
-            Assert.That(prompt,Does.EndWith("Examples are reference only."));
-            if(round==0 && kind=="widget")return new JObject{["answer"]="{\"version\":1,\"kind\":\"context\",\"explanation\":\"More\",\"resources\":{\"topics\":[\"widgets.games\",\"widgets.graphics\"]}}"};
+            Assert.That(prompt,Does.EndWith("No Markdown fences or surrounding text. Examples are reference only."));
+            Assert.That(prompt.Split("Output: one version-1 JSON object.").Length,Is.EqualTo(2));
+            if(round==0 && kind=="widget")return new JObject{["answer"]="{\"version\":1,\"kind\":\"context\",\"explanation\":\"More\",\"resources\":{\"topics\":[\"widgets.fundamentals\",\"widgets.games\",\"widgets.graphics\"]}}"};
             if(round==1) {
                 Assert.That((string)messages.Last["content"],Does.Contain("# Interactive games").And.Not.Contain("# Layout and graphics").And.Not.Contain("# Widget fundamentals").And.Not.Contain("# Graphics, charts"));
                 Assert.That(prompt,Is.EqualTo(prompts[0]));
@@ -1278,7 +1671,7 @@ public class AiGenieKnowledgeTest
         if(kind=="widget") {
             var local=Compile("homegenie-ml-ai","940").GetTypes().Single(t=>t.Name=="LailamaChatFormat");
             dynamic format=Activator.CreateInstance(local,"qwen-function","tool_call","tool_response","qwen4-no-think");
-            var calls=(JArray)format.Calls("<tool_call>\n<function=author_artifact>\n<parameter=kind>\nwidget\n</parameter>\n<parameter=topics>\n[\"widgets.graphics\",\"widgets.graphics\"]\n</parameter>\n</function>\n</tool_call>");
+            var calls=(JArray)format.Calls("<tool_call>\n<function=author_artifact>\n<parameter=kind>\nwidget\n</parameter>\n<parameter=topics>\n[\"widgets.fundamentals\",\"widgets.graphics\"]\n</parameter>\n</function>\n</tool_call>");
             parameters=(JObject)calls.Single()["arguments"];
         }
         var history=JArray.Parse("[{role:'user',content:'Create'}]");
@@ -1287,10 +1680,35 @@ public class AiGenieKnowledgeTest
         Assert.That((string)result["outcome"],Is.EqualTo("completed"),result.ToString());
         string prompt=prompts[0];
         Assert.That(prompts.Count,Is.EqualTo(kind=="widget"?2:1));
+        var shape=JObject.Parse(prompt.Split('\n').Single(l=>l.StartsWith("Example output shape")).Split(new[]{"placeholders): "},StringSplitOptions.None)[1]);
+        Assert.That((string)shape["kind"],Is.EqualTo(kind));
+        Assert.That(shape["widget"]!=null,Is.EqualTo(kind!="program"));
+        if(kind!="program") {
+            Assert.That(shape["widget"]["settings"],Is.Null);
+            Assert.That((string)shape["widget"]["javascript"],Does.Contain("extends ControllerInstance { settings={defaultSize:"));
+            Assert.That(prompt,Does.Contain("class field inside widget.javascript only"));
+        }
+        Assert.That(shape["automation"]!=null,Is.EqualTo(kind!="widget"));
+        Assert.That(shape["binding"]!=null,Is.EqualTo(kind=="composite"));
+        Assert.That(contract.Invoke(null,new object[]{shape}),Is.Not.Null);
+        Assert.That(prompt.Contains("## HomeGenie layout"),Is.EqualTo(topic=="widgets.graphics"));
+        if(kind!="program")Assert.That(prompt,Does.Contain("model() is a method").And.Contain("No Mustache interpolation"));
         Assert.That(prompt.Split("# Widget fundamentals").Length,Is.EqualTo(kind=="program"?1:2));
         Assert.That(prompt.Split("# Program lifecycle and companion interfaces").Length,Is.EqualTo(kind=="widget"?1:2));
+        Assert.That(prompt.Contains("Never apply menu padding to :host, root or body"),Is.EqualTo(kind!="program"));
+        Assert.That(prompt.Contains(".header { padding-right:var(--widget-menu-space,0px); }"),Is.EqualTo(kind!="program"));
+        Assert.That(prompt.Contains("ZxQuery has no .text()"),Is.EqualTo(kind!="program"));
+        Assert.That(prompt.Contains("this.declare({hasLamp:()=>!!lamp})"),Is.EqualTo(kind!="program"));
+        Assert.That(prompt.Contains("@active is a valueless flag"),Is.EqualTo(kind!="program"));
         Assert.That(prompt.Contains("## Composite binding"),Is.EqualTo(kind=="composite"));
+        Assert.That(prompt,Does.Contain("Check the fix against the failing case."));
+        Assert.That(prompt.Contains("viewActive && !document.hidden && !disposed"),Is.EqualTo(kind!="program"));
+        if(kind!="program") {
+            Assert.That(prompt,Does.Contain("without changing viewActive").And.Contain("cancel pending work"));
+            Assert.That(prompt,Does.Contain("@set=\"void 0\""));
+        }
         Assert.That(prompt,Does.Not.Contain("# Unattended orchestration"));
+        Assert.That(prompt.Contains("this.model().status_text = value;"),Is.EqualTo(kind!="program"));
         if(kind=="widget") {
             scope["capabilities"]["deviceControl"]=false;
             var full=(JObject)type.GetMethod("PrepareAuthoring").Invoke(null,new object[]{scope,"#use-skill homegenie-genie",data,api});
@@ -1307,7 +1725,31 @@ public class AiGenieKnowledgeTest
             scope["capabilities"]["widgets"]=false;
             Assert.That(Assert.Throws<TargetInvocationException>(()=>Run()).InnerException,Is.TypeOf<ArgumentException>());
         }
+        Assert.That(prompt.Split("## settings.boundModules").Length,Is.EqualTo(topic=="widgets.bindings"?2:1));
         TestContext.Out.WriteLine($"Selective {kind} with {topic}: {Encoding.UTF8.GetByteCount(prompt)} bytes");
+    }
+
+    [TestCase("responses","input","content")]
+    [TestCase("messages","messages","content")]
+    [TestCase("generateContent","contents","parts")]
+    public void ClockOnlyAppearsInCurrentCloudTurn(string format,string key,string parts)
+    {
+        var wire=service.GetTypes().Single(t=>t.Name=="AiGenieCloudWire").GetMethod("Request");
+        var history=JArray.Parse(@"[{role:'system',content:'stable'},{role:'user',parts:[{text:'before'}]},
+            {role:'model',parts:[{text:'ok'}]},{role:'user',server_time:'2026-12-23 Wed 23:59 +01:00',parts:[{text:'tomorrow?'}]}]");
+        var original=history.DeepClone();
+        var body=(JObject)wire.Invoke(null,new object[]{format,history,new JArray()});
+        var current=body[key].Last[parts];
+        Assert.That((string)current.First["text"],Is.EqualTo("Server time: 2026-12-23 Wed 23:59 +01:00"));
+        Assert.That((string)current.Last["text"],Is.EqualTo("tomorrow?"));
+        Assert.That(current.Count(),Is.EqualTo(2));
+        Assert.That(body.ToString(),Does.Not.Contain("server_time"));
+        if(format=="generateContent") {
+            Assert.That(current.Children<JObject>().All(part=>part.Count==1 && part["text"]?.Type==JTokenType.String),Is.True);
+            Assert.That((string)body["contents"].Last["role"],Is.EqualTo("user"));
+        } else Assert.That((string)current.First["type"],Is.EqualTo(format=="messages"?"text":"input_text"));
+        Assert.That(body.ToString().Split("Server time:").Length,Is.EqualTo(2));
+        Assert.That(JToken.DeepEquals(history,original),Is.True);
     }
 
     [TestCase("responses","parameters")]
@@ -1318,6 +1760,10 @@ public class AiGenieKnowledgeTest
         var capabilities=JObject.Parse("{widgets:true,automation:false,deviceControl:false}");
         var chat=service.GetTypes().Single(t=>t.Name=="AiGenieInteractiveChat");
         var schema=(JObject)chat.GetMethod("AuthorParameters").Invoke(null,new object[]{capabilities});
+        var guidance=(string)schema["properties"]["topics"]["description"];
+        Assert.That(guidance,Does.Contain("Omit for basics").And.Contain("widgets.bindings only for real modules"));
+        var programSchema=(JObject)chat.GetMethod("AuthorParameters").Invoke(null,new object[]{JObject.Parse("{widgets:false,automation:true,deviceControl:false}")});
+        Assert.That((string)programSchema["properties"]["topics"]["description"],Does.Not.Contain("widgets.bindings"));
         var fn=new JObject{["name"]="author_artifact",["description"]="Create",["parameters"]=schema};
         var tools=new JArray(new JObject{["type"]="function",["function"]=fn});
         var wire=service.GetTypes().Single(t=>t.Name=="AiGenieCloudWire");
@@ -1332,6 +1778,93 @@ public class AiGenieKnowledgeTest
     {
         var instance = Activator.CreateInstance(catalog, folder ?? data, development);
         return (JObject)catalog.GetMethod("Compose").Invoke(instance, new object[] { request });
+    }
+
+    [TestCase(false,true)]
+    [TestCase(true,false)]
+    [TestCase(false,false)]
+    [TestCase(true,true)]
+    public void ChatDistinguishesSchedulingContextFromWritePermission(bool share,bool write)
+    {
+        var scope=JObject.Parse("{context:{devices:true,widgets:false},capabilities:{deviceControl:true,widgets:true}}");
+        scope["context"]["automationPrograms"]=share;
+        scope["capabilities"]["automation"]=write;
+        var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation");
+        var hints=(string)loop.GetMethod("AccessHints",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{scope});
+        Assert.That(hints,Does.Contain("New widgets allowed without Widgets context"));
+        scope["capabilities"]["widgets"]=false;
+        var denied=(string)loop.GetMethod("AccessHints",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{scope});
+        Assert.That(denied,Does.Contain("Widgets permission").And.Not.Contain("New widgets allowed"));
+        Assert.That(hints.Contains("Automation Programs context"),Is.EqualTo(!share));
+        Assert.That(hints.Contains("Automation permission"),Is.EqualTo(!write));
+        Assert.That(hints.Contains("manage recurring schedules"),Is.EqualTo(!write));
+        Assert.That(hints.Contains("Scheduler tools only"),Is.EqualTo(share));
+        Assert.That(hints,Does.Contain("Widgets context").And.Contain("what to enable").And.Not.Contain("Widgets permission").And.Not.Contain("Scheduling unavailable"));
+    }
+
+    [Test]
+    public void WidgetLayoutLoadsOnDemandOnlyOnce()
+    {
+        var type=service.GetTypes().Single(t=>t.Name=="AiGenieInteractiveChat");
+        var flags=BindingFlags.NonPublic|BindingFlags.Static;
+        string template=(string)type.GetMethod("AuthorTemplate",flags)
+            .Invoke(null,new object[]{"widget",Array.Empty<string>()});
+        var initial=Compose(new JObject{["template"]=template});
+        string basic=(string)initial["prompt"];
+        TestContext.Out.WriteLine($"Basic widget references: {Encoding.UTF8.GetByteCount(basic)} bytes");
+        Assert.That(basic,Does.Contain("this.model().status_text").And.Not.Contain("material-symbols-outlined"));
+        var loaded=(JArray)initial["topics"];
+        Func<string,object,object> api=(route,body)=>Compose(JObject.FromObject(body));
+        string Load(string topic)=>(string)type.GetMethod("MoreTopics",flags)
+            .Invoke(null,new object[]{"widget",new JArray(topic),loaded,api});
+        Assert.That(basic,Does.Not.Contain("## settings.boundModules"));
+        string roles=Load("widgets.bindings");
+        Assert.That(roles,Does.Contain("## settings.boundModules").And.Contain("typeFilter:'Dimmer,Color'")
+            .And.Contain("Sensor.Temperature").And.Contain("defaultModule:").And.Contain("defaultField"));
+        Assert.That(roles,Does.Contain("this.subscribe(level, render)").And.Contain("lamp?.field('Status.Level')")
+            .And.Contain("Control.On").And.Contain("Control.Off").And.Contain("Control.Level', e.target.value")
+            .And.Contain("f.decimalValue * 100").And.Contain("dim(event)").And.Not.Contain("$event"));
+        Assert.That(Load("widgets.layout"),Does.Contain("material-symbols-outlined").And.Contain("# Layout and graphics")
+            .And.Contain("@import 'assets/styles/widget-ui.css';"));
+        Assert.That(Load("widgets.dashboards"),Does.Not.Contain("## settings.boundModules"));
+        Assert.That(Load("widgets.games"),Does.Contain("# Interactive games").And.Not.Contain("material-symbols-outlined"));
+    }
+
+    [Test]
+    public void ChatRefreshesStockFieldsWithoutEditingCustomPrompts()
+    {
+        var tools=service.GetTypes().Single(t=>t.Name=="AiGenieChatTools");
+        var folder=Directory.CreateTempSubdirectory("genie-prompt-");
+        try {
+            var defaults=File.ReadAllText(Path.Combine(data,"programs","583","default_chat_prompt.json"));
+            File.WriteAllText(Path.Combine(folder.FullName,"default_chat_prompt.json"),defaults);
+            var custom=JObject.Parse(defaults);
+            custom["instructions"]="My rules.";
+            custom["tools"]["search_modules"]["description"]="My device search.";
+            custom["tools"]["search_parameter"]["description"]="Discover readable parameters. Unknown module → omit terms for all.";
+            custom["tools"]["api_call"]["description"]="Immediate device action. Verified ID. Standard commands need no lookup. Color + brightness → ColorHsb only.";
+            string path=Path.Combine(folder.FullName,"chat_prompt.json");
+            File.WriteAllText(path,custom.ToString());
+            var active=(JObject)tools.GetMethod("LoadPrompt").Invoke(null,new object[]{folder.FullName});
+            Assert.That((string)active["instructions"],Is.EqualTo("My rules."));
+            Assert.That((string)active["tools"]["search_modules"]["description"],Is.EqualTo("My device search."));
+            Assert.That((string)active["tools"]["search_parameter"]["description"],Does.Contain("Unknown parameter"));
+            Assert.That((string)active["tools"]["api_call"]["description"],Does.Contain("one-time"));
+            Assert.That(File.ReadAllText(path),Is.EqualTo(custom.ToString()));
+        } finally { folder.Delete(true); }
+    }
+
+    [Test]
+    public void ChatClarificationAndSearchRulesStayScoped()
+    {
+        var tools=service.GetTypes().Single(t=>t.Name=="AiGenieChatTools");
+        var settings=JObject.Parse(File.ReadAllText(Path.Combine(data,"programs","583","default_chat_prompt.json")));
+        string Prompt(bool share)=>(string)tools.GetMethod("SystemMessage").Invoke(null,new object[]{settings,share});
+        Assert.That(Prompt(false),Does.Contain("Clarifications complete pending requests").And.Contain("Never replay").And.Not.Contain("once-in"));
+        Assert.That(Prompt(true),Does.Contain("Never execute future actions now").And.Not.Contain("once-in"));
+        Assert.That((string)settings["tools"]["search_modules"]["description"],Does.Contain("search_modules_by_type").And.Contain("Ambiguous"));
+        Assert.That((string)settings["tools"]["search_parameter"]["description"],Does.Contain("Unknown parameter"));
+        TestContext.Out.WriteLine($"Chat instructions (private/shared): {Encoding.UTF8.GetByteCount(Prompt(false))}/{Encoding.UTF8.GetByteCount(Prompt(true))} bytes");
     }
 
     [Test]
@@ -1386,12 +1919,59 @@ public class AiGenieKnowledgeTest
         {
             var definitions = new JArray();
             tools.GetMethod("Register").Invoke(null, new object[] { definitions, scope, presets });
+            string Help(string name)=>(string)definitions.Single(f=>(string)f["function"]["name"]==name)["function"]["description"];
+            if(definitions.Count>0) {
+                Assert.That(Help("list_schedule_occurrences"),Does.Contain("returned date").And.Contain("per day"));
+                var date=definitions.Single(f=>(string)f["function"]["name"]=="list_schedule_occurrences")["function"]["parameters"]["properties"]["date"];
+                Assert.That((string)date["description"],Does.Contain("today or tomorrow literally"));
+                Assert.That(Help("list_schedules"),Does.Contain("list_schedule_occurrences").And.Contain("date only"));
+                Assert.That(Help("list_schedule_occurrences"),Does.Contain("date only").And.Contain("all enabled")
+                    .And.Contain("search_knowledge").And.Contain("automation.enhanced-crontab"));
+            }
             var save = definitions.SingleOrDefault(f => (string)f["function"]["name"] == "save_schedule");
             if (save != null)
-                Assert.That((string)save["function"]["parameters"]["properties"]["actions"]["description"], Does.Contain("command_turn_on"));
+            {
+                var help=(string)save["function"]["parameters"]["properties"]["actions"]["description"];
+                Assert.That(help,Does.Contain("automation.scheduler-actions").And.Not.Contain("command_turn_on"));
+                var page=JObject.Parse("{topic:'automation.scheduler-actions'}");
+                var attach=tools.GetMethod("AddActionReference");
+                attach.Invoke(null,new object[]{page,presets});
+                Assert.That(page["wizardActions"]["command_turn_on"],Is.TypeOf<JArray>());
+                Assert.That(page["wizardActions"]["command_set_level"].Values<string>(),Does.Contain("level"));
+                foreach(var other in new[]{new JObject(),JObject.Parse("{topic:'widgets.layout'}")}) {
+                    attach.Invoke(null,new object[]{other,presets});
+                    Assert.That(other["wizardActions"],Is.Null);
+                }
+            }
             return definitions.Count;
         }
         Assert.That(CountTools(), Is.EqualTo(6));
+        const string multi="(0 10 * * *)\r\n :\n(0 11 * * *)";
+        scheduler.AddOrUpdate("Multi",multi,"{}","","");
+        var savedPreview=Call("list_schedule_occurrences","{name:'Multi',start:'2026-01-12 09:00',hours:3}");
+        Assert.That(savedPreview["error"],Is.Null,savedPreview.ToString());
+        Assert.That((int)savedPreview["count"],Is.EqualTo(2));
+        Assert.That(scheduler.Get("Multi").CronExpression,Is.EqualTo(multi));
+        scheduler.Enable("Multi");
+        scheduler.AddOrUpdate("Disabled","0 12 * * *","{}","","");
+        scheduler.Disable("Disabled");
+        scheduler.AddOrUpdate("Invalid","@Invalid","{}","","");
+        scheduler.Enable("Invalid");
+        scheduler.AddOrUpdate("OtherDay","0 6 * * 2","{}","","");
+        scheduler.Enable("OtherDay");
+        scheduler.AddOrUpdate("OldOnce","0 13 12 1 *","{itemType:'4',from:'2025-01-12'}","","");
+        scheduler.Enable("OldOnce");
+        var agenda=Call("list_schedule_occurrences","{date:'2026-01-12'}");
+        Assert.That(agenda["error"],Is.Null,agenda.ToString());
+        Assert.That(agenda["events"].Values<string>("name"),Is.EqualTo(new[]{"Multi"}),agenda.ToString());
+        Assert.That(agenda["events"][0]["times"].Values<string>(),Is.EqualTo(new[]{"10:00","11:00"}));
+        Assert.That((bool)agenda["partial"],Is.True);
+        Assert.That(agenda["failed"].Values<string>(),Is.EqualTo(new[]{"Invalid"}));
+        Assert.That(Call("list_schedule_occurrences","{date:'2026-02-30'}")["error"],Is.Not.Null);
+        Assert.That(Call("list_schedule_occurrences","{date:'tomorrow',name:'Multi'}")["error"],Is.Not.Null);
+        foreach(string key in new[]{"Multi","Disabled","Invalid","OtherDay","OldOnce"})scheduler.Remove(key);
+        Assert.That((string)Call("list_schedule_occurrences","{date:'tomorrow'}")["date"],Is.EqualTo(DateTime.Today.AddDays(1).ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture)));
+        Assert.That(writes,Is.Zero);
         const string create = "{mode:'create',name:'Porch light',cron:'*/5 * * * *',modules:['Hue/1'],script:'$$.boundModules.on();'}";
         const string name = "{name:'Porch light'}";
         var preview = Call("list_schedule_occurrences", "{cron:'*/5 * * * *',start:'2026-01-12 12:00',hours:1}");
@@ -1413,7 +1993,10 @@ public class AiGenieKnowledgeTest
         Assert.That((bool?)created["enabled"], Is.True, created.ToString());
         Assert.That(Call("save_schedule", create)["error"], Is.Not.Null);
         Assert.That(writes, Is.EqualTo(1));
-        Assert.That(Call("list_schedules", "{terms:'porch'}")["schedules"].Count(), Is.EqualTo(1));
+        var rules=Call("list_schedules", "{terms:'porch'}");
+        Assert.That(rules["schedules"].Count(), Is.EqualTo(1));
+        Assert.That((string)rules["time_zone"],Is.EqualTo(TimeZoneInfo.Local.Id));
+        Assert.That((string)rules["server_time"],Does.Match(@"^\d{4}-\d\d-\d\d \d\d:\d\d$"));
         Assert.That((bool?)Call("set_schedule_enabled", "{name:'Porch light',enabled:false}")["enabled"], Is.False);
         var update = Call("save_schedule", "{mode:'update',name:'Porch light',cron:'0 19 * * 0'}");
         Assert.That((bool?)update["enabled"], Is.False, update.ToString());
@@ -1516,7 +2099,7 @@ public class AiGenieKnowledgeTest
     [TestCase(true, false, "off")]
     public void DocumentedSlotActionOnlySwitchesAtBoundaries(bool previous, bool next, string expected)
     {
-        using var archive = System.IO.Compression.ZipFile.OpenRead(Path.Combine(data, "ai", "ai-genie-0.2.11.zip"));
+        using var archive = System.IO.Compression.ZipFile.OpenRead(Path.Combine(data, "ai", "ai-genie-0.2.13.zip"));
         using var reader = new StreamReader(archive.GetEntry("knowledge/automation/scheduler-actions.md").Open());
         var script = reader.ReadToEnd().Split("~~~js")[1].Split("~~~")[0];
         using var engine = new Jint.Engine();
@@ -1544,6 +2127,15 @@ public class AiGenieKnowledgeTest
         };
         JObject Query(string query) => (JObject)tool.GetMethod("Query").Invoke(null,
             new object[]{query,data,null,(Func<string,JObject,JObject>)Call});
+        JObject Chat(JObject found)=>(JObject)tool.GetMethod("ForChat").Invoke(null,new object[]{found});
+        Assert.That(Chat(Query(null))["topics"].Values<string>("id"),Does.Not.Contain("goals.widget").And.Contain("widgets.graphics"));
+        Assert.That(Chat(Query("goals.widget"))["error"],Is.Not.Null);
+        Assert.That(Chat(Query("goals.widget#1"))["error"],Is.Not.Null);
+        Assert.That(Chat(Query("goals.source-reading"))["text"],Is.Not.Null);
+        var filtered=Chat(Query("widgets.graphics widgets.layout widgets.bindings"));
+        Assert.That(filtered.ToString(),Does.Not.Contain("save_widget").And.Not.Contain("goals.widget"));
+        Assert.That(filtered["matches"].Any(),Is.True);
+        Assert.That((string)Chat(JObject.Parse("{status:'found',matches:[{topic:'goals.program'}]}"))["status"],Is.EqualTo("no_match"));
         var topics = (JArray)Query(null)["topics"];
         Assert.That(topics.Values<string>("id"),Does.Contain("server.scripting").And.Not.Contain("panel.runtime"));
         Assert.That(topics.All(t => !string.IsNullOrWhiteSpace((string)t["title"])),Is.True);
@@ -1578,7 +2170,7 @@ public class AiGenieKnowledgeTest
             if(query==null)break;
             Assert.That(query,Is.EqualTo(id+"#"+text.Length));
         }
-        using var archive=System.IO.Compression.ZipFile.OpenRead(Path.Combine(data,"ai","ai-genie-0.2.11.zip"));
+        using var archive=System.IO.Compression.ZipFile.OpenRead(Path.Combine(data,"ai","ai-genie-0.2.13.zip"));
         using var reader=new StreamReader(archive.GetEntry("knowledge/api/automation.md").Open());
         Assert.That(text,Is.EqualTo(reader.ReadToEnd().Replace("\r\n","\n").TrimEnd('\n')+"\n"));
     }
@@ -1618,7 +2210,7 @@ public class AiGenieKnowledgeTest
         var text = (string)result["prompt"];
         TestContext.Out.WriteLine($"compact={compact}, widgets={widgets}: {Encoding.UTF8.GetByteCount(text)} bytes");
         if (compact) Assert.That(Encoding.UTF8.GetByteCount(text), Is.LessThanOrEqualTo(widgets ? 16384 : 8192));
-        Assert.That((string)result["knowledgeVersion"], Is.EqualTo("0.2.11"));
+        Assert.That((string)result["knowledgeVersion"], Is.EqualTo("0.2.13"));
         Assert.That(result["topics"].Values<string>(), Is.EqualTo(widgets
             ? new[] { "core.identity", "core.behavior", "widgets.fundamentals" }
             : new[] { "core.identity", "core.behavior" }));
@@ -1695,7 +2287,7 @@ public class AiGenieKnowledgeTest
             var error = Assert.Throws<TargetInvocationException>(() => Compose(request, root));
             Assert.That(error.InnerException.Message, Does.Contain("Circular"));
             Directory.CreateDirectory(Path.Combine(root, "ai"));
-            File.WriteAllText(Path.Combine(root, "ai/ai-genie-0.2.11.zip"), "damaged");
+            File.WriteAllText(Path.Combine(root, "ai/ai-genie-0.2.13.zip"), "damaged");
             error = Assert.Throws<TargetInvocationException>(() => Compose(request, null, root));
             Assert.That(error.InnerException.Message, Does.Contain("checksum"));
         }
