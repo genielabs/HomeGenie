@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HomeGenie Playground — Explore. Play. Automate.</title>
-  <meta name="description" content="Explore HomeGenie widgets and dashboards, discover Radio Vulkan and find HomeGenie Server, Mini and Panel.">
+  <title>HomeGenie Playground — Explore. Play. Create.</title>
+  <meta name="description" content="Try interactive widgets, create your own with AI Genie and build a Smart Light or Robot Car with HomeGenie Mini.">
   <link rel="stylesheet" href="playground/site.css">
   <script defer src="playground/site.js"></script>
 </head>
@@ -13,39 +13,30 @@
   <nav>
     <a class="logo" href="./"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#6446ee"/><path d="M7 17 18 7l11 10v11H7Z" fill="white"/><path d="M16 15v10l8-5z" fill="#6446ee"/></svg>HomeGenie <span>Playground</span></a>
     <a class="navlink" href="#widgets">Widgets</a>
-    <button class="navlink" id="ai" aria-haspopup="dialog">AI Genie</button>
+    <a class="navlink" href="#create">Create with AI</a>
+    <a class="navlink" href="#mini">Mini projects</a>
+    <a class="navlink" href="#made">Showcase</a>
     <a class="pill dark" href="https://homegenie.it/" title="Documentation">homegenie.it ↗</a>
   </nav>
 </header>
 <main>
-  <div class="intro">
+  <section class="studio" aria-labelledby="welcome">
     <div>
-      <h1>Explore. <em>Play.</em> Automate.</h1>
-      <p>Try widgets in your browser. <button class="create-ai" aria-haspopup="dialog">Create your own with AI Genie →</button></p>
+      <h1 id="welcome">Explore. Play.<br><em>Create.</em></h1>
+      <p>Try a widget, change how it works or build something from scratch. Learn to code with AI Genie in HomeGenie.</p>
+      <div class="paths">
+        <a class="pill purple" href="#widgets">Explore widgets ↓</a>
+        <a class="pill outline" href="#create">Create with AI Genie</a>
+      </div>
     </div>
-  </div>
-  <section class="hero">
-    <article class="radio" id="radio">
-      <div class="disc" aria-hidden="true"><svg viewBox="0 0 240 240"><defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffce88"/><stop offset="1" stop-color="#f26363"/></linearGradient></defs><rect width="240" height="240" fill="url(#sun)"/><circle cx="130" cy="86" r="52" fill="#fff1b1"/><path fill="#de5468" d="M0 114 44 66 66 90 86 79 168 126 222 55 240 80V240H0"/><path fill="#8d3865" d="M0 78 71 139 142 96 181 121 211 81 240 104V240H0"/><path fill="#382453" d="M0 128 35 108 93 164 160 131 207 94 240 116V240H0"/><path fill="#191535" d="M0 162 47 143 96 182 179 158 240 120V240H0"/><path stroke="#ffab7b" stroke-width="3" d="M80 184h99m-83 9h60m-35 10h32m-54 8h34"/></svg></div>
-      <div class="kicker"><span class="waves" aria-hidden="true"></span><span>Seven days. Seven shows. Eight languages.</span></div>
-      <div>
-        <h2>RADIO <span>VULKAN</span></h2>
-        <p>From cooking to gaming, a different show every day. Made with HomeGenie and AI Genie.</p>
+    <div class="canvas" hidden>
+      <div class="board">
+        <div class="board-head"><strong class="kicker">Pixel studio</strong><button id="reset-art">↺ Reset</button></div>
+        <div id="pixels" role="group" aria-label="Pixel editor. Use the arrow keys to move and space to paint."></div>
+        <div class="palette" id="palette" role="group" aria-label="Paint colour"></div>
       </div>
-      <div class="flex">
-        <a class="pill" href="https://genielabs.github.io/radio-vulkan/">Listen now ↗</a>
-        <a href="https://genielabs.github.io/radio-vulkan/#homegenie">Make your own radio ↗</a>
-      </div>
-    </article>
-    <article class="panel">
-      <img src="playground/panel-genie.png" alt="" width="355" height="350">
-      <div>
-        <div class="kicker">Android app</div>
-        <h2>Panel</h2>
-        <p>Your home in your pocket. Lights and sensors at your fingertips.</p>
-      </div>
-      <a class="pill" href="https://play.google.com/store/apps/details?id=com.glabs.homegenieplus">Google Play ↗</a>
-    </article>
+      <button id="art-prompt" aria-haspopup="dialog">Turn my design into a widget →</button>
+    </div>
   </section>
   <section id="widgets">
     <div class="bar flex">
@@ -58,6 +49,73 @@
     <div class="grid" id="grid"></div>
     <button class="pill more" id="more" hidden>Show all widgets ↓</button>
     <noscript>Enable JavaScript to browse the catalog or <a href="https://github.com/genielabs/HomeGenie/tree/master/docs/widgets">browse the source files</a>.</noscript>
+  </section>
+  <section class="block" id="create">
+    <span class="kicker">Learn by doing</span>
+    <h2>Create with AI Genie</h2>
+    <p>Choose an idea and copy the prompt. In HomeGenie, open AI Genie, enable widget creation and paste it into the chat.</p>
+    <div class="lab">
+      <div id="lessons" role="group" aria-label="Choose a project"></div>
+      <div id="lesson"></div>
+    </div>
+    <p class="also">Try asking AI Genie to read a sensor or schedule a light, too. With a vision model, you can ask about a camera image.</p>
+    <div class="paths">
+      <a href="https://homegenie.it/learn/ai">Learn with AI ↗</a>
+      <a href="https://homegenie.it/server/programming/widgets/">Widget guide ↗</a>
+      <a href="https://homegenie.it/server/">Get HomeGenie ↗</a>
+    </div>
+  </section>
+  <section class="block" id="mini">
+    <span class="kicker">HomeGenie Mini · ESP32</span>
+    <h2>Build something real</h2>
+    <p>Try the controls in a simulation, then follow the build guide when you’re ready for hardware.</p>
+    <div class="projects">
+      <article>
+        <img src="playground/smart-light.jpg" class="matrix-photo" width="1600" height="1600" alt="Smart Light 32 × 16 LED matrix displaying a rainbow pattern" loading="lazy">
+        <div>
+          <h3>Smart Light</h3>
+          <p>Draw pixel art, try colour patterns and light up an LED matrix.</p>
+          <button data-demo="mini-smart-light" hidden>Try the widget →</button>
+          <a href="https://homegenie.it/smart-light">Build a Smart Light ↗</a>
+        </div>
+      </article>
+      <article>
+        <img src="playground/robot-car.jpg" width="256" height="256" alt="Robot Car with a raised gripper" loading="lazy">
+        <div>
+          <h3>Robot Car</h3>
+          <p>Explore the driving controls, lift the arm and open the gripper.</p>
+          <button data-demo="mini-robot-car" hidden>Try the widget →</button>
+          <a href="https://homegenie.it/robot-car">Build a Robot Car ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="block" id="made">
+    <span class="kicker">Showcase</span>
+    <h2>Made with HomeGenie</h2>
+    <div class="hero">
+      <article class="radio" id="radio">
+        <div class="disc" aria-hidden="true"><svg viewBox="0 0 240 240"><defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffce88"/><stop offset="1" stop-color="#f26363"/></linearGradient></defs><rect width="240" height="240" fill="url(#sun)"/><circle cx="130" cy="86" r="52" fill="#fff1b1"/><path fill="#de5468" d="M0 114 44 66 66 90 86 79 168 126 222 55 240 80V240H0"/><path fill="#8d3865" d="M0 78 71 139 142 96 181 121 211 81 240 104V240H0"/><path fill="#382453" d="M0 128 35 108 93 164 160 131 207 94 240 116V240H0"/><path fill="#191535" d="M0 162 47 143 96 182 179 158 240 120V240H0"/><path stroke="#ffab7b" stroke-width="3" d="M80 184h99m-83 9h60m-35 10h32m-54 8h34"/></svg></div>
+        <div class="kicker"><span class="waves" aria-hidden="true"></span><span>Seven days. Seven shows. Eight languages.</span></div>
+        <div>
+          <h2>RADIO <span>VULKAN</span></h2>
+          <p>From cooking to gaming, a different show every day. Made with HomeGenie and AI Genie.</p>
+        </div>
+        <div class="flex">
+          <a class="pill" href="https://genielabs.github.io/radio-vulkan/">Listen now ↗</a>
+          <a href="https://genielabs.github.io/radio-vulkan/#homegenie">Make your own radio ↗</a>
+        </div>
+      </article>
+      <article class="panel">
+        <img src="playground/panel-genie.png" alt="" width="355" height="350">
+        <div>
+          <div class="kicker">Android app</div>
+          <h2>Panel</h2>
+          <p>Your home in your pocket. Lights and sensors at your fingertips.</p>
+        </div>
+        <a class="pill" href="https://play.google.com/store/apps/details?id=com.glabs.homegenieplus">Google Play ↗</a>
+      </article>
+    </div>
   </section>
 </main>
 <footer>

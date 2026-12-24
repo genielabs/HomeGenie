@@ -113,6 +113,11 @@ async function loadCatalog() {
       localPath(item.base) && localPath(item.preview) && (!item.archive || localPath(item.archive)));
     if (!data.widgets.length) throw new Error('Empty widget catalog');
     catalog = data;
+    for (const button of document.querySelectorAll('[data-demo]')) {
+      const item = data.widgets.find(widget => widget.id === button.dataset.demo);
+      button.hidden = !item;
+      if (item) button.onclick = () => runWidget(item);
+    }
     renderFilters();
     $('search').disabled = false;
   } catch (error) {
@@ -207,7 +212,11 @@ function showWidget(item) {
   launch.onclick = () => runWidget(item);
   const controls = element('div', '', 'widget-actions');
   controls.append(launch);
-  const actions = [controls];
+  const customize = element('button', 'Customize in HomeGenie', 'pill outline');
+  customize.onclick = () => customizeWidget(item);
+  const create = element('button', 'Create your own with AI', 'pill purple');
+  create.onclick = () => createWidget(item);
+  const actions = [controls, customize, create];
   const html = embedHtml(item);
   if (html) {
     const embed = element('button', '</> Embed it', 'pill embed-button');
@@ -273,13 +282,13 @@ window.addEventListener('message', event => {
 });
 
 $('close').onclick = () => $('modal').close();
-function showAiGenie() {
-  const example = element('div', '', 'ai-example');
-  const prompt = element('p', 'Create a neon clock with a dark background, glowing hands and a button to change the colour.');
+function promptBox(value) {
+  const box = element('div', '', 'ai-example');
+  const prompt = element('p', value);
   const copy = element('button', 'Copy prompt', 'pill dark');
   copy.onclick = async () => {
     try {
-      await navigator.clipboard.writeText(prompt.textContent);
+      await navigator.clipboard.writeText(value);
       copy.textContent = 'Copied ✓';
     } catch {
       const range = document.createRange();
@@ -291,17 +300,135 @@ function showAiGenie() {
     }
   };
   copy.setAttribute('aria-live', 'polite');
-  example.append(element('strong', 'Your first widget', 'kicker'), prompt, copy);
-  show('Create with AI Genie',
-    element('p', 'Open AI Genie in HomeGenie, choose a local or online model and enable widget creation. Start with this prompt.'),
-    example,
-    element('p', 'Try the preview, then ask for a change. “Make the hands move smoothly.” Open the editor to see how it works, or save it to your dashboard.'),
-    element('p', 'In the same chat you can check sensors, control lights and schedule actions. With a vision model, you can also ask about a camera image.'),
-    link('Learn with AI ↗', 'https://homegenie.it/learn/ai'),
-    link('Get HomeGenie ↗', 'https://homegenie.it/server/'));
+  box.append(element('strong', 'AI Genie prompt', 'kicker'), prompt, copy);
+  return box;
 }
-$('ai').onclick = showAiGenie;
-document.querySelector('.create-ai').onclick = showAiGenie;
+
+function returnToWidget(item) {
+  const back = element('button', '← ' + text(item.name), 'embed-back');
+  back.onclick = () => showWidget(item);
+  return back;
+}
+
+function customizeWidget(item) {
+  const steps = element('ol', '', 'steps');
+  for (const step of [
+    'In HomeGenie, open Widgets. Find “' + text(item.name) + '” in the repository and install it if needed.',
+    'Open Installed and search for “' + item.base + item.path + '”. Open the widget in the editor.',
+    'Keep a copy of the original. Try a colour change in CSS and check the preview before saving. Use JavaScript to change the behaviour.'
+  ]) steps.append(element('li', step));
+  show('Customize in HomeGenie', returnToWidget(item), steps,
+    link('Open the widget guide ↗', 'https://homegenie.it/server/programming/widgets/'),
+    link('View source files ↗', repo + '/tree/master/docs/widgets/' + item.base));
+}
+
+function createWidget(item) {
+  const idea = 'Create an original HomeGenie widget inspired by “' + text(item.name) +
+    '”. ' + text(item.description) +
+    ' Start with a simple interactive prototype using sample data. Fit the available space and explain what I can change in the code.';
+  show('Create your own with AI', returnToWidget(item),
+    element('p', 'Copy this starting point into AI Genie in HomeGenie with widget creation enabled. Add your own colours and features.'),
+    promptBox(idea), element('p', 'Test the preview, ask for a change and save your version to a dashboard.'),
+    link('Learn with AI ↗', 'https://homegenie.it/learn/ai'));
+}
+
+const projects = [
+  ['Neon clock', 'Time & animation',
+    'Create a neon analogue clock widget with glowing hands, a dark dial and a colour picker. Show the local time below it.',
+    'Ask for smooth motion. Compare the code that updates the hands before and after the change.'],
+  ['Room monitor', 'Live data',
+    'Create a room climate widget with temperature and humidity. Let me select compatible sensors and show a dash when a reading is missing.',
+    'Choose your sensors. Ask AI Genie to change the background when the temperature exceeds 25 °C.'],
+  ['Memory game', 'Game logic',
+    'Create a playable memory game widget with six pairs of face-down cards, a move counter and a restart button. Use simple geometric shapes.',
+    'Play a round. Ask for a timer, then find the code that stops it when you match the final pair.'],
+  ['Reading timer', 'Events & state',
+    'Create a reading timer widget with a circular progress indicator. Start at 15 minutes and add pause, resume and reset controls.',
+    'Pause and resume the countdown. Ask AI Genie to explain how the widget remembers the remaining time.']
+];
+function selectProject(index) {
+  const [title, , prompt, challenge] = projects[index];
+  for (const button of $('lessons').children) {
+    button.setAttribute('aria-pressed', button.dataset.title === title);
+  }
+  $('lesson').replaceChildren(promptBox(prompt), element('h3', 'Try a change'), element('p', challenge));
+}
+projects.forEach(([title, topic], index) => {
+  const button = element('button', title);
+  button.dataset.title = title;
+  button.append(element('small', topic));
+  button.onclick = () => selectProject(index);
+  $('lessons').append(button);
+});
+selectProject(0);
+
+// Keep each pixel as a palette index so the exported pattern matches the editor.
+const pattern = [
+  '0000000000000',
+  '0001000001000',
+  '0000111110000',
+  '0001111111000',
+  '0011044401100',
+  '0111111111110',
+  '0101111111010',
+  '0002200022000',
+  '0000000000000'
+];
+const colours = ['#242440', '#61f3cc', '#ff8b67', '#b398ff', '#fff39c', '#fc77b3'];
+let paint = 1;
+const cells = [];
+const columns = pattern[0].length;
+const initialPixels = Array.from(pattern.join(''), Number);
+function setPixel(cell, value) {
+  cell.dataset.value = value;
+  cell.style.setProperty('--ink', colours[value]);
+  cell.setAttribute('aria-label', cell.title + ', ' + $('palette').children[value].title);
+}
+['Erase', 'Mint', 'Coral', 'Lilac', 'Yellow', 'Pink'].forEach((name, i) => {
+  const button = element('button', i ? '' : '×');
+  button.title = name;
+  button.setAttribute('aria-label', name);
+  button.style.setProperty('--ink', colours[i]);
+  button.onclick = () => {
+    paint = i;
+    for (const swatch of $('palette').children) swatch.setAttribute('aria-pressed', swatch === button);
+  };
+  $('palette').append(button);
+});
+$('palette').children[paint].click();
+function focusCell(index) {
+  for (const cell of cells) cell.tabIndex = -1;
+  cells[index].tabIndex = 0;
+  cells[index].focus({preventScroll: true});
+}
+initialPixels.forEach((value, i) => {
+  const cell = element('button');
+  cell.tabIndex = i === 0 ? 0 : -1;
+  cell.title = 'Row ' + (Math.floor(i / columns) + 1) + ', column ' + (i % columns + 1);
+  cell.onclick = () => {
+    focusCell(i);
+    setPixel(cell, Number(cell.dataset.value) === paint ? 0 : paint);
+  };
+  cell.onkeydown = event => {
+    const delta = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns}[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    if (cells[i + delta]) focusCell(i + delta);
+  };
+  cells.push(cell);
+  $('pixels').append(cell);
+  setPixel(cell, value);
+});
+$('reset-art').onclick = () => cells.forEach((cell, i) => setPixel(cell, initialPixels[i]));
+$('art-prompt').onclick = () => {
+  const rows = pattern.map((_, row) => cells.slice(row * columns, (row + 1) * columns).map(cell => cell.dataset.value).join(''));
+  const prompt = 'Create a pixel art widget in HomeGenie. Draw this 13 × 9 image on a dark background with square LEDs. Use these palette indices: ' +
+    colours.map((hex, i) => i + '=' + hex).join(', ') + '. Rows from top to bottom:\n' + rows.join('\n') +
+    '\nAdd a button to toggle a soft glow.';
+  show('Make your pixel widget', element('p', 'Your drawing is in the prompt. Copy it into AI Genie in HomeGenie with widget creation enabled, then try the preview.'),
+    promptBox(prompt), link('Get HomeGenie ↗', 'https://homegenie.it/server/'));
+};
+document.querySelector('.canvas').hidden = false;
 
 const radioBase = new URL('playground/radio/', document.baseURI);
 let radioLanguage;
