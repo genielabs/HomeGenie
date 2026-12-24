@@ -229,7 +229,6 @@ function showWidget(item) {
 
 async function runWidget(item) {
   await languageReady;
-  stopDemo();
   const back = element('button', '← Details');
   back.onclick = () => {
     $('modal').classList.remove('simulator');
@@ -254,7 +253,6 @@ async function runWidget(item) {
 }
 
 $('modal').addEventListener('close', () => {
-  stopDemo();
   $('modal').classList.remove('simulator');
   $('details').replaceChildren();
 });
@@ -275,9 +273,36 @@ window.addEventListener('message', event => {
 });
 
 $('close').onclick = () => $('modal').close();
-$('ai').onclick = () => show('AI Genie',
-  element('p', 'Use natural language to control your home, check sensors and schedule automations.'),
-  link('Explore the knowledge base ↗', repo + '/blob/master/docs/ai-genie-knowledge.md'));
+function showAiGenie() {
+  const example = element('div', '', 'ai-example');
+  const prompt = element('p', 'Create a neon clock with a dark background, glowing hands and a button to change the colour.');
+  const copy = element('button', 'Copy prompt', 'pill dark');
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(prompt.textContent);
+      copy.textContent = 'Copied ✓';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(prompt);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = 'Text selected · Copy manually';
+    }
+  };
+  copy.setAttribute('aria-live', 'polite');
+  example.append(element('strong', 'Your first widget', 'kicker'), prompt, copy);
+  show('Create with AI Genie',
+    element('p', 'Open AI Genie in HomeGenie, choose a local or online model and enable widget creation. Start with this prompt.'),
+    example,
+    element('p', 'Try the preview, then ask for a change. “Make the hands move smoothly.” Open the editor to see how it works, or save it to your dashboard.'),
+    element('p', 'In the same chat you can check sensors, control lights and schedule actions. With a vision model, you can also ask about a camera image.'),
+    link('Learn with AI ↗', 'https://homegenie.it/learn/ai'),
+    link('Get HomeGenie ↗', 'https://homegenie.it/server/'));
+}
+$('ai').onclick = showAiGenie;
+document.querySelector('.create-ai').onclick = showAiGenie;
+
 const radioBase = new URL('playground/radio/', document.baseURI);
 let radioLanguage;
 let languages;
@@ -311,116 +336,6 @@ function languagePicker(change) {
   select.onchange = () => change(select.value);
   return select;
 }
-
-async function loadDemo(lang) {
-  const directory = lang === 'en' ? radioBase : new URL(lang + '/', radioBase);
-  const response = await fetch(new URL('edition.json', directory));
-  if (!response.ok) throw new Error('Edition unavailable');
-  const data = await response.json();
-  if (!data.tracks?.length) throw new Error('Empty edition');
-  return data.tracks.map(track => ({...track, audio: new URL(track.audio, directory)}));
-}
-function stopDemo() {
-  const player = $('details').querySelector('audio');
-  if (player) {
-    player.onended = null;
-    player.onerror = null;
-    if (player.src.startsWith('blob:')) URL.revokeObjectURL(player.src);
-    player.pause();
-    player.removeAttribute('src');
-    player.load();
-  }
-  $('modal').classList.remove('broadcast');
-}
-
-$('listen').onclick = async () => {
-  await languageReady;
-  let tracks;
-  try { tracks = await loadDemo(radioLanguage); }
-  catch {
-    show('Radio Vulkan', element('p', 'The demo is unavailable. Please try again.'));
-    return;
-  }
-  if ($('modal').open) return;
-  const art = element('img');
-  art.alt = '';
-  const chapter = element('h3');
-  chapter.setAttribute('aria-live', 'polite');
-  const deck = element('p');
-  const tabs = element('div', '', 'sections');
-  const player = element('audio');
-  player.controls = true;
-  const transcript = element('details');
-  const words = element('p');
-  transcript.append(element('summary', 'Transcript'), words);
-  const notice = element('p', '', 'notice');
-  notice.setAttribute('role', 'status');
-  let current;
-  let request = 0;
-  async function play(i, autoplay = true) {
-    const token = ++request;
-    player.pause();
-    if (player.src.startsWith('blob:')) URL.revokeObjectURL(player.src);
-    player.removeAttribute('src');
-    player.load();
-    const track = tracks[i];
-    current = i;
-    notice.textContent = '';
-    art.src = new URL(track.image, radioBase);
-    chapter.textContent = track.title;
-    deck.textContent = track.deck;
-    words.textContent = track.text;
-    Array.from(tabs.children).forEach((button, n) =>
-      button.setAttribute('aria-pressed', String(n === i)));
-    try {
-      // Blob playback also supports seeking on static hosts without byte ranges.
-      const response = await fetch(new URL(track.audio, radioBase));
-      if (!response.ok) throw new Error('Audio unavailable');
-      const wav = await response.blob();
-      if (token !== request || !player.isConnected) return;
-      player.src = URL.createObjectURL(wav);
-      if (autoplay) await player.play();
-    } catch (error) {
-      if (token !== request || error.name === 'AbortError') return;
-      notice.textContent = error.name === 'NotAllowedError' ? 'Press play to listen.' :
-        'Audio unavailable. Choose a section to retry or read the transcript.';
-    }
-  }
-  const picker = languagePicker(async lang => {
-    picker.disabled = true;
-    const resume = !player.paused;
-    player.pause();
-    ++request;
-    try {
-      tracks = await loadDemo(lang);
-      if (!picker.isConnected) return;
-      radioLanguage = lang;
-      renderTracks();
-      play(current, resume);
-    } catch {
-      picker.value = radioLanguage;
-      notice.textContent = 'This edition is unavailable.';
-    } finally { picker.disabled = false; }
-  });
-  function renderTracks() {
-    for (const node of [chapter, deck, words, tabs]) node.lang = radioLanguage;
-    tabs.replaceChildren();
-    for (const [i, track] of tracks.entries()) {
-      const button = element('button', track.tab);
-      button.onclick = () => play(i);
-      tabs.append(button);
-    }
-  }
-  renderTracks();
-  player.onended = () => {
-    if (current + 1 < tracks.length) play(current + 1);
-  };
-  player.onerror = () => { notice.textContent = 'Audio unavailable. Choose a section to retry or read the transcript.'; };
-  $('modal').classList.add('broadcast');
-  show('Radio Vulkan', picker, art, chapter, deck, tabs, player, notice, transcript);
-  play(0);
-};
-window.addEventListener('pagehide', stopDemo);
 
 $('more').onclick = () => {
   expanded = true;

@@ -175,6 +175,22 @@ h1 em {
   background: #ffbc83;
   color: #1a1130;
 }
+.create-ai {
+  color: #5937d8;
+  text-align: left;
+}
+.create-ai:hover, .radio a:not(.pill):hover, dialog a:not(.pill):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ai-example {
+  background: #f2efff;
+  border-radius: 16px;
+  padding: 18px;
+}
+.ai-example strong { color: #5937d8; }
+.ai-example p { color: #181b30; }
+.ai-example button:hover { background: #5937d8; }
 .radio .flex {
   gap: 20px;
   font-size: 14px;
@@ -461,7 +477,7 @@ button.card .missing {
   .panel,.radio { border-radius: 19px; }
   footer span { width: 100%; }
   .tags { flex-wrap: nowrap; }
-  .radio .flex button:last-child { text-shadow: 0 1px 5px #111; }
+  .radio .flex a:last-child { text-shadow: 0 1px 5px #111; }
   .intro h1 { font-size: clamp(27px,8.7vw,47px); }
   .radio h2 { font-size: clamp(29px,9vw,40px); }
 }
@@ -554,37 +570,6 @@ dialog.simulator {
   .simulator .close { top: 4px; right: 5px; }
 }
 
-dialog.broadcast {
-  width: min(660px, 94vw);
-  max-width: 94vw;
-  padding: clamp(16px, 3vw, 26px);
-  background: #0b1528;
-  color: #f3f8ff;
-  color-scheme: dark;
-}
-.broadcast h2 { font-style: italic; color: #68f6e8; }
-.broadcast img { display: block; aspect-ratio: 1000/460; margin: 16px 0; object-fit: cover; }
-.broadcast h3 { margin: 0; font-size: clamp(20px, 4vw, 28px); }
-.broadcast p { margin: 5px 0 14px; color: #c5d6e8; }
-.broadcast .sections { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-.broadcast .sections button {
-  border-top: 2px solid #32425b;
-  color: #c5d6e8;
-  font-size: 13px;
-  min-height: 44px;
-}
-.broadcast .sections button[aria-pressed=true] {
-  border-color: #68f6e8;
-  background: #133045;
-  color: #68f6e8;
-}
-.broadcast audio { width: 100%; margin: 12px 0; }
-.broadcast summary { cursor: pointer; color: #68f6e8; padding: 6px 0; }
-.broadcast .notice:empty { margin: 0; }
-@media (max-width: 480px) {
-  .broadcast .sections { grid-template-columns: repeat(2, 1fr); }
-}
-
 .radio-language {
   color-scheme: dark;
   color: #e6f8ff;
@@ -597,7 +582,7 @@ dialog.broadcast {
   cursor: pointer;
   max-width: 100%;
 }
-.broadcast .radio-language, .simulator .radio-language {
+.simulator .radio-language {
   align-self: flex-start;
   margin-top: 8px;
 }
