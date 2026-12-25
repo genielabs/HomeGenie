@@ -2,6 +2,7 @@
 (() => {
     const modules = new Map(Object.entries(trialModules));
     const timestamps = new Map();
+    const lastBrightness = new Map();
     const started = Date.now();
     function address(reference) {
         if (typeof reference === 'string' && reference.includes(':')) {
@@ -23,6 +24,12 @@
         const id = address(reference);
         const module = modules.get(id);
         if (!module || !key || ['constructor','__proto__','prototype'].includes(key)) return;
+        // Also remember the level when the slider or a simulated field update turns a light off.
+        if (key === 'Status.Level' && Number(value) === 0 &&
+            (module.type === 'Dimmer' || module.type === 'Color')) {
+            const previous = Number(module.fields[key]);
+            if (previous > 0 && previous <= 1) lastBrightness.set(id, previous);
+        }
         module.fields[key] = String(value);
         timestamps.set(id + ':' + key, Date.now());
         const field = read(id, key);
@@ -125,17 +132,22 @@
         return rows;
     }
     function command(reference, name, value) {
-        if (!modules.has(address(reference))) return false;
+        const id = address(reference);
+        const device = modules.get(id);
+        if (!device) return false;
         const old = Number(read(reference, 'Status.Level')?.value || 0);
+        const onLevel = device.type === 'Dimmer' || device.type === 'Color'
+            ? (old > 0 ? old : lastBrightness.get(id) ?? 1) : 1;
         switch (name) {
-            case 'Control.On': case 'Shutter.Open': write(reference, 'Status.Level', 1); break;
+            case 'Control.On': write(reference, 'Status.Level', onLevel); break;
+            case 'Shutter.Open': write(reference, 'Status.Level', 1); break;
             case 'Control.Off': case 'Shutter.Close': write(reference, 'Status.Level', 0); break;
             case 'Control.ArmHome': case 'Control.ArmAway': case 'Control.Disarm':
                 write(reference, 'HomeGenie.SecurityArmed', name === 'Control.ArmHome' ? 'Home' :
                     name === 'Control.ArmAway' ? 'Away' : 'Disarmed');
                 write(reference, 'Status.Level', name === 'Control.Disarm' ? 0 : 1);
                 break;
-            case 'Control.Toggle': write(reference, 'Status.Level', old > 0 ? 0 : 1); break;
+            case 'Control.Toggle': write(reference, 'Status.Level', old > 0 ? 0 : onLevel); break;
             case 'Control.Level': write(reference, 'Status.Level', Math.max(0, Math.min(100, Number(value))) / 100); break;
             case 'Control.ColorHsb': write(reference, 'Status.ColorHsb', value); break;
             case 'Thermostat.ModeSet': write(reference, 'Thermostat.Mode', value); break;
