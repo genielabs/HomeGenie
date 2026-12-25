@@ -55,7 +55,7 @@ nav a:not(.dark):hover,nav button:hover,footer a:hover {
   color: #6547ee;
   font-weight: 500;
 }
-.logo svg {
+.logo img {
   margin-right: 5px;
 }
 .pill,.tags button {
@@ -432,7 +432,7 @@ button.card .missing {
 
 @media (max-width: 740px) {
   .logo { font-size: 16px; gap: 3px; }
-  .logo svg { width: 28px; margin: 0; }
+  .logo img { width: 42px; height: auto; margin: 0; }
   nav .pill { padding: 9px 12px; font-size: 12px; }
   .hero { grid-template-columns: 1fr; gap: 13px; }
   .panel { min-height: 212px; }
@@ -458,7 +458,7 @@ button.card .missing {
 
 @media (max-width: 390px) {
   .logo { font-size: 14px; }
-  .logo svg { width: 22px; }
+  .logo img { width: 34px; }
   .radio,.panel { padding: 18px; }
   nav .pill { padding: 9px; }
   .radio .disc { right: -22%; }
