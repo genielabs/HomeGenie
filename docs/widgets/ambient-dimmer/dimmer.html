@@ -1,0 +1,41 @@
+<div class="light-card" #card @set="void 0">
+  <header class="header">
+    <div class="identity">
+      <span class="status-dot"></span>
+      <span class="title" #title></span>
+    </div>
+    <div #feedback class="feedback" role="status"></div>
+  </header>
+  <div class="content">
+    <button #power_button class="controls" type="button" disabled>
+      <span class="lamp-area">
+        <span class="halo"></span>
+        <svg class="lamp" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <g class="rays" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <path d="M50 5V12M20 17L25 22M8 45H15M85 45H92M75 22L80 17M15 70L21 66M79 66L85 70"/>
+          </g>
+          <path class="glass" d="M50 20C35 20 24 31 24 45C24 55 29 61 36 68C39 71 39 75 39 77H61C61 75 61 71 64 68C71 61 76 55 76 45C76 31 65 20 50 20Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M44 76V57L38 48L45 51L50 45L55 51L62 48L56 57V76" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40 83H60M43 89H57M47 95H53" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="percentage compact" #compact_pct aria-hidden="true"></span>
+      <span class="power">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3V15M9 7.5A11 11 0 1 0 23 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+      </span>
+    </button>
+    <div class="brightness">
+      <div class="brightness-header">
+        <span class="label" #label></span>
+        <output #percentage class="percentage" aria-live="polite">— %</output>
+      </div>
+      <div class="slider-row">
+        <svg class="sun small-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/></svg>
+        <input #brightness_slider class="slider" type="range" min="0" max="100" step="1" value="0" dir="ltr" disabled>
+        <svg class="sun large-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
