@@ -1,0 +1,58 @@
+<section class="station" #station @set="void 0">
+  <div class="sky"></div>
+  <svg class="landscape" viewBox="0 0 1672 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--ridge0,#0d6179)"/><stop offset="1" stop-color="var(--ridge1,#06415d)"/></linearGradient>
+      <linearGradient id="middle" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--ridge2,#074865)"/><stop offset="1" stop-color="var(--ridge3,#032d44)"/></linearGradient>
+      <path id="pine" d="M0 0 Q-2 1 -3 13 L-7 20 Q-7 23 -4 22 Q-9 29 -14 30 Q-15 34 -8 34 Q-11 38 -17 39 Q-18 43 -10 43 Q-13 49 -23 52 Q-24 57 -16 57 L-13 56 Q-17 64 -28 65 Q-30 70 -20 71 L-16 70 Q-24 80 -33 80 Q-35 85 -25 87 L-20 86 Q-27 95 -40 98 Q-42 103 -31 104 L-26 103 Q-32 113 -46 116 Q-49 122 -36 123 L-29 121 Q-39 132 -54 136 Q-56 142 -39 143 L-32 142 Q-43 153 -60 157 L-60 170 H60 L60 157 Q43 153 32 142 L39 143 Q56 142 54 136 Q39 132 29 121 L36 123 Q49 122 46 116 Q32 113 26 103 L31 104 Q42 103 40 98 Q27 95 20 86 L25 87 Q35 85 33 80 Q24 80 16 70 L20 71 Q30 70 28 65 Q17 64 13 56 L16 57 Q24 57 23 52 Q13 49 10 43 Q18 43 17 39 Q11 38 8 34 Q15 34 14 30 Q9 29 4 22 Q7 23 7 20 L3 13 Q2 1 0 0Z"/>
+    </defs>
+    <path fill="url(#far)" d="M0 118 L55 128 110 131 174 120 Q190 117 222 123 L270 112 301 107 327 100 350 100 385 92 Q398 91 425 104 L464 115 496 125 519 126 Q577 147 611 146 L655 139 731 123 Q744 119 761 124 L830 137 851 136 875 142 893 142 934 151 1018 164 1071 150 1094 145 1119 135 1151 132 1183 123 1215 123 1263 110 Q1277 107 1294 112 L1342 124 1383 132 1418 131 1460 139 Q1484 143 1505 139 L1588 124 1621 122 1672 124 V300 H0Z"/>
+    <path fill="url(#middle)" d="M0 147 Q57 157 112 158 L174 159 222 169 273 172 323 182 368 192 413 191 464 185 510 184 584 173 624 171 663 161 685 162 724 168 749 169 826 182 880 189 Q911 186 964 171 L1019 163 1070 151 1117 140 1150 137 1194 131 1240 135 1291 143 1356 153 1417 157 1470 166 1510 171 1574 177 1623 163 1672 152 V300 H0Z" opacity=".72"/>
+    <path fill="var(--ridge4,#043b54)" d="M0 177 L70 187 130 191 198 198 273 193 340 188 392 198 448 209 505 223 562 231 634 239 689 238 724 232 783 219 826 215 876 204 904 202 951 204 993 204 1047 212 1101 216 1156 222 1209 209 1257 195 1298 187 Q1358 167 1390 169 L1450 176 1506 179 1551 185 1600 178 1672 171 V300 H0Z"/>
+    <path fill="var(--ridge5,#022a40)" d="M0 216 Q61 219 106 228 L171 234 233 230 306 228 344 233 390 225 444 211 Q479 206 506 211 L551 220 599 224 650 234 696 241 741 244 787 253 831 256 875 264 959 277 1015 267 1056 260 1124 253 1167 257 1216 258 1261 263 1314 267 1384 257 1454 245 1548 232 1672 218 V300 H0Z"/>
+    <g fill="var(--ridge6,#001725)">
+      <path d="M0 224 L45 224 100 227 151 248 199 275 270 300 H0Z"/>
+      <use href="#pine" transform="translate(58 65) scale(1.03 1.08)"/>
+      <use href="#pine" transform="translate(141 151) scale(.76 .78)"/>
+      <use href="#pine" transform="translate(224 213) scale(.55 .58)"/>
+      <use href="#pine" transform="translate(277 249) scale(.4 .42)"/>
+      <path d="M1147 300 Q1232 287 1311 266 L1358 256 1406 243 1455 234 1508 221 1556 207 1600 190 1672 176 V300Z"/>
+      <use href="#pine" transform="translate(1632 97) scale(.75 .85)"/>
+      <use href="#pine" transform="translate(1588 130) scale(.63 .66)"/>
+      <use href="#pine" transform="translate(1539 151) scale(.52 .57)"/>
+      <use href="#pine" transform="translate(1482 189) scale(.36 .41)"/>
+    </g>
+  </svg>
+  <header class="header">
+    <div class="sensor"><i class="dot unknown" role="img" #status_dot></i><span class="sensor-name" #sensor_name>—</span></div>
+    <div class="updated" #clock>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M24 13V25H15"/></svg>
+      <span #last_update>--:--</span>
+    </div>
+    <button class="night" #night type="button" aria-pressed="false" aria-label="Night mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+    </button>
+  </header>
+  <div class="readings" aria-live="polite">
+    <div class="metric temperature">
+      <div class="measure">
+        <svg class="thermometer" viewBox="0 0 104 214" aria-hidden="true">
+          <path d="M29 123V30a23 23 0 0 1 46 0v93a45 45 0 1 1-46 0Z" fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/>
+          <path d="M45 80h14v70H45Z" fill="currentColor"/><circle cx="52" cy="162" r="29" fill="currentColor"/>
+        </svg>
+        <div class="number"><span #temperature>--</span><sup #temperature_unit>°C</sup></div>
+      </div>
+      <div class="label" #temperature_label>Temperature</div>
+    </div>
+    <div class="divider"></div>
+    <div class="metric humidity">
+      <div class="measure">
+        <svg class="droplet" viewBox="0 0 138 194" aria-hidden="true">
+          <path d="M69 12C53 35 21 76 12 101C-3 142 26 185 69 185C112 185 141 142 126 101C117 76 85 35 69 12Z" fill="none" stroke="currentColor" stroke-width="13"/>
+        </svg>
+        <div class="number"><span #humidity>--</span><sup #humidity_unit>%</sup></div>
+      </div>
+      <div class="label" #humidity_label>Humidity</div>
+    </div>
+  </div>
+</section>

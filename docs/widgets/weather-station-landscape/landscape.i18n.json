@@ -1,0 +1,730 @@
+{
+  "en": {
+    "sensor": "Weather sensor",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "missing": "Select a sensor",
+    "unknown": "Update time unknown",
+    "night": "Night mode"
+  },
+  "af": {
+    "sensor": "Weerstasie",
+    "temperature": "Temperatuur",
+    "humidity": "Humiditeit",
+    "missing": "Geen stasie nie",
+    "unknown": "Opdateringstyd onbekend",
+    "night": "Nagmodus"
+  },
+  "sq": {
+    "sensor": "Stacioni i motit",
+    "temperature": "Temperatura",
+    "humidity": "Lagështia",
+    "missing": "Asnjë stacion",
+    "unknown": "Koha e përditësimit nuk dihet",
+    "night": "Modaliteti i natës"
+  },
+  "am": {
+    "sensor": "የአየር ሁኔታ ጣቢያ",
+    "temperature": "የሙቀት መጠን",
+    "humidity": "እርጥበት",
+    "missing": "ጣቢያ የለም።",
+    "unknown": "የዝማኔ ጊዜ አልታወቀም።",
+    "night": "የሌሊት ሁነታ"
+  },
+  "ar": {
+    "sensor": "محطة الطقس",
+    "temperature": "درجة الحرارة",
+    "humidity": "الرطوبة",
+    "missing": "لا محطة",
+    "unknown": "وقت التحديث غير معروف",
+    "night": "الوضع الليلي"
+  },
+  "hy": {
+    "sensor": "Եղանակային կայան",
+    "temperature": "Ջերմաստիճանը",
+    "humidity": "Խոնավություն",
+    "missing": "Կայան չկա",
+    "unknown": "Թարմացման ժամանակը անհայտ է",
+    "night": "Գիշերային ռեժիմ"
+  },
+  "az": {
+    "sensor": "Hava stansiyası",
+    "temperature": "Temperatur",
+    "humidity": "Rütubət",
+    "missing": "Stansiya yoxdur",
+    "unknown": "Yeniləmə vaxtı məlum deyil",
+    "night": "Gecə rejimi"
+  },
+  "eu": {
+    "sensor": "Eguraldia",
+    "temperature": "Tenperatura",
+    "humidity": "Hezetasuna",
+    "missing": "Geltokirik ez",
+    "unknown": "Eguneratzeko ordua ezezaguna",
+    "night": "Gaueko modua"
+  },
+  "be": {
+    "sensor": "Метэастанцыя",
+    "temperature": "тэмпература",
+    "humidity": "Вільготнасць",
+    "missing": "Станцыі няма",
+    "unknown": "Час абнаўлення невядомы",
+    "night": "Начны рэжым"
+  },
+  "bn": {
+    "sensor": "আবহাওয়া স্টেশন",
+    "temperature": "তাপমাত্রা",
+    "humidity": "আর্দ্রতা",
+    "missing": "স্টেশন নেই",
+    "unknown": "আপডেট সময় অজানা",
+    "night": "রাতের মোড"
+  },
+  "bs": {
+    "sensor": "Meteorološka stanica",
+    "temperature": "Temperatura",
+    "humidity": "Vlažnost",
+    "missing": "Nema stanice",
+    "unknown": "Vrijeme ažuriranja nepoznato",
+    "night": "Noćni način"
+  },
+  "bg": {
+    "sensor": "Метеорологична станция",
+    "temperature": "температура",
+    "humidity": "Влажност",
+    "missing": "Няма станция",
+    "unknown": "Часът на актуализиране е неизвестен",
+    "night": "Нощен режим"
+  },
+  "my": {
+    "sensor": "မိုးလေဝသစခန်း",
+    "temperature": "အပူချိန်",
+    "humidity": "စိုထိုင်းဆ",
+    "missing": "ဘူတာမရှိ။",
+    "unknown": "အပ်ဒိတ်အချိန်မသိပါ။",
+    "night": "ညမုဒ်"
+  },
+  "ca": {
+    "sensor": "Estació meteorològica",
+    "temperature": "Temperatura",
+    "humidity": "Humitat",
+    "missing": "Sense estació",
+    "unknown": "Hora d'actualització desconeguda",
+    "night": "Mode nocturn"
+  },
+  "ny": {
+    "sensor": "Malo okwerera nyengo",
+    "temperature": "Kutentha",
+    "humidity": "Chinyezi",
+    "missing": "Palibe siteshoni",
+    "unknown": "Kusintha nthawi sikudziwika",
+    "night": "Mawonekedwe ausiku"
+  },
+  "zh-cn": {
+    "sensor": "气象站",
+    "temperature": "温度",
+    "humidity": "湿度",
+    "missing": "无车站",
+    "unknown": "更新时间未知",
+    "night": "夜间模式"
+  },
+  "zh-tw": {
+    "sensor": "氣象站",
+    "temperature": "溫度",
+    "humidity": "濕度",
+    "missing": "無車站",
+    "unknown": "更新時間未知",
+    "night": "夜間模式"
+  },
+  "hr": {
+    "sensor": "Meteorološka stanica",
+    "temperature": "Temperatura",
+    "humidity": "Vlažnost",
+    "missing": "Nema stanice",
+    "unknown": "Vrijeme ažuriranja nepoznato",
+    "night": "Noćni način rada"
+  },
+  "cs": {
+    "sensor": "Meteorologická stanice",
+    "temperature": "Teplota",
+    "humidity": "Vlhkost",
+    "missing": "Žádná stanice",
+    "unknown": "Čas aktualizace neznámý",
+    "night": "Noční režim"
+  },
+  "da": {
+    "sensor": "Vejrstation",
+    "temperature": "Temperatur",
+    "humidity": "Fugtighed",
+    "missing": "Ingen station",
+    "unknown": "Opdateringstid ukendt",
+    "night": "Nattilstand"
+  },
+  "nl": {
+    "sensor": "Weerstation",
+    "temperature": "Temperatuur",
+    "humidity": "Vochtigheid",
+    "missing": "Geen station",
+    "unknown": "Updatetijd onbekend",
+    "night": "Nachtmodus"
+  },
+  "et": {
+    "sensor": "Ilmajaam",
+    "temperature": "Temperatuur",
+    "humidity": "Niiskus",
+    "missing": "Jaama pole",
+    "unknown": "Uuendusaeg teadmata",
+    "night": "Öörežiim"
+  },
+  "fi": {
+    "sensor": "Sääasema",
+    "temperature": "Lämpötila",
+    "humidity": "Kosteus",
+    "missing": "Ei asemaa",
+    "unknown": "Päivitysaika tuntematon",
+    "night": "Yötila"
+  },
+  "fr": {
+    "sensor": "Station météo",
+    "temperature": "Température",
+    "humidity": "Humidité",
+    "missing": "Pas de gare",
+    "unknown": "Heure de mise à jour inconnue",
+    "night": "Mode nuit"
+  },
+  "gl": {
+    "sensor": "Estación meteorolóxica",
+    "temperature": "Temperatura",
+    "humidity": "Humidade",
+    "missing": "Sen estación",
+    "unknown": "Hora de actualización descoñecida",
+    "night": "Modo nocturno"
+  },
+  "ka": {
+    "sensor": "ამინდის სადგური",
+    "temperature": "ტემპერატურა",
+    "humidity": "ტენიანობა",
+    "missing": "არ არის სადგური",
+    "unknown": "განახლების დრო უცნობია",
+    "night": "ღამის რეჟიმი"
+  },
+  "de": {
+    "sensor": "Wetterstation",
+    "temperature": "Temperatur",
+    "humidity": "Luftfeuchte",
+    "missing": "Kein Bahnhof",
+    "unknown": "Aktualisierungszeit unbekannt",
+    "night": "Nachtmodus"
+  },
+  "el": {
+    "sensor": "Μετεωρολογικός σταθμός",
+    "temperature": "Θερμοκρασία",
+    "humidity": "Υγρασία",
+    "missing": "Κανένας σταθμός",
+    "unknown": "Άγνωστος χρόνος ενημέρωσης",
+    "night": "Νυχτερινή λειτουργία"
+  },
+  "gu": {
+    "sensor": "હવામાન સ્ટેશન",
+    "temperature": "તાપમાન",
+    "humidity": "ભેજ",
+    "missing": "સ્ટેશન નથી",
+    "unknown": "અપડેટ સમય અજ્ઞાત",
+    "night": "રાત્રિ મોડ"
+  },
+  "ht": {
+    "sensor": "Estasyon metewolojik",
+    "temperature": "Tanperati",
+    "humidity": "Imidite",
+    "missing": "Pa gen estasyon",
+    "unknown": "Mizajou tan enkoni",
+    "night": "Mòd lannwit"
+  },
+  "ha": {
+    "sensor": "Tashar yanayi",
+    "temperature": "Zazzabi\nSaukewa:",
+    "humidity": "Danshi\nSaukewa:",
+    "missing": "Babu tasha",
+    "unknown": "Ba a san lokacin ɗaukaka ba",
+    "night": "Yanayin dare"
+  },
+  "he": {
+    "sensor": "תחנת מזג אוויר",
+    "temperature": "טמפרטורה",
+    "humidity": "לחות",
+    "missing": "אין תחנה",
+    "unknown": "זמן עדכון לא ידוע",
+    "night": "מצב לילה"
+  },
+  "hi": {
+    "sensor": "मौसम स्टेशन",
+    "temperature": "तापमान",
+    "humidity": "आर्द्रता",
+    "missing": "कोई स्टेशन नहीं",
+    "unknown": "अद्यतन समय अज्ञात",
+    "night": "रात्रि मोड"
+  },
+  "hu": {
+    "sensor": "Időjárás állomás",
+    "temperature": "Hőmérséklet",
+    "humidity": "Páratartalom",
+    "missing": "Nincs állomás",
+    "unknown": "A frissítés ideje ismeretlen",
+    "night": "Éjszakai mód"
+  },
+  "id": {
+    "sensor": "Stasiun cuaca",
+    "temperature": "Suhu",
+    "humidity": "Kelembaban",
+    "missing": "Tidak ada stasiun",
+    "unknown": "Waktu pembaruan tidak diketahui",
+    "night": "Mode malam"
+  },
+  "ga": {
+    "sensor": "Stáisiún aimsire",
+    "temperature": "Teocht",
+    "humidity": "Taiseachas",
+    "missing": "Gan stáisiún",
+    "unknown": "Am nuashonraithe anaithnid",
+    "night": "Mód oíche"
+  },
+  "ig": {
+    "sensor": "ọdụ ihu igwe",
+    "temperature": "Okpomọkụ",
+    "humidity": "iru mmiri",
+    "missing": "Enweghị ọdụ",
+    "unknown": "Amabeghị oge mmelite",
+    "night": "Ụdị abalị"
+  },
+  "is": {
+    "sensor": "Veðurstöð",
+    "temperature": "Hitastig",
+    "humidity": "Raki",
+    "missing": "Engin stöð",
+    "unknown": "Uppfærslutími óþekktur",
+    "night": "Næturstilling"
+  },
+  "it": {
+    "sensor": "Sensore meteo",
+    "temperature": "Temperatura",
+    "humidity": "Umidità",
+    "missing": "Seleziona un sensore",
+    "unknown": "Orario aggiornamento sconosciuto",
+    "night": "Modalità notturna"
+  },
+  "ja": {
+    "sensor": "気象観測所",
+    "temperature": "温度",
+    "humidity": "湿度",
+    "missing": "駅なし",
+    "unknown": "更新時期不明",
+    "night": "夜間モード"
+  },
+  "kn": {
+    "sensor": "ಹವಾಮಾನ ಕೇಂದ್ರ",
+    "temperature": "ತಾಪಮಾನ",
+    "humidity": "ಆರ್ದ್ರತೆ",
+    "missing": "ನಿಲ್ದಾಣವಿಲ್ಲ",
+    "unknown": "ನವೀಕರಿಸಿದ ಸಮಯ ತಿಳಿದಿಲ್ಲ",
+    "night": "ರಾತ್ರಿ ಮೋಡ್"
+  },
+  "kk": {
+    "sensor": "Ауа райы станциясы",
+    "temperature": "Температура",
+    "humidity": "Ылғалдылық",
+    "missing": "Станция жоқ",
+    "unknown": "Жаңарту уақыты белгісіз",
+    "night": "Түнгі режим"
+  },
+  "km": {
+    "sensor": "ស្ថានីយ៍អាកាសធាតុ",
+    "temperature": "សីតុណ្ហភាព",
+    "humidity": "សំណើម",
+    "missing": "គ្មានស្ថានីយ៍",
+    "unknown": "មិនស្គាល់ពេលវេលាធ្វើបច្ចុប្បន្នភាពទេ។",
+    "night": "មុខងារពេលយប់"
+  },
+  "ky": {
+    "sensor": "Аба ырайы станциясы",
+    "temperature": "Температура",
+    "humidity": "Нымдуулук",
+    "missing": "Станция жок",
+    "unknown": "Жаңыртуу убактысы белгисиз",
+    "night": "Түнкү режим"
+  },
+  "ko": {
+    "sensor": "기상 관측소",
+    "temperature": "온도",
+    "humidity": "습도",
+    "missing": "역 없음",
+    "unknown": "업데이트 시간 알 수 없음",
+    "night": "야간 모드"
+  },
+  "ku": {
+    "sensor": "Stasyona hewayê",
+    "temperature": "Germahiya",
+    "humidity": "Humidity",
+    "missing": "Qereqol tune",
+    "unknown": "Dema nûvekirinê nayê zanîn",
+    "night": "Moda şevê"
+  },
+  "la": {
+    "sensor": "Tempestas station",
+    "temperature": "Temperature",
+    "humidity": "Umor",
+    "missing": "Nulla statione",
+    "unknown": "Update tempus ignotum",
+    "night": "Modus nocturnus"
+  },
+  "lb": {
+    "sensor": "Wiederstatioun",
+    "temperature": "Temperatur",
+    "humidity": "Fiichtegkeet",
+    "missing": "Keng Gare",
+    "unknown": "Update Zäit onbekannt",
+    "night": "Nuetsmodus"
+  },
+  "lo": {
+    "sensor": "ສະຖານີສະພາບອາກາດ",
+    "temperature": "ອຸນຫະພູມ",
+    "humidity": "ຄວາມຊຸ່ມຊື່ນ",
+    "missing": "ບໍ່ມີສະຖານີ",
+    "unknown": "ບໍ່ຮູ້ເວລາອັບເດດ",
+    "night": "ໂໝດກາງຄືນ"
+  },
+  "lt": {
+    "sensor": "Meteorologinė stotis",
+    "temperature": "Temperatūra",
+    "humidity": "Drėgmė",
+    "missing": "Nėra stoties",
+    "unknown": "Atnaujinimo laikas nežinomas",
+    "night": "Nakties režimas"
+  },
+  "lv": {
+    "sensor": "Laika stacijas",
+    "temperature": "Temperatūra",
+    "humidity": "Mitrums",
+    "missing": "Nav stacijas",
+    "unknown": "Atjaunināšanas laiks nav zināms",
+    "night": "Nakts režīms"
+  },
+  "mk": {
+    "sensor": "Метеоролошка станица",
+    "temperature": "Температура",
+    "humidity": "Влажност",
+    "missing": "Нема станица",
+    "unknown": "Непознато време за ажурирање",
+    "night": "Ноќен режим"
+  },
+  "mg": {
+    "sensor": "tobim-pamokarana toetr'andro",
+    "temperature": "Temperature\nSary",
+    "humidity": "Hamandoana\nSary",
+    "missing": "Tsy misy fiantsonana",
+    "unknown": "Tsy fantatra ny fotoana fanavaozana",
+    "night": "Fomba alina"
+  },
+  "ms": {
+    "sensor": "Stesen cuaca",
+    "temperature": "Suhu",
+    "humidity": "Kelembapan",
+    "missing": "Tiada stesen",
+    "unknown": "Masa kemas kini tidak diketahui",
+    "night": "Mod malam"
+  },
+  "ml": {
+    "sensor": "കാലാവസ്ഥാ സ്റ്റേഷൻ",
+    "temperature": "താപനില",
+    "humidity": "ഈർപ്പം",
+    "missing": "സ്റ്റേഷനില്ല",
+    "unknown": "അപ്ഡേറ്റ് സമയം അജ്ഞാതമാണ്",
+    "night": "രാത്രി മോഡ്"
+  },
+  "mt": {
+    "sensor": "Stazzjon tat-temp",
+    "temperature": "Temperatura",
+    "humidity": "Umdità",
+    "missing": "L-ebda stazzjon",
+    "unknown": "Ħin tal-aġġornament mhux magħruf",
+    "night": "Modalità bil-lejl"
+  },
+  "mi": {
+    "sensor": "Teihana huarere",
+    "temperature": "Te pāmahana",
+    "humidity": "Te haumākū",
+    "missing": "Kaore he teihana",
+    "unknown": "Te wa whakamohio kaore e mohiotia",
+    "night": "Aratau pō"
+  },
+  "mr": {
+    "sensor": "हवामान स्टेशन",
+    "temperature": "तापमान",
+    "humidity": "आर्द्रता",
+    "missing": "स्टेशन नाही",
+    "unknown": "अपडेट वेळ अज्ञात",
+    "night": "रात्र मोड"
+  },
+  "mn": {
+    "sensor": "Цаг агаарын станц",
+    "temperature": "Температур",
+    "humidity": "Чийгшил",
+    "missing": "Станц байхгүй",
+    "unknown": "Шинэчлэх хугацаа тодорхойгүй байна",
+    "night": "Шөнийн горим"
+  },
+  "ne": {
+    "sensor": "मौसम स्टेशन",
+    "temperature": "तापक्रम",
+    "humidity": "आर्द्रता",
+    "missing": "स्टेशन छैन",
+    "unknown": "अद्यावधिक समय अज्ञात",
+    "night": "रात्रि मोड"
+  },
+  "no": {
+    "sensor": "Værstasjon",
+    "temperature": "Temperatur",
+    "humidity": "Fuktighet",
+    "missing": "Ingen stasjon",
+    "unknown": "Oppdateringstid ukjent",
+    "night": "Nattmodus"
+  },
+  "or": {
+    "sensor": "ପାଣିପାଗ କେନ୍ଦ୍ର",
+    "temperature": "ତାପମାତ୍ରା",
+    "humidity": "ଆର୍ଦ୍ରତା",
+    "missing": "କ station ଣସି ଷ୍ଟେସନ୍ ନାହିଁ |",
+    "unknown": "ଅଜ୍ଞାତ ସମୟ ଅଦ୍ୟତନ କରନ୍ତୁ |",
+    "night": "ରାତ୍ରି ମୋଡ୍"
+  },
+  "pa": {
+    "sensor": "ਮੌਸਮ ਸਟੇਸ਼ਨ",
+    "temperature": "ਤਾਪਮਾਨ",
+    "humidity": "ਨਮੀ",
+    "missing": "ਕੋਈ ਸਟੇਸ਼ਨ ਨਹੀਂ",
+    "unknown": "ਅੱਪਡੇਟ ਕਰਨ ਦਾ ਸਮਾਂ ਅਗਿਆਤ ਹੈ",
+    "night": "ਰਾਤ ਮੋਡ"
+  },
+  "fa": {
+    "sensor": "ایستگاه هواشناسی",
+    "temperature": "دما",
+    "humidity": "رطوبت",
+    "missing": "بدون ایستگاه",
+    "unknown": "زمان به روز رسانی نامشخص است",
+    "night": "حالت شب"
+  },
+  "pl": {
+    "sensor": "Stacja pogodowa",
+    "temperature": "Temperatura",
+    "humidity": "Wilgotność",
+    "missing": "Brak stacji",
+    "unknown": "Czas aktualizacji nieznany",
+    "night": "Tryb nocny"
+  },
+  "ps": {
+    "sensor": "د هوا سټیشن",
+    "temperature": "د حرارت درجه",
+    "humidity": "رطوبت",
+    "missing": "هیڅ سټیشن نشته",
+    "unknown": "د تازه کولو وخت نامعلوم دی",
+    "night": "د شپې حالت"
+  },
+  "pt": {
+    "sensor": "Estação meteorológica",
+    "temperature": "Temperatura",
+    "humidity": "Umidade",
+    "missing": "Nenhuma estação",
+    "unknown": "Hora de atualização desconhecida",
+    "night": "Modo noturno"
+  },
+  "ro": {
+    "sensor": "Stație meteo",
+    "temperature": "Temperatura",
+    "humidity": "Umiditate",
+    "missing": "Nicio stație",
+    "unknown": "Ora actualizării necunoscută",
+    "night": "Mod nocturn"
+  },
+  "ru": {
+    "sensor": "Метеостанция",
+    "temperature": "Температура",
+    "humidity": "Влажность",
+    "missing": "Нет станции",
+    "unknown": "Время обновления неизвестно",
+    "night": "Ночной режим"
+  },
+  "sd": {
+    "sensor": "موسم اسٽيشن",
+    "temperature": "گرمي پد",
+    "humidity": "نمي",
+    "missing": "اسٽيشن ناهي",
+    "unknown": "تازه ڪاري جو وقت نامعلوم",
+    "night": "رات جو موڊ"
+  },
+  "sr": {
+    "sensor": "Метеоролошка станица",
+    "temperature": "Температура",
+    "humidity": "Влажност",
+    "missing": "Нема станице",
+    "unknown": "Време ажурирања непознато",
+    "night": "Ноћни режим"
+  },
+  "si": {
+    "sensor": "කාලගුණ මධ්යස්ථානය",
+    "temperature": "උෂ්ණත්වය",
+    "humidity": "ආර්ද්රතාවය",
+    "missing": "නැවතුම්පොළක් නැත",
+    "unknown": "යාවත්කාලීන වේලාව නොදනී",
+    "night": "රාත්‍රී ප්‍රකාරය"
+  },
+  "sk": {
+    "sensor": "Meteorologická stanica",
+    "temperature": "Teplota",
+    "humidity": "Vlhkosť",
+    "missing": "Žiadna stanica",
+    "unknown": "Čas aktualizácie neznámy",
+    "night": "Nočný režim"
+  },
+  "sl": {
+    "sensor": "Vremenska postaja",
+    "temperature": "Temperatura",
+    "humidity": "Vlažnost",
+    "missing": "Brez postaje",
+    "unknown": "Čas posodobitve ni znan",
+    "night": "Nočni način"
+  },
+  "so": {
+    "sensor": "Saldhigga cimilada",
+    "temperature": "Heerkulka",
+    "humidity": "Qoyaanka",
+    "missing": "Saldhig la'aan",
+    "unknown": "Wakhtiga cusboonaysiinta lama garanayo",
+    "night": "Habka habeenkii"
+  },
+  "es": {
+    "sensor": "Estación meteorológica",
+    "temperature": "Temperatura",
+    "humidity": "Humedad",
+    "missing": "Sin estación",
+    "unknown": "Hora de actualización desconocida",
+    "night": "Modo nocturno"
+  },
+  "sw": {
+    "sensor": "Kituo cha hali ya hewa",
+    "temperature": "Halijoto",
+    "humidity": "Unyevu",
+    "missing": "Hakuna kituo",
+    "unknown": "Wakati wa kusasisha haujulikani",
+    "night": "Hali ya usiku"
+  },
+  "sv": {
+    "sensor": "Väderstation",
+    "temperature": "Temperatur",
+    "humidity": "Fuktighet",
+    "missing": "Ingen station",
+    "unknown": "Uppdateringstid okänd",
+    "night": "Nattläge"
+  },
+  "ta": {
+    "sensor": "வானிலை நிலையம்",
+    "temperature": "வெப்பநிலை",
+    "humidity": "ஈரப்பதம்",
+    "missing": "நிலையம் இல்லை",
+    "unknown": "புதுப்பிக்கப்பட்ட நேரம் தெரியவில்லை",
+    "night": "இரவு பயன்முறை"
+  },
+  "te": {
+    "sensor": "వాతావరణ స్టేషన్",
+    "temperature": "ఉష్ణోగ్రత",
+    "humidity": "తేమ",
+    "missing": "స్టేషన్ లేదు",
+    "unknown": "నవీకరణ సమయం తెలియదు",
+    "night": "రాత్రి మోడ్"
+  },
+  "tg": {
+    "sensor": "Пойгоҳи обу ҳаво",
+    "temperature": "Ҳарорат",
+    "humidity": "Намӣ",
+    "missing": "Не истгоҳ",
+    "unknown": "Вақти навсозӣ номаълум",
+    "night": "Реҷаи шабона"
+  },
+  "th": {
+    "sensor": "สถานีตรวจอากาศ",
+    "temperature": "อุณหภูมิ",
+    "humidity": "ความชื้น",
+    "missing": "ไม่มีสถานี",
+    "unknown": "ไม่ทราบเวลาอัพเดต",
+    "night": "โหมดกลางคืน"
+  },
+  "tl": {
+    "sensor": "Istasyon ng panahon",
+    "temperature": "Temperatura",
+    "humidity": "Halumigmig",
+    "missing": "Walang istasyon",
+    "unknown": "Hindi alam ang oras ng pag-update",
+    "night": "Mode sa gabi"
+  },
+  "tr": {
+    "sensor": "Hava istasyonu",
+    "temperature": "Sıcaklık",
+    "humidity": "Nem",
+    "missing": "İstasyon yok",
+    "unknown": "Güncelleme zamanı bilinmiyor",
+    "night": "Gece modu"
+  },
+  "ug": {
+    "sensor": "ھاۋارايى ئىستانسىسى",
+    "temperature": "تېمپېراتۇرا",
+    "humidity": "نەملىك",
+    "missing": "بېكەت يوق",
+    "unknown": "يېڭىلاش ۋاقتى نامەلۇم",
+    "night": "كېچە ھالىتى"
+  },
+  "uk": {
+    "sensor": "Метеостанція",
+    "temperature": "температура",
+    "humidity": "Вологість",
+    "missing": "Жодної станції",
+    "unknown": "Час оновлення невідомий",
+    "night": "Нічний режим"
+  },
+  "ur": {
+    "sensor": "موسمی اسٹیشن",
+    "temperature": "درجہ حرارت",
+    "humidity": "نمی",
+    "missing": "کوئی اسٹیشن نہیں۔",
+    "unknown": "اپ ڈیٹ کا وقت نامعلوم ہے۔",
+    "night": "نائٹ موڈ"
+  },
+  "uz": {
+    "sensor": "Ob-havo stantsiyasi",
+    "temperature": "Harorat",
+    "humidity": "Namlik",
+    "missing": "Bekat yo'q",
+    "unknown": "Yangilanish vaqti noma'lum",
+    "night": "Tungi rejim"
+  },
+  "vi": {
+    "sensor": "Trạm thời tiết",
+    "temperature": "Nhiệt độ",
+    "humidity": "Độ ẩm",
+    "missing": "Không có trạm",
+    "unknown": "Thời gian cập nhật không xác định",
+    "night": "Chế độ ban đêm"
+  },
+  "cy": {
+    "sensor": "Gorsaf dywydd",
+    "temperature": "Tymheredd",
+    "humidity": "Lleithder",
+    "missing": "Dim gorsaf",
+    "unknown": "Amser diweddaru yn anhysbys",
+    "night": "Modd nos"
+  },
+  "yo": {
+    "sensor": "Ibudo oju ojo",
+    "temperature": "Iwọn otutu",
+    "humidity": "Ọriniinitutu",
+    "missing": "Ko si ibudo",
+    "unknown": "Akoko imudojuiwọn aimọ",
+    "night": "Ipò alẹ́"
+  }
+}

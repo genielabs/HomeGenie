@@ -1,0 +1,87 @@
+:host{height:100%;display:block;width:100%;font-family:Montserrat,'Avenir Next','Segoe UI',Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.station{height:100%;position:relative;width:100%;aspect-ratio:1672/941;overflow:hidden;isolation:isolate;box-sizing:border-box;container-type:inline-size;background:#05072c;border-radius:12px;font-variant-numeric:tabular-nums}
+.station.dashboard{
+  height:var(--dashboard-page-height,100%);aspect-ratio:auto;border-radius:0;
+  container-type:size;
+}
+.sky,.landscape{position:absolute;inset:0;pointer-events:none}
+.sky{
+  background:radial-gradient(ellipse 75% 34% at 51% 95%,var(--glow),transparent 90%),
+    linear-gradient(var(--top),var(--center) 48%,var(--low) 68%,var(--light) 87%);
+  z-index:-3;
+}
+.landscape{top:auto;width:100%;height:31.88%;z-index:-1}
+.header{position:absolute;top:5.8%;left:5.05%;right:4.05%;height:10%;padding-right:var(--widget-menu-space,0px);display:flex;align-items:center;justify-content:space-between;gap:2cqw;box-sizing:border-box}
+.sensor,.updated,.measure,.number{display:flex;align-items:center}
+.sensor{gap:1.95cqw;min-width:0;flex:1}
+.dot{display:block;flex:none;width:2.48cqw;height:2.48cqw;border-radius:50%;background:#38efad;box-shadow:0 0 1.4cqw #30efa51c}
+.dot.unknown{background:#829bb2;box-shadow:none}
+.sensor-name{font-size:5.05cqw;font-weight:750;line-height:1.1;letter-spacing:-.11cqw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.updated{flex:none;gap:2.12cqw;color:#d2e8ff;font-size:4.6cqw;line-height:1;font-weight:500;letter-spacing:.02cqw}
+.updated svg{width:4.47cqw;height:4.47cqw;fill:none;stroke:currentColor;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+.readings{position:absolute;top:32.1%;left:4.4%;right:3.4%;height:29.6%;display:grid;grid-template-columns:53.15% .32% 46.53%;align-items:stretch}
+.metric{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0}
+.measure{height:13.45cqw;justify-content:center;white-space:nowrap;gap:3.05cqw;width:100%}
+.temperature .measure{transform:translateX(-.6cqw)}
+.humidity .measure{transform:translateX(.85cqw);gap:3.4cqw}
+.thermometer{width:6.22cqw;height:12.8cqw;color:#ff805f;flex:none;filter:drop-shadow(0 .25cqw .55cqw #ff684313)}
+.droplet{width:8.25cqw;height:11.65cqw;color:#20eff6;flex:none;filter:drop-shadow(0 .25cqw .55cqw #0cf5ff13)}
+.number{align-items:flex-start;line-height:.95;font-size:12.85cqw;font-weight:800;letter-spacing:-.52cqw;color:#fff;text-shadow:0 .15cqw .65cqw #00000010;font-variant-numeric:normal}
+.number sup{font-size:6.12cqw;line-height:1.05;font-weight:700;letter-spacing:-.27cqw;margin-left:.68cqw;vertical-align:top}
+.humidity .number sup{margin-left:1.02cqw}
+.label{color:#e2f2ff;font-size:3.28cqw;line-height:1.13;font-weight:500;letter-spacing:.015cqw;text-align:center;white-space:nowrap;margin-top:.05cqw}
+.divider{width:100%;height:96%;background:#82abc9;border-radius:1cqw;opacity:.86}
+.number.compact{font-size:10.2cqw;letter-spacing:-.4cqw}
+.number.compact sup{font-size:5cqw}
+.number.extra-compact{font-size:8.5cqw;letter-spacing:-.33cqw}
+.number.extra-compact sup{font-size:4.4cqw}
+[hidden]{display:none!important}
+
+.station[data-layout=medium] .sky{background:linear-gradient(var(--top),var(--center) 57%,var(--low) 75%,var(--light) 88%,var(--glow))}
+.dot.partial{background:#ffab47;box-shadow:none}
+.night{
+  display:grid;place-items:center;flex:none;width:max(30px,6cqw);aspect-ratio:1;
+  background:transparent;border:0;border-radius:50%;color:#d2e8ff;cursor:pointer;padding:0;
+}
+.night:hover,.night[aria-pressed=true]{background:#ffffff21;color:#fff}
+.night:focus-visible{outline:2px solid white}
+.night svg{width:63%;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round}
+.night[aria-pressed=true] svg{fill:#fff}
+.label{max-width:96%;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #00102c}
+.station[data-layout=small] .sensor-name{font-size:4.65cqw}
+.station[data-layout=small] .updated{font-size:4.1cqw;gap:1cqw}
+.station[data-layout=small] .label{font-size:3.55cqw}
+.station[data-layout=medium] .readings{
+  top:20%;bottom:23%;height:auto;grid-template-columns:100%;grid-template-rows:1fr 1px 1fr;
+  align-items:center;justify-items:center;
+}
+.station[data-layout=medium] .divider{width:58%;height:1px}
+.station[data-layout=medium] .measure{transform:none;height:15cqw}
+.station[data-layout=medium] .number{font-size:14cqw}
+.station[data-layout=medium] .label{font-size:4cqw}
+.station[data-layout=medium] .landscape{height:22%}
+
+/* Keep the data centred and proportional on panoramic and vertical displays. */
+.dashboard .header{top:5%;left:5%;right:5%;gap:2.5cqmin}
+.dashboard .sensor-name{font-size:clamp(16px,5cqmin,48px)}
+.dashboard .updated{font-size:clamp(15px,4.2cqmin,42px);gap:1.5cqmin}
+.dashboard .updated svg{width:4cqmin;height:4cqmin}
+.dashboard .dot{width:2.2cqmin;height:2.2cqmin}
+.dashboard .night{width:clamp(36px,7cqmin,72px)}
+.dashboard .readings{top:46%;height:auto;transform:translateY(-50%);align-items:center}
+.dashboard .divider{height:100%}
+.dashboard .landscape{height:35%}
+@container (aspect-ratio > 2/1){
+  .dashboard .readings{width:180cqh;left:50%;right:auto;transform:translate(-50%,-50%)}
+  .dashboard .measure{height:24cqh}
+  .dashboard .number{font-size:22cqh}
+  .dashboard .number.compact{font-size:18cqh}
+  .dashboard .number.extra-compact{font-size:14cqh}
+  .dashboard .number sup{font-size:10cqh}
+  .dashboard .thermometer,.dashboard .droplet{height:20cqh;width:14cqh}
+  .dashboard .label{font-size:5.5cqh}
+}
+.station.dashboard[data-layout=medium] .readings{top:17%;bottom:24%;transform:none}
+.station.dashboard[data-layout=medium] .number{font-size:min(19cqw,17cqh)}
+.station.dashboard[data-layout=medium] .measure{height:min(20cqw,18cqh)}
+.station.dashboard[data-layout=medium] .label{font-size:min(5cqw,4cqh)}
