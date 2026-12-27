@@ -47,7 +47,16 @@ public class AiGeniePresentationTest {
         Assert.That((string)result["javascript"],Is.EqualTo((string)widget["widget"]["javascript"]));
         Assert.That((string)result["css"],Does.Contain("assets/styles/widget-ui.css"));
     }
-    [TestCase("'preview'")][TestCase("''")][TestCase("null")][TestCase("true")][TestCase("1")]
+    [TestCase("")]
+    [TestCase("   ")]
+    [TestCase("editable")]
+    public void EditableAndBlankModesUseDefaultPreview(string mode) {
+        var widget=Widget();
+        widget["widget"]["mode"]=mode;
+        Assert.That(Normalize(widget)["widget"]["mode"],Is.Null);
+        Assert.That(Format(widget),Does.Contain("```html"));
+    }
+    [TestCase("'preview'")][TestCase("null")][TestCase("true")][TestCase("1")]
     public void UnknownOrMalformedModesAreRejected(string json) {
         var widget=Widget();widget["widget"]["mode"]=JToken.Parse(json.Replace("'","\""));
         Assert.Throws<TargetInvocationException>(()=>Normalize(widget));

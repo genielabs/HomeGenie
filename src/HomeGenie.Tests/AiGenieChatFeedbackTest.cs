@@ -1,14 +1,9 @@
 using System;
-using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Xml.Linq;
-using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -17,21 +12,8 @@ namespace HomeGenie.Tests;
 public class AiGenieChatFeedbackTest {
  Type bridge,history,message;JArray rows;string sourceId,store,eventId;int generated;
  [OneTimeSetUp] public void CompileShippedBridgeAndHistory() {
-  var root=new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
-  while(root!=null&&!File.Exists(Path.Combine(root.FullName,"HomeGenie.sln")))root=root.Parent;
-  var xml=XDocument.Load(Path.Combine(root.FullName,"assets/build/all/data/packages/homegenie/homegenie-base/programs.xml"));
-  string Class(string id,string name)=>CSharpSyntaxTree.ParseText("class Holder{"+(string)xml.Root.Elements().Single(p=>(string)p.Element("Address")==id).Element("ScriptContext")+"}")
-   .GetRoot().DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n=>n.Identifier.Text==name).ToFullString();
-  var paths=((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator)
-   .Where(p=>Path.GetDirectoryName(p)==Path.GetDirectoryName(typeof(object).Assembly.Location)).Append(typeof(JsonConvert).Assembly.Location);
-  var messageMethod=CSharpSyntaxTree.ParseText(Class("583","AiGenieCoordinator")).GetRoot()
-   .DescendantNodes().OfType<MethodDeclarationSyntax>().Single(m=>m.Identifier.Text=="Message").ToFullString();
-  string code="using System;using System.Threading;using System.IO;using System.Text;using System.Linq;using System.Collections.Generic;using Newtonsoft.Json;using Newtonsoft.Json.Linq;"+
-   "static class AiGenieCoordinator{"+messageMethod+"}"+
-   Class("583","AiGenieChatFeedback")+Class("577","HistoryStore")+Class("577","ChatMessage")+Class("577","MessagePart");
-  var compilation=CSharpCompilation.Create("Feedback"+Guid.NewGuid().ToString("N"),new[]{CSharpSyntaxTree.ParseText(code)},paths.Select(p=>MetadataReference.CreateFromFile(p)),new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
-  using var stream=new MemoryStream();var result=compilation.Emit(stream);Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));
-  var assembly=Assembly.Load(stream.ToArray());bridge=assembly.GetType("AiGenieChatFeedback");history=assembly.GetType("HistoryStore");message=assembly.GetType("ChatMessage");
+  var assembly=AiGenieCoordinatorTest.CompileShippedAssembly();
+  bridge=assembly.GetType("AiGenieChatFeedback");history=assembly.GetType("HistoryStore");message=assembly.GetType("ChatMessage");
  }
  [SetUp] public void Reset(){sourceId=Guid.NewGuid().ToString("N");store="933";eventId=Guid.NewGuid().ToString("N");generated=0;rows=new JArray(new JObject{
   ["role"]="model",["parts"]=new JArray(new JObject{["text"]="{\"ai_widget\":{\"version\":1,\"mode\":\"presentation\",\"html\":\"<div>Choices</div>\"}}"}),

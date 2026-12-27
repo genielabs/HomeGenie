@@ -25,6 +25,10 @@ public class AiGenieCoordinatorTest {
     readonly List<JObject> observedDeployments=new();
     readonly Queue<string> outputs=new();
     [OneTimeSetUp] public void CompileShippedCoordinatorAndHistoryBridge() {
+        compiled=CompileShippedAssembly();
+        coordinator=compiled.GetType("AiGenieCoordinator");contract=compiled.GetType("GenieResponseContract");
+    }
+    internal static Assembly CompileShippedAssembly() {
         var root=new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
         while(root!=null&&!File.Exists(Path.Combine(root.FullName,"HomeGenie.sln")))root=root.Parent;
         XElement Program(string pkg,string id)=>XDocument.Load(Path.Combine(root.FullName,"assets/build/all/data/packages/homegenie",pkg,"programs.xml")).Root.Elements().Single(n=>(string)n.Element("Address")==id);
@@ -35,8 +39,472 @@ public class AiGenieCoordinatorTest {
             (string)Program("homegenie-base","583").Element("ScriptContext")+Class(Program("homegenie-base","581"),"GenieResponseContract")+Class(Program("homegenie-ml-ai","933"),"ChatRequestMetrics");
         var paths=((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Where(p=>Path.GetDirectoryName(p)==Path.GetDirectoryName(typeof(object).Assembly.Location)).Append(typeof(JsonConvert).Assembly.Location).Append(typeof(SixLabors.ImageSharp.Image).Assembly.Location).Append(typeof(HomeGenie.Automation.Scripting.ProgramHelper).Assembly.Location).Append(typeof(MIG.Interfaces.HomeAutomation.Commons.ModuleTypes).Assembly.Location);
         var compilation=CSharpCompilation.Create("AiCoordinator"+Guid.NewGuid().ToString("N"),new[]{CSharpSyntaxTree.ParseText(code)},paths.Select(p=>MetadataReference.CreateFromFile(p)),new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
-        using var stream=new MemoryStream();var result=compilation.Emit(stream);Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));compiled=Assembly.Load(stream.ToArray());coordinator=compiled.GetType("AiGenieCoordinator");contract=compiled.GetType("GenieResponseContract");
+        using var stream=new MemoryStream();var result=compilation.Emit(stream);Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));return Assembly.Load(stream.ToArray());
     }
+
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void AuthorRetryIncludesOnlyOneEvidenceBlock(bool multipart) {
+        var user=new JObject{["role"]="user",["content"]="request"};
+        if(multipart)user["parts"]=JArray.Parse(@"[{'text':'request'},{'image':'attachment'}]");
+        var original=new JArray(new JObject{["role"]="assistant",["content"]="previous"},user);
+        var baseline=original.DeepClone();
+        var evidence=JArray.Parse(@"[{'text':'reading'},{'text':'reference'}]");
+        JArray Build()=>(JArray)compiled.GetType("AiGenieInteractiveChat").GetMethod("AuthorHistory")
+            .Invoke(null,new object[]{original,evidence});
+        var first=Build();
+        evidence.Add(new JObject{["text"]="tool error"});
+        var retry=Build();
+        Assert.That(JToken.DeepEquals(original,baseline),Is.True);
+        Assert.That(JToken.DeepEquals(retry,Build()),Is.True);
+        Assert.That(JToken.DeepEquals(retry.First,baseline.First),Is.True);
+        Assert.That(first.ToString(),Does.Not.Contain("tool error"));
+        var parts=(JArray)retry.Last["parts"];
+        int offset=multipart?2:1;
+        Assert.That(parts.Count,Is.EqualTo(offset+4));
+        Assert.That((string)parts[0]["text"],Is.EqualTo("request"));
+        if(multipart)Assert.That((string)parts[1]["image"],Is.EqualTo("attachment"));
+        Assert.That((string)parts[offset]["text"],Does.StartWith("HOST TOOL RESULTS"));
+        Assert.That(JToken.DeepEquals(new JArray(parts.Skip(offset+1)),evidence),Is.True);
+    }
+
+    [Test]
+    public void WidgetSelectorRepairsOnlyUnambiguousZuixFields() {
+        string Fix(string html,string body) {
+            var issues=Activator.CreateInstance(compiled.GetType("WidgetIssues"));
+            string js="class C extends ControllerInstance {onCreate(){"+body+"}}";
+            return (string)compiled.GetType("WidgetContractChecks").GetMethod("NormalizeCalls").Invoke(null,new object[]{
+                js,html,"","",null,issues});
+        }
+        const string root="<div #root></div>";
+        const string lookup="const root=this.view('#root');if(!root.get())return;";
+        Assert.That(Fix(root,lookup),Does.Contain("this.field('root')"));
+        Assert.That(Fix(root,"const cb=()=>this.view(\"#root\").get();"),Does.Contain("this.field('root').get()"));
+        foreach(var html in new[]{root+"<i id='root'>",root+"<i ID=root>",root+"<i id=\"r&#111;ot\">",root+root,
+            "<div #other>", "<!-- <div #root> -->","<span title=' #root '>","<input id='root'>"})
+            Assert.That(Fix(html,lookup),Does.Contain(lookup),html);
+        foreach(var code in new[]{"this.view('#root .child');","this.view('#root',true);","this.view('#'+key);",
+            "this.view('.root');","other.view('#root');","function other(){this.view('#root');}",
+            "const s=\"this.view('#root')\";","/* this.view('#root') */"})
+            Assert.That(Fix(root,code),Does.Contain(code));
+    }
+    [Test]
+    public void WidgetSelectorRepairNeedsOnlyOneGeneration() {
+        var request=Request();
+        request["artifactKind"]="widget";
+        var widget=JObject.Parse("{version:1,kind:'widget',explanation:'Lamp',widget:{html:'<div #root></div>',css:'div{}'}}");
+        widget["widget"]["javascript"]="class Card extends ControllerInstance {onCreate(){const root=this.view('#root');if(!root.get())return;}}";
+        request["generateArtifact"]=(Func<JArray,string,string>)((messages,prompt)=>{ generations++;return widget.ToString(); });
+        var result=Run(request);
+        Assert.That((string)result["reply"],Does.Contain("this.field('root')").And.Not.Contain("this.view('#root')"));
+        Assert.That(generations,Is.EqualTo(1));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+    [Test]
+    public void AuthoringDeduplicatesOnlyCompleteCurrentKnowledge() {
+        string body=new string('x',100);
+        JObject Part(string text)=>new JObject{["text"]=text};
+        JObject Evidence(string text)=>Part(new JObject{["tool"]="search_knowledge",["result"]=new JObject{["topic"]="widgets.layout",["text"]=text}}.ToString(Formatting.None));
+        var parts=new JArray(Evidence(body),Part("HOST TOOL RESULTS for the request"),Evidence(body),Evidence(body+" extra"),Part("sensor"));
+        var args=new object[]{parts,3,"# KB\n"+body+"\n",0};
+        var removed=compiled.GetType("AuthorPromptMetrics").GetMethod("RemoveRepeatedKnowledge").Invoke(null,args);
+        Assert.That(removed,Is.EqualTo(1));
+        Assert.That(args[3],Is.EqualTo(((string)Evidence(body)["text"]).Length+1));
+        Assert.That(parts.Count,Is.EqualTo(4));
+        Assert.That(parts[2].ToString(),Does.Contain("extra"));
+        Assert.That((string)parts[3]["text"],Is.EqualTo("sensor"));
+    }
+
+    [Test]
+    public void WidgetTextSetRepairsOnlyPlainUniqueLabels() {
+        var issues=Activator.CreateInstance(compiled.GetType("WidgetIssues"));
+        string Fix(string js,string html)=>(string)compiled.GetType("WidgetContractChecks").GetMethod("NormalizeCalls").Invoke(null,new object[]{
+            js,html,"","",null,issues});
+        const string label="<span #speed>0</span>";
+        const string start="class Race extends ControllerInstance {update(){const s=this.field('speed');";
+        const string js=start+"if(s)s.set(String(Math.floor(this.speed)));else this.stop();}}";
+        string result=Fix(js,label);
+        Assert.That(result,Does.Contain("if (el) el.textContent = text").And.Contain("s.get(), String(Math.floor(this.speed))"));
+        Assert.That(Fix(result,label),Is.EqualTo(result));
+        Assert.That(Fix(start+"this.field('speed').set('Ready');}}",label),Does.Contain("textContent"));
+        Assert.That(Fix(start+"{const s=new Map();s.set('a',1);}}}",label),Does.Contain("s.set('a',1)"));
+        foreach(var markup in new[]{label+label,label+"<i id='speed'></i>","<input #speed>","<span #speed><b>0</b></span>","<span #speed class='material-symbols-outlined'>star</span>"})
+            Assert.That(Fix(js,markup),Is.EqualTo(js));
+        foreach(var arg in new[]{"{value:1}","model","'key',1","...args"}) {
+            string other=start+"s.set("+arg+");}}";
+            Assert.That(Fix(other,label),Is.EqualTo(other));
+        }
+    }
+
+    [Test]
+    public void WidgetZuixRepairsAreScopedAndIdempotent() {
+        var issues=Activator.CreateInstance(compiled.GetType("WidgetIssues"));
+        string Fix(string js,string html)=>(string)compiled.GetType("WidgetContractChecks").GetMethod("NormalizeCalls").Invoke(null,
+            new object[]{js,html,"","",null,issues});
+        var handlers=new HashSet<string>();
+        const string view="<button @hide-if='playing()' (pointerdown)='gas(true)'>Start</button>";
+        var normalized=compiled.GetType("WidgetContractChecks").GetMethod("View").Invoke(null,new object[]{view,handlers});
+        Assert.That(normalized,Is.EqualTo(view));
+        Assert.That(handlers,Is.EquivalentTo(new[]{"playing","gas"}));
+        const string html="<span #score>0</span><input #slider type='range'>";
+        const string input="class Race extends ControllerInstance {onCreate(){this.model.score=0; const s=this.field('score');s.text(String(1));this.view('#slider').prop('disabled',true);}}";
+        var fixedJs=Fix(input,html);
+        Assert.That(fixedJs,Does.Contain("this.model().score").And.Contain("el.textContent").And.Contain("el.disabled = true"));
+        Assert.That(Fix(fixedJs,html),Is.EqualTo(fixedJs));
+        Assert.That(Fix(input,html+html),Is.EqualTo(input));
+        foreach(string body in new[]{"new Map().set('a',1)","this.model.unknown=2","this.field('score').prop('disabled',true)",
+            "this.field('slider').prop('checked',true)","this.field('slider').prop('disabled',fn())","function other(){this.model.score=2;}"}) {
+            string js="class C extends ControllerInstance {onCreate(){"+body+"}}";
+            Assert.That(Fix(js,html),Is.EqualTo(js));
+        }
+    }
+
+    [Test]
+    public void RetroRacerFlagsMarkupWithoutRequestingAnotherController() {
+        var widget=new JObject{
+            ["html"]="<div @if='showHud'><span #score>0</span></div><button (pointerdown)='gas(true)'>Gas</button>",
+            ["css"]=":host {display:block}",
+            ["javascript"]="class Race extends ControllerInstance {onCreate(){this.declare({gas:b=>this.active=b});} update(dt){const s=this.field('score');if(s)s.set(String(this.score));}}"
+        };
+        var request=Request();
+        request["artifactKind"]="widget";
+        request["generateArtifact"]=(Func<JArray,string,string>)((messages,prompt)=>{
+            generations++;return new JObject{["version"]=1,["kind"]="widget",["explanation"]="Race",["widget"]=widget}.ToString();
+        });
+        var result=Run(request);
+        Assert.That(generations,Is.EqualTo(1));
+        Assert.That((string)result["reply"],Does.Contain("el.textContent"));
+        Assert.That(result["metrics"]["validationWarnings"].ToString(),Does.Contain("Incomplete @if").And.Contain("Reserved controller method update"));
+    }
+
+    [Test]
+    public void WidgetTypedCallsRespectScopeAndIntent() {
+        var issues=Activator.CreateInstance(compiled.GetType("WidgetIssues"));
+        string Fix(string body,string prompt="Use a dark translucent background.") {
+            string js="class C extends ControllerInstance {onCreate(){"+body+"}}";
+            return (string)compiled.GetType("WidgetContractChecks").GetMethod("NormalizeCalls").Invoke(null,new object[]{
+                js,"<div #root class='card'><input type='range' #slider></div>",".card {background:rgba(1,2,3,.8);}",prompt,null,issues});
+        }
+        const string clear="const root=this.view('.card');if(root.length)root.css('background','transparent');";
+        Assert.That(Fix(clear),Does.Not.Contain("transparent"));
+        Assert.That(Fix(clear,"Keep it transparent"),Does.Contain("transparent"));
+        Assert.That(Fix(clear.Replace("root.length","isOff")),Does.Contain("transparent"));
+        Assert.That(Fix("const el=this.field('icon').get();el.addClass('on');"),Does.Contain(".classList.add("));
+        Assert.That(Fix("const w=this.field('icon');w.toggleClass('on',isOn);"),Does.Contain("classList.toggle"));
+        Assert.That(Fix("const s=this.field('slider');if(s.get())s.set({value:pct});"),Does.Contain(".get().value = pct"));
+        Assert.That(Fix("const s=this.field('slider');{const s=new Map();s.set('a',1);}"),Does.Contain("s.set('a',1)"));
+        Assert.That(Fix("this.field('icon').set({value:pct,other:1});"),Does.Contain("other:1"));
+        Assert.That((string)issues.GetType().GetProperty("Summary").GetValue(issues),Does.Contain("ZxQuery.set"));
+    }
+
+    [Test]
+    public void WidgetBackgroundAndRangeRepairedBeforeAnotherGeneration() {
+        var widget=JObject.Parse("{version:1,kind:'widget',explanation:'Lamp',widget:{}}");
+        widget["widget"]["html"]="<div #root class='card'><input type='range' #slider></div>";
+        widget["widget"]["css"]=".card {background:rgba(20,20,20,.8);}";
+        widget["widget"]["javascript"]="class Card extends ControllerInstance {onCreate(){const root=this.view('.card');if(root.length)root.css('background','transparent');const slider=this.field('slider');const pct=10;if(slider.get())slider.set({value:pct});}}";
+        var request=Request();
+        request["artifactKind"]="widget";
+        request["messages"]=new JArray(new JObject{["role"]="user",["parts"]=new JArray(new JObject{["text"]="Use a dark translucent background."})});
+        request["generateArtifact"]=(Func<JArray,string,string>)((messages,prompt)=>{
+            generations++;
+            return widget.ToString();
+        });
+        var result=Run(request);
+        Assert.That(generations,Is.EqualTo(1));
+        Assert.That((string)result["reply"],Does.Contain("rgba(").And.Contain("get().value = pct").And.Not.Contain("root.css("));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+    [Test]
+    public void WidgetChecksOnlyUnambiguousReadsAgainstTheRightRole() {
+        var seen=new List<string>();
+        Func<string,HashSet<string>> resolve=id=>{
+            seen.Add(id);
+            if(id=="Hue:4")return new HashSet<string>{"Status.Level"};
+            if(id=="Other:3")return new HashSet<string>{"Status.On"};
+            return null;
+        };
+        string Check(string body,string roles="lamp:{defaultModule:'Hue:4'}") =>
+            (string)compiled.GetType("WidgetDomUsage").GetMethod("CheckWithDevices").Invoke(null,new object[]{
+                "class Card extends ControllerInstance {settings={boundModules:{"+roles+"}};onCreate(){"+body+"}}",
+                null,null,null,null,null,resolve});
+        const string lamp="const l=this.getBoundModule('lamp');";
+        Assert.That(Check(lamp+"l.field('Status.Level');l.field('Status.On');"),Does.Contain("Status.On").And.Contain("Status.Level"));
+        Assert.That(seen,Is.EqualTo(new[]{"Hue:4"}));
+        Assert.That(Check("this.boundModule.field('Status.Status');"),Does.Contain("Status.Status"));
+        Assert.That(Check("this.getBoundModule('lamp').field('Sensor.Missing');"),Does.Contain("Sensor.Missing"));
+        Assert.That(Check(lamp+"l.field('Status.On');","lamp:{defaultModule:'Unshared:2'}"),Is.Null);
+        Assert.That(Check(lamp+"l.field('Status.On');","lamp:{defaultModule:computed}"),Is.Null);
+        Assert.That(Check(lamp+"l.field('Status.Level');const x=this.getBoundModule('other');x.field('Status.On');",
+            "lamp:{defaultModule:'Hue:4'},other:{defaultModule:'Other:3'}"),Is.Null);
+        seen.Clear();
+        Assert.That(Check(lamp+"this.field('status');l.control('Control.On');l.field(name);other.field('Status.On');"),Is.Null);
+        Assert.That(Check(lamp+"[1].forEach(l=>l.field('Status.On'));"),Is.Null);
+        Assert.That(Check("let l=this.getBoundModule('lamp');l=other;l.field('Status.On')"),Is.Null);
+        Assert.That(seen,Is.Empty);
+    }
+
+    [Test]
+    public void WidgetMissingStatusTriggersOneRepairWithoutChangingMarkup() {
+        var widget=JObject.Parse("{version:1,kind:'widget',explanation:'Lamp',widget:{html:'<span #state></span>',css:'.lamp{}'}}");
+        const string script="class Card extends ControllerInstance {settings={boundModules:{lamp:{label:'Lamp',fieldFilter:'Status.Level',defaultModule:'Hue:4'}}};onCreate(){const l=this.getBoundModule('lamp');const f=l.field('Status.On');const show=v=>this.model().state=v.decimalValue>0;show(f);this.subscribe(f,show)}}";
+        widget["widget"]["javascript"]=script;
+        outputs.Enqueue(widget.ToString());
+        widget["widget"]["javascript"]=script.Replace("Status.On","Status.Level");
+        widget["widget"]["html"]="<div>replacement</div>";
+        outputs.Enqueue(widget.ToString());
+        var request=Request();
+        request["artifactKind"]="widget";
+        request["deviceFields"]=(Func<string,HashSet<string>>)(id=>new HashSet<string>{"Status.Level","Sensor.Other"});
+        request["generateArtifact"]=(Func<JArray,string,string>)((messages,prompt)=>{
+            observedMessages.Add((JArray)messages.DeepClone());
+            generations++;
+            return outputs.Dequeue();
+        });
+        var result=Run(request);
+        Assert.That(generations,Is.EqualTo(2));
+        Assert.That(observedMessages[1].ToString(),Does.Contain("Unavailable field").And.Not.Contain("Sensor.Other"));
+        Assert.That((string)result["reply"],Does.Contain("#state").And.Contain("field('Status.Level')").And.Not.Contain("replacement"));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+
+    [Test]
+    public void WidgetSymbolsUseTheInstalledCatalog() {
+        var root=new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+        while(root!=null&&!File.Exists(Path.Combine(root.FullName,"HomeGenie.sln")))root=root.Parent;
+        var data=Path.Combine(root.FullName,"assets/build/all/data");
+        var symbols=compiled.GetType("WidgetSymbols");
+        var catalog=(HashSet<string>)symbols.GetMethod("Load").Invoke(null,new object[]{data});
+        Assert.That(catalog.Count,Is.GreaterThan(4000));
+        string Search(string q)=>(string)((JObject)compiled.GetType("AiGenieToolKnowledge").GetMethod("Query")
+            .Invoke(null,new object[]{q,data,null,null}))["text"];
+        Assert.That(Search("widgets.icons"),Does.Contain("material-symbols-outlined"));
+        Assert.That(Search("widgets.icons meteo"),Does.Contain("rainy"));
+        Assert.That(Search("material symbols brightness"),Does.Contain("brightness_low"));
+        Assert.That(Search("widgets.icons umidità"),Does.Contain("humidity_percentage"));
+        Assert.That(Search("widgets.icons temperature"),Does.Contain("thermometer"));
+        Assert.That(Search("widgets.icons power").Split(',').Length,Is.LessThanOrEqualTo(8));
+        Assert.That(Search("widgets.icons qqqxyz"),Does.Contain("No matching"));
+        var warnings=new List<string>();
+        string Fix(string html)=>(string)compiled.GetType("WidgetContractChecks").GetMethod("ValidateSymbols")
+            .Invoke(null,new object[]{html,new HashSet<string>(),catalog,(Action<string>)warnings.Add});
+        const string prefix="<span class='material-symbols-rounded'>";
+        string Icon(string s)=>prefix+s+"</span>";
+        Assert.That(Fix(Icon("sun_low")+Icon("light-bulb")+Icon("power_button")),Is.EqualTo(Icon("wb_sunny")+Icon("lightbulb")+Icon("power_settings_new")));
+        Assert.That(Fix(Icon("power")+Icon("highlight")+Icon("{{dynamic}}")),Is.EqualTo(Icon("power")+Icon("highlight")+Icon("{{dynamic}}")));
+        Assert.That(warnings,Is.Empty);
+        Assert.That(Fix(Icon("brightness_unknown")),Is.EqualTo(Icon("brightness_unknown")));
+        Assert.That(warnings.Single(),Does.Contain("brightness_unknown").And.Contain("brightness_low"));
+    }
+
+    [Test]
+    public void WidgetIconsCanBeRequestedOnDemand() {
+        var type=compiled.GetType("AiGenieInteractiveChat");
+        var flags=BindingFlags.NonPublic|BindingFlags.Static;
+        var loaded=new JArray();
+        string Load()=>(string)type.GetMethod("MoreTopics",flags).Invoke(null,new object[]{"widget",new JArray("widgets.icons"),loaded,null});
+        Assert.That(Load(),Does.Contain("wb_sunny"));
+        Assert.That(Load(),Does.Contain("already available"));
+        Assert.That(loaded.Count,Is.EqualTo(1));
+    }
+    [Test]
+    public void WidgetIconValidationRunsWithoutRegeneration() {
+        var root=new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+        while(root!=null&&!File.Exists(Path.Combine(root.FullName,"HomeGenie.sln")))root=root.Parent;
+        var ai=Path.Combine(folder,"ai");
+        Directory.CreateDirectory(ai);
+        File.Copy(Path.Combine(root.FullName,"assets/build/all/data/ai/material-symbols.txt"),Path.Combine(ai,"material-symbols.txt"));
+        var temp=folder;
+        try {
+            folder=Path.Combine(temp,"widgets");
+            Directory.CreateDirectory(folder);
+            var input=JObject.Parse("{version:1,kind:'widget',explanation:'Lamp',widget:{css:'.lamp{}',javascript:'class Lamp {}'}}");
+            input["widget"]["html"]="<i class='material-symbols-sharp'>power_button</i><span class='material-symbols-outlined'>brightness_unknown</span>";
+            outputs.Enqueue(input.ToString());
+            var result=GenerateBlocks();
+            Assert.That((string)result["reply"],Does.Contain(">power_settings_new<").And.Contain(">brightness_unknown<"));
+            Assert.That(result["metrics"]["validationWarnings"].ToString(),Does.Contain("brightness_unknown").And.Contain("brightness_low"));
+            Assert.That(generations,Is.EqualTo(1));
+            Assert.That(executions+deployments,Is.Zero);
+        } finally {folder=temp;}
+    }
+    [Test]
+    public void WidgetStateRepairPreservesNormalizedIconsAndView() {
+        var input=JObject.Parse("{version:1,kind:'widget',explanation:'Lamp',widget:{css:'.lamp{}'}}");
+        input["widget"]["html"]="<span #status></span><i class='material-symbols-outlined'>sun_low</i>";
+        input["widget"]["javascript"]="class Card extends ControllerInstance {onCreate(){this.model().status_text='On';}}";
+        outputs.Enqueue(input.ToString());
+        input["widget"]["html"]="<div>replacement</div>";
+        input["widget"]["javascript"]="class Card extends ControllerInstance {onCreate(){this.model().status='On';}}";
+        outputs.Enqueue(input.ToString());
+        var result=GenerateBlocks();
+        Assert.That(generations,Is.EqualTo(2));
+        Assert.That(observedMessages[1].ToString(),Does.Contain("this.model().status for #status"));
+        Assert.That((string)result["reply"],Does.Contain(">wb_sunny<").And.Contain("#status").And.Not.Contain("replacement"));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+
+    [Test]
+    public void WidgetCollectsLevelAndSliderInOneRepair() {
+        var widget=JObject.Parse("{version:1,kind:'widget',explanation:'Lamp',widget:{css:'.lamp{}'}}");
+        widget["widget"]["html"]="<input #slider type='range' min='0' max='100'>";
+        const string script="class Card extends ControllerInstance {settings={boundModules:{lamp:{label:'Lamp',fieldFilter:'Status.Level',defaultModule:'Hue:4'}}};onCreate(){const l=this.getBoundModule('lamp');const f=l.field('Status.OnOff');const show=v=>{this.model().slider_value=v.decimalValue*100;};show(f);this.subscribe(f,show)}}";
+        widget["widget"]["javascript"]=script;
+        outputs.Enqueue(widget.ToString());
+        widget["widget"]["javascript"]=script.Replace("Status.OnOff","Status.Level").Replace("this.model().slider_value","this.field('slider').get().value");
+        outputs.Enqueue(widget.ToString());
+        var request=Request();
+        request["artifactKind"]="widget";
+        request["deviceFields"]=(Func<string,HashSet<string>>)(id=>new HashSet<string>{"Status.Level","Sensor.Other"});
+        request["generateArtifact"]=(Func<JArray,string,string>)((messages,prompt)=>{
+            observedMessages.Add((JArray)messages.DeepClone());
+            generations++;
+            return outputs.Dequeue();
+        });
+        var result=Run(request);
+        Assert.That(generations,Is.EqualTo(2));
+        Assert.That(observedMessages[0].ToString(),Does.Not.Contain("Widget repair reference"));
+        var repair=observedMessages[1].Last.ToString();
+        Assert.That(repair,Does.Contain("Status.OnOff").And.Contain("Status.Level").And.Contain("slider_value").And.Contain("#slider").And.Not.Contain("Sensor.Other"));
+        Assert.That(repair,Does.Contain("Widget repair reference").And.Contain("Read it again on click").And.Contain("Sync the existing range").And.Not.Contain("query wrappers"));
+        Assert.That((string)result["reply"],Does.Contain("#slider").And.Not.Contain("slider_value"));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+
+    [Test]
+    public void WidgetRepairDeduplicatesReferencesAndSurvivesUnavailableCatalog() {
+        var type=compiled.GetType("WidgetIssues");
+        var issues=Activator.CreateInstance(type);
+        var add=type.GetMethod("Add");
+        string Read(Func<string,object,object> call) => (string)type.GetMethod("References").Invoke(issues,new object[]{call,"known rule",new JArray(JObject.Parse("{parts:[{text:'known example'}]}"))});
+        int calls=0;
+        Func<string,object,object> api=(route,body)=>{calls++;return new JObject{["prompt"]="## live\nknown rule\nknown example\nnew rule\nnew rule\n## dom\nunrelated"};};
+        Assert.That(Read(api),Is.Empty);
+        Assert.That(calls,Is.Zero);
+        add.Invoke(issues,new object[]{"live","first"});
+        add.Invoke(issues,new object[]{"live","second"});
+        Assert.That(Read(api),Is.EqualTo("\nWidget repair reference:\nnew rule"));
+        Assert.That(calls,Is.EqualTo(1));
+        Assert.That(Read((route,body)=>throw new InvalidOperationException()),Is.Empty);
+    }
+
+    [Test]
+    public void WidgetRangeFieldsRequireUnambiguousTargets() {
+        string Check(string body,string html) => (string)compiled.GetType("WidgetDomUsage").GetMethod("CheckArtifact").Invoke(null,new object[]{
+            "class Card extends ControllerInstance {onCreate(){"+body+"}}",null,null,null,html,null});
+        const string range="<input type=range #slider>";
+        Assert.That(Check("this.model().slider_value=10;this.field('slider').get().value=this.model().slider_value;",range),Is.Null);
+        Assert.That(Check("this.model().sliderValue=10;",range),Does.Contain("this.field('slider').get().value"));
+        Assert.That(Check("this.model().slider_value=10;",range+"<span #slider_value></span>"),Is.Null);
+        Assert.That(Check("this.model().slider_value=10;",range+"<span #sliderValue></span>"),Is.Null);
+        Assert.That(Check("this.model().slider_value=10;this.model().slider=10;",range),Is.Null);
+        Assert.That(Check("this.model().slider_value=10;","<!-- "+range+" -->"),Is.Null);
+        Assert.That(Check("this.model()._slider_value=10;",range),Is.Null);
+    }
+    [Test]
+    public void LiveWidgetStateAndModelFields() {
+        var warnings=new List<string>();
+        string Check(string body,string html="<div #status></div>") =>
+            (string)compiled.GetType("WidgetDomUsage").GetMethod("CheckArtifact").Invoke(null,new object[]{
+                "class Card extends ControllerInstance {onCreate(){"+body+"}}",null,null,null,html,(Action<string>)warnings.Add});
+        const string level="const l=this.getBoundModule('light');const f=l.field('Status.Level');";
+        Assert.That(Check(level+"this.render(f);"),Does.Contain("this.render").And.Contain("this.subscribe"));
+        Assert.That(Check(level+"this.view().on('refresh:active',()=>this.sync());"),Does.Contain("this.subscribe"));
+        Assert.That(Check(level+"const show=f=>this.model().status=f.value;show(f);this.subscribe(f,show);"),Is.Null);
+        Assert.That(Check("this.model().status_text='On';"),Does.Contain("#status"));
+        Assert.That(Check("this.model()['status_text']='On';"),Does.Contain("#status"));
+        Assert.That(Check("this.model().status_text='On';","<div #status_text></div>"),Is.Null);
+        Assert.That(Check("this.model().internal=1;"),Is.Null);
+        Assert.That(warnings.Single(),Does.Contain("internal"));
+        Assert.That(Check("this.model().status_text=1;","<!-- <span #status> --><i title=' #status '></i>"),Is.Null);
+        Assert.That(Check("this.model()[key]=1;"),Is.Null);
+        Assert.That(Check(level+"setInterval(()=>this.sync(),5000);"),Is.Null);
+        Assert.That(Check("this.model().status='Ready';"),Is.Null);
+    }
+
+    [Test]
+    public void NormalizeOnlySunSymbolText() {
+        string Fix(string html)=>(string)compiled.GetType("WidgetContractChecks").GetMethod("InspectHtml")
+            .Invoke(null,new object[]{html,new HashSet<string>()});
+        const string prefix="<span class='material-symbols-outlined sun-large'>";
+        foreach(var alias in new[]{"sun","sun_low","sun_high","highlight"}) {
+            string fixedHtml=prefix+" wb_sunny </span>";
+            Assert.That(Fix(prefix+" "+alias+" </span>"),Is.EqualTo(fixedHtml));
+            Assert.That(Fix(fixedHtml),Is.EqualTo(fixedHtml));
+        }
+        const string untouched="<span>sun</span><!-- "+prefix+"sun</span> --><script>"+prefix+"sun</span></script><i class='material-symbols-rounded'>highlight</i>";
+        Assert.That(Fix(untouched),Is.EqualTo(untouched));
+    }
+
+    [Test]
+    public void WidgetBindingAndHandlerRepairKeepsOriginalView() {
+        var input=JObject.Parse("{version:1,kind:'widget',explanation:'Lamp',widget:{css:'.lamp{}'}}");
+        input["widget"]["html"]="<button @click=\"power()\">Power</button>";
+        input["widget"]["javascript"]="class Card extends ControllerInstance {settings={boundModules:[{label:'Lamp'}]};onCreate(){this.getBoundModule('Lamp')}}";
+        outputs.Enqueue(input.ToString());
+        input["widget"]["html"]="<div>replacement</div>";
+        input["widget"]["javascript"]="class Card extends ControllerInstance {settings={boundModules:{lamp:{label:'Lamp',fieldFilter:'Status.Level'}}};onCreate(){const light=this.getBoundModule('lamp');this.declare({power:()=>light.control('Control.On')})}}";
+        outputs.Enqueue(input.ToString());
+        var result=GenerateBlocks();
+        Assert.That(generations,Is.EqualTo(2));
+        Assert.That(observedMessages[1].ToString(),Does.Contain("object keyed by role").And.Contain("Missing view handlers: power"));
+        Assert.That((string)result["reply"],Does.Contain("(click)").And.Contain("getBoundModule('lamp')").And.Not.Contain("replacement"));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+    [Test]
+    public void WidgetRoleAndHandlerContracts() {
+        string Check(string settings,string body,params string[] handlers) =>
+            (string)compiled.GetType("WidgetDomUsage").GetMethod("CheckView").Invoke(null,new object[]{
+                "class Card extends ControllerInstance {settings={boundModules:"+settings+"};onCreate(){"+body+"}}",
+                null,null,new HashSet<string>(handlers)});
+        const string role="{lamp:{label:'Dimmable Light'}}";
+        const string body="const lamp=this.getBoundModule('lamp');this.declare({power:()=>this.toggle()});";
+        Assert.That(Check(role,body,"power"),Is.Null);
+        Assert.That(Check("[{label:'Lamp'}]",body),Does.Contain("object keyed by role"));
+        Assert.That(Check(role,"this.getBoundModule('Dimmable Light')"),Does.Contain("role key"));
+        Assert.That(Check(role,body,"power","dim"),Does.Contain("Missing view handlers: dim"));
+        Assert.That(Check("{...roles}","this.getBoundModule('other'); this.declare(handlers);","dim"),Is.Null);
+        Assert.That(Check(role,"this.getBoundModule(variable);this.declare({...dynamicKeys})","dim"),Is.Null);
+        var names=new HashSet<string>();
+        string View(string html)=>(string)compiled.GetType("WidgetContractChecks").GetMethod("View").Invoke(null,new object[]{html,names});
+        const string skip="<!-- <i @click='fake()'> --><input title=\" @change='fake()'\" @active>";
+        Assert.That(View(skip),Is.EqualTo(skip));
+        Assert.That(View("<button @click='power()'><input @change=\"dim(event)\" (input)='slide(event)'>"),
+            Is.EqualTo("<button (click)='power()'><input (change)=\"dim(event)\" (input)='slide(event)'>"));
+        Assert.That(names,Is.EquivalentTo(new[]{"power","dim","slide"}));
+    }
+
+    [Test]
+    public void RepairOnlyUnambiguousZuixFieldSelectors() {
+        var input=JObject.Parse("{version:1,kind:'widget',explanation:'Lamp',widget:{javascript:'class Lamp {}'}}");
+        input["widget"]["html"]="<div #pct><span #status_text></span><i #abc></i><i #dup></i><i #dup></i><i #real></i><b id='real'></b><!-- <b #fake> --><span title=' #test '></span></div>";
+        const string keep="/* #pct {} */ #real,#dup,#fake,#test,#pct-other{color:#abc;filter:url(#pct);content:'#pct{}'}[title='#pct']{}";
+        input["widget"]["css"]=keep+"#pct,.row #status_text:hover{color:#abc}@media(min-width:300px){#pct{font-weight:bold}}";
+        var warnings=new List<string>();
+        JObject Normalize(JObject r)=>(JObject)contract.GetMethod("NormalizeWithWarnings").Invoke(null,new object[]{r,(Action<string>)warnings.Add});
+        var first=Normalize(input);
+        Assert.That((string)first["widget"]["css"],Is.EqualTo(keep+@"[\#pct],.row [\#status_text]:hover{color:#abc}@media(min-width:300px){[\#pct]{font-weight:bold}}"));
+        Assert.That(JToken.DeepEquals(first,Normalize(first)),Is.True);
+        Assert.That(warnings.Count,Is.EqualTo(1));
+    }
+
+    [Test]
+    public void WidgetChoiceUsesDisplayedOrderAndChecksTheBinding() {
+        var devices=JArray.Parse("[{name:'Porch Light',id:'Hue/3'},{name:'Mood Light',id:'Hue/4'}]");
+        var history=new JArray(new JObject{["role"]="assistant",["content"]="3. **Mood Light** (Philips Hue)\n4. **Porch Light** (Philips Hue)"},new JObject{["role"]="user",["content"]="3"});
+        JObject Pick()=>(JObject)compiled.GetType("AiGenieToolConversation").GetMethod("WidgetChoice").Invoke(null,new object[]{history,devices});
+        var selected=(string)Pick()["defaultModule"];
+        Assert.That(selected,Is.EqualTo("Hue:4"));
+        string Check(string id)=>(string)compiled.GetType("WidgetDomUsage").GetMethod("CheckSelection").Invoke(null,new object[]{
+            "class W { settings={boundModules:{lamp:{defaultModule:'"+id+"'}}} }",(Func<string,bool>)(s=>s.StartsWith("Demo:")),selected});
+        Assert.That(Check("Hue:4"),Is.Null);
+        Assert.That(Check("Hue:3"),Does.Contain("Wrong defaultModule"));
+        Assert.That(Check("Demo:3"),Does.Contain("Unknown defaultModule"));
+        devices.Add(new JObject{["name"]="Mood Light",["id"]="Hue/5"});
+        Assert.That(Pick(),Is.Null);
+    }
+
     [Test]
     public void RemoteInferenceIsScopedRecoverableAndClearedBeforeTheEndEvent() {
         var lifetime=compiled.GetType("AiGeniePromptLifetime");
@@ -115,7 +583,14 @@ public class AiGenieCoordinatorTest {
             catch(TargetInvocationException ex){return new JObject{["Status"]="Error",["Message"]=ex.InnerException.Message};}
         }
         if(route=="System.Utility/ContextEngine/Context.Policy")return new JObject{["context"]=((JObject)payload)["context"].DeepClone(),["profileKey"]="profile",["prompt"]="policy"};
-        if(route=="System.Utility/ContextEngine/Prompt.Compose")return new JObject{["prompt"]="expanded prompt"};
+        if(route=="System.Utility/ContextEngine/Prompt.Compose") {
+            if(((string)JObject.FromObject(payload)["template"])=="#use-kb homegenie-core/references/widget-repair.md") {
+                var root=new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+                while(root!=null&&!File.Exists(Path.Combine(root.FullName,"HomeGenie.sln")))root=root.Parent;
+                return new JObject{["prompt"]=File.ReadAllText(Path.Combine(root.FullName,"assets/build/all/data/ai/skills/homegenie-core/references/widget-repair.md"))};
+            }
+            return new JObject{["prompt"]="expanded prompt"};
+        }
         if(route=="System.Utility/ContextEngine/Render")return "device directory";
         if(route=="HomeAutomation.HomeGenie/Config/Modules.FeaturesGet/Test.Lights/1")return new JArray();
         if(route=="HomeAutomation.HomeGenie/Config/Modules.Get/Test.Lights/1"){reads++;return JObject.Parse("{'Domain':'Test.Lights','Address':'1','Properties':[{'Name':'Sensor.Counter','Value':'90'}]}");}
@@ -450,11 +925,16 @@ public class AiGenieCoordinatorTest {
     [TestCase("javascript-only")]
     [TestCase("markdown")]
     [TestCase("solution")]
-    public void RuntimeRepairUsesOnlyTextGenerationAndChecksTheLatestPreview(string format) {
+    [TestCase("markdown",true)]
+    public void RuntimeRepairUsesOnlyTextGenerationAndChecksTheLatestPreview(string format,bool badFallback=false) {
         string js="class Counter { click(){this.increment()} }", fixedJs="class Counter { click(){this.count++} }";
         var row=JObject.Parse("{'role':'model','id':'latest','parts':[{}],'metadata':{}}");
         const string html="<div #chart class=\"chart\"></div>";
         const string css=".chart { color: red; }";
+        if(badFallback) {
+            js="class Chart extends ControllerInstance {onCreate(){this.view().querySelector('.chart')}}";
+            fixedJs=js.Replace("this.view()", "this.field('missing')?.get() || this.view()");
+        }
         string fence=new string((char)96,3);
         string blocks=fence+"html\n"+html+"\n"+fence+"\n"+fence+"css\n"+css+"\n"+fence+"\n";
         string controller=fence+"javascript\n"+js+"\n"+fence;
@@ -463,6 +943,7 @@ public class AiGenieCoordinatorTest {
         row["parts"][0]["text"]="Test\n"+(format=="solution" ? solution.ToString(Formatting.None)
             : (format=="markdown" ? blocks : "")+controller);
         var request=new JObject{["version"]=1,["providerId"]="933",["messageId"]="latest",["javascript"]=js,["diagnostic"]="TypeError: this.increment is not a function"};
+        if(badFallback)request["diagnostic"]="this.view(...).querySelector is not a function";
         request["html"]="<canvas #chart></canvas>"; // Only the stored preview is authoritative.
         int calls=0,writes=0;
         object Api(string route,object payload) {
@@ -471,6 +952,7 @@ public class AiGenieCoordinatorTest {
             if(route=="AI.Genies/Test/Provider.Text.Generate") {
                 calls++;
                 var args=(IDictionary<string,object>)payload;
+                if(badFallback)Assert.That((string)args["systemPrompt"],Does.Contain("querySelector").And.Contain("fallbacks"));
                 Assert.That((string)args["systemPrompt"],Does.Contain("ZxQuery has no .text()").And.Contain(".get().textContent")
                     .And.Contain("HTML is read-only").And.Contain("Return only the full corrected controller"));
                 var prompt=JObject.Parse((string)((JArray)args["messages"])[0]["parts"][0]["text"]);
@@ -493,6 +975,11 @@ public class AiGenieCoordinatorTest {
         }
         JObject Repair()=>(JObject)compiled.GetType("AiGenieChatFeedback").GetMethod("RepairWidget")
             .Invoke(null,new object[]{request,(Func<string,object,object>)Api});
+        if(badFallback) {
+            Assert.That((string)Repair()["Message"],Does.Contain("Invalid DOM access"));
+            Assert.That(writes,Is.Zero);
+            return;
+        }
         Assert.That((string)Repair()["Status"],Is.EqualTo("Ok"));
         using var cancellation=new System.Threading.CancellationTokenSource();
         object CancelWhileGenerating(string route,object payload) {
@@ -515,6 +1002,55 @@ public class AiGenieCoordinatorTest {
         row["metadata"]=new JObject();request["messageId"]="older";
         Assert.That((string)Repair()["Status"],Is.EqualTo("Error"));
         Assert.That(calls,Is.EqualTo(1));Assert.That(writes,Is.EqualTo(1));
+    }
+
+    static JObject WidgetWithTopics() => JObject.Parse(@"{
+        version:1,kind:'widget',explanation:'Clock',
+        widget:{html:'<div>Clock</div>',css:'',javascript:'class Clock {}'},
+        context:{version:1,kind:'context',explanation:'References',resources:{topics:['widgets.layout']}}
+    }");
+
+    [Test]
+    public void WidgetTopicEchoReusesValidatedSourcesWithoutAnotherGeneration() {
+        outputs.Enqueue(WidgetWithTopics().ToString());
+        var result=GenerateBlocks();
+        Assert.That(generations,Is.EqualTo(1));
+        Assert.That(result["metrics"]["validationWarnings"].ToString(),Does.Contain("Removed redundant widget context"));
+        Assert.That((string)result["reply"],Does.Contain("class Clock").And.Not.Contain("References"));
+        Assert.That(reads+deployments+executions,Is.Zero);
+    }
+
+    [TestCase("action")]
+    [TestCase("incomplete")]
+    [TestCase("resources")]
+    [TestCase("ordinary")]
+    [TestCase("invalidJS")]
+    [TestCase("nestedAction")]
+    public void TopicEchoCannotBypassValidation(string scenario) {
+        var response=WidgetWithTopics();
+        if(scenario=="incomplete")response["widget"]=new JObject();
+        if(scenario=="action")response["automation"]=new JObject();
+        if(scenario=="resources")response["context"]["resources"]["moduleIds"]=new JArray("Test.Lights/1");
+        if(scenario=="nestedAction")response["context"]["action"]="deploy";
+        if(scenario=="invalidJS")response["widget"]["javascript"]="class Clock {";
+        outputs.Enqueue(response.ToString());
+        outputs.Enqueue(scenario=="ordinary"?Reply():MarkdownClock);
+        var result=scenario=="ordinary"?Run():GenerateBlocks();
+        Assert.That(generations,Is.EqualTo(2));
+        Assert.That(reads+deployments+executions,Is.Zero);
+    }
+
+    [Test]
+    public void WidgetChecksReportFieldBindingAndSubscriptionErrorsTogether() {
+        string Check(string body)=> (string)compiled.GetType("WidgetDomUsage").GetMethod("CheckController")
+            .Invoke(null,new object[]{"class W { onCreate(){"+body+"} }",(Func<string,bool>)(id=>id=="Missing:4")});
+        const string field="const level=lamp.field('Status.Level');";
+        var issue=Check(field+"const role={defaultModule:'Missing:4'};this.sub=this.subscribe(level,f=>this.render(f));this.sub();");
+        Assert.That(issue,Does.Contain("defaultModule").And.Contain("Render the current").And.Contain("Subscription"));
+        Assert.That(Check(field+"this.render(level);this.sub=this.subscribe(level,f=>this.render(f));this.sub.unsubscribe();"),Is.Null);
+        Assert.That(Check(field+"render();this.subscribe(level,render);"),Is.Null);
+        Assert.That(Check(field+"render(level);this.subscribe(level,render);"),Is.Null);
+        Assert.That(Check("const example='this.sub()'; // this.subscribe(level,render)\n"),Is.Null);
     }
 
     static string BrokenNewline(string prefix="// automatic") {
@@ -634,6 +1170,32 @@ public class AiGenieCoordinatorTest {
         Assert.That(result["metrics"]["validationWarnings"].ToString(),Does.Contain("Regenerated").And.Not.Contain("Recovered widget"));
         Assert.That(executions+deployments,Is.Zero);
     }
+
+    [Test]
+    public void AmbientDimmerRejectsBothDomErrorsBeforePreview() {
+        const string broken="class LightControl extends ControllerInstance {onCreate(){const bulbIcon=this.view().querySelector('.bulb-icon');this.view().style.setProperty('--glow-opacity','1');}}";
+        const string fixedJs="class LightControl extends ControllerInstance {onCreate(){const bulbIcon=this.view('.bulb-icon').get();this.field('root').get()?.style.setProperty('--glow-opacity','1');}}";
+        string Block(string js)=>MarkdownClock.Replace("<div>Clock</div>","<div #root><svg class='bulb-icon'></svg></div>").Replace("class Clock {}",js);
+        outputs.Enqueue(Block(broken));
+        outputs.Enqueue(Block(fixedJs));
+        var result=GenerateBlocks();
+        Assert.That(generations,Is.EqualTo(2));
+        Assert.That(observedMessages[1].Last.ToString(),Does.Contain("querySelector").And.Contain(".style").And.Contain("ZxQuery"));
+        Assert.That((string)result["reply"],Does.Contain(fixedJs));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+
+    [TestCase("this.field('bulb-icon')?.get() || this.view().querySelector('.bulb-icon')",true)]
+    [TestCase("this.field('name').textContent='name'",true)]
+    [TestCase("this.view('.x')?.classList.add('on')",true)]
+    [TestCase("this.view().on('refresh:active',()=>{}); this.view().find('.x').get()?.classList.add('on')",false)]
+    [TestCase("context.view().querySelector('.x'); lamp.field('Status.Level').decimalValue",false)]
+    [TestCase("/* this.view().style */ const example = 'this.field().textContent'; this.view().css({})",false)]
+    public void DomCheckDistinguishesWrappersFromElements(string body,bool invalid) {
+        var issue=compiled.GetType("WidgetDomUsage").GetMethod("Check").Invoke(null,new object[]{"class Widget extends ControllerInstance {onCreate(){"+body+"}}"});
+        Assert.That(issue!=null,Is.EqualTo(invalid));
+    }
+
 
     [Test]
     public void RecoveredWidgetStillChecksJavascript() {

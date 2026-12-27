@@ -1,5 +1,3 @@
 # Widget output
-- kind=widget: complete widget.html, widget.css, widget.javascript. No page or script tags.
-- Omit widget.mode for editable preview. Save installs it. "presentation" only for inline display without source, Save or editor changes. Neither deploys a program.
-- widgets.bindings for real devices, widgets.layout for sizing and icons, widgets.graphics for libraries, widgets.dashboards for roles.
+Editable widget keys: html, css, javascript. No page or script tags. Save installs it. Add mode="presentation" only for inline display without sources or Save. Neither deploys a program.
 #use-kb homegenie-genie/references/widget-lifecycle.md

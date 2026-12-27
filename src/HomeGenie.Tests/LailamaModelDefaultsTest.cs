@@ -86,7 +86,7 @@ public class LailamaModelDefaultsTest {
         Assert.That(profile.GetField("DefaultContextSize").GetValue(models[gemma]),Is.EqualTo(8192u));
         Assert.That(profile.GetField("Template").GetValue(models["Qwen/Qwen3-4B-Q5_K_M.gguf"]),Is.EqualTo("chatml"));
         foreach (var (file, label) in new[] {
-            (advanced, "[Advanced + Vision] Qwen4 35B · 64 GB RAM"),
+            (advanced, "[Advanced + Vision] Qwen4 35B · 32 GB RAM"),
             (gemma, "[General Purpose] Gemma 4 12B · 16 GB RAM"),
             ("Qwen/Qwen3-4B-Q5_K_M.gguf", "[Lightweight] Qwen3 4B · 8 GB RAM")
         }) {

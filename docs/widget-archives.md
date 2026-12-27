@@ -298,3 +298,27 @@ when resuming a session. HG leaves existing target directories alone and
 imports the other ZIPs using the normal package records and original archives.
 Updating HG does not reinstall removed dashboards. Use the repository to
 install them again or update an installed version.
+
+## Hybrid widgets
+
+When the same component should work as a card and as an entire dashboard, declare both capabilities in a literal controller field.
+
+```js
+settings = {
+  defaultSize: 'big',
+  sizeOptions: ['small', 'medium', 'big'],
+  dashboard: true
+};
+```
+
+Keep the normal card sizes in `sizeOptions`. Reserve the empty string for free sizing. The host offers **Add to dashboard** for a card and **Create dashboard** for a dedicated page. Only the dedicated page receives `configuration.size === 'dashboard'`. Use `this.context.options().dashboardPage` to detect the live dashboard surface. A preview can have the dashboard size without being a live page.
+
+Reuse the same view, module bindings and subscriptions. On the full page, size the root to `var(--dashboard-page-height, 100%)` and adapt the layout to the available width and height. For example, a weather station can stack readings in portrait and place them side by side in landscape. Verify both orientations and each supported card size.
+
+### Catalog and discovery
+
+Use `"dashboard": false, "hybrid": true` in the repository index for a hybrid entry. A dashboard-only entry has `"dashboard": true` and a controller with `defaultSize: 'dashboard'`. Ordinary cards can omit the hybrid flag.
+
+HomeGenie reads the controller settings without executing JavaScript. Use a literal boolean and avoid computed keys or spreads in the settings object. `Widgets.DashboardList/capabilities` returns separate `dashboards` and `hybrids` arrays. The original `Widgets.DashboardList` response and the archive dashboard list remain limited to dashboard-only components for compatibility. After installation, the controller determines the available actions.
+
+See [Weather Station Landscape](widgets/weather-station-landscape/README.md) for a working example.

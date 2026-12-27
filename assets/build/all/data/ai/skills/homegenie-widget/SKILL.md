@@ -66,6 +66,7 @@ Final internal check: scan the HTML for layout/self attributes and icon classes,
 2.  **ELEMENT ACCESS & STYLING:**
     *   **Access:** Use `this.field('my_el')` for elements declared with the `#` directive attribute. Use `this.view().find('valid_query_selector')` to get elements within the view. (Both return a ZxQuery Object).
     *   **Style:** Use `.css({ 'color': 'red' })`. **NEVER** use `.style` directly on `this.field()`. **DO NOT SET** the background color of a widget if you want it to inherit theme settings.
+    *   **Controller vs context:** ControllerInstance uses ContextController. this.view(), this.view(selector) and this.field(key) return ZxQuery. Check .get() before calling DOM methods or accessing style or classList. module.field(key) returns a ModuleField. In HTML, context.view() returns the DOM root and context.view(value) replaces it.
     *   **Raw DOM:** Use `this.field('my_el').get()` and `this.view().find('query_selector').get()` if you absolutely need the HTMLElement.
     *   **IMPORTANT:** Inside the controller `this` is the `ControllerInstance`, `this.$` is the view (ZxQuery). Inside any element of the View (HTML), `this` is the HTMLElement, `$this` is the ZxQuery-wrapped `this`, `context` is the ComponentContext with `context.model()` and other instance members.
 3.  **HTML IDS (Binding):**
@@ -473,6 +474,10 @@ Do not emit Markdown code fences around the JSON object. Markdown explanations a
 utils.speech.say('The living room temperature is 22 degrees.')
   .catch(error => { console.warn('Speech unavailable:', error.message); });
 ```
+
+### Hybrid widgets
+
+For a card that can also occupy a dashboard, declare a literal controller field such as `settings = {defaultSize: 'big', sizeOptions: ['small', 'medium', 'big'], dashboard: true};`. Keep the card sizes separate from the dashboard capability. The empty string enables free sizing. Use the same bindings and event subscriptions in both modes. Keep the menu safe zone on cards. When `this.context.options().dashboardPage` is true, use the whole surface and size a single-screen view to `var(--dashboard-page-height, 100%)`. Test portrait and landscape layouts.
 
 ### Dashboard container widgets
 

@@ -1,0 +1,238 @@
+"""Compare Qwen4 MTP depths or benchmark DFlash2 in an isolated Linux llama-server."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import socket
+import statistics
+import signal
+import subprocess
+import tempfile
+import time
+import urllib.request
+
+HERE = Path(__file__).resolve().parent
+RUNTIME = HERE.parents[1] / "src/HomeGenie/bin/Vulkan/net10.0"
+MODEL = "Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf"
+HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def memory(pid):
+    values = {}
+    for path in [Path("/proc/meminfo"), Path(f"/proc/{pid}/status")]:
+        for line in path.read_text().splitlines():
+            key, _, val = line.partition(":")
+            if key in ("MemAvailable", "SwapFree", "VmRSS", "VmHWM"):
+                values[key + "KiB"] = int(val.split()[0])
+    # Linux accounts file-backed pages separately from device allocations.
+    active = False
+    rss = mapped = 0
+    with open(f"/proc/{pid}/smaps") as sm:
+        for line in sm:
+            if re.match(r"^[0-9a-f]+-", line):
+                active = "00002-of-00002.gguf" in line
+            elif active and line.startswith("Rss:"):
+                rss += int(line.split()[1])
+            elif active and line.startswith("Size:"):
+                mapped += int(line.split()[1])
+    return dict(values, engramRssKiB=rss, engramMappedKiB=mapped)
+
+
+def counters(text):
+    def metric(name):
+        matches = re.findall(r"(?m)^[\w:]*spec_decode_num_" + name +
+                             r"_tokens_total(?:\{[^}]*\})?\s+(\S+)", text)
+        return sum(int(float(v)) for v in matches)
+    return metric("draft"), metric("accepted")
+
+
+def verify(depth, drafted, accepted):
+    if (depth > 0) != (drafted > 0) or not 0 <= accepted <= drafted:
+        raise ValueError(f"Unexpected speculative counts: depth {depth}, {drafted} drafts, {accepted} accepted")
+
+
+DRAFT_SHA = "6105d5449d575c797247cd624b72fe8c36f5507d371285ce1036a902edb8b4ca"
+
+
+def check_draft(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != DRAFT_SHA:
+        raise ValueError(f"Incorrect Qwen4 DFlash2 Q4_K_M draft: {path}")
+
+
+def mode(depth, draft):
+    if not depth:
+        return "none"
+    return "draft-dflash2" if draft and depth == 7 else "draft-mtp"
+
+
+def command(server, model, port, depth, draft=None):
+    args = [server, "-m", str(model), "--host", "127.0.0.1", "--port", str(port),
+            "--metrics", "--no-webui", "--no-cache-prompt", "--cache-ram", "0",
+            "--fit", "off", "-np", "1", "-c", "32768", "-b", "512", "-ub", "512",
+            "-t", "8", "-tb", "20", "-fa", "on" if draft else "off", "-ctk", "q8_0", "-ctv", "f16",
+            "--device", "Vulkan0", "-ngl", "all", "--load-mode", "mmap",
+            "--lazy-mode", "auto", "--spec-type", mode(depth, draft)]
+    if mode(depth, draft) == "draft-dflash2":
+        args += ["-md", str(draft), "--spec-draft-device", "Vulkan0", "--spec-draft-ngl", "all"]
+    return args + (["--spec-draft-n-max", str(depth)] if depth else [])
+
+
+def run(args, folder, prompt, depth):
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+
+    def request(path, data=None):
+        body = json.dumps(data).encode() if data is not None else None
+        req = urllib.request.Request(f"http://127.0.0.1:{port}/" + path, body,
+                                     {"Content-Type": "application/json"})
+        with HTTP.open(req, timeout=600 if body else 5) as response:
+            return response.read().decode()
+
+    log = folder / f"depth-{depth}.log"
+    draft = getattr(args, "dflash2", None)
+    method = mode(depth, draft)
+    cmd = command(args.server, args.model, port, depth, draft)
+    start = time.monotonic()
+    env = {k: v for k, v in os.environ.items() if not k.startswith("LLAMA_ARG_")}
+    with log.open("w") as stream:
+        proc = subprocess.Popen(cmd, stdout=stream, stderr=subprocess.STDOUT, env=env)
+        try:
+            while True:
+                if proc.poll() is not None or time.monotonic() - start > 240:
+                    raise RuntimeError(f"Startup failed: see {log}")
+                try:
+                    if json.loads(request("health")).get("status") == "ok":
+                        break
+                except OSError:
+                    pass
+                time.sleep(.25)
+            ready = round(time.monotonic() - start, 3)
+            native = re.sub(r"\x1b\[[0-9;]*m", "", log.read_text(errors="replace"))
+            if not re.search(r"Vulkan0\s+model buffer size\s*=\s*[1-9]", native):
+                raise RuntimeError(f"No positive Vulkan0 model buffer in {log}")
+            lazy = any("per_layer_token_embd" in s and "lazy read enabled" in s for s in native.splitlines())
+            initial = memory(proc.pid)
+            print(f"{method} depth={depth} ready={ready}s lazy_log={lazy} {initial}", flush=True)
+            for i in range(-1, args.repeats):
+                payload = dict(prompt=prompt if i >= 0 else "int main() {", seed=5735+max(0,i),
+                               n_predict=args.tokens if i >= 0 else 16, cache_prompt=False,
+                               temperature=.4, top_p=.8, top_k=20, min_p=0., repeat_penalty=1.,
+                               presence_penalty=1.5, stream=False)
+                if draft and i == -1:
+                    payload.update(n_predict=32, temperature=0.0, ignore_eos=True)
+                before = counters(request("metrics"))
+                begin = time.monotonic()
+                response = json.loads(request("completion", payload))
+                elapsed = time.monotonic() - begin
+                if i < 0:
+                    if draft:
+                        if not response.get("content") or response["timings"]["predicted_n"] < 32:
+                            raise ValueError(f"Bad greedy warm-up: {log}")
+                        probe = hashlib.sha256(response["content"].encode()).hexdigest()
+                        with (folder/"greedy.jsonl").open("a") as out:
+                            print(json.dumps(dict(method=method, sha256=probe, text=response["content"])), file=out)
+                    continue
+                metrics = request("metrics")
+                after = counters(metrics)
+                drafted, accepted = (a-b for a,b in zip(after, before))
+                verify(depth, drafted, accepted)
+                if draft and depth:
+                    for key in ("draft", "accepted"):
+                        if f"spec_decode_num_{key}_tokens_total" not in metrics:
+                            raise ValueError(f"Missing {key} counter in {log}")
+                t = response["timings"]
+                if t["predicted_n"] < args.tokens or t["prompt_n"] <= 0 or response.get("truncated"):
+                    raise ValueError(f"Short or truncated sample: {t}")
+                if draft and (not response.get("content") or not 0 < t["predicted_per_second"] < float("inf")):
+                    raise ValueError(f"Invalid completion or speed: {log}")
+                row = dict(method=method, depth=depth,
+                           textSha256=hashlib.sha256(response.get("content", "").encode()).hexdigest(), run=i+1, seed=payload["seed"], readySeconds=ready,
+                           lazyLog=lazy, memoryReady=initial, memoryAfter=memory(proc.pid),
+                           seconds=round(elapsed,3), promptTokens=t["prompt_n"], prefillMs=t["prompt_ms"],
+                           tokens=t["predicted_n"], tps=t["predicted_per_second"], decodeMs=t["predicted_ms"],
+                           drafted=drafted, accepted=accepted, acceptance=accepted/drafted if drafted else None)
+                with (folder/"samples.jsonl").open("a") as out:
+                    print(json.dumps(row), file=out)
+                print(json.dumps(row), flush=True)
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(15)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
+
+
+def main():
+    def stop(signum, frame):
+        raise SystemExit(128 + signum)
+    signal.signal(signal.SIGTERM, stop)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", type=Path, default=RUNTIME/"data/programs/940/unsloth"/MODEL)
+    parser.add_argument("--server", default="llama-server")
+    parser.add_argument("--dflash2", type=Path, help="HG57.37: compare baseline, MTP3 and DFlash2-7 with FA enabled")
+    parser.add_argument("--tokens", type=int, default=256)
+    parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--output", type=Path, default=RUNTIME/"tmp")
+    args = parser.parse_args()
+    if not 32 <= args.tokens <= 4096 or not 1 <= args.repeats <= 10:
+        parser.error("Use 32–4096 tokens and 1–10 repeats")
+    if args.model.name != MODEL or not args.model.is_file() or not args.model.with_name(MODEL.replace("00001-", "00002-")).is_file():
+        parser.error("Missing Q3 split file")
+    if not shutil.which(args.server):
+        parser.error("Specify the Vulkan llama-server binary with --server")
+    if args.dflash2:
+        check_draft(args.dflash2)
+    depths = (0, 3, 7) if args.dflash2 else range(4)
+    prompt = (HERE / "racer.txt").read_text().rstrip()
+    if not Path("/proc/self/smaps").is_file():
+        parser.error("Linux procfs is required")
+    args.output.mkdir(parents=True, exist_ok=True)
+    folder = Path(tempfile.mkdtemp(prefix="dflash2-" if args.dflash2 else "mtp-", dir=args.output))
+    print(folder, flush=True)
+    version = subprocess.run([args.server, "--version"], capture_output=True, text=True, check=True)
+    (folder/"setup.json").write_text(json.dumps(dict(version=version.stdout+version.stderr,
+        args=vars(args), promptSha256=hashlib.sha256(prompt.encode()).hexdigest(),
+        draftSha256=DRAFT_SHA if args.dflash2 else None,
+        commands=[command(args.server, args.model, 0, d, args.dflash2) for d in depths]), default=str, indent=2))
+    for depth in depths:
+        if memory(os.getpid())["MemAvailableKiB"] < 24 * 1024**2:
+            raise RuntimeError("Less than 24 GiB available. Close other workloads before benchmarking.")
+        run(args, folder, prompt, depth)
+    rows = [json.loads(line) for line in (folder/"samples.jsonl").read_text().splitlines()]
+    if len({r["promptTokens"] for r in rows}) != 1:
+        raise ValueError("Inconsistent prefill token counts")
+    for d in depths:
+        speed = statistics.median(r["tps"] for r in rows if r["depth"] == d)
+        if not d:
+            baseline = speed
+        samples = [r for r in rows if r["depth"] == d]
+        total = sum(r["drafted"] for r in samples)
+        accepted = sum(r["accepted"] for r in samples)
+        if args.dflash2:
+            rss = max(r["memoryAfter"]["VmHWMKiB"] for r in samples) / 1024**2
+            free = min(r["memoryAfter"]["MemAvailableKiB"] for r in samples) / 1024**2
+            swap = min(r["memoryAfter"]["SwapFreeKiB"] for r in samples) / 1024**2
+            print(f"Peak process RSS {rss:.2f} GiB, minimum sampled available RAM {free:.2f} GiB, free swap {swap:.2f} GiB")
+        print(f"{mode(d,args.dflash2)} depth={d} median={speed:.2f} t/s change={speed/baseline-1:+.1%}"
+              f" accepted={accepted}/{total}")
+    if args.dflash2:
+        probes = [json.loads(line) for line in (folder/"greedy.jsonl").read_text().splitlines()]
+        if len({probe["sha256"] for probe in probes}) > 1:
+            print("Greedy warm-ups differ. Check greedy.jsonl for numerical divergence.")
+        for seed in sorted({r["seed"] for r in rows}):
+            if len({r["textSha256"] for r in rows if r["seed"] == seed}) > 1:
+                print(f"Seed {seed}: outputs differ. Sampling can vary across decoding strategies.")
+
+
+if __name__ == "__main__":
+    main()

@@ -70,6 +70,21 @@ public class LailamaCompilationTest
         foreach (int i in new[] { 0, 1, 3, 4 }) Assert.That((string)view[i]["content"], Is.EqualTo(code));
         Assert.That((string)messages[2]["content"], Is.EqualTo(code));
         var trace = script.GetTypes().Single(t => t.Name == "LailamaTracedExecutor");
+        var diagnostic = trace.GetMethod("ModelCapabilities");
+        var metadata = new System.Collections.Generic.Dictionary<string,string> {
+            ["general.architecture"]="qwen4exp", ["qwen4exp.nextn_predict_layers"]="1",
+            ["qwen4exp.ple.ngram_size"]="3"
+        };
+        JObject Inspect() => (JObject)diagnostic.Invoke(null, new object[] { metadata, 0, false, 120L, 30L });
+        var caps = Inspect();
+        Assert.That((int)caps["mtpMetadataLayers"], Is.EqualTo(1));
+        Assert.That((int)caps["mtpNativeLayers"], Is.Zero);
+        Assert.That((bool)caps["speculativeDecoding"], Is.False);
+        Assert.That((bool)caps["qwenEngramMetadata"], Is.True);
+        Assert.That((long)caps["weightsMs"], Is.EqualTo(120L));
+        metadata.Clear();
+        Assert.That((bool)Inspect()["qwenEngramMetadata"], Is.False);
+        Assert.That((int)Inspect()["mtpMetadataLayers"], Is.Zero);
         var sample = (JObject)trace.GetMethod("MemorySample").Invoke(null, null);
         Assert.That((long)sample["managedBytes"], Is.Positive);
         Assert.That((long)sample["rssBytes"], Is.Positive);
@@ -193,8 +208,45 @@ public class LailamaCompilationTest
         }
         var parts = (JArray)vision.GetMethod("Resolve").Invoke(null, new object[] { user, refs, (Func<string,JObject,JObject>)Files });
         Assert.That(user.ToString(), Does.Not.Contain(png));
+        var design=(JObject)user.DeepClone();
+        design["parts"][0]["text"]="Create a weather station widget from the attached image.";
+        design["parts"][1]["attachment"]["kind"]="image";
+        ((JArray)design["parts"]).Add(design["parts"][1].DeepClone());
+        var question=new JObject { ["role"]="model", ["parts"]=new JArray(new JObject { ["text"]="Which sensor?\n" }) };
+        var past=new[] { design,question }.ToList();
+        var original=new JArray(past).ToString();
+        int resolutions=0;
+        JObject Lookup(string op,JObject payload) {
+            if(op=="Resolve")resolutions++;
+            return Files(op,payload);
+        }
+        JArray Follow(string reply,int start=0)=>(JArray)vision.GetMethod("Clarification").Invoke(null,
+            new object[] { past,start,reply,(Func<string,JObject,JObject>)Lookup });
+        var follow=Follow("Multisensor");
+        Assert.That((string)follow[0]["text"],Is.EqualTo("Multisensor"));
+        Assert.That(follow.Count,Is.EqualTo(2));
+        Assert.That((string)follow[1]["attachment"]["data"],Is.EqualTo(png));
+        Assert.That(new JArray(past).ToString(),Is.EqualTo(original));
+        Assert.That(Follow("Multisensor",2),Is.Null);
+        Assert.That(Follow("Create another widget"),Is.Null);
+        Assert.That(Follow("cancel"),Is.Null);
+        question["parts"][0]["text"]="Your widget is ready.";
+        Assert.That(Follow("Multisensor"),Is.Null);
+        Assert.That(resolutions,Is.EqualTo(1));
         var input = new JArray(new JObject { ["role"]="user", ["parts"]=parts },
             new JObject { ["role"]="user", ["content"]="Video 2", ["parts"]=new JArray(new JObject { ["inlineData"]=image }) });
+        var untouched=input.ToString();
+        JArray Round(int n,bool widget=true,bool author=false,bool tools=true)=>
+            (JArray)vision.GetMethod("ForRound").Invoke(null,new object[]{input,n,widget,author,tools});
+        Assert.That(Round(0),Is.SameAs(input));
+        Assert.That(Round(1,false),Is.SameAs(input));
+        Assert.That(Round(2,true,true),Is.SameAs(input));
+        Assert.That(Round(3,true,false,false),Is.SameAs(input));
+        var planning=Round(1);
+        Assert.That(planning[0]["parts"].Count(),Is.EqualTo(1));
+        Assert.That((string)planning[0]["parts"][0]["text"],Is.EqualTo("Describe <image>"));
+        Assert.That(planning[1]["parts"][0]["inlineData"],Is.Not.Null);
+        Assert.That(input.ToString(),Is.EqualTo(untouched));
         object Prepare(bool enabled) => vision.GetMethod("Prepare").Invoke(null, new object[] { input, enabled });
         var result = Prepare(true);
         var messages = (JArray)vision.GetField("Messages").GetValue(result);
@@ -220,6 +272,9 @@ public class LailamaCompilationTest
         var before=Parse(current);
         bool Changed(string yaml)=>(bool)type.GetMethod("Changed").Invoke(null,new[]{before,Parse(yaml),"one.gguf"});
         Assert.That(Changed(current.Replace("First","Label")),Is.False);
+        Assert.That(Changed(current.Replace("FlashAttention: true","PromptProfile: standard")),Is.False);
+        Assert.That(Changed(current.Replace("FlashAttention: true","PromptProfile: reinforced")),Is.True);
+        Assert.Throws<System.Reflection.TargetInvocationException>(()=>Parse(current+"  PromptProfile: unknown\n"));
         Assert.That(Changed(current+"  FlashAttention: false\n"),Is.False);
         Assert.That(Changed(current.Replace("true","false")),Is.True);
         Assert.That(Changed(current.Replace("FlashAttention: true","Threads: 4")),Is.True);

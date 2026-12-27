@@ -6,6 +6,7 @@
 # Status and notes refer to these GGUF files, not every model in a family.
 # Requirements are guidance, not measured minimum RAM or compatibility guarantees.
 # Memory includes model weights, context cache, native buffers and other applications.
+# PromptProfile: standard (default) or reinforced for extra widget guidance.
 # Qwen4 uses a local temperature of 0.4. DefaultWidgets applies only to an unset preference.
 # DefaultTemperature is emitted to the UI only when switching to a different model.
 # Optional per-model execution settings (omit for LLamaSharp thread defaults):
@@ -17,9 +18,10 @@
 # RepeatPenalty 1.0 disables HG's former extra 1.2 penalty; Qwen3 generation configs do not request that penalty.
 
 "unsloth/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf":
-  Name: "Qwen4 35B · 64 GB RAM"
+  PromptProfile: standard
+  Name: "Qwen4 35B · 32 GB RAM"
   Status: "Advanced + Vision"
-  Requirements: "UD-Q3_K_XL. 30.88 GB download plus a 900 MB vision projector. Recommended system RAM: 64 GB."
+  Requirements: "UD-Q3_K_XL. 30.88 GB download plus a 900 MB vision projector. Recommended system RAM: 32 GB."
   TestNotes: "Create widgets, write code and build multi-step automations. Analyze images and camera frames. Review generated code and device commands before use."
   Repository: "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
   Url: "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf?download=true"

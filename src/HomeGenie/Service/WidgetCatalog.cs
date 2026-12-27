@@ -61,8 +61,17 @@ public static class WidgetCatalog
     static Node Value(ObjectExpression obj, string key) =>
         obj?.Properties.OfType<Property>().LastOrDefault(p => Key(p.Key) == key)?.Value;
 
-    public static bool IsDashboard(string source) =>
-        Value(ControllerSettings(source), "defaultSize") is Literal { Value: "dashboard" };
+    // Dashboard-only widgets keep their legacy classification in archives and older clients.
+    public static bool IsDashboard(string source) => DashboardMode(source) == DashboardKind.Exclusive;
+
+    enum DashboardKind { None, Exclusive, Hybrid }
+
+    static DashboardKind DashboardMode(string source)
+    {
+        var settings = ControllerSettings(source);
+        if (Value(settings, "defaultSize") is Literal { Value: "dashboard" }) return DashboardKind.Exclusive;
+        return Value(settings, "dashboard") is Literal { Value: true } ? DashboardKind.Hybrid : DashboardKind.None;
+    }
 
     static Dictionary<string, string> StringFields(Node value)
     {
@@ -126,8 +135,11 @@ public static class WidgetCatalog
         }
     }
 
-    public static string[] ListDashboardWidgets(string root)
+    public static string[] ListDashboardWidgets(string root) => ListDashboardWidgets(root, out _);
+
+    public static string[] ListDashboardWidgets(string root, out List<string> hybrids)
     {
+        hybrids = new List<string>();
         if (!Directory.Exists(root)) return Array.Empty<string>();
         var result = new List<string>();
         foreach (var id in ListWidgets(root))
@@ -136,12 +148,17 @@ public static class WidgetCatalog
             {
                 PackagePathGuard.Contained(root, id + ".html");
                 string controller = PackagePathGuard.Contained(root, id + ".js");
-                if (File.Exists(controller) && new FileInfo(controller).Length <= 1024 * 1024 &&
-                    IsDashboard(File.ReadAllText(controller))) result.Add(id);
+                if (!File.Exists(controller) || new FileInfo(controller).Length > 1024 * 1024) continue;
+                switch (DashboardMode(File.ReadAllText(controller)))
+                {
+                    case DashboardKind.Exclusive: result.Add(id); break;
+                    case DashboardKind.Hybrid: hybrids.Add(id); break;
+                }
             }
             catch (IOException) { } // A widget can be concurrently saved, removed or inaccessible.
             catch (UnauthorizedAccessException) { }
         }
+        hybrids.Sort(StringComparer.Ordinal);
         return result.OrderBy(id => id, StringComparer.Ordinal).ToArray();
     }
 }

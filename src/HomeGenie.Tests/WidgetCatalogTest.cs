@@ -72,6 +72,14 @@ public class WidgetCatalogTest
             File.WriteAllText(panel+".js","class Panel extends ControllerInstance {settings={defaultSize:'dashboard'};}");
             File.WriteAllText(Path.Combine(root,"ordinary.html"),"<div></div>");
             File.WriteAllText(Path.Combine(root,"ordinary.js"),"class Clock extends ControllerInstance {settings={defaultSize:'small'};}");
+            foreach (var flag in new[] {"true", "false", "'true'", "getFlag()"})
+            {
+                string id = Path.Combine(root, "card" + flag);
+                File.WriteAllText(id+".html", "<div></div>");
+                File.WriteAllText(id+".js", "class Card extends ControllerInstance {settings={defaultSize:'big',dashboard:"+flag+"};}");
+            }
+            Assert.That(WidgetCatalog.ListDashboardWidgets(root, out var hybrids), Is.EqualTo(new[]{"goals/example/panel"}));
+            Assert.That(hybrids, Is.EqualTo(new[]{"cardtrue"}));
             File.WriteAllText(Path.Combine(root,"missing.html"),"<div></div>");
             Assert.That(WidgetCatalog.ListDashboardWidgets(root),Is.EqualTo(new[]{"goals/example/panel"}));
         } finally {Directory.Delete(root,true);}

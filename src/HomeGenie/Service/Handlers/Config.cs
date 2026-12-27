@@ -1543,7 +1543,10 @@ namespace HomeGenie.Service.Handlers
                 break;
 
             case "Widgets.DashboardList":
-                request.ResponseData = WidgetCatalog.ListDashboardWidgets(widgetBasePath);
+                var dashboardIds = WidgetCatalog.ListDashboardWidgets(widgetBasePath, out var hybridIds);
+                request.ResponseData = migCommand.GetOption(0) == "capabilities"
+                    ? (object)new { dashboards = dashboardIds, hybrids = hybridIds }
+                    : dashboardIds;
                 break;
 
             case "Widgets.List":

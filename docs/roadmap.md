@@ -11,6 +11,10 @@ This is the active task list. Detailed stage-by-stage decisions, earlier API nam
 - [ ] Introduce and link to Playground in the HomeGenie repository README.
 - [ ] Introduce and link back to HomeGenie in both the Radio Vulkan and Playground READMEs.
 
+## Lailama maintenance
+
+- [ ] **At each LLamaSharp upgrade**, check whether its managed executor supports end-to-end Multi-Token Prediction (MTP) for Qwen4, including draft generation, verification and rollback. Loading MTP weights alone is insufficient. Defer integration in Lailama until this support is available. Then compare correctness and speed against standard decoding on Vulkan using the [HG57.36 benchmark](../tools/lailama-mtp/dotnet/README.md) and retain standard decoding for unsupported configurations.
+
 ## Portable content and automated previews (2026-12-16)
 
 Next work, in parallel. See the [news edition pilot and acceptance criteria](portable-content.md) and the existing [widget and automation package phases](#portable-widgets-and-automation-packages-2026-12-08). These are plans, not shipped features.

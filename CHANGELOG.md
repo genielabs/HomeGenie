@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.0.57
+
+### AI Genie and YoT
+
+- Create a widget from a reference image and keep the attachment visible in chat. Follow tool activity without seeing duplicate results.
+- Get more precise feedback on widget bindings, selectors and controller errors. Widget generation uses the selected knowledge topics from AI Genie 0.2.19, including zuix.js recipes and guidance for games and graphics.
+- The Lailama catalog now recommends 32 GB of RAM for Qwen4 35B A3B UD-Q3_K_XL.
+
+### Widgets and dashboards
+
+- Add Weather Station Landscape as a card or use it as a full dashboard. Its landscape changes throughout the day.
+- Control a dimmable light with Ambient Dimmer. Preview the brightness while dragging and apply it on release.
+- Discover hybrid widgets through Widgets.DashboardList/capabilities. The existing dashboard list remains compatible with older clients.
+
+### Downloads
+
+- Resume active downloads after restarting HomeGenie. Failed transfers remain available for manual retry.
+
+### Packages
+
+- Align AI package dependencies with the versions and checksums shipped in the base package.
+
 ## 2.0.56
 
 ### HomeGenie Server
