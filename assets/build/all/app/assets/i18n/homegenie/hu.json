@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Mély tudás engedélyezése (programok és widgetek olvasása)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "GPU-gyorsítás engedélyezése a Vision számára (kísérleti)",
+      "ConfigureOptions.ExperimentalMtp": "Több token egyidejű előrejelzésének engedélyezése (kísérleti) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Kérések, válaszok és eszközeredmények mentése lemezre (személyes adatokat tartalmazhatnak)",
       "ConfigureOptions.GoalDiagnostics": "Célok diagnosztikájának megjelenítése a csevegésben",
       "Title": "Helyi mesterséges intelligencia",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Célok diagnosztikájának megjelenítése a csevegésben",
       "ConfigureOptions.DisablePromptCacheWrites": "A promptok gyorsítótárába írás letiltása",
       "Title": "Gemini Genie",
-      "Description": "Használja a Google Gemini AI-t eszközök vezérlésére, automatizálási programok létrehozására és widgetek építésére a HomeGenie-ben. Válassza ki a megosztani kívánt funkciókat és rendszerkontextust a csevegés menüjében.\nA funkció engedélyezéséhez adjon meg egy érvényes API-kulcsot. Szerezzen API-kulcsot itt: https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie a felhőben a Google Gemini API használatával.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API-kulcs",
       "ConfigureOptions.ModelId": "Modellazonosító",
       "ConfigureOptions.SystemInstructions": "Rendszerutasítások"

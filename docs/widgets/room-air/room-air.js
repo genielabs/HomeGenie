@@ -1,6 +1,6 @@
 class RoomAir extends ControllerInstance {
   settings = {
-    defaultSize: 'big', sizeOptions: ['medium', 'big'],
+    defaultSize: 'large', sizeOptions: ['medium', 'large'],
     boundModules: {
       temperature: {label: 'Temperature', labelKey: 'temperature', fieldFilter: 'Sensor.Temperature'},
       humidity: {label: 'Humidity', labelKey: 'humidity', fieldFilter: 'Sensor.Humidity'}

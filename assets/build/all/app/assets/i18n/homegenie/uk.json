@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Увімкнути глибокі знання (читати програми та віджети)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Увімкнути прискорення GPU для Vision (експериментально)",
+      "ConfigureOptions.ExperimentalMtp": "Увімкнути передбачення кількох токенів (експериментальна функція) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Записувати запити, відповіді та результати роботи інструментів на диск (можуть містити персональні дані)",
       "ConfigureOptions.GoalDiagnostics": "Показувати діагностику цілей у чаті",
       "Title": "Локальний ШІ",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Показувати діагностику цілей у чаті",
       "ConfigureOptions.DisablePromptCacheWrites": "Вимкнути запис у кеш промптів",
       "Title": "Gemini Genie",
-      "Description": "Використовуйте Google Gemini AI для керування пристроями, створення програм автоматизації та розробки віджетів у HomeGenie. Виберіть можливості та системний контекст для надання спільного доступу в меню чату.\nВведіть дійсний ключ API, щоб увімкнути цю функцію. Отримайте ключ API на https://aistudio.google.com/app/apikey.",
+      "Description": "Хмарний AI Genie з використанням API Google Gemini.",
       "ConfigureOptions.ApiKey": "Ключ API Google Gemini AI",
       "ConfigureOptions.ModelId": "Ідентифікатор моделі",
       "ConfigureOptions.SystemInstructions": "Системні інструкції"

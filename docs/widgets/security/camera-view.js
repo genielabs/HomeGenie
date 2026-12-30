@@ -1,5 +1,5 @@
 class SecurityCameraView extends ControllerInstance {
-  settings = {defaultSize: 'big', sizeOptions: ['medium', 'big'], moduleSelect: {typeFilter: 'VideoInput'}};
+  settings = {defaultSize: 'large', sizeOptions: ['medium', 'large'], moduleSelect: {typeFilter: 'VideoInput'}};
 
   labels = {
     name: 'Camera', not_set: 'Not set', waiting: 'Waiting', live: 'Live',

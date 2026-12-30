@@ -1,5 +1,5 @@
 class LaundryCycle extends ControllerInstance {
-  settings = {defaultSize:'big', sizeOptions:['medium','big'], boundModules:{
+  settings = {defaultSize:'large', sizeOptions:['medium','large'], boundModules:{
     washer:{label:'Washing machine power meter', labelKey:'washer', typeFilter:'Sensor,Switch', fieldFilter:'Meter.Watts'}
   }};
   labels = {title:'Laundry day', washer:'Washing machine power meter', demo:'Demo', next:'Advance demo',

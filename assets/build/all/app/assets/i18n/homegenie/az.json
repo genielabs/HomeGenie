@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Dərin Biliyi Aktivləşdirin (Proqramları və vidjetləri oxuyun)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision üçün GPU sürətləndirməsini aktivləşdir (eksperimental)",
+      "ConfigureOptions.ExperimentalMtp": "Bir neçə tokenin proqnozlaşdırılmasını aktivləşdir (eksperimental) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Sorğuları, cavabları və alət nəticələrini diskə yaz (şəxsi məlumatlar ola bilər)",
       "ConfigureOptions.GoalDiagnostics": "Məqsədlərin diaqnostikasını söhbətdə göstər",
       "Title": "Yerli süni intellekt",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Məqsədlərin diaqnostikasını söhbətdə göstər",
       "ConfigureOptions.DisablePromptCacheWrites": "Sorğuların keşə yazılmasını söndür",
       "Title": "Gemini Genie",
-      "Description": "HomeGenie-də cihazları idarə etmək, avtomatlaşdırma proqramları yaratmaq və vidcetlər qurmaq üçün Google Gemini AI-dən istifadə edin. Çat menyusundan paylaşılacaq imkanları və sistem kontekstini seçin.\nBu funksiyanı aktivləşdirmək üçün etibarlı API açarı daxil edin. API açarını https://aistudio.google.com/app/apikey ünvanından əldə edin.",
+      "Description": "Google Gemini API ilə buludda AI Genie.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API açarı",
       "ConfigureOptions.ModelId": "Model ID-si",
       "ConfigureOptions.SystemInstructions": "Sistem təlimatları"

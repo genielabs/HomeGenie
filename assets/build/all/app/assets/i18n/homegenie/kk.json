@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Терең білімді қосу (бағдарламалар мен виджеттерді оқу)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision үшін GPU жеделдетуін қосу (эксперименттік)",
+      "ConfigureOptions.ExperimentalMtp": "Бірнеше токенді болжауды қосу (тәжірибелік) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Сұрауларды, жауаптарды және құрал нәтижелерін дискіге жазу (жеке деректер болуы мүмкін)",
       "ConfigureOptions.GoalDiagnostics": "Чатта мақсаттардың диагностикасын көрсету",
       "Title": "Жергілікті жасанды интеллект",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Чатта мақсаттардың диагностикасын көрсету",
       "ConfigureOptions.DisablePromptCacheWrites": "Промпттарды кэшке жазуды өшіру",
       "Title": "Gemini Genie",
-      "Description": "HomeGenie ішінде құрылғыларды басқару, автоматтандыру бағдарламаларын жасау және виджеттер құрастыру үшін Google Gemini AI пайдаланыңыз. Чат мәзірінен бөлісетін мүмкіндіктер мен жүйе мәнмәтінін таңдаңыз.\nБұл мүмкіндікті қосу үшін жарамды API кілтін енгізіңіз. API кілтін https://aistudio.google.com/app/apikey сайтынан алыңыз.",
+      "Description": "Google Gemini API арқылы жұмыс істейтін бұлттық AI Genie.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API кілті",
       "ConfigureOptions.ModelId": "Үлгі идентификаторы",
       "ConfigureOptions.SystemInstructions": "Жүйелік нұсқаулар"

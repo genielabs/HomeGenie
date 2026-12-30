@@ -1,5 +1,5 @@
 class Daylight extends ControllerInstance {
-  settings = {defaultSize:'big', sizeOptions:['medium','big']};
+  settings = {defaultSize:'large', sizeOptions:['medium','large']};
   labels = {title:'Daylight', toSet:'until sunset', toRise:'until sunrise', set:'Sunset', rise:'Sunrise', less:'{n} min less than yesterday', more:'{n} min more than yesterday', same:'As much light as yesterday', locationMissing:'Location not configured', explore:'Explore the day', minutesDuration:'{n} min', hoursMinutesDuration:'{h} h {m} min'};
   minute = 60000;
   hour = 3600000;

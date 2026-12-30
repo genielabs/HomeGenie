@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "فعال کردن دانش عمیق (خواندن برنامه‌ها و ابزارک‌ها)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "فعال‌سازی شتاب‌دهی GPU برای Vision (آزمایشی)",
+      "ConfigureOptions.ExperimentalMtp": "فعال‌سازی پیش‌بینی چند توکن به‌طور هم‌زمان (آزمایشی) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "ثبت درخواست‌ها، پاسخ‌ها و نتایج ابزارها روی دیسک (ممکن است حاوی اطلاعات شخصی باشند)",
       "ConfigureOptions.GoalDiagnostics": "نمایش اطلاعات عیب‌یابی هدف‌ها در گفتگو",
       "Title": "هوش مصنوعی محلی",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "نمایش اطلاعات عیب‌یابی هدف‌ها در گفتگو",
       "ConfigureOptions.DisablePromptCacheWrites": "غیرفعال کردن نوشتن در حافظهٔ نهان پرامپت‌ها",
       "Title": "Gemini Genie",
-      "Description": "از Google Gemini AI برای کنترل دستگاه‌ها، ایجاد برنامه‌های خودکارسازی و ساخت ویجت‌ها در HomeGenie استفاده کنید. قابلیت‌ها و زمینه سیستمی مورد نظر برای اشتراک‌گذاری را از منوی چت انتخاب کنید.\nبرای فعال کردن این قابلیت، یک کلید API معتبر وارد کنید. کلید API را از https://aistudio.google.com/app/apikey دریافت کنید.",
+      "Description": "‏AI Genie ابری با استفاده از API Google Gemini.",
       "ConfigureOptions.ApiKey": "کلید API مربوط به Google Gemini AI",
       "ConfigureOptions.ModelId": "شناسه مدل",
       "ConfigureOptions.SystemInstructions": "دستورالعمل‌های سیستم"

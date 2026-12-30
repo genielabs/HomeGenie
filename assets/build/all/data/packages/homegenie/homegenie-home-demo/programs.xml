@@ -17,7 +17,7 @@ motionSensor.emit(motionDetect, "0");
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home-demo</PackageId>
-      <PackageVersion>1.0.1</PackageVersion>
+      <PackageVersion>1.0.2</PackageVersion>
       <Id>demo-motion-detected</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -47,7 +47,7 @@ doorSensor.emit(doorWindow, currentValue == 0 ? "1" : "0", "");
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home-demo</PackageId>
-      <PackageVersion>1.0.1</PackageVersion>
+      <PackageVersion>1.0.2</PackageVersion>
       <Id>demo-toggle-door</Id>
       <Version>1.0.2</Version>
       <Required>true</Required>
@@ -190,7 +190,11 @@ static double GetSensorValue(DateTime localTime, string sensorType, string senso
 static double GetPowerValue(double maximumWatts, double level)
 {
     if (!double.IsFinite(maximumWatts) || maximumWatts &lt;= 0 || !double.IsFinite(level)) return 0;
-    return Math.Round(maximumWatts * Math.Clamp(level, 0, 1), 2);
+    if (level &lt;= 0) return 0;
+    // Sample around the nominal load each time so noise never accumulates.
+    double nominal = maximumWatts * Math.Min(level, 1);
+    double variation = (System.Random.Shared.NextDouble() - 0.5) / 2;
+    return Math.Clamp(Math.Round(nominal + variation, 2), 0, maximumWatts);
 }
 </ScriptContext>
     <ScriptErrors />
@@ -198,11 +202,11 @@ static double GetPowerValue(double maximumWatts, double level)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home-demo</PackageId>
-      <PackageVersion>1.0.1</PackageVersion>
+      <PackageVersion>1.0.2</PackageVersion>
       <Id>sensor-simulator</Id>
-      <Version>1.0.7</Version>
+      <Version>1.0.8</Version>
       <Required>true</Required>
-      <Checksum>62B47D4D929A9210C39DA81E4EC80523</Checksum>
+      <Checksum>0AC0EFA6C2BAE349C7F5E8664EF6180F</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>410</Address>
@@ -456,7 +460,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home-demo</PackageId>
-      <PackageVersion>1.0.1</PackageVersion>
+      <PackageVersion>1.0.2</PackageVersion>
       <Id>upnp-emulation</Id>
       <Version>1.0.1</Version>
       <Required>false</Required>
@@ -685,7 +689,7 @@ function initialize() {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home-demo</PackageId>
-      <PackageVersion>1.0.1</PackageVersion>
+      <PackageVersion>1.0.2</PackageVersion>
       <Id>virtual-modules-demo</Id>
       <Version>1.0.5</Version>
       <Required>true</Required>

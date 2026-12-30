@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "เปิดใช้งานความรู้เชิงลึก (อ่านโปรแกรมและวิดเจ็ต)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "เปิดใช้การเร่งด้วย GPU สำหรับ Vision (ทดลอง)",
+      "ConfigureOptions.ExperimentalMtp": "เปิดใช้การคาดการณ์หลายโทเคนพร้อมกัน (ทดลอง) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "บันทึกคำขอ คำตอบ และผลลัพธ์ของเครื่องมือลงดิสก์ (อาจมีข้อมูลส่วนบุคคล)",
       "ConfigureOptions.GoalDiagnostics": "แสดงข้อมูลวินิจฉัยเป้าหมายในแชต",
       "Title": "AI ท้องถิ่น",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "แสดงข้อมูลวินิจฉัยเป้าหมายในแชต",
       "ConfigureOptions.DisablePromptCacheWrites": "ปิดการเขียนลงแคชพรอมต์",
       "Title": "Gemini Genie",
-      "Description": "ใช้ Google Gemini AI เพื่อควบคุมอุปกรณ์ สร้างโปรแกรมอัตโนมัติ และสร้างวิดเจ็ตใน HomeGenie เลือกความสามารถและบริบทของระบบที่จะแชร์ได้จากเมนูแชท\nป้อนคีย์ API ที่ถูกต้องเพื่อเปิดใช้งานฟีเจอร์นี้ รับคีย์ API ได้ที่ https://aistudio.google.com/app/apikey",
+      "Description": "AI Genie บนคลาวด์โดยใช้ Google Gemini API",
       "ConfigureOptions.ApiKey": "คีย์ API ของ Google Gemini AI",
       "ConfigureOptions.ModelId": "รหัสโมเดล",
       "ConfigureOptions.SystemInstructions": "คำแนะนำสำหรับระบบ"

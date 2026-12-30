@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Povoliť hlboké znalosti (čítať programy a widgety)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Povoliť akceleráciu GPU pre Vision (experimentálne)",
+      "ConfigureOptions.ExperimentalMtp": "Povoliť predikciu viacerých tokenov (experimentálne) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Ukladať požiadavky, odpovede a výsledky nástrojov na disk (môžu obsahovať osobné údaje)",
       "ConfigureOptions.GoalDiagnostics": "Zobraziť diagnostiku cieľov v chate",
       "Title": "Lokálna umelá inteligencia",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Zobraziť diagnostiku cieľov v chate",
       "ConfigureOptions.DisablePromptCacheWrites": "Zakázať zápis do vyrovnávacej pamäte promptov",
       "Title": "Gemini Genie",
-      "Description": "Použite Google Gemini AI na ovládanie zariadení, vytváranie automatizačných programov a tvorbu widgetov v HomeGenie. Vyberte možnosti a systémový kontext na zdieľanie z ponuky chatu.\nPre aktiváciu tejto funkcie zadajte platný kľúč API. Kľúč API získate na https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie v cloude s využitím API Google Gemini.",
       "ConfigureOptions.ApiKey": "Kľúč API pre Google Gemini AI",
       "ConfigureOptions.ModelId": "ID modelu",
       "ConfigureOptions.SystemInstructions": "Systémové pokyny"

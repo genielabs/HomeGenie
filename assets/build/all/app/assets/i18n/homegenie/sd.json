@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "گہرے علم کي فعال ڪريو (پروگرام ۽ ويجيٽس پڙهو)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision لاءِ GPU تيزي فعال ڪريو (تجرباتي)",
+      "ConfigureOptions.ExperimentalMtp": "هڪ ئي وقت ڪيترن ئي ٽوڪن جي اڳڪٿي فعال ڪريو (تجرباتي) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "درخواستون، جواب ۽ اوزارن جا نتيجا ڊسڪ تي محفوظ ڪريو (ذاتي معلومات ٿي سگهي ٿي)",
       "ConfigureOptions.GoalDiagnostics": "چيٽ ۾ مقصدن جي مسئلن جي تشخيص جا تفصيل ڏيکاريو",
       "Title": "مقامي AI",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "چيٽ ۾ مقصدن جي مسئلن جي تشخيص جا تفصيل ڏيکاريو",
       "ConfigureOptions.DisablePromptCacheWrites": "پرامپٽ ڪيش ۾ لکڻ بند ڪريو",
       "Title": "Gemini Genie",
-      "Description": "HomeGenie ۾ ڊوائيسز کي ڪنٽرول ڪرڻ، آٽوميشن پروگرام ٺاهڻ ۽ وجيٽس تيار ڪرڻ لاءِ Google Gemini AI جو استعمال ڪريو. چيٽ مينيو مان شيئر ڪرڻ لاءِ صلاحيتون ۽ سسٽم سياق چونڊيو.\nهن فيچر کي فعال ڪرڻ لاءِ هڪ صحيح API چاٻي داخل ڪريو. https://aistudio.google.com/app/apikey تان API چاٻي حاصل ڪريو.",
+      "Description": "Google Gemini API استعمال ڪندي ڪلائوڊ ۾ AI Genie.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API چاٻي",
       "ConfigureOptions.ModelId": "ماڊل ID",
       "ConfigureOptions.SystemInstructions": "سسٽم هدايتون"

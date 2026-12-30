@@ -40,6 +40,29 @@
   BatchSize: 512
   UBatchSize: 512
 
+"unsloth/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf":
+  PromptProfile: standard
+  Name: "Qwen4 35B · Q8_0 · 64 GB RAM"
+  Status: "Advanced + Vision"
+  Requirements: "Q8_0. 59.99 GB download plus a 900 MB vision projector. Suggested system RAM: 64 GB. Long contexts and other applications may cause swapping."
+  TestNotes: "Create widgets, write code and build multi-step automations. Analyze images and camera frames. Review generated code and device commands before use."
+  Repository: "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+  Url: "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf?download=true"
+  VisionProjectorUrl: "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf?download=true"
+  VisionProjectorSha256: "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6"
+  Template: "qwen4-no-think"
+  ChatFormat: "qwen-function"
+  DefaultWidgets: false
+  DefaultContextSize: 32768
+  DefaultTemperature: 0.4
+  TopP: 0.8
+  TopK: 20
+  MinP: 0.0
+  RepeatPenalty: 1.0
+  PresencePenalty: 1.5
+  BatchSize: 512
+  UBatchSize: 512
+
 "google/gemma-4-12b-it-qat-q4_0.gguf":
   Name: "Gemma 4 12B · 16 GB RAM"
   Status: "General Purpose"

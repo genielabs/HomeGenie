@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Aktive Konesans Pwofon (Li pwogram ak widjèt)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Aktive akselerasyon GPU pou Vision (eksperimantal)",
+      "ConfigureOptions.ExperimentalMtp": "Aktive prediksyon plizyè jeton an menm tan (eksperimantal) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Anrejistre demann, repons ak rezilta zouti yo sou disk la (yo ka gen done pèsonèl)",
       "ConfigureOptions.GoalDiagnostics": "Montre enfòmasyon dyagnostik objektif yo nan chat la",
       "Title": "IA lokal",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Montre enfòmasyon dyagnostik objektif yo nan chat la",
       "ConfigureOptions.DisablePromptCacheWrites": "Dezaktive ekriti nan kach enstriksyon yo",
       "Title": "Gemini Genie",
-      "Description": "Sèvi ak Google Gemini AI pou kontwole aparèy yo, kreye pwogram automatisation, epi bati widje nan HomeGenie. Chwazi kapasite ak kontèks sistèm pou pataje nan meni chat la.\nAntre yon kle API ki valab pou pèmèt fonksyon sa a. Jwenn yon kle API nan https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie nan nwaj la avèk API Google Gemini.",
       "ConfigureOptions.ApiKey": "Kle API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID Modèl",
       "ConfigureOptions.SystemInstructions": "Enstriksyon sistèm"

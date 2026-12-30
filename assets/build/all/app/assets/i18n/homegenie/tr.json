@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Derinlemesine Bilgi Edinin (Programları ve araçları okuyun)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision için GPU hızlandırmayı etkinleştir (deneysel)",
+      "ConfigureOptions.ExperimentalMtp": "Çoklu token tahminini etkinleştir (deneysel) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "İstekleri, yanıtları ve araç sonuçlarını diske kaydet (kişisel veri içerebilir)",
       "ConfigureOptions.GoalDiagnostics": "Hedef tanılama bilgilerini sohbette göster",
       "Title": "Yerel Yapay Zeka",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Hedef tanılama bilgilerini sohbette göster",
       "ConfigureOptions.DisablePromptCacheWrites": "İstem önbelleğine yazmayı devre dışı bırak",
       "Title": "Gemini Genie",
-      "Description": "Cihazları kontrol etmek, otomasyon programları oluşturmak ve HomeGenie'de pencere öğeleri oluşturmak için Google Gemini AI'ı kullanın. Sohbet menüsünden paylaşılacak yetenekleri ve sistem bağlamını seçin.\nBu özelliği etkinleştirmek için geçerli bir API anahtarı girin. https://aistudio.google.com/app/apikey adresinden bir API anahtarı alın.",
+      "Description": "Google Gemini API ile bulutta çalışan AI Genie.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API anahtarı",
       "ConfigureOptions.ModelId": "Model Kimliği",
       "ConfigureOptions.SystemInstructions": "Sistem talimatları"

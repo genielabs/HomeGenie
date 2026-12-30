@@ -34,7 +34,7 @@ import('/widgets/basic/time-clock.module.js');
 
 class Composite extends ControllerInstance {
     settings = {
-      defaultSize: 'big'
+      defaultSize: 'large'
     }
     /*
     onInit() {

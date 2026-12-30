@@ -684,7 +684,7 @@
       "ConfigureOptions.GoalDiagnostics": "Mostra la diagnostica degli obiettivi in chat",
       "ConfigureOptions.DisablePromptCacheWrites": "Disattiva le scritture nella cache dei prompt",
       "Title": "Gemini Genie",
-      "Description": "Usa l’IA Google Gemini per controllare i dispositivi, creare programmi di automazione e realizzare widget in HomeGenie. Dal menu della chat puoi scegliere le capacità e il contesto del sistema da condividere.\nPer abilitare questa funzione, inserisci una chiave API valida. Puoi ottenere una chiave API su https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie nel cloud con l’API Google Gemini.",
       "ConfigureOptions.ApiKey": "Chiave API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID modello",
       "ConfigureOptions.SystemInstructions": "Istruzioni di sistema"
@@ -707,6 +707,8 @@
     },
 
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Abilita l’accelerazione GPU per Vision (sperimentale)",
+      "ConfigureOptions.ExperimentalMtp": "Abilita la previsione di più token (sperimentale) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Registra su disco prompt, risposte e risultati degli strumenti (possono contenere dati personali)",
       "ConfigureOptions.GoalDiagnostics": "Mostra la diagnostica degli obiettivi in chat",
       "Title":

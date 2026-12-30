@@ -1,7 +1,7 @@
 class WeatherStationLandscape extends ControllerInstance {
   settings = {
-    defaultSize: 'big',
-    sizeOptions: ['small', 'medium', 'big'],
+    defaultSize: 'large',
+    sizeOptions: ['small', 'medium', 'large'],
     dashboard: true,
     transparentCard: true,
     boundModules: {
@@ -31,7 +31,7 @@ class WeatherStationLandscape extends ControllerInstance {
     this.el('night').addEventListener('click', this.toggle);
     this.resize = new ResizeObserver(() => {
       const ratio = card.clientWidth / card.clientHeight;
-      card.dataset.layout = ratio < 1.28 ? 'medium' : card.clientWidth < 440 ? 'small' : 'big';
+      card.dataset.layout = ratio < 1.28 ? 'medium' : card.clientWidth < 440 ? 'small' : 'large';
     });
     this.resize.observe(card);
     this.refresh = () => {

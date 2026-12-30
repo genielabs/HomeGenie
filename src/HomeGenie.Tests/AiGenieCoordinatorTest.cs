@@ -37,7 +37,7 @@ public class AiGenieCoordinatorTest {
             Class(Program("homegenie-base","577"),"MessagePart")+Class(Program("homegenie-base","577"),"ChatMessage")+
             Class(Program("homegenie-base","577"),"HistoryStore")+
             (string)Program("homegenie-base","583").Element("ScriptContext")+Class(Program("homegenie-base","581"),"GenieResponseContract")+Class(Program("homegenie-ml-ai","933"),"ChatRequestMetrics");
-        var paths=((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Where(p=>Path.GetDirectoryName(p)==Path.GetDirectoryName(typeof(object).Assembly.Location)).Append(typeof(JsonConvert).Assembly.Location).Append(typeof(SixLabors.ImageSharp.Image).Assembly.Location).Append(typeof(HomeGenie.Automation.Scripting.ProgramHelper).Assembly.Location).Append(typeof(MIG.Interfaces.HomeAutomation.Commons.ModuleTypes).Assembly.Location);
+        var paths=((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Where(p=>Path.GetDirectoryName(p)==Path.GetDirectoryName(typeof(object).Assembly.Location)).Append(typeof(JsonConvert).Assembly.Location).Append(typeof(SixLabors.ImageSharp.Image).Assembly.Location).Append(typeof(HomeGenie.Automation.Scripting.ProgramHelper).Assembly.Location).Append(typeof(MIG.Interfaces.HomeAutomation.Commons.ModuleTypes).Assembly.Location).Append(typeof(Microsoft.CodeAnalysis.SyntaxNode).Assembly.Location).Append(typeof(CSharpSyntaxTree).Assembly.Location);
         var compilation=CSharpCompilation.Create("AiCoordinator"+Guid.NewGuid().ToString("N"),new[]{CSharpSyntaxTree.ParseText(code)},paths.Select(p=>MetadataReference.CreateFromFile(p)),new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         using var stream=new MemoryStream();var result=compilation.Emit(stream);Assert.That(result.Success,Is.True,string.Join("\n",result.Diagnostics));return Assembly.Load(stream.ToArray());
     }
@@ -89,6 +89,50 @@ public class AiGenieCoordinatorTest {
             "const s=\"this.view('#root')\";","/* this.view('#root') */"})
             Assert.That(Fix(root,code),Does.Contain(code));
     }
+    [TestCase("Here is the widget:\n", "\nDone.")]
+    [TestCase("Here is the widget:\n\u0060\u0060\u0060JSON\r\n", "\r\n\u0060\u0060\u0060")]
+    public void WrappedWidgetIsValidatedWithoutRetry(string prefix,string suffix) {
+        var request=Request();
+        request["artifactKind"]="widget";
+        var widget=new JObject{["version"]=1,["kind"]="widget",["explanation"]="Countdown",
+            ["widget"]=new JObject{["html"]="<div #root>2027</div>",["css"]="div {color:red}",
+            ["javascript"]="class Clock extends ControllerInstance {onCreate(){const msg='} {';this.view('#root');}}"}};
+        request["generateArtifact"]=(Func<JArray,string,string>)((messages,prompt)=>{
+            generations++;return prefix+widget.ToString(Formatting.None)+suffix;
+        });
+        var result=Run(request);
+        Assert.That(generations,Is.EqualTo(1));
+        Assert.That((string)result["reply"],Does.Contain("this.field('root')").And.Contain("2027"));
+        Assert.That(result["metrics"]["validationWarnings"].ToString(),Does.Contain("Extracted"));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+
+    [TestCase("two")] [TestCase("array")] [TestCase("duplicate")] [TestCase("action")]
+    [TestCase("mixed")] [TestCase("truncated")] [TestCase("invalid")] [TestCase("unclosed")]
+    public void WrappedInvalidOrAmbiguousWidgetStillRetries(string problem) {
+        var request=Request();
+        request["artifactKind"]="widget";
+        var widget=new JObject{["version"]=1,["kind"]="widget",["explanation"]="Clock",
+            ["widget"]=new JObject{["html"]="<div>hello</div>",["css"]="",["javascript"]="class Demo {}"}};
+        var json=widget.ToString(Formatting.None);
+        string bad=problem switch {
+            "two"=>json+json,
+            "array"=>"["+json+"]",
+            "duplicate"=>json.Replace("\"css\":","\"css\":\"x\",\"css\":"),
+            "action"=>Device(),
+            "mixed"=>json.Insert(1,"\"device\":{},"),
+            "truncated"=>json.Substring(0,json.Length-1),
+            "unclosed"=>new string((char)96,3)+"json\n"+json,
+            _=>"{\"version\":1,\"kind\":\"widget\",\"widget\":{}}"
+        };
+        request["generateArtifact"]=(Func<JArray,string,string>)((messages,prompt)=>++generations==1?"Here:\n"+bad:json);
+        var result=Run(request);
+        Assert.That(generations,Is.EqualTo(2),result.ToString());
+        Assert.That((string)result["reply"],Does.Contain("<div>hello</div>"));
+        Assert.That(executions+deployments,Is.Zero);
+    }
+
+
     [Test]
     public void WidgetSelectorRepairNeedsOnlyOneGeneration() {
         var request=Request();
@@ -160,8 +204,24 @@ public class AiGenieCoordinatorTest {
         }
     }
 
+    [TestCase("<div @if='gameOver()'></div><div @if='victory()'></div>", "<div @hide-if='!(gameOver())'></div><div @hide-if='!(victory())'></div>")]
+    [TestCase("<b @if = \"!state.ready\">", "<b @hide-if=\"!(!state.ready)\">")]
+    [TestCase("<b @if='x' @then='go()'><i @else='no()' @if='y'>",null)]
+    [TestCase("<b @if='x' @show-if='ready()'><b @hide-if='x' @if='y'>",null)]
+    [TestCase("<b @if='x' @if='y'><i @if='x = true'><u @if=''>",null)]
+    [TestCase("<pre><b @if='x'></b></pre><!-- <b @if='x'> --><i title=\" @if='x' \">",null)]
+    public void StandaloneVisibilityIsScopedAndIdempotent(string markup,string expected) {
+        var warnings=new List<string>();
+        var method=contract.GetMethod("NormalizeWidgetVisibility",BindingFlags.Static|BindingFlags.NonPublic);
+        string Fix(string value)=>(string)method.Invoke(null,new object[]{value,(Action<string>)warnings.Add});
+        var result=Fix(markup);
+        Assert.That(result,Is.EqualTo(expected??markup));
+        Assert.That(Fix(result),Is.EqualTo(result));
+        Assert.That(warnings.Count,Is.EqualTo(expected==null?0:1));
+    }
+
     [Test]
-    public void RetroRacerFlagsMarkupWithoutRequestingAnotherController() {
+    public void RetroRacerRepairsMarkupWithoutRequestingAnotherController() {
         var widget=new JObject{
             ["html"]="<div @if='showHud'><span #score>0</span></div><button (pointerdown)='gas(true)'>Gas</button>",
             ["css"]=":host {display:block}",
@@ -174,8 +234,8 @@ public class AiGenieCoordinatorTest {
         });
         var result=Run(request);
         Assert.That(generations,Is.EqualTo(1));
-        Assert.That((string)result["reply"],Does.Contain("el.textContent"));
-        Assert.That(result["metrics"]["validationWarnings"].ToString(),Does.Contain("Incomplete @if").And.Contain("Reserved controller method update"));
+        Assert.That((string)result["reply"],Does.Contain("el.textContent").And.Contain("@hide-if='!(showHud)'"));
+        Assert.That(result["metrics"]["validationWarnings"].ToString(),Does.Contain("Converted standalone @if").And.Contain("Reserved controller method update"));
     }
 
     [Test]
@@ -627,6 +687,74 @@ public class AiGenieCoordinatorTest {
     string Reply()=>"{'version':1,'kind':'reply','explanation':'hello'}".Replace('\'','"');
     string Device()=>"{'version':1,'kind':'device','explanation':'on','commands':['Test.Lights/1/Control.On']}".Replace('\'','"');
     string Lookup()=>"{'version':1,'kind':'context','explanation':'read','resources':{'moduleIds':['Test.Lights/1']}}".Replace('\'','"');
+    [Test]
+    public void ListenerPreflightRepairsBeforeFirstDeployment() {
+        var request=Request();
+        var devices=JArray.Parse("[{'id':'Example.Hue/1','name':'Light 1','type':'Color'},{'id':'Example.Hue/3','name':'Porch Light','type':'Color'}]");
+        request["programDevices"]=Invoke("AiGenieProgramGuard","References",devices,"yes, five minutes","Use Porch Light.");
+        var response=JObject.Parse(Program());
+        var a=(JObject)response["automation"];
+        a["setup"]="Program.Setup(()=>{ Program.AddOption(\"Light\",\"Example.Hue/1\",\"Light\",\"module.text\"); });";
+        a["main"]="var id=Program.Option(\"Light\").Value; var lamp=Modules.WithAddress(id); Events.ModuleParameterChanged((m,p)=>true); Program.GoBackground();";
+        string Check()=> (string)Invoke("AiGenieProgramGuard","Check",a,request["programDevices"]);
+        Assert.That(Check(),Does.Contain("Program.Run").And.Contain("WithAddress").And.Contain("Example.Hue/3"));
+        outputs.Enqueue(response.ToString(Formatting.None));
+        a["setup"]="Program.Run();";
+        a["main"]="var light=Modules.InDomain(\"Example.Hue\").WithAddress(\"1\").Get(); When.ModuleParameterChanged((m,p)=>true); Program.GoBackground();";
+        Assert.That(Check(),Does.Contain("Example.Hue/3"));
+        a["main"]=((string)a["main"]).Replace("\"1\"","\"3\"");
+        Assert.That(Check(),Is.Empty);
+        outputs.Enqueue(response.ToString(Formatting.None));
+        Run(request);
+        Assert.That(deployments,Is.EqualTo(1));
+        a["setup"]="Program.Setup(()=>{ Program.Run(); });";
+        Assert.That(Check(),Does.Contain("Program.Run"));
+        a["main"]="// Events.ModuleParameterChanged((m,p)=>true);\nvar s=\"When.ModuleParameterChanged()\";";
+        Assert.That(Check(),Is.Empty);
+    }
+
+    [Test]
+    public void EventHandlersUseOneTwoParameterDelegateAndPropagateUnrelatedEvents() {
+        var a=(JObject)JObject.Parse(Program())["automation"];
+        string Check(string body) {
+            a["main"]=body;
+            return (string)Invoke("AiGenieProgramGuard","Check",a,new JArray());
+        }
+        foreach(string method in new[]{"When.ModuleParameterChanged","Events.ModuleParameterIsChanging"}) {
+            foreach(var bad in new[]{"\"D\",\"1\",\"Sensor.MotionDetect\",p=>false","\"D\",\"1\",p=>false",
+                "\"D\",p=>false","p=>false","(m,p)=>{ }","(m,p)=>{ return; }"})
+                Assert.That(Check(method+"("+bad+");"),Does.Contain("Func<ModuleHelper, ModuleParameter, bool>"));
+            Assert.That(Check(method+"((m,p)=>{ if(p.Value==\"1\") Act(); return false; });"),Does.Contain("blocks unrelated"));
+            Assert.That(Check(method+"((m,p)=>false);"),Does.Contain("blocks unrelated"));
+            Assert.That(Check(method+"((m,p)=>{ if(p.Name==\"Specific\") return false; return true; });"),Is.Empty);
+            Assert.That(Check(method+"(OnChanged);"),Is.Empty);
+        }
+        Assert.That((string)Invoke("AiGenieProgramActions","CompilerHint","csharp",new JArray("CS1501 ModuleParameterChanged")),
+            Does.Contain("When.ModuleParameterChanged((m, p)"));
+        Assert.That((string)Invoke("AiGenieProgramActions","CompilerHint","csharp",new JArray("CS1593 Func<ModuleHelper, ModuleParameter, bool>")),
+            Does.Contain("Func<ModuleHelper, ModuleParameter, bool>"));
+    }
+
+    [Test]
+    public void AuthorSharesOnlyPublicNumericOrBooleanReadingsFromMentionedSensors() {
+        var devices=JArray.Parse("[{id:'D/1',type:'Sensor',mention:'user'},{id:'D/2',type:'Sensor',mention:''},{id:'D/3',type:'Light',mention:'assistant'}]");
+        var names=new List<string>();
+        Func<string,JArray> properties=id=>{
+            Assert.That(id,Is.EqualTo("D/1"));
+            return JArray.Parse("[{Name:'Sensor.MotionDetect'},{Name:'Sensor.Private',FieldType:'password'},{Name:'ConfigureOptions.Secret'},{Name:'Sensor.Text'},{Name:'Sensor.Open'}]");
+        };
+        Func<string,string,JObject> read=(id,key)=>{
+            names.Add(key);
+            return new JObject{["present"]=true,["value"]=key=="Sensor.MotionDetect"?"0":key=="Sensor.Open"?"true":"private text"};
+        };
+        Invoke("AiGenieToolConversation","SensorSamples",devices,properties,read,(Action<string>)(x=>Assert.Fail(x)));
+        Assert.That(names,Is.EquivalentTo(new[]{"Sensor.MotionDetect","Sensor.Open","Sensor.Text"}));
+        Assert.That((string)devices[0]["readings"]["Sensor.MotionDetect"],Is.EqualTo("0"));
+        Assert.That((string)devices[0]["readings"]["Sensor.Open"],Is.EqualTo("true"));
+        Assert.That(devices[0]["readings"]["Sensor.Text"],Is.Null);
+        Assert.That(devices[1]["readings"],Is.Null);
+    }
+
     string Program(string mode="create",string target="")=>JObject.FromObject(new{version=1,kind="program",explanation="program",language="csharp",automation=new{action=mode,program_id=target,name="test",setup="Program.Run();",main="Program.GoBackground();",context=""}}).ToString(Formatting.None);
     string Composite(string property="Sensor.Counter") {
         var response=JObject.Parse(Program());response["kind"]="composite";response["widget"]=JObject.Parse("{'html':'<div>counter</div>','css':'','javascript':'class Demo {}'}");
@@ -728,6 +856,10 @@ public class AiGenieCoordinatorTest {
     [TestCase("@media(max-width:500px){:host{margin:8px}}",null,"widget.outerSpacing")]
     [TestCase(":host{margin:0 auto}.card .title{margin:10px}",null,null)]
     [TestCase("/* :host {margin:10px} */.child{content:':host{margin:8px}'}",null,null)]
+    [TestCase(":host{width:100vw}",null,"widget.viewportOverflow")]
+    [TestCase(".card{min-height:1200px}",null,"widget.viewportOverflow")]
+    [TestCase(".snow{width:100vw}.card{width:100%}",null,null)]
+    [TestCase(":host{width:100%;overflow:hidden}",null,null)]
     public void OnlyUnambiguousOuterSpacingIsRepaired(string css,string repaired,string notice) {
         var response=JObject.Parse("{version:1,kind:'widget',explanation:'Lamp',widget:{html:'<div class=\"card\"></div>',javascript:'class Lamp {}'}}");
         response["widget"]["css"]=css;

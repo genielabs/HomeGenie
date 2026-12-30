@@ -1,7 +1,7 @@
 class EnergyToday extends ControllerInstance {
   settings = {
     defaultSize: 'medium',
-    sizeOptions: ['medium', 'big'],
+    sizeOptions: ['medium', 'large'],
     boundModules: {
       energy: {
         label: 'Power meter',

@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Alefaso ny Fahalalana Lalina (Vakio ireo fandaharana sy widgets)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Alefaso ny fanafainganana GPU ho an’ny Vision (andrana)",
+      "ConfigureOptions.ExperimentalMtp": "Alefaso ny faminaniana token maromaro indray mandeha (andrana) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Tehirizo ao amin’ny kapila ny fangatahana, valiny ary vokatry ny fitaovana (mety ahitana angona manokana)",
       "ConfigureOptions.GoalDiagnostics": "Asehoy ao amin’ny resaka ny fampahalalana momba ny fizahana ny olana amin’ny tanjona",
       "Title": "AI eo an-toerana",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Asehoy ao amin’ny resaka ny fampahalalana momba ny fizahana ny olana amin’ny tanjona",
       "ConfigureOptions.DisablePromptCacheWrites": "Atsaharo ny fanoratana toromarika ao amin’ny fitadidiana vonjimaika",
       "Title": "Gemini Genie",
-      "Description": "Mampiasà Google Gemini AI hifehezana fitaovana, hamoronana fandaharana automatique, ary hanamboarana widget ao amin'ny HomeGenie. Safidio avy amin'ny menio resaka ny fahaiza-manao sy ny toe-javatry ny rafitra hozaraina.\nMampidira fanalahidy API manan-kery mba hampiasana ity endri-javatra ity. Mahazoa fanalahidy API ao amin'ny https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie ao amin’ny rahona mampiasa ny API Google Gemini.",
       "ConfigureOptions.ApiKey": "Fanalahidy API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID Modely",
       "ConfigureOptions.SystemInstructions": "Torolalana amin'ny rafitra"

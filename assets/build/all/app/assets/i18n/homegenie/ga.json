@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Cumasaigh Eolas Domhain (Léigh cláir & giuirléidí)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Cumasaigh luasghéarú GPU do Vision (turgnamhach)",
+      "ConfigureOptions.ExperimentalMtp": "Cumasaigh tuar roinnt comharthaí (turgnamhach) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Taifead iarratais, freagraí agus torthaí uirlisí ar diosca (d’fhéadfadh sonraí pearsanta a bheith iontu)",
       "ConfigureOptions.GoalDiagnostics": "Taispeáin diagnóisic na gcuspóirí sa chomhrá",
       "Title": "Intleacht Shaorga Áitiúil",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Taispeáin diagnóisic na gcuspóirí sa chomhrá",
       "ConfigureOptions.DisablePromptCacheWrites": "Díchumasaigh scríobh chuig taisce na leideanna",
       "Title": "Gemini Genie",
-      "Description": "Úsáid Google Gemini AI chun gléasanna a rialú, cláir uathoibrithe a chruthú, agus giuirléidí a thógáil i HomeGenie. Roghnaigh na cumais agus an comhthéacs córais le roinnt ón roghchlár comhrá.\nIontráil eochair API bhailí chun an ghné seo a chumasú. Faigh eochair API ag https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie sa néal ag úsáid API Google Gemini.",
       "ConfigureOptions.ApiKey": "Eochair API Google Gemini AI",
       "ConfigureOptions.ModelId": "Aitheantas Samhla",
       "ConfigureOptions.SystemInstructions": "Treoracha córais"

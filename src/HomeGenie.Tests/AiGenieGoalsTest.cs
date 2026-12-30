@@ -34,7 +34,7 @@ public class AiGenieGoalsTest {
         var providers=XDocument.Load(Path.Combine(packages,"homegenie-ml-ai/programs.xml")).Root;
         string Context(string id)=>(string)xml.Elements().Single(n=>(string)n.Element("Address")==id).Element("ScriptContext");
         var goal=string.Join("\n", CSharpSyntaxTree.ParseText(Context("583")).GetRoot().DescendantNodes().OfType<ClassDeclarationSyntax>()
-            .Where(n=>n.Identifier.Text is "AiGenieGoals" or "AiGenieGoalSource"));
+            .Where(n=>n.Identifier.Text is "AiGenieGoals" or "AiGenieGoalSource" or "WidgetBindingPolicy" or "WidgetPromptProfile"));
         var programActions=CSharpSyntaxTree.ParseText(Context("583")).GetRoot().DescendantNodes().OfType<ClassDeclarationSyntax>().Single(n=>n.Identifier.Text=="AiGenieProgramActions").ToFullString();
         var deploymentState=CSharpSyntaxTree.ParseText(Context("581")).GetRoot().DescendantNodes().OfType<ClassDeclarationSyntax>()
             .Where(n=>n.Identifier.Text is "ApiCommandExecution" or "ActionLedger" or "ProgramDeploymentSession" or "GoalDeploymentStatus");
@@ -546,8 +546,114 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         Invoke("AiGenieGoals","Start",input,new Func<string,object,object>(Call));
     }
     const string ApplyDashboard="{\"version\":1,\"action\":\"apply_dashboard\",\"title\":\"Apply dashboard\",\"message\":\"Apply saved container\",\"mode\":\"create\",\"dashboardName\":\"Demo room\",\"name\":\"counter\"}";
+    static string Pair(string draft,string apply)=>"Now saving:\n```json\n"+draft+"\n```\nNow applying:\n```json\n"+apply+"\n```\nDone!";
+    [Test] public void BareVisibilityModelPropertyRequiresCorrectionBeforeSaving() {
+        DashboardStart();
+        var draft=JObject.Parse(Action("save_widget"));
+        draft["widget"]["html"]="<div @hide-if=\"!light1Bound\"></div>";
+        draft["widget"]["javascript"]="class X { onCreate(){this.model().light1Bound=true;} }";
+        replies.Enqueue(draft.ToString());
+        draft["widget"]["html"]="<div @hide-if=\"!bound()\"></div>";
+        draft["widget"]["javascript"]="class X { onCreate(){this.declare({bound:()=>!!this.model().light1Bound});this.model().light1Bound=true;} }";
+        replies.Enqueue(draft.ToString());replies.Enqueue(ApplyDashboard);Run();
+        Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
+        Assert.That(saves,Is.EqualTo(3));
+        Assert.That(lastMessages.ToString(),Does.Contain("Visibility scriptlet"));
+    }
+    [Test] public void TwoBlocksRunInOrderBeforeCompletion() {
+        DashboardStart();replies.Enqueue(Pair(Action("save_widget"),ApplyDashboard));Run();
+        Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
+        Assert.That(generations,Is.EqualTo(1));
+        Assert.That(TaskRecord()["artifacts"].Select(a=>(string)a["kind"]),Is.EqualTo(new[]{"widget","dashboard"}));
+    }
+[Test] public void HomeMetricsReceivesRecipesAndExplicitCompletion() {
+        var input=StartRequest();
+        var envelope=(JObject)input["input"];
+        envelope["request"]["message"]="Create and apply a dashboard called Home Metrics. Show the last hour of power usage, temperature, humidity and controls for two lights.";
+        envelope["dashboardTarget"]=new JObject{["preset"]="demo",["clientId"]=new string('a',32)};
+        Invoke("AiGenieGoals","Start",input,new Func<string,object,object>(Call));
+        replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard);Run();
+        Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
+        Assert.That(lastSystemPrompt,Does.Contain("#use-topic widgets.controls").And.Contain("#use-topic widgets.history")
+            .And.Contain("#use-topic widgets.bindings").And.Contain("#use-topic widgets.units").And.Contain("including render")
+            .And.Not.Contain("#use-topic widgets.games"));
+        Assert.That(generations,Is.EqualTo(2));
+        Assert.That(lastSystemPrompt,Does.Not.Contain("Installed folder:").And.Not.Contain("Confirmed artifacts:"));
+        Assert.That(lastMessages.Last["parts"][0]["text"].ToString(),Does.Contain("confirmedArtifacts"));
+    }
+
+    [Test] public void FailedSaveDiscardsPlacement() {
+        DashboardStart();failSave=true;replies.Enqueue(Pair(Action("save_widget"),ApplyDashboard));Run();
+        Assert.That((string)TaskRecord()["state"],Is.EqualTo("failed"));
+        Assert.That(generations,Is.EqualTo(1));
+        Assert.That(TaskRecord()["artifacts"]?.Any()??false,Is.False);
+    }
+    [Test] public void RefuseMismatchedOrExtraActionsBeforeWriting() {
+        DashboardStart();
+        replies.Enqueue(Pair(Action("save_widget"),ApplyDashboard.Replace("counter","other")));
+        replies.Enqueue(Pair(Action("save_widget"),ApplyDashboard.Replace("create","update")));
+        replies.Enqueue(Pair(Action("save_widget"),ApplyDashboard)+"\n```json\n"+Complete+"\n```");
+        Run();
+        Assert.That(saves,Is.Zero);
+        Assert.That((string)TaskRecord()["state"],Is.EqualTo("failed"));
+    }
+    [Test] public void InvalidBindingsNeverApplyEvenAfterSuccessfulRepair() {
+        DashboardStart();
+        var draft=JObject.Parse(Action("save_widget"));
+        draft["widget"]["javascript"]="class X { settings={boundModules:{light1:{label:'Lamp',filter:'X10.Dimmer'}}} }";
+        replies.Enqueue(Pair(draft.ToString(),ApplyDashboard));
+        replies.Enqueue(Action("save_widget"));replies.Enqueue(Complete);Run();
+        Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
+        Assert.That(TaskRecord()["artifacts"].Any(a=>(string)a["kind"]=="dashboard"),Is.False);
+    }
+    [Test] public void RejectLiveOnlyPowerHistoryAndWrongStandardFieldNames() {
+        var policy=assembly.GetType("WidgetBindingPolicy").GetMethod("CheckGoal");
+        string source="class W {settings={boundModules:{meter:{label:'Power',fieldFilter:'Meter.Watts'}}};onCreate(){const meter=this.getBoundModule('meter');const f=meter.field('Status.Power');meter.field('Sensor.RelativeHumidity');this.rows.push(f);light.control(on?'Control.Off':'Control.On');}}";
+        var error=Assert.Throws<TargetInvocationException>(()=>policy.Invoke(null,new object[]{source,"Use recorded history"}));
+        Assert.That(error.InnerException.Message,Does.Contain("Meter.Watts").And.Contain("Sensor.Humidity").And.Contain("Statistics.Field.GetData"));
+        source=source.Replace("Status.Power","Meter.Watts").Replace("Sensor.RelativeHumidity","Sensor.Humidity");
+        policy.Invoke(null,new object[]{source,"Show live readings"});
+        var missing=Assert.Throws<TargetInvocationException>(()=>policy.Invoke(null,new object[]{source.Replace("this.rows.push(f);","meter.control('Statistics.Field.GetData',{field:'Meter.Watts'});"),"Use recorded history"}));
+        Assert.That(missing.InnerException.Message,Does.Contain("rangeStart"));
+        policy.Invoke(null,new object[]{source.Replace("this.rows.push(f);","meter.control('Statistics.Field.GetData',{field:'Meter.Watts',rangeStart:1,rangeEnd:2,chartWidth:360});this.rows.push(f);"),"Use recorded history"});
+    }
+
+
+    [Test] public void ProductiveObjectiveCanContinueBeyondTwelveSteps() {
+        DashboardStart();
+        for(int i=0;i<13;i++) {
+            var draft=JObject.Parse(Action("save_widget","counter"+(i/2)));
+            draft["widget"]["html"]="<div>Counter "+i+"</div>";
+            if(i>0)draft.Remove("folder");
+            replies.Enqueue(draft.ToString());
+        }
+        replies.Enqueue(Complete);Run();
+        Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
+        Assert.That(generations,Is.EqualTo(14));
+    }
+
+    [Test] public void SingleFencedWidgetAfterIntroductionIsValidatedWithoutRetry() {
+        DashboardStart();
+        replies.Enqueue("Now let me create the dashboard:\n\n```json\n"+Action("save_widget")+"\n```");
+        replies.Enqueue(ApplyDashboard);Run();
+        Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
+        Assert.That(generations,Is.EqualTo(2));
+    }
+
+    [Test] public void AmbiguousDraftAndProseWrappedDeploymentAreRejected() {
+        DashboardStart();
+        var draft="```json\n"+Action("save_widget")+"\n```";
+        replies.Enqueue("Now choose:\n"+draft+"\n"+draft);
+        replies.Enqueue(Action("save_widget"));
+        replies.Enqueue("Now apply:\n```json\n"+ApplyDashboard+"\n```");
+        replies.Enqueue(Complete);Run();
+        Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
+        Assert.That(generations,Is.EqualTo(4));
+        Assert.That(TaskRecord()["artifacts"].Any(a=>(string)a["kind"]=="dashboard"),Is.False);
+    }
+
     [Test] public void DashboardApplicationIsRecordedSeparatelyFromWidgetSave() {
-        DashboardStart();replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard);replies.Enqueue(Complete);Run();
+        DashboardStart();replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard);Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
         var applied=TaskRecord()["artifacts"].Single(a=>(string)a["kind"]=="dashboard");
         Assert.That(applied["revision"],Is.Null);Assert.That((string)applied["mode"],Is.EqualTo("create"));
@@ -569,11 +675,11 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         Assert.That(TaskRecord()["artifacts"].Any(a=>(string)a["kind"]=="dashboard"),Is.False);
     }
     [Test] public void DashboardRevisionKeepsItsIdentityAndUsesUpdate() {
-        DashboardStart();replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard);replies.Enqueue(Complete);Run();
+        DashboardStart();replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard);Run();
         string parent=taskId;taskId=Guid.NewGuid().ToString("N");var request=StartRequest();var input=(JObject)request["input"];
         input["parentTaskId"]=parent;input["dashboardTarget"]=job["dashboardTarget"].DeepClone();
         Invoke("AiGenieGoals","Start",request,new Func<string,object,object>(Call));
-        replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard.Replace("create","update"));replies.Enqueue(Complete);Run();
+        replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard.Replace("create","update"));Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
         Assert.That(TaskRecord()["artifacts"].Count(a=>(string)a["kind"]=="dashboard"),Is.EqualTo(1));
         var artifact=TaskRecord()["artifacts"].Single(a=>(string)a["kind"]=="dashboard");
@@ -581,11 +687,11 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         Assert.That((string)artifact["mode"],Is.EqualTo("update"));
     }
     [Test] public void DashboardRevisionRejectsAnotherPresetBeforeInference() {
-        DashboardStart();replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard);replies.Enqueue(Complete);Run();
+        DashboardStart();replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard);Run();
         string parent=taskId;taskId=Guid.NewGuid().ToString("N");var request=StartRequest();var input=(JObject)request["input"];
         input["parentTaskId"]=parent;input["dashboardTarget"]=new JObject{["preset"]="another",["clientId"]=new string('a',32)};
         Invoke("AiGenieGoals","Start",request,new Func<string,object,object>(Call));Run();
-        Assert.That((string)TaskRecord()["state"],Is.EqualTo("failed"));Assert.That(generations,Is.EqualTo(3));
+        Assert.That((string)TaskRecord()["state"],Is.EqualTo("failed"));Assert.That(generations,Is.EqualTo(2));
     }
     void StartLailama(string parent=null) {
         if(provider!="940") {
@@ -933,7 +1039,7 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         conversation=(string)HistoryCall("Conversation.Get",new JObject())["conversationId"];
         StartSelected(new JArray("dashboard","automation"),dashboardTarget:true);
         replies.Enqueue("""{"name":"search_knowledge","arguments":{"query":"widgets.composition"}}""");
-        replies.Enqueue(ProgramAction());replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard);replies.Enqueue(Complete);Run();
+        replies.Enqueue(ProgramAction());replies.Enqueue(Action("save_widget"));replies.Enqueue(ApplyDashboard);Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));
         Assert.That(lastMessages.ToString(),Does.Contain("HOST ERROR").And.Not.Contain("TOOL RESULT"));
         Assert.That(lastSystemPrompt,Does.Contain("#use-topic goals.dashboard"));
@@ -989,7 +1095,8 @@ public static class AiGenieHistory{public static JObject Read(JObject input,Func
         replies.Enqueue(ProgramAction(key:"selected-program"));replies.Enqueue(Complete);Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"),TaskRecord().ToString());
         Assert.That((string)TaskRecord()["artifacts"][0]["id"],Is.EqualTo("1500"));
-        Assert.That(lastSystemPrompt,Does.Contain("selected-program").And.Contain("Existing counter"));
+        Assert.That(lastSystemPrompt,Does.Contain("selected-program").And.Not.Contain("Existing counter"));
+        Assert.That(lastMessages.Last.ToString(),Does.Contain("Existing counter"));
         string parent=taskId;taskId=Guid.NewGuid().ToString("N");StartProgramEdit(parent);
         replies.Enqueue(ProgramAction("Program.Emit(\"Test.Value\", 2);",key:"selected-program"));replies.Enqueue(Complete);Run();
         Assert.That((string)TaskRecord()["state"],Is.EqualTo("completed"));

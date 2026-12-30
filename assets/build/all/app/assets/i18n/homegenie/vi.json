@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Kích hoạt kiến thức chuyên sâu (Đọc chương trình và tiện ích)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Bật tăng tốc GPU cho Vision (thử nghiệm)",
+      "ConfigureOptions.ExperimentalMtp": "Bật dự đoán nhiều token cùng lúc (thử nghiệm) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Ghi yêu cầu, phản hồi và kết quả công cụ vào đĩa (có thể chứa dữ liệu cá nhân)",
       "ConfigureOptions.GoalDiagnostics": "Hiển thị thông tin chẩn đoán mục tiêu trong cuộc trò chuyện",
       "Title": "Trí tuệ nhân tạo địa phương",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Hiển thị thông tin chẩn đoán mục tiêu trong cuộc trò chuyện",
       "ConfigureOptions.DisablePromptCacheWrites": "Tắt ghi vào bộ nhớ đệm của prompt",
       "Title": "Gemini Genie",
-      "Description": "Sử dụng Google Gemini AI để điều khiển thiết bị, tạo chương trình tự động hóa và xây dựng tiện ích trong HomeGenie. Chọn các khả năng và ngữ cảnh hệ thống cần chia sẻ từ menu trò chuyện.\nNhập khóa API hợp lệ để bật tính năng này. Lấy khóa API tại https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie trên đám mây sử dụng API Google Gemini.",
       "ConfigureOptions.ApiKey": "Khóa API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID mô hình",
       "ConfigureOptions.SystemInstructions": "Hướng dẫn hệ thống"

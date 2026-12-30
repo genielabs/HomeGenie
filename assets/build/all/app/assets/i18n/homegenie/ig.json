@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Mee ka ihe ọmụma miri emi rụọ ọrụ (Gụọ mmemme na wijetị)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Gbanye ngwangwa GPU maka Vision (nnwale)",
+      "ConfigureOptions.ExperimentalMtp": "Gbanye amụma ọtụtụ token n'otu oge (nnwale) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Chekwaa arịrịọ, azịza na nsonaazụ ngwaọrụ na diski (ha nwere ike ịnwe ozi nkeonwe)",
       "ConfigureOptions.GoalDiagnostics": "Gosi ozi nchọpụta nsogbu nke ebumnuche na nkata",
       "Title": "AI mpaghara",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Gosi ozi nchọpụta nsogbu nke ebumnuche na nkata",
       "ConfigureOptions.DisablePromptCacheWrites": "Gbanyụọ ide ntuziaka AI na ebe nchekwa nwa oge",
       "Title": "Gemini Genie",
-      "Description": "Jiri Google Gemini AI jikwaa ngwaọrụ, mepụta mmemme akpaaka, ma wuo wijetị na HomeGenie. Họrọ ikike na gburugburu sistemụ ị ga-ekere site na menu nkata.\nTinye igodo API dị irè iji mee ka njirimara a rụọ ọrụ. Nweta igodo API na https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie n’ígwé ojii site na Google Gemini API.",
       "ConfigureOptions.ApiKey": "Igodo API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID Ụdị",
       "ConfigureOptions.SystemInstructions": "Ntuziaka sistemụ"

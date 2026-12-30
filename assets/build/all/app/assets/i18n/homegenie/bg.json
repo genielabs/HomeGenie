@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Активиране на задълбочени знания (четене на програми и джаджи)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Включване на GPU ускорение за Vision (експериментално)",
+      "ConfigureOptions.ExperimentalMtp": "Активиране на предсказването на няколко токена (експериментално) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Записвай заявките, отговорите и резултатите от инструментите на диска (може да съдържат лични данни)",
       "ConfigureOptions.GoalDiagnostics": "Показване на диагностиката на целите в чата",
       "Title": "Локален изкуствен интелект",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Показване на диагностиката на целите в чата",
       "ConfigureOptions.DisablePromptCacheWrites": "Без запис на подкани в кеша",
       "Title": "Gemini Genie",
-      "Description": "Използвайте Google Gemini AI за управление на устройства, създаване на програми за автоматизация и изграждане на уиджети в HomeGenie. Изберете възможностите и системния контекст за споделяне от менюто на чата.\nВъведете валиден API ключ, за да активирате тази функция. Вземете API ключ от https://aistudio.google.com/app/apikey.",
+      "Description": "Облачен AI Genie с API на Google Gemini.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API ключ",
       "ConfigureOptions.ModelId": "ID на модела",
       "ConfigureOptions.SystemInstructions": "Системни инструкции"

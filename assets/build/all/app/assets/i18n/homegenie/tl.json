@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Paganahin ang Malalim na Kaalaman (Magbasa ng mga programa at widget)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Paganahin ang GPU acceleration para sa Vision (eksperimental)",
+      "ConfigureOptions.ExperimentalMtp": "I-enable ang sabay-sabay na paghula ng maraming token (eksperimental) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "I-save sa disk ang mga kahilingan, sagot at resulta ng mga tool (maaaring may personal na datos)",
       "ConfigureOptions.GoalDiagnostics": "Ipakita sa chat ang mga detalye sa pagsusuri ng mga layunin",
       "Title": "Lokal na AI",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Ipakita sa chat ang mga detalye sa pagsusuri ng mga layunin",
       "ConfigureOptions.DisablePromptCacheWrites": "Huwag magsulat sa cache ng mga prompt",
       "Title": "Gemini Genie",
-      "Description": "Gamitin ang Google Gemini AI upang kontrolin ang mga device, gumawa ng mga automation program, at bumuo ng mga widget sa HomeGenie. Piliin ang mga kakayahan at konteksto ng system na ibabahagi mula sa menu ng chat.\nMaglagay ng valid na API key upang paganahin ang feature na ito. Kumuha ng API key sa https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie sa cloud gamit ang Google Gemini API.",
       "ConfigureOptions.ApiKey": "API key ng Google Gemini AI",
       "ConfigureOptions.ModelId": "Model ID",
       "ConfigureOptions.SystemInstructions": "Mga tagubilin ng system"

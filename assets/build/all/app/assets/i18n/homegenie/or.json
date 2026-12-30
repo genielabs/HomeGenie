@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "ଗଭୀର ଜ୍ଞାନ (ପ୍ରୋଗ୍ରାମ୍ ଏବଂ ୱିଜେଟ୍ ପଢ଼ନ୍ତୁ) ସକ୍ଷମ କରନ୍ତୁ"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision ପାଇଁ GPU ତ୍ୱରଣ ସକ୍ଷମ କରନ୍ତୁ (ପରୀକ୍ଷାମୂଳକ)",
+      "ConfigureOptions.ExperimentalMtp": "ଏକାଥରକେ ଏକାଧିକ ଟୋକେନର ପୂର୍ବାନୁମାନ ସକ୍ଷମ କରନ୍ତୁ (ପରୀକ୍ଷାମୂଳକ) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "ଅନୁରୋଧ, ଉତ୍ତର ଏବଂ ଉପକରଣର ଫଳାଫଳ ଡିସ୍କରେ ସଞ୍ଚୟ କରନ୍ତୁ (ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ଥାଇପାରେ)",
       "ConfigureOptions.GoalDiagnostics": "ଚାଟ୍‌ରେ ଲକ୍ଷ୍ୟଗୁଡ଼ିକର ନିଦାନ ସୂଚନା ଦେଖାନ୍ତୁ",
       "Title": "ସ୍ଥାନୀୟ AI",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "ଚାଟ୍‌ରେ ଲକ୍ଷ୍ୟଗୁଡ଼ିକର ନିଦାନ ସୂଚନା ଦେଖାନ୍ତୁ",
       "ConfigureOptions.DisablePromptCacheWrites": "ପ୍ରମ୍ପ୍ଟ କ୍ୟାଶ୍‌ରେ ଲେଖିବା ବନ୍ଦ କରନ୍ତୁ",
       "Title": "Gemini Genie",
-      "Description": "HomeGenie ରେ ଡିଭାଇସ୍ ନିୟନ୍ତ୍ରଣ କରିବା, ଅଟୋମେସନ୍ ପ୍ରୋଗ୍ରାମ୍ ତିଆରି କରିବା ଏବଂ ୱିଜେଟ୍ ନିର୍ମାଣ କରିବା ପାଇଁ Google Gemini AI ବ୍ୟବହାର କରନ୍ତୁ। ଚାଟ୍ ମେନୁରୁ ସେୟାର କରିବାକୁ ଥିବା କ୍ଷମତା ଏବଂ ସିଷ୍ଟମ୍ ପ୍ରସଙ୍ଗ ବାଛନ୍ତୁ।\nଏହି ସୁବିଧା ସକ୍ଷମ କରିବାକୁ ଏକ ବୈଧ API କି ପ୍ରବେଶ କରନ୍ତୁ। https://aistudio.google.com/app/apikey ରେ ଏକ API କି ପ୍ରାପ୍ତ କରନ୍ତୁ।",
+      "Description": "Google Gemini API ବ୍ୟବହାର କରି କ୍ଲାଉଡ୍‌ରେ AI Genie।",
       "ConfigureOptions.ApiKey": "Google Gemini AI API କି",
       "ConfigureOptions.ModelId": "ମଡେଲ୍ ID",
       "ConfigureOptions.SystemInstructions": "ସିଷ୍ଟମ୍ ନିର୍ଦ୍ଦେଶାବଳୀ"

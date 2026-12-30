@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Терең билимди иштетүү (Программаларды жана виджеттерди окуу)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision үчүн GPU ылдамдатуусун иштетүү (сыноо)",
+      "ConfigureOptions.ExperimentalMtp": "Бир нече токенди божомолдоону иштетүү (сыноо иретинде) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Сурамдарды, жоопторду жана куралдардын натыйжаларын дискке жазуу (жеке маалымат камтылышы мүмкүн)",
       "ConfigureOptions.GoalDiagnostics": "Маекте максаттардын диагностикалык маалыматын көрсөтүү",
       "Title": "Жергиликтүү жасалма интеллект",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Маекте максаттардын диагностикалык маалыматын көрсөтүү",
       "ConfigureOptions.DisablePromptCacheWrites": "Сурамдарды кэшке жазууну өчүрүү",
       "Title": "Gemini Genie",
-      "Description": "HomeGenie'де түзмөктөрдү башкаруу, автоматташтыруу программаларын жана виджеттерди түзүү үчүн Google Gemini AI колдонуңуз. Маек менюсунан бөлүшүлүүчү мүмкүнчүлүктөрдү жана тутумдук контекстти тандаңыз.\nБул функцияны иштетүү үчүн жарактуу API ачкычын киргизиңиз. API ачкычын https://aistudio.google.com/app/apikey сайтынан алыңыз.",
+      "Description": "Google Gemini API аркылуу иштеген булуттагы AI Genie.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API ачкычы",
       "ConfigureOptions.ModelId": "Моделдин IDси",
       "ConfigureOptions.SystemInstructions": "Тутумдук нускамалар"

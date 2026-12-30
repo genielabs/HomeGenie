@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "ஆழ்ந்த அறிவை இயக்கு (நிரல்கள் மற்றும் விட்ஜெட்களைப் படிக்கவும்)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision-க்கு GPU முடுக்கத்தை இயக்கு (சோதனை)",
+      "ConfigureOptions.ExperimentalMtp": "பல டோக்கன்களை ஒரே நேரத்தில் கணிப்பதை இயக்கு (சோதனை அம்சம்) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "கோரிக்கைகள், பதில்கள் மற்றும் கருவிகளின் முடிவுகளை வட்டில் சேமிக்கவும் (தனிப்பட்ட தரவு இருக்கலாம்)",
       "ConfigureOptions.GoalDiagnostics": "அரட்டையில் இலக்குகளின் சிக்கல் கண்டறிதல் தகவலைக் காட்டு",
       "Title": "உள்ளூர் AI",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "அரட்டையில் இலக்குகளின் சிக்கல் கண்டறிதல் தகவலைக் காட்டு",
       "ConfigureOptions.DisablePromptCacheWrites": "ப்ராம்ப்ட் தற்காலிகச் சேமிப்பில் எழுதுவதை முடக்கு",
       "Title": "Gemini Genie",
-      "Description": "HomeGenie-ல் சாதனங்களைக் கட்டுப்படுத்தவும், தானியங்கு நிரல்களை உருவாக்கவும், விட்ஜெட்களை உருவாக்கவும் Google Gemini AI-ஐப் பயன்படுத்தவும். அரட்டை மெனுவிலிருந்து பகிர வேண்டிய திறன்கள் மற்றும் கணினி சூழலைத் தேர்வுசெய்யவும்.\nஇந்த அம்சத்தை இயக்க சரியான API விசையை உள்ளிடவும். API விசையைப் பெற https://aistudio.google.com/app/apikey.",
+      "Description": "Google Gemini API மூலம் கிளவுடில் AI Genie.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API விசை",
       "ConfigureOptions.ModelId": "மாடல் ஐடி",
       "ConfigureOptions.SystemInstructions": "கணினி வழிமுறைகள்"

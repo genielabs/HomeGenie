@@ -123,9 +123,27 @@ public class SensorSimulatorTest
     [Test]
     public void PowerTracksLevelAndCannotBecomeNegativeOrExceedMaximum()
     {
-        Assert.That(Power(60, 0), Is.Zero);Assert.That(Power(60, .5), Is.EqualTo(30));Assert.That(Power(60, 1), Is.EqualTo(60));
-        Assert.That(Power(60, -1), Is.Zero);Assert.That(Power(60, 3), Is.EqualTo(60));
-        Assert.That(Power(double.NaN, 1), Is.Zero);Assert.That(Power(60, double.NaN), Is.Zero);
+        Assert.That(Power(60, 0), Is.Zero);
+        Assert.That(Power(60, -1), Is.Zero);
+        Assert.That(Power(double.NaN, 1), Is.Zero);
+        Assert.That(Power(60, double.NaN), Is.Zero);
+        Assert.That(Power(0, 1), Is.Zero);
+        for (int i = 0; i < 128; i++)
+        {
+            Assert.That(Power(60, 1), Is.InRange(59.75, 60.0));
+            Assert.That(Power(60, 3), Is.InRange(59.75, 60.0));
+            Assert.That(Power(60, .001), Is.InRange(0.0, .31));
+        }
+    }
+
+    [Test]
+    public void ConstantLevelProducesFreshNoiseAroundNominalPower()
+    {
+        var samples = Enumerable.Range(0, 128).Select(_ => Power(60, .5)).ToArray();
+        Assert.That(samples, Is.All.InRange(29.75, 30.25));
+        Assert.That(samples.Min(), Is.LessThan(30));
+        Assert.That(samples.Max(), Is.GreaterThan(30));
+        Assert.That(samples.All(w => w == Math.Round(w, 2)), Is.True);
     }
     [Test]
     public void DistributedLoopPreservesFrequencyFeatureSelectionAndRegularOffSamples()

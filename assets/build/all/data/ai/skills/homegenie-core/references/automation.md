@@ -1,5 +1,25 @@
 # HomeGenie automation programming reference
 
+C# motion and other persistent listeners: put `Program.Run();` in setup outside `Program.Setup(...)` so main starts. Register `When.ModuleParameterChanged((m, p) => { /* handle here */ return true; });` in main, then call `Program.GoBackground();` or keep a `while (Program.IsRunning)` loop with Pause. Manual macros need no automatic trigger.
+Use the exact verified device name and Domain/Address pair. Ask if ambiguous. For a verified Example.Lights/3 use `var lamp = Modules.InDomain("Example.Lights").WithAddress("3").Get(); if (!lamp.Exists) return;`. WithAddress takes only the address. Split a combined option value into domain and address first. Exists belongs to the selected module. Compare module addresses and parameter values as strings (e.g. `p.Value == "1"`).
+For changes, pass ONE handler to When.ModuleParameterChanged (alias Events). The handler takes TWO parameters (module, parameter) and returns bool. Filter inside it. Return true to continue routing, including for unrelated events. Returning false stops delivery to later programs. Only consume a specific matching event deliberately. The same signature applies to ModuleParameterIsChanging. Check verified sensor readings: numeric motion uses "1" for motion and "0" for idle, not "true"/"false". A current reading is a sample, not the only possible value.
+
+## C# module event example
+
+For a verified numeric motion sensor Example.Sensors/1, put `Program.Run();` in Setup outside the configuration callback. Main:
+
+```csharp
+When.ModuleParameterChanged((m, p) => {
+    if (m.Instance.Domain != "Example.Sensors" || m.Instance.Address != "1" ||
+        p.Name != "Sensor.MotionDetect") return true;
+    if (p.Value == "1") Program.Emit("Automan.Program.Message", "Motion detected");
+    return true;
+});
+Program.GoBackground();
+```
+
+For a delayed switch-off, update the last motion time on every active event, even when the light is already on. Use a cancellable timer or a loop with Pause instead of GoBackground for polling. Never wait inside the handler.
+
 These are programming rules, not a response schema or deployment authorization. Follow the active provider's response contract and the user's requested task.
 
 Programs may run on resource-constrained systems such as Raspberry Pi. Keep CPU and memory use low. For silent updates, assign a string to `Program.Parameter("name").Value` or `m.Parameter("name").Value` on a module helper. Use `Emit` when listeners need an event. Avoid redundant or high-frequency events unless the task requires them.
@@ -83,7 +103,15 @@ Backend code calls `Api.Call`; widgets call `this.apiCall` and unwrap `data.resp
 
 For `Net.WebService(url)`, use `.Call()` for raw XML/RSS/text and `.GetData()` for parsed JSON/XML data. `WebService(url)` selects GET by default; there is no `.Get()` method on `NetHelper`. JSON data is dynamic: check for null before accessing nested fields and do not pass that object to `JObject.Parse`.
 
-DataMonitor (540) exposes history through `HomeAutomation.HomeGenie/Config/Modules.StatisticsGet/<domain>/<address>/<property>/RawData/<startUnixMs>/<endUnixMs>`. Use Unix timestamps in milliseconds, check for a `History` result before processing it, and handle unavailable history gracefully. Use available ML.NET/NWaves libraries when appropriate, without inventing methods.
+Use available ML.NET/NWaves libraries when appropriate, without inventing methods.
+
+## Meter history and energy consumption
+
+For persisted history use `HomeGenie.EventsLogger/<domain>/<address>/<property>/TimeRange` first, then `HomeGenie.EventsLogger/<domain>/<address>/<property>/<startUnixMs>/<endUnixMs>` (array of events, numeric values may be strings). For transient in-memory statistics use `HomeAutomation.HomeGenie/Config/Modules.StatisticsGet/<domain>/<address>/<property>/TimeRange` then `HomeAutomation.HomeGenie/Config/Modules.StatisticsGet/<domain>/<address>/<property>/<startUnixMs>/<endUnixMs>`. Read only `History`, not `Last`. Inserting RawData here can silently disable filtering. DataMonitor (540) `DataProcessing.Filters/Series/RawData/<domain>/<address>/<property>/<startUnixMs>/<endUnixMs>` returns a runtime array.
+
+For yesterday's energy consumption, convert both local calendar midnights separately to Unix milliseconds (DST). Check TimeRange (Start, End, Count) and actual samples. Fetch surrounding readings if needed. Sort by UnixTimestamp, deduplicate and verify both boundaries. Report only the measured interval with its times if coverage is partial. Missing history is not zero.
+
+For a cumulative `Meter.KilowattHour` counter, confirm the device and import/export direction. Subtract the initial reading from the final reading in kWh. Never sum readings or blindly add positive jumps. Flag and exclude isolated impossible spikes that immediately return to the previous level. Split at confirmed resets or meter changes and report gaps or uncertain boundaries. `Meter.Watts` is power. Estimating kWh requires integrating watts over time with adequate sample coverage.
 
 ## Deployment boundary
 

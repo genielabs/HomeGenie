@@ -57,6 +57,12 @@ public class LLamaContext {
 public class LailamaContextLimitException : InvalidOperationException {}
 public class LailamaTracedExecutor : InteractiveExecutor {
  public LailamaTracedExecutor(LLamaContext context,string folder,string label):base(context){}
+ public class DraftProbe {
+  public bool Valid=true;
+  public int Checked;
+  public bool AtPosition(int pos) { Checked=pos; return Valid; }
+ }
+ public DraftProbe Decoder=new DraftProbe();
  public string CacheStatus,CacheLevel;
  public int ReusedTokens, MatchedTokens, StableTokens;
  public ulong InitialBytes, StableBytes;
@@ -251,6 +257,79 @@ public class InteractiveExecutor {
         ex.EndTurn();
         Assert.That((ulong)ex.ResidentStateBytes,Is.EqualTo(baseline));
         ex.ClearPrefix();
+    }
+
+    [Test]
+    public void ObjectiveRollsOneSnapshotAcrossToolResultsAndChecksTargetPosition() {
+        dynamic ex=NewExecutor();
+        ex.BeginObjective("a");
+        string input=new string('x',1070);
+        int prior=0;
+        foreach(int size in new[]{1070,1662,2386,3223,3453}) {
+            input=input.PadRight(size,'y');
+            ex.PrepareObjective(prior==0?0:1);
+            ex.Feed(input);
+            Assert.That((int)ex.ReusedTokens,Is.EqualTo(prior));
+            Assert.That((int)ex.Decoder.Checked,Is.EqualTo(prior));
+            Assert.That((int)ex.Decoded,Is.EqualTo(size-1-prior));
+            Assert.That((int)ex.Live,Is.EqualTo(1));
+            prior=size-1;
+        }
+        Assert.That((int)ex.Peak,Is.EqualTo(1));
+        ex.Decoder.Valid=false;
+        ex.PrepareObjective(5);ex.Feed(input+"more");
+        Assert.That((string)ex.CacheStatus,Is.EqualTo("fallback"));
+        Assert.That((int)ex.ReusedTokens,Is.Zero);
+        Assert.That((int)ex.Live,Is.Zero);
+        ex.EndObjective();
+    }
+
+    [Test] public void ObjectiveReusesOnlyItsOwnParkedStateAndDisposesOnCompletion() {
+        dynamic ex=NewExecutor();
+        using var owner=new CancellationTokenSource();
+        using var other=new CancellationTokenSource();
+        string input=new string('x',1200);
+        ex.BeginObjective("save",owner.Token);
+        ex.PrepareObjective(0);ex.Feed(input);
+        ex.EndObjective(owner.Token,true);
+        Assert.That((int)ex.Live,Is.EqualTo(1));
+        ex.BeginObjective("apply",owner.Token);
+        ex.PrepareObjective(0);ex.Feed(input+"receipt");
+        Assert.That((int)ex.ReusedTokens,Is.EqualTo(1199));
+        Assert.That((int)ex.Decoder.Checked,Is.EqualTo(1199));
+        ex.EndObjective(owner.Token,true);
+        ex.BeginObjective("other",other.Token);
+        ex.PrepareObjective(0);ex.Feed(input+"receipt");
+        Assert.That((int)ex.ReusedTokens,Is.Zero);
+        ex.EndObjective(other.Token,true);
+        owner.Cancel();
+        Assert.That((int)ex.Live,Is.EqualTo(1));
+        other.Cancel();
+        Assert.That((int)ex.Live,Is.Zero);
+        Assert.That((int)ex.Peak,Is.EqualTo(1));
+    }
+
+    [Test] public void ObjectiveDiscardsStateOnVisionCancellationChangesAndNewRequests() {
+        dynamic ex=NewExecutor();
+        ex.Decoder=null;
+        string input=new string('x',1200);
+        ex.BeginObjective("a");
+        ex.PrepareObjective(0);ex.Feed(input);
+        ex.EndTurn(); // Entering MTMD discards the rolling text slot.
+        Assert.That((int)ex.Live,Is.Zero);
+        ex.PrepareObjective(1);ex.Feed(input);
+        ex.PrepareObjective(2);ex.Feed("other"+input);
+        Assert.That((int)ex.ReusedTokens,Is.Zero);
+        ex.PrepareObjective(3);
+        Assert.Throws<OperationCanceledException>(()=>ex.Feed("other"+input+"more",false,true));
+        Assert.That((int)ex.Live,Is.Zero);
+        ex.PrepareObjective(4);ex.Feed(input);
+        ex.EndObjective();
+        Assert.That((int)ex.Live,Is.Zero);
+        ex.BeginObjective("b");
+        ex.PrepareObjective(1);ex.Feed(input);
+        Assert.That((int)ex.ReusedTokens,Is.Zero);
+        ex.EndObjective();
     }
 
     [Test]

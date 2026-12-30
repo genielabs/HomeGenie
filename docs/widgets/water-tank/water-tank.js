@@ -4,7 +4,7 @@ class WaterTank extends ControllerInstance {
       tank: {label: 'Water tank', labelKey: 'title', fieldFilter: 'Sensor.WaterLevel'}
     },
     defaultSize: 'medium',
-    sizeOptions: ['small', 'medium', 'big']
+    sizeOptions: ['small', 'medium', 'large']
   };
 
   labels = {title: 'Water tank', demo: 'Demo', unavailable: 'Reading unavailable'};

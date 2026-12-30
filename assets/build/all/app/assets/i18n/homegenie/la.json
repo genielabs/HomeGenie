@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Permitte Cognitionem Profundam (Lege programmata et instrumenta)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Accelerationem GPU pro Vision activa (experimentalis)",
+      "ConfigureOptions.ExperimentalMtp": "Praedictionem plurium signorum activa (experimentalis) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Petitiones, responsa et instrumentorum eventus in disco serva (data personalia continere possunt)",
       "ConfigureOptions.GoalDiagnostics": "Indicia diagnostica propositōrum in colloquiō ostende",
       "Title": "Intellegentia Artificialis Localis",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Indicia diagnostica propositōrum in colloquiō ostende",
       "ConfigureOptions.DisablePromptCacheWrites": "Scriptionem interrogationum in memoriam temporariam inactiva",
       "Title": "Gemini Genie",
-      "Description": "Utere Google Gemini AI ad instrumenta gubernanda, programmata automationis creanda, et vidgetas in HomeGenie aedificandas. Elige facultates et contextum systematis ad communicandum ex indice colloquii.\nInscribe clavem API validam ad hanc functionem excitandam. Clavem API impetra apud https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie in nube per API Google Gemini.",
       "ConfigureOptions.ApiKey": "Clavis API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID Exemplaris",
       "ConfigureOptions.SystemInstructions": "Praecepta systematis"

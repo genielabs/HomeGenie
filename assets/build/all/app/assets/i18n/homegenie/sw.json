@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Wezesha Maarifa ya Kina (Soma programu na wijeti)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Washa uharakishaji wa GPU kwa Vision (majaribio)",
+      "ConfigureOptions.ExperimentalMtp": "Washa utabiri wa tokeni kadhaa kwa wakati mmoja (majaribio) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Hifadhi maombi, majibu na matokeo ya zana kwenye diski (huenda yakawa na data binafsi)",
       "ConfigureOptions.GoalDiagnostics": "Onyesha taarifa za uchunguzi wa matatizo ya malengo kwenye gumzo",
       "Title": "AI ya Ndani",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Onyesha taarifa za uchunguzi wa matatizo ya malengo kwenye gumzo",
       "ConfigureOptions.DisablePromptCacheWrites": "Zima uandishi kwenye akiba ya muda ya maelekezo",
       "Title": "Gemini Genie",
-      "Description": "Tumia Google Gemini AI kudhibiti vifaa, kuunda programu za kiotomatiki, na kuunda wijeti katika HomeGenie. Chagua uwezo na muktadha wa mfumo wa kushiriki kutoka kwenye menyu ya gumzo.\nWeka ufunguo halali wa API ili kuwezesha kipengele hiki. Pata ufunguo wa API kwenye https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie kwenye wingu kwa kutumia API ya Google Gemini.",
       "ConfigureOptions.ApiKey": "Ufunguo wa API wa Google Gemini AI",
       "ConfigureOptions.ModelId": "Kitambulisho cha Muundo",
       "ConfigureOptions.SystemInstructions": "Maagizo ya mfumo"

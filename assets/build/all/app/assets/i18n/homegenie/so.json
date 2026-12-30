@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Karti Aqoon Qoto Dheer (Akhri barnaamijyada iyo aaladaha)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Daar dardargelinta GPU ee Vision (tijaabo)",
+      "ConfigureOptions.ExperimentalMtp": "Daar saadaalinta dhowr token isku mar (tijaabo) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Ku kaydi codsiyada, jawaabaha iyo natiijooyinka qalabka diskiga (waxaa ku jiri kara xog shakhsi ah)",
       "ConfigureOptions.GoalDiagnostics": "Muuji xogta ogaanshaha ciladaha yoolalka ee wada sheekaysiga",
       "Title": "AI-ga maxalliga ah",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Muuji xogta ogaanshaha ciladaha yoolalka ee wada sheekaysiga",
       "ConfigureOptions.DisablePromptCacheWrites": "Dami ku qorista kaydka ku meel gaarka ah ee tilmaamaha AI",
       "Title": "Gemini Genie",
-      "Description": "U isticmaal Google Gemini AI si aad u xakameyso qalabka, u sameyso barnaamijyada otomaatiga, una dhistid widgets-ka HomeGenie. Ka dooro awoodaha iyo macnaha guud ee nidaamka si aad ula wadaagto liiska sheekaysiga.\nGeli furaha API ee saxda ah si aad u shaqaysiiso qaabkan. Ka hel furaha API https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie oo daruuraha ku shaqeeya iyadoo la adeegsanayo Google Gemini API.",
       "ConfigureOptions.ApiKey": "Furaha API ee Google Gemini AI",
       "ConfigureOptions.ModelId": "Aqoonsiga Model-ka",
       "ConfigureOptions.SystemInstructions": "Tilmaamaha nidaamka"

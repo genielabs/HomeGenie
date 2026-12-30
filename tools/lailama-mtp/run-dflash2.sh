@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# HG57.37: run manually when Local AI is idle and the Q6 model has been unloaded.
+# HG57.37: run manually when Local AI is idle and the active model has been unloaded.
 set -euo pipefail
-cd "$(dirname "$0")"
-runtime="$(realpath ../../src/HomeGenie/bin/Vulkan/net10.0)"
+script_dir="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+runtime="$(realpath "$script_dir/../../src/HomeGenie/bin/Vulkan/net10.0")"
 cache="$runtime/tmp/hg5737"
 draft="$cache/dflash-Qwen4-35B-A3B-Q4_K_M.gguf"
 [[ -f "$draft" ]] || { echo "Missing DFlash2 drafter: $draft" >&2; exit 1; }
@@ -26,4 +26,4 @@ else
     export LD_LIBRARY_PATH="$(dirname "$server")"
 fi
 "$server" --list-devices 2>&1 | grep -F Vulkan0
-exec python3 -B benchmark.py --server "$server" --dflash2 "$draft" "$@"
+exec python3 -B "$script_dir/benchmark.py" --server "$server" --dflash2 "$draft" "$@"

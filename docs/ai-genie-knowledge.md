@@ -1,15 +1,24 @@
 # AI Genie knowledge in HomeGenie Server
 
-Server ships `data/ai/ai-genie-0.2.19.zip`. The Context Engine verifies its SHA-256 before using it. It reads the ZIP in memory and reuses the parsed catalog for the verified digest. No separate checkout, network request or extraction is needed.
+HomeGenie Server 2.0.58 uses `data/ai/ai-genie-0.2.29.zip`. Context Engine (578) selects the exact filename specified by `Knowledge.Release` and verifies the archive against `Knowledge.Digest`. It reads the ZIP in memory and reuses the parsed catalog. Normal operation requires no separate checkout, network request or extraction.
 
-Deploy the ZIP and skills together with Context Engine 1.0.31 (578), Chat History Service 1.0.30 (577), AI Action Executor 1.2.37 (581) and AI Genie service 0.27.134 (583). Update existing installations through the usual program update flow. Check local overrides before replacing modified files. User prompt files are left in place.
+Older ZIPs can coexist in `data/ai`. For example, HomeGenie 2.0.57 uses `ai-genie-0.2.19.zip`. The engine never selects an archive by date or falls back to another version if the expected ZIP is missing or fails verification. Versions 0.2.20 through 0.2.28 were intermediate development builds and are unnecessary for either release.
 
-### Checking the release
+Deploy the ZIP and `data/ai/skills` together with the following programs. On existing installations, use the program update flow and review local overrides before replacing modified files. User prompt files are left in place.
 
-The 0.2.19 archive has SHA-256 `43eaabcb964e6e4f77eb5046171f11c048b946fa0f9b7529fa5ba1073d8d89f4`. Run the following in the AI Genie repository with the two host checkouts alongside it.
+| Program | ID | Version |
+| --- | --- | --- |
+| Context Engine | 578 | 1.0.41 |
+| Chat History Service | 577 | 1.0.31 |
+| AI Action Executor | 581 | 1.2.39 |
+| AI Genie service | 583 | 0.27.147 |
+
+## Checking the release
+
+The SHA-256 digest of `ai-genie-0.2.29.zip` is `072668ab9c88cf64759a0be71ffb32ced4147639ea943e704f83a33f7687778a`. Run the following in the AI Genie repository with the two host checkouts alongside it.
 
 ~~~sh
-python3 tools/kb.py --pack --tag 0.2.19 --check-server ../HomeGenie
+python3 tools/kb.py --pack --tag 0.2.29 --check-server ../HomeGenie
 python3 tools/contracts.py --check-server ../HomeGenie --check-panel ../homegenie-panel
 ~~~
 
@@ -29,7 +38,7 @@ Use a directive on its own line outside a code fence, alongside `#use-skill` and
 }
 ```
 
-Expect `knowledgeVersion` equal to `0.2.19` and `topics` equal to `["core.identity","core.behavior","widgets.fundamentals"]`. Without a topic, the old response shape and fingerprint algorithm are preserved. A custom template opts in by referencing a topic or a skill that uses one.
+Expect `knowledgeVersion` equal to `0.2.29` and `topics` equal to `["core.identity","core.behavior","widgets.fundamentals"]`. Without a topic, the old response shape and fingerprint algorithm are preserved. A custom template opts in by referencing a topic or a skill that uses one.
 
 Dependencies come first. IDs are included once, across all inclusion methods. Only Server and YoT topics are available. Topic bodies are literal Markdown. Missing IDs, cycles, unsupported targets and integrity failures return an error. The existing 64-inclusion and 512 KiB composition limits apply.
 
@@ -53,9 +62,13 @@ Deploy the updated `data/ai/skills` references together with the `homegenie-base
 
 Set `HG_AI_GENIE_DIR` in the Server process environment to an absolute, trusted local directory containing `manifest.json` and the topic tree. Restart when changing the environment variable. The next composition reads edits from that directory without checking a release digest. An invalid override produces an error. Unset the variable and restart to restore the pinned ZIP.
 
-To compare with 0.1.0, verify the [previous release](https://github.com/genielabs/ai-genie/releases/tag/0.1.0) against SHA-256 `afd048f32cb6fb6feea2c2e0b38974a49062985c177fe35bb97f643031760080` and point the override at its extracted root. For a full pre-integration rollback restore the prior skills and program versions together.
+To roll back to HomeGenie 2.0.57, restore its programs and skills together with `ai-genie-0.2.19.zip` (SHA-256 `43eaabcb964e6e4f77eb5046171f11c048b946fa0f9b7529fa5ba1073d8d89f4`). Copying the older ZIP alone leaves the active version unchanged.
 
-To update the pin, run `python3 tools/kb.py --pack --tag VERSION` in ai-genie, verify the digest against the release, copy the versioned ZIP and change `Knowledge.Release` and `Knowledge.Digest` in 578. Update package metadata and run `AiGenieKnowledgeTest`.
+For a new release, run `python3 tools/kb.py --pack --tag VERSION` in ai-genie. Verify the digest against the release and copy the versioned ZIP into `assets/build/all/data/ai/` in HomeGenie. Update `Knowledge.Release` and `Knowledge.Digest` in program 578, its package metadata and the `KnowledgeVersion` constant in `src/HomeGenie.Tests/AiGenieKnowledgeTest.cs`. Then run the focused tests from the HomeGenie repository root.
+
+~~~sh
+dotnet test src/HomeGenie.Tests/HomeGenie.Tests.csproj --filter FullyQualifiedName~AiGenieKnowledgeTest
+~~~
 
 ## Live checks
 

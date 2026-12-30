@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "ആഴത്തിലുള്ള അറിവ് പ്രാപ്തമാക്കുക (പ്രോഗ്രാമുകളും വിജറ്റുകളും വായിക്കുക)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision-നായി GPU ത്വരണം പ്രവർത്തനക്ഷമമാക്കുക (പരീക്ഷണാത്മകം)",
+      "ConfigureOptions.ExperimentalMtp": "ഒന്നിലധികം ടോക്കണുകളുടെ പ്രവചനം പ്രവർത്തനക്ഷമമാക്കുക (പരീക്ഷണാത്മകം) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "അഭ്യർത്ഥനകളും മറുപടികളും ടൂൾ ഫലങ്ങളും ഡിസ്കിൽ സൂക്ഷിക്കുക (വ്യക്തിഗത വിവരങ്ങൾ അടങ്ങിയേക്കാം)",
       "ConfigureOptions.GoalDiagnostics": "ലക്ഷ്യങ്ങളുടെ പ്രശ്നനിർണയ വിവരങ്ങൾ ചാറ്റിൽ കാണിക്കുക",
       "Title": "ലോക്കൽ AI",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "ലക്ഷ്യങ്ങളുടെ പ്രശ്നനിർണയ വിവരങ്ങൾ ചാറ്റിൽ കാണിക്കുക",
       "ConfigureOptions.DisablePromptCacheWrites": "പ്രോംപ്റ്റ് കാഷിലേക്ക് എഴുതുന്നത് പ്രവർത്തനരഹിതമാക്കുക",
       "Title": "Gemini Genie",
-      "Description": "ഡിവൈസുകൾ നിയന്ത്രിക്കാനും ഓട്ടോമേഷൻ പ്രോഗ്രാമുകൾ ഉണ്ടാക്കാനും HomeGenie-ൽ വിജറ്റുകൾ നിർമ്മിക്കാനും Google Gemini AI ഉപയോഗിക്കുക. ചാറ്റ് മെനുവിൽ നിന്ന് പങ്കിടേണ്ട സവിശേഷതകളും സിസ്റ്റം പശ്ചാത്തലവും തിരഞ്ഞെടുക്കുക.\nഈ ഫീച്ചർ പ്രവർത്തനക്ഷമമാക്കാൻ സാധുവായ ഒരു API കീ നൽകുക. https://aistudio.google.com/app/apikey എന്നതിൽ നിന്ന് ഒരു API കീ നേടുക.",
+      "Description": "Google Gemini API ഉപയോഗിച്ച് ക്ലൗഡിൽ AI Genie.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API കീ",
       "ConfigureOptions.ModelId": "മോഡൽ ഐഡി",
       "ConfigureOptions.SystemInstructions": "സിസ്റ്റം നിർദ്ദേശങ്ങൾ"

@@ -17,6 +17,7 @@ import urllib.request
 HERE = Path(__file__).resolve().parent
 RUNTIME = HERE.parents[1] / "src/HomeGenie/bin/Vulkan/net10.0"
 MODEL = "Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf"
+MODELS = {"q3": MODEL, "q8": "Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf"}
 HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
@@ -72,9 +73,16 @@ def mode(depth, draft):
     return "draft-dflash2" if draft and depth == 7 else "draft-mtp"
 
 
+def vulkan_model_mib(log):
+    # Device enumeration, compute and KV buffers alone do not prove weight offload.
+    sizes = re.findall(r"\bVulkan0[ \t]+model buffer size[ \t]*=[ \t]*(\d+(?:\.\d+)?)[ \t]+MiB\b", log)
+    return sum(map(float, sizes)) if sizes else None
+
+
 def command(server, model, port, depth, draft=None):
     args = [server, "-m", str(model), "--host", "127.0.0.1", "--port", str(port),
-            "--metrics", "--no-webui", "--no-cache-prompt", "--cache-ram", "0",
+            # b12977 hides native model allocations at the default verbosity (3).
+            "-lv", "4", "--metrics", "--no-webui", "--no-cache-prompt", "--cache-ram", "0",
             "--fit", "off", "-np", "1", "-c", "32768", "-b", "512", "-ub", "512",
             "-t", "8", "-tb", "20", "-fa", "on" if draft else "off", "-ctk", "q8_0", "-ctv", "f16",
             "--device", "Vulkan0", "-ngl", "all", "--load-mode", "mmap",
@@ -116,8 +124,12 @@ def run(args, folder, prompt, depth):
                 time.sleep(.25)
             ready = round(time.monotonic() - start, 3)
             native = re.sub(r"\x1b\[[0-9;]*m", "", log.read_text(errors="replace"))
-            if not re.search(r"Vulkan0\s+model buffer size\s*=\s*[1-9]", native):
-                raise RuntimeError(f"No positive Vulkan0 model buffer in {log}")
+            size = vulkan_model_mib(native)
+            if size is None:
+                raise RuntimeError(f"No Vulkan0 model allocation reported. Cannot verify weight offload. See {log}")
+            if size <= 0:
+                raise RuntimeError(f"Vulkan0 model buffer is zero. Check CPU fallback in {log}")
+            print(f"Vulkan0 model buffers: {size:.2f} MiB", flush=True)
             lazy = any("per_layer_token_embd" in s and "lazy read enabled" in s for s in native.splitlines())
             initial = memory(proc.pid)
             print(f"{method} depth={depth} ready={ready}s lazy_log={lazy} {initial}", flush=True)
@@ -172,22 +184,93 @@ def run(args, folder, prompt, depth):
                     proc.wait()
 
 
+def resolve_model(path, quant, directory):
+    model = path or directory / MODELS[quant]
+    if model.name not in MODELS.values():
+        raise ValueError("Expected the first Q3 or Q8 split of Qwen4 35B A3B")
+    for part in (model, model.with_name(model.name.replace("00001-", "00002-"))):
+        if not part.is_file() or not part.stat().st_size:
+            raise ValueError(f"Missing or empty model split: {part}")
+    return model.resolve()
+
+
+def wait_for_memory(depth, timeout=120):
+    deadline = time.monotonic() + timeout
+    while True:
+        stats = memory(os.getpid())
+        available = stats["MemAvailableKiB"] / 1024**2
+        swap = stats["SwapFreeKiB"] / 1024**2
+        remaining = max(0, deadline - time.monotonic())
+        print(f"depth={depth} available={available:.2f} GiB free swap={swap:.2f} GiB", flush=True)
+        if available >= 24:
+            return
+        if not remaining:
+            raise RuntimeError(f"Only {available:.2f} GiB available after {timeout}s. "
+                               "Need 24 GiB before loading. Unload other models and retry with --resume.")
+        time.sleep(min(5, remaining))
+
+
+def resume_completed(source, folder, setup, depths):
+    old = json.loads((source/"setup.json").read_text())
+    # The launcher extracts the same binary under a new temporary path on each run.
+    def signature(info):
+        return (info["version"], info["promptSha256"], info["draftSha256"],
+                info["args"]["tokens"], info["args"]["repeats"],
+                [cmd[1:] for cmd in info["commands"]])
+    if signature(old) != signature(setup):
+        raise ValueError("Cannot resume: model, server, prompt or benchmark settings differ")
+    def rows(name):
+        return [json.loads(line) for line in (source/name).read_text().splitlines()]
+    samples = rows("samples.jsonl")
+    probes = rows("greedy.jsonl") if setup["draftSha256"] else []
+    done = set()
+    for depth in depths:
+        method = mode(depth, setup["draftSha256"])
+        group = [s for s in samples if s["depth"] == depth]
+        if [s["run"] for s in group] != list(range(1, setup["args"]["repeats"]+1)):
+            break
+        for row in group:
+            verify(depth, row["drafted"], row["accepted"])
+            if (row["method"] != method or row["tokens"] != setup["args"]["tokens"]
+                    or row["seed"] != 5734 + row["run"] or not 0 < row["tps"] < float("inf")):
+                raise ValueError("Invalid saved sample")
+        if setup["draftSha256"]:
+            probe = [r for r in probes if r["method"] == method]
+            if len(probe) != 1 or hashlib.sha256(probe[0]["text"].encode()).hexdigest() != probe[0]["sha256"]:
+                raise ValueError("Missing or invalid saved greedy probe")
+            with (folder/"greedy.jsonl").open("a") as out:
+                print(json.dumps(probe[0]), file=out)
+        with (folder/"samples.jsonl").open("a") as out:
+            for row in group:
+                print(json.dumps(row), file=out)
+        done.add(depth)
+        print(f"Reused depth={depth} from {source}", flush=True)
+    return done
+
+
 def main():
     def stop(signum, frame):
         raise SystemExit(128 + signum)
     signal.signal(signal.SIGTERM, stop)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", type=Path, default=RUNTIME/"data/programs/940/unsloth"/MODEL)
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--model", type=Path, help="First Q3 or Q8 split at a custom path")
+    target.add_argument("--quant", choices=MODELS, help="Installed Vulkan model (default: q3)")
     parser.add_argument("--server", default="llama-server")
     parser.add_argument("--dflash2", type=Path, help="HG57.37: compare baseline, MTP3 and DFlash2-7 with FA enabled")
     parser.add_argument("--tokens", type=int, default=256)
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--output", type=Path, default=RUNTIME/"tmp")
+    parser.add_argument("--resume", type=Path, help="Reuse complete measurements from a previous output directory")
     args = parser.parse_args()
     if not 32 <= args.tokens <= 4096 or not 1 <= args.repeats <= 10:
         parser.error("Use 32–4096 tokens and 1–10 repeats")
-    if args.model.name != MODEL or not args.model.is_file() or not args.model.with_name(MODEL.replace("00001-", "00002-")).is_file():
-        parser.error("Missing Q3 split file")
+    try:
+        args.model = resolve_model(args.model, args.quant or "q3", RUNTIME/"data/programs/940/unsloth")
+    except ValueError as exc:
+        parser.error(str(exc))
+    args.quant = next(key for key, name in MODELS.items() if name == args.model.name)
+    print(f"Target: {args.model}", flush=True)
     if not shutil.which(args.server):
         parser.error("Specify the Vulkan llama-server binary with --server")
     if args.dflash2:
@@ -200,13 +283,16 @@ def main():
     folder = Path(tempfile.mkdtemp(prefix="dflash2-" if args.dflash2 else "mtp-", dir=args.output))
     print(folder, flush=True)
     version = subprocess.run([args.server, "--version"], capture_output=True, text=True, check=True)
-    (folder/"setup.json").write_text(json.dumps(dict(version=version.stdout+version.stderr,
+    setup = dict(version=version.stdout+version.stderr,
         args=vars(args), promptSha256=hashlib.sha256(prompt.encode()).hexdigest(),
         draftSha256=DRAFT_SHA if args.dflash2 else None,
-        commands=[command(args.server, args.model, 0, d, args.dflash2) for d in depths]), default=str, indent=2))
+        commands=[command(args.server, args.model, 0, d, args.dflash2) for d in depths])
+    (folder/"setup.json").write_text(json.dumps(setup, default=str, indent=2))
+    done = resume_completed(args.resume, folder, setup, depths) if args.resume else set()
     for depth in depths:
-        if memory(os.getpid())["MemAvailableKiB"] < 24 * 1024**2:
-            raise RuntimeError("Less than 24 GiB available. Close other workloads before benchmarking.")
+        if depth in done:
+            continue
+        wait_for_memory(depth)
         run(args, folder, prompt, depth)
     rows = [json.loads(line) for line in (folder/"samples.jsonl").read_text().splitlines()]
     if len({r["promptTokens"] for r in rows}) != 1:

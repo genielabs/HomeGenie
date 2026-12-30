@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Gaitu Ezagutza Sakona (Irakurri programak eta widgetak)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Gaitu GPU bidezko azelerazioa Vision-erako (esperimentala)",
+      "ConfigureOptions.ExperimentalMtp": "Gaitu hainbat tokenen aurreikuspena (esperimentala) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Gorde eskaerak, erantzunak eta tresnen emaitzak diskoan (datu pertsonalak izan ditzakete)",
       "ConfigureOptions.GoalDiagnostics": "Erakutsi helburuen diagnostikoa txatean",
       "Title": "Tokiko IA",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Erakutsi helburuen diagnostikoa txatean",
       "ConfigureOptions.DisablePromptCacheWrites": "Desgaitu prompten cachean idaztea",
       "Title": "Gemini Genie",
-      "Description": "Erabili Google Gemini AI gailuak kontrolatzeko, automatizazio-programak sortzeko eta widget-ak eraikitzeko HomeGenie-n. Aukeratu txat-menutik partekatzeko gaitasunak eta sistemaren testuingurua.\nSartu baliozko API gako bat funtzio hau gaitzeko. Lortu API gakoa hemen: https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie hodeian, Google Gemini APIa erabiliz.",
       "ConfigureOptions.ApiKey": "Google Gemini AI-ren API gakoa",
       "ConfigureOptions.ModelId": "Modeloarearen IDa",
       "ConfigureOptions.SystemInstructions": "Sistemaren argibideak"

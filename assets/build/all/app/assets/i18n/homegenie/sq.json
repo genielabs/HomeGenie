@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Aktivizo Njohuri të Thella (Lexoni programe dhe widget-e)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Aktivizo përshpejtimin me GPU për Vision (eksperimental)",
+      "ConfigureOptions.ExperimentalMtp": "Aktivizo parashikimin e disa tokenëve njëherësh (eksperimentale) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Ruaj në disk kërkesat, përgjigjet dhe rezultatet e mjeteve (mund të përmbajnë të dhëna personale)",
       "ConfigureOptions.GoalDiagnostics": "Shfaq diagnostikën e objektivave në bisedë",
       "Title": "IA lokale",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Shfaq diagnostikën e objektivave në bisedë",
       "ConfigureOptions.DisablePromptCacheWrites": "Çaktivizo shkrimin në memorien e përkohshme të udhëzimeve",
       "Title": "Gemini Genie",
-      "Description": "Përdorni Google Gemini AI për të kontrolluar pajisjet, për të krijuar programe automatizimi dhe për të ndërtuar miniaplikacione në HomeGenie. Zgjidhni aftësitë dhe kontekstin e sistemit për t'i ndarë nga menyja e bisedës.\nVendosni një çelës të vlefshëm API për të aktivizuar këtë veçori. Merrni një çelës API në https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie në renë kompjuterike me API-në e Google Gemini.",
       "ConfigureOptions.ApiKey": "Çelësi API i Google Gemini AI",
       "ConfigureOptions.ModelId": "ID-ja e modelit",
       "ConfigureOptions.SystemInstructions": "Udhëzimet e sistemit"

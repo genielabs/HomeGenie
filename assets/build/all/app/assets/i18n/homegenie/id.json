@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Aktifkan Pengetahuan Mendalam (Membaca program & widget)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Aktifkan akselerasi GPU untuk Vision (eksperimental)",
+      "ConfigureOptions.ExperimentalMtp": "Aktifkan prediksi beberapa token sekaligus (eksperimental) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Simpan permintaan, respons, dan hasil alat ke disk (mungkin berisi data pribadi)",
       "ConfigureOptions.GoalDiagnostics": "Tampilkan diagnostik tujuan di obrolan",
       "Title": "AI Lokal",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Tampilkan diagnostik tujuan di obrolan",
       "ConfigureOptions.DisablePromptCacheWrites": "Nonaktifkan penulisan ke cache prompt",
       "Title": "Gemini Genie",
-      "Description": "Gunakan Google Gemini AI untuk mengontrol perangkat, membuat program otomatisasi, dan membangun widget di HomeGenie. Pilih kemampuan dan konteks sistem yang ingin dibagikan dari menu obrolan.\nMasukkan kunci API yang valid untuk mengaktifkan fitur ini. Dapatkan kunci API di https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie di cloud menggunakan API Google Gemini.",
       "ConfigureOptions.ApiKey": "Kunci API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID Model",
       "ConfigureOptions.SystemInstructions": "Instruksi sistem"

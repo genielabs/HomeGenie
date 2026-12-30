@@ -1,7 +1,7 @@
 class NeoChrono extends ControllerInstance {
   settings = {
-    defaultSize: 'big',
-    sizeOptions: ['small', 'medium', 'big']
+    defaultSize: 'large',
+    sizeOptions: ['small', 'medium', 'large']
   };
 
   onCreate() {

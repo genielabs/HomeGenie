@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "បើកដំណើរការចំណេះដឹងស៊ីជម្រៅ (អានកម្មវិធី និងធាតុក្រាហ្វិក)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "បើកការបង្កើនល្បឿនដោយ GPU សម្រាប់ Vision (សាកល្បង)",
+      "ConfigureOptions.ExperimentalMtp": "បើកការព្យាករណ៍ថូខិនច្រើនក្នុងពេលតែមួយ (សាកល្បង) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "កត់ត្រាសំណើ ចម្លើយ និងលទ្ធផលឧបករណ៍លើថាស (អាចមានទិន្នន័យផ្ទាល់ខ្លួន)",
       "ConfigureOptions.GoalDiagnostics": "បង្ហាញព័ត៌មានវិនិច្ឆ័យបញ្ហានៃគោលដៅក្នុងការជជែក",
       "Title": "បញ្ញាសិប្បនិម្មិតក្នុងស្រុក",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "បង្ហាញព័ត៌មានវិនិច្ឆ័យបញ្ហានៃគោលដៅក្នុងការជជែក",
       "ConfigureOptions.DisablePromptCacheWrites": "បិទការសរសេរចូលឃ្លាំងសតិបណ្ដោះអាសន្នសម្រាប់សំណើ AI",
       "Title": "Gemini Genie",
-      "Description": "ប្រើ Google Gemini AI ដើម្បីបញ្ជាឧបករណ៍ បង្កើតកម្មវិធីស្វ័យប្រវត្តិកម្ម និងបង្កើតធាតុក្រាហ្វិកនៅក្នុង HomeGenie។ ជ្រើសរើសសមត្ថភាព និងបរិបទប្រព័ន្ធដើម្បីចែករំលែកពីម៉ឺនុយជជែក។\nបញ្ចូលសោ API ត្រឹមត្រូវដើម្បីបើកមុខងារនេះ។ ទទួលបានសោ API នៅ https://aistudio.google.com/app/apikey។",
+      "Description": "AI Genie នៅលើពពកដោយប្រើ Google Gemini API។",
       "ConfigureOptions.ApiKey": "សោ API របស់ Google Gemini AI",
       "ConfigureOptions.ModelId": "លេខសម្គាល់ម៉ូដែល",
       "ConfigureOptions.SystemInstructions": "សេចក្តីណែនាំប្រព័ន្ធ"

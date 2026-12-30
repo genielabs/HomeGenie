@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.0.58
+
+### Local AI and AI Genie
+
+- Lailama 1.3.117 adds experimental multi-token prediction (MTP) for text generation, including replies to image requests. It is off by default. Enable it in the options for program 940. The chat shows whether MTP is active. The MTP! tooltip explains why standard decoding was selected.
+- AI Genie can reuse text context across steps of the same objective. Stop discards pending speculative tokens. If recovery fails, restart Lailama before retrying MTP.
+- Chat statistics show generation speed, context use and MTP acceptance. Widget and dashboard generation includes additional checks for bindings, visibility and historical data. Supported dashboard errors offer Fix with AI.
+
+### Lailama compatibility
+
+| HomeGenie build | Standard generation | Experimental MTP | Image embedding reuse |
+| --- | --- | --- | --- |
+| Linux x64 Vulkan | Yes | Compatible models | Qualified libraries |
+| Windows x64 Vulkan | Yes | No | No |
+| Linux and Windows x64 CUDA 12 | Yes | No | No |
+| Linux and Windows x64 CPU | Yes | No | No |
+| Linux ARM64 and macOS x64 | Backend included, hardware testing pending | No | No |
+| Linux ARM 32-bit | LLamaSharp excluded | No | No |
+
+Qwen4 35B UD-Q3_K_XL and Q8_0 were tested on Linux x64 Vulkan. Other models need integrated MTP layers and compatible native state handling. Request all GPU layers (`GpuLayerCount: -1`) and equal `BatchSize` and `UBatchSize` values of at least four. The loaded Vulkan library must match the qualified build. The image encoder runs on the CPU even when the language model uses the GPU. Image input requires a compatible projector.
+
+### Energy monitoring
+
+- Energy Monitor 1.0.8 records unchanged power at one-minute intervals while readings remain fresh. Sensor Simulator 1.0.8 restores small fluctuations for active loads and reports zero when switched off.
+
 ## 2.0.57
 
 ### AI Genie and YoT

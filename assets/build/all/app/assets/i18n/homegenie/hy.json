@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Միացնել խորը գիտելիքները (կարդալ ծրագրեր և վիջեթներ)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Միացնել GPU արագացումը Vision-ի համար (փորձնական)",
+      "ConfigureOptions.ExperimentalMtp": "Միացնել մի քանի թոքենի կանխատեսումը (փորձնական) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Գրանցել հարցումները, պատասխանները և գործիքների արդյունքները սկավառակի վրա (կարող են պարունակել անձնական տվյալներ)",
       "ConfigureOptions.GoalDiagnostics": "Զրույցում ցուցադրել նպատակների ախտորոշման տվյալները",
       "Title": "Տեղական արհեստական բանականություն",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Զրույցում ցուցադրել նպատակների ախտորոշման տվյալները",
       "ConfigureOptions.DisablePromptCacheWrites": "Անջատել հուշումների քեշում գրանցումը",
       "Title": "Gemini Genie",
-      "Description": "Օգտագործեք Google Gemini AI-ը սարքերը կառավարելու, ավտոմատացման ծրագրեր ստեղծելու և HomeGenie-ում վիջեթներ կառուցելու համար: Զրույցի ընտրացանկից ընտրեք համօգտագործվող հնարավորությունները և համակարգի համատեքստը:\nԱյս գործառույթն ակտիվացնելու համար մուտքագրեք վավեր API բանալի: Ստացեք API բանալի https://aistudio.google.com/app/apikey հասցեով:",
+      "Description": "AI Genie ամպում՝ Google Gemini API-ի միջոցով։",
       "ConfigureOptions.ApiKey": "Google Gemini AI-ի API բանալի",
       "ConfigureOptions.ModelId": "Մոդելի ID",
       "ConfigureOptions.SystemInstructions": "Համակարգի հրահանգներ"

@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "ディープナレッジを有効にする（プログラムとウィジェットの読み取り）"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision の GPU アクセラレーションを有効にする（試験的）",
+      "ConfigureOptions.ExperimentalMtp": "複数トークンの同時予測を有効にする（試験的機能） · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "プロンプト、応答、ツールの結果をディスクに記録する（個人情報が含まれる場合があります）",
       "ConfigureOptions.GoalDiagnostics": "チャットに目標の診断情報を表示",
       "Title": "ローカルAI",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "チャットに目標の診断情報を表示",
       "ConfigureOptions.DisablePromptCacheWrites": "プロンプトキャッシュへの書き込みを無効にする",
       "Title": "Gemini Genie",
-      "Description": "Google Gemini AI を使用して、HomeGenie 内のデバイスの制御、自動化プログラムの作成、ウィジェットの構築を行います。チャットメニューから共有する機能とシステムコンテキストを選択してください。\nこの機能を有効にするには、有効な API キーを入力してください。API キーの取得先: https://aistudio.google.com/app/apikey.",
+      "Description": "Google Gemini API を使用するクラウド版 AI Genie。",
       "ConfigureOptions.ApiKey": "Google Gemini AI API キー",
       "ConfigureOptions.ModelId": "モデル ID",
       "ConfigureOptions.SystemInstructions": "システム指示"

@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "ღრმა ცოდნის ჩართვა (პროგრამებისა და ვიჯეტების წაკითხვა)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision-ისთვის GPU აჩქარების ჩართვა (ექსპერიმენტული)",
+      "ConfigureOptions.ExperimentalMtp": "რამდენიმე ტოკენის ერთდროული პროგნოზის ჩართვა (ექსპერიმენტული) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "მოთხოვნების, პასუხებისა და ხელსაწყოების შედეგების დისკზე ჩაწერა (შესაძლოა შეიცავდეს პერსონალურ მონაცემებს)",
       "ConfigureOptions.GoalDiagnostics": "ჩატში მიზნების დიაგნოსტიკის ჩვენება",
       "Title": "ადგილობრივი ხელოვნური ინტელექტი",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "ჩატში მიზნების დიაგნოსტიკის ჩვენება",
       "ConfigureOptions.DisablePromptCacheWrites": "პრომპტების ქეშში ჩაწერის გამორთვა",
       "Title": "Gemini Genie",
-      "Description": "გამოიყენეთ Google Gemini AI მოწყობილობების სამართავად, ავტომატიზაციის პროგრამების შესაქმნელად და ვიჯეტების ასაგებად HomeGenie-ში. აირჩიეთ გასაზიარებელი შესაძლებლობები და სისტემური კონტექსტი ჩეთის მენიუდან.\nამ ფუნქციის გასააქტიურებლად შეიყვანეთ მოქმედი API გასაღები. მიიღეთ API გასაღები მისამართზე https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie ღრუბელში Google Gemini API-ის გამოყენებით.",
       "ConfigureOptions.ApiKey": "Google Gemini AI-ს API გასაღები",
       "ConfigureOptions.ModelId": "მოდელის ID",
       "ConfigureOptions.SystemInstructions": "სისტემური ინსტრუქციები"

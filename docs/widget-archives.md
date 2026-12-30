@@ -305,8 +305,8 @@ When the same component should work as a card and as an entire dashboard, declar
 
 ```js
 settings = {
-  defaultSize: 'big',
-  sizeOptions: ['small', 'medium', 'big'],
+  defaultSize: 'large',
+  sizeOptions: ['small', 'medium', 'large'],
   dashboard: true
 };
 ```
@@ -322,3 +322,9 @@ Use `"dashboard": false, "hybrid": true` in the repository index for a hybrid en
 HomeGenie reads the controller settings without executing JavaScript. Use a literal boolean and avoid computed keys or spreads in the settings object. `Widgets.DashboardList/capabilities` returns separate `dashboards` and `hybrids` arrays. The original `Widgets.DashboardList` response and the archive dashboard list remain limited to dashboard-only components for compatibility. After installation, the controller determines the available actions.
 
 See [Weather Station Landscape](widgets/weather-station-landscape/README.md) for a working example.
+
+## Widget size compatibility
+
+Use `large` for the widest preset in defaultSize and sizeOptions. Updated Server and Panel hosts also accept the deprecated spelling 'big' in controllers and saved preferences. Deploy the host update before installing new widgets on older systems. Dashboard mode and content-driven sizing are unchanged.
+
+Use `free` (legacy `''`) for content-driven sizing. Include it in `sizeOptions` to let users return to Free. With `fillWidth:true` a free preview follows the chat width. The Full width checkbox overrides the preview temporarily without changing the saved widget or dashboard.

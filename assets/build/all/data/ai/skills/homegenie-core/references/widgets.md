@@ -76,9 +76,9 @@ The bundled `basic/energy-today` widget and the Widgets Repository game `reposit
 
 ### Fluid width in chat previews
 
-For a free-size widget that should occupy the available width in the AI chat preview, declare `settings = { defaultSize: '', sizeOptions: [], fillWidth: true };` in its controller. The optional `fillWidth` flag makes the outer preview widget grow AND shrink with the chat; `width: 100%` inside Shadow DOM alone cannot expand a content-sized outer host.
+For a free-size widget that should occupy the available width in the AI chat preview, declare `settings = { defaultSize: 'free', sizeOptions: [], fillWidth: true };` in its controller. The optional `fillWidth` flag makes the outer preview widget grow AND shrink with the chat; `width: 100%` inside Shadow DOM alone cannot expand a content-sized outer host.
 
-The flag takes effect only when the current widget has no small/medium/big size. Omit it (or set false) for widgets that should retain their intrinsic width. Inner content may still use its own max-width and centering; the flag fills the outer host, not every inner element. Keep chart wrappers responsive and give them a defined height. This option currently applies ONLY to chat previews, including ordinary previews and presentation mode; it does not change dashboard sizing or add dashboard resizing behavior.
+The flag takes effect only when the current widget has no small/medium/large size. Omit it (or set false) for widgets that should retain their intrinsic width. Inner content may still use its own max-width and centering; the flag fills the outer host, not every inner element. Keep chart wrappers responsive and give them a defined height. This option currently applies ONLY to chat previews, including ordinary previews and presentation mode; it does not change dashboard sizing or add dashboard resizing behavior.
 
 ### Practical widget conventions
 
@@ -107,7 +107,7 @@ The flag takes effect only when the current widget has no small/medium/big size.
 *   **API SCOPE:** Do not confuse `this.apiCall` (Frontend UI) with `Api.Call` (Backend Program).
 
 ### 2.9 SHADOW DOM LAYOUT
-* The CustomWidget host controls preset sizes. Do not impose a fixed 400px minimum height on a widget using `small`, `medium`, or `big`.
+* The CustomWidget host controls preset sizes. Do not impose a fixed 400px minimum height on a widget using `small`, `medium`, or `large`.
 * For a preset-sized widget with an absolutely positioned root container, anchor that container to a positioned host:
     ```css
     :host {
@@ -125,7 +125,7 @@ The flag takes effect only when the current widget has no small/medium/big size.
     }
     ```
 * Keep the background transparent to inherit the application's theme. If the requested design needs a background, use theme variables or an explicitly requested color.
-* For `defaultSize: ''`, provide a content-driven layout or a suitable explicit/minimum host height. Percentage heights require a parent with a defined height; `min-height` alone does not make descendant percentage heights reliable. Use normal-flow content or an anchored container with a properly sized host.
+* For `defaultSize: 'free'`, provide a content-driven layout or a suitable explicit/minimum host height. Percentage heights require a parent with a defined height; `min-height` alone does not make descendant percentage heights reliable. Use normal-flow content or an anchored container with a properly sized host.
 * Canvas, charts, and games must measure their actual view size and update their dimensions on resize. Dispose any ResizeObserver or custom resize listeners in `onDispose()`.
 
 ### 2.10 FLEX SCROLL CONTAINERS (FLA)
@@ -152,7 +152,7 @@ When an element inside a flex column container (`layout="column ..."`) needs to 
 
 ### Chat presentation mode
 
-The version-1 widget/composite response accepts optional `widget.mode: "presentation"`. The existing contract applies when it is omitted. A presentation is a temporary inline conversational widget: its sources and Save/editor controls are hidden, and the host widget menu is disabled. `explanation` supplies optional surrounding text; it must not repeat the source code. Complete sources and the refresh/disposal lifecycle are still required. Free sizing (`defaultSize: ''`, `sizeOptions: []`) is supported for responsive scenes and controls. The host creates presentation widgets only from final responses, not partial streamed artifacts. Source and mode survive history reload; transient controller state does not.
+The version-1 widget/composite response accepts optional `widget.mode: "presentation"`. The existing contract applies when it is omitted. A presentation is a temporary inline conversational widget: its sources and Save/editor controls are hidden, and the host widget menu is disabled. `explanation` supplies optional surrounding text; it must not repeat the source code. Complete sources and the refresh/disposal lifecycle are still required. Free sizing (`defaultSize: 'free'`, `sizeOptions: []`) is supported for responsive scenes and controls. The host creates presentation widgets only from final responses, not partial streamed artifacts. Source and mode survive history reload; transient controller state does not.
 
 Presentation widgets can send a user choice back to their original AI conversation:
 

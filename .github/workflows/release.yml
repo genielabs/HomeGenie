@@ -24,6 +24,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Append the tagged Lailama compatibility table to the commit notes
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          section = ("\n" + text).partition("\n## " + os.environ["VERSION_NUMBER"] + "\n")[2].split("\n## ", 1)[0]
+          title = "### Lailama compatibility"
+          details = section.partition(title + "\n")[2].split("\n### ", 1)[0].strip()
+          if details:
+              with Path("release_message.txt").open("a", encoding="utf-8") as notes:
+                  notes.write("\n\n" + title + "\n\n" + details + "\n")
+
       - name: Assemble extended Z-Wave catalog
         run: |
           python -m pip install pyjson5==2.0.0
@@ -42,6 +55,9 @@ jobs:
         run: |
           ./assets/deploy/linux/pack-all.sh
           ls -la ./src/HomeGenie/bin/Release/artifacts/
+
+      - name: Verify Lailama Linux x64 Vulkan libraries
+        run: python tools/lailama-mtp/verify_bundle.py "src/HomeGenie/bin/Release/artifacts/homegenie-${VERSION_NUMBER}_linux-x64-vulkan.zip"
 
       - name: Verify Z-Wave catalogs in release bundles
         shell: bash

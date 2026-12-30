@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Гүнзгий мэдлэгийг идэвхжүүлэх (Програм болон виджетүүдийг унших)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision-д GPU хурдасгал идэвхжүүлэх (туршилтын)",
+      "ConfigureOptions.ExperimentalMtp": "Олон токеныг зэрэг таамаглахыг идэвхжүүлэх (туршилтын) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Хүсэлт, хариулт болон хэрэгслийн үр дүнг дискэнд бичих (хувийн мэдээлэл агуулж болзошгүй)",
       "ConfigureOptions.GoalDiagnostics": "Чатад зорилгын оношилгооны мэдээллийг харуулах",
       "Title": "Орон нутгийн хиймэл оюун ухаан",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Чатад зорилгын оношилгооны мэдээллийг харуулах",
       "ConfigureOptions.DisablePromptCacheWrites": "Промптыг кэш рүү бичихийг идэвхгүй болгох",
       "Title": "Gemini Genie",
-      "Description": "HomeGenie дотор төхөөрөмжүүдийг удирдах, автоматжуулалтын хөтөлбөр үүсгэх, виджет бүтээхэд Google Gemini AI-г ашиглана уу. Чат цэснээс хуваалцах боломжууд болон системийн контекстийг сонгоно уу.\nЭнэ функцийг идэвхжүүлэхийн тулд хүчинтэй API түлхүүр оруулна уу. API түлхүүрийг https://aistudio.google.com/app/apikey хаягаас авна уу.",
+      "Description": "Google Gemini API ашигладаг үүлэн AI Genie.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API түлхүүр",
       "ConfigureOptions.ModelId": "Загварын ID",
       "ConfigureOptions.SystemInstructions": "Системийн зааварчилгаа"

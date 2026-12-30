@@ -6,6 +6,9 @@ This is the active task list. Detailed stage-by-stage decisions, earlier API nam
 
 ## Urgent follow-up after the Lailama, LLamaSharp and Qwen4 tests
 
+- [ ] Isolate Lailama native inference in a local worker process. Keep model loading, MTMD and GPU contexts in the worker. Preserve streaming, cancellation, metrics and image support through local IPC. Stop retry loops after a crash and surface a provider error. Verify that terminating the worker leaves schedules, automations and other providers running. A system-wide GPU hang remains a separate risk.
+- [ ] Keep Vision on CPU in shipped builds (HG57.52). Before reconsidering GPU encoding, reproduce the Iris Xe device loss in isolation, compare CPU/GPU features and logits, and repeat Q3 and Q8 cold loads, image requests and cancellation with MTP on and off. Require valid outputs and stable operation across reloads.
+
 - [ ] Give HomeGenie Playground a prominent link on the homegenie.it homepage so visitors can try widgets directly.
 - [ ] Review the HomeGenie homepage layout using the Playground homepage as a design reference.
 - [ ] Introduce and link to Playground in the HomeGenie repository README.
@@ -58,6 +61,16 @@ Next work, in parallel. See the [news edition pilot and acceptance criteria](por
   - `homegenie-zwave` — 39 Level Poll, 40 Meter Watt Poll, 92 Z-Wave Thermostat Poll.
 - [ ] **Review related lifecycle cases separately.** Check AddFeature in home (20, 82, 145), X10 (16) and Z-Wave (91), and UseWidget in base (900) and home-demo (401, 402). Verify each runtime's behavior before changing declarations.
 - [ ] Check package upgrades and clean installs, including packages absent from the test server. Keep the AI Genie program examples and setup guidance aligned.
+
+## HomeFlix · future review
+
+Keep the current visual editor capture workflow and renderer queries as the baseline. The items below are proposals for a later release.
+
+- [ ] **Playback state.** Evaluate a consistent notification interface for browser and remote playback, including renderer identity, pause, resume, stop, end of track, disconnection and changes from the TV remote. Compare it with polling AvMedia.GetTransportInfo. Avoid duplicate lighting actions and feedback loops. Test captured movie scenes in Server and the corresponding workflow in Panel.
+- [ ] **Catalog resilience.** Handle missing TMDB matches, missing posters or release dates, network failures during genre and credits requests, cancellation and partial scans. Keep unmatched media playable by its original title. Preserve the last usable catalog during a failed refresh, offer retries and test a fresh offline client as well as a cached one.
+- [ ] **Metadata and privacy.** Improve title and year matching and distinguish TV results from movies before requesting details and credits. Review opt-in metadata queries, document which titles leave the LAN and evaluate local artwork and a local-only mode.
+- [ ] **Preview and format support.** Bound the random start and the 42-second preview by available duration. Handle short and unseekable clips, missing duration and browser autoplay restrictions. Select playable resources by declared type, codecs and destination. Test MKV sources with and without MP4/WebM alternatives and explain when a compatible renderer or a DLNA server offering conversion is needed.
+- [ ] **Resume and favorites.** Check persistence on pause, exit, interrupted sessions and remote playback. Evaluate optional per-user synchronization of position, watch history and favorites between clients. Handle changed UPnP IDs, conflicts and deletion while retaining local operation. Verify a session resumed from a second device before documenting that behavior.
 
 ## HomeGenie ecosystem portal
 

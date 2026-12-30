@@ -1,5 +1,5 @@
 class HomeBoard extends ControllerInstance {
-  settings = {defaultSize:'medium', sizeOptions:['medium','big']};
+  settings = {defaultSize:'medium', sizeOptions:['medium','large']};
   key = 'homeBoard.v1';
   page = 'card';
   labels = {title:'Home board', demo:'Demo', add:'Add', list:'Reminders', back:'Back', note:'Reminder', due:'Due date',

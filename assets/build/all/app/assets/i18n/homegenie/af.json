@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Aktiveer diepgaande kennis (lees programme en widgets)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Aktiveer GPU-versnelling vir Vision (eksperimenteel)",
+      "ConfigureOptions.ExperimentalMtp": "Aktiveer voorspelling van verskeie tokens (eksperimenteel) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Stoor opdragte, antwoorde en hulpmiddelresultate op skyf (kan persoonlike data bevat)",
       "ConfigureOptions.GoalDiagnostics": "Wys doelwitdiagnostiek in die klets",
       "Title": "Plaaslike KI",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Wys doelwitdiagnostiek in die klets",
       "ConfigureOptions.DisablePromptCacheWrites": "Deaktiveer skryfbewerkings na die promptkas",
       "Title": "Gemini Genie",
-      "Description": "Gebruik Google Gemini AI om toestelle te beheer, outomatiseringsprogramme te skep en legstukke in HomeGenie te bou. Kies die vermoëns en stelselkonteks om te deel vanuit die kletskieslys.\nVoer 'n geldige API-sleutel in om hierdie funksie te aktiveer. Kry 'n API-sleutel by https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie in die wolk met die Google Gemini API.",
       "ConfigureOptions.ApiKey": "Google Gemini AI-API-sleutel",
       "ConfigureOptions.ModelId": "Model-ID",
       "ConfigureOptions.SystemInstructions": "Stelselinstruksies"

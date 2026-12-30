@@ -84,6 +84,9 @@ Final internal check: scan the HTML for layout/self attributes and icon classes,
 7.  **SHADOW DOM:** CSS is scoped. Use `:host { display: block; }`. The generated CSS must be bulletproof to prevent Shadow DOM layout collapse. Define the `:host` and root `.container` layout for the selected preset or free-size mode, following section 2.9.
 
 ### 2.2 Controller Configuration (`settings`)
+Choose by content and the user's request. Use small for a single sensor or switch, medium for a thermostat or dimmer, large for a detailed weather station. Prefer free for a panorama, greeting card, animated scene, countdown or wide chart. For immersive games use dashboard. Offer only sizes the design supports.
+For full chat width use settings={defaultSize:'free',sizeOptions:['free','large'],fillWidth:true}. Free uses intrinsic content height. Set width:100% and a matching aspect-ratio or content-driven height. Size typography to the container, keep years on one line and check narrow widths. Avoid viewport units and clipping labels. Fixed cards need height:100% on :host and root with border-box sizing.
+
 Defining the `settings` object in the class is **mandatory**. You MUST always include `defaultSize`.
 
 ```javascript
@@ -98,13 +101,14 @@ class MyWidget extends ControllerInstance {
         typeFilter: 'Light,Dimmer,Color'
     },
     /**
-     * @type {'' | 'small' | 'medium' | 'big'}
-     * @description The default widget size. Use an empty string '' for an unconstrained,
+     * @type {'free' | 'small' | 'medium' | 'large'}
+     * @description The default widget size. Use 'free' for an unconstrained,
      * CSS-driven size. Let the CustomWidget host apply the selected size.
      */
-    defaultSize: 'medium',
-    // Allowed user presets. If defaultSize is '', consider keeping this empty [] to disable manual resizing.
-    sizeOptions: ['small', 'medium', 'big']
+    defaultSize: 'free',
+    fillWidth: true,
+    // Allowed user presets. If defaultSize is 'free', consider keeping this empty [] to disable manual resizing.
+    sizeOptions: ['free', 'large']
   };
 }
 ```
@@ -117,7 +121,7 @@ class MyWidget extends ControllerInstance {
 * An omitted, empty, or `any` filter imposes no restriction for that group. At least one active filter is required to populate the module selector; leaving both groups unrestricted currently produces an empty list.
 * `moduleSelect` is OPTIONAL. Omit it for standalone widgets such as games, calculators, clocks, or interactive explanations. Such widgets must work without `boundModule`.
 * If binding is needed, render a useful unbound state. For embedded children, keep it informational and leave association to the container; only standalone widgets may offer an action calling `this.configure()`. Check that `boundModule` and each required field exist before using them. A field list does not guarantee that every listed field exists.
-* Current CustomWidget CSS declares `small` as 302x168px, `medium` as 302x316px, and `big` as 492x316px, with padding and card constraints applied separately. These are host layout declarations, not guaranteed inner canvas dimensions. Use the actual view size for canvas/chart sizing and adapt on resize.
+* Current CustomWidget CSS declares `small` as 302x168px, `medium` as 302x316px, and `large` as 492x316px, with padding and card constraints applied separately. These are host layout declarations, not guaranteed inner canvas dimensions. Use the actual view size for canvas/chart sizing and adapt on resize.
 * Include `defaultSize` in `sizeOptions` when manual resizing is enabled. Use `sizeOptions: []` to disable manual resizing when a free, CSS-driven layout is appropriate.
 
 ### 2.3 Controller Logic & Framework APIs
@@ -238,9 +242,9 @@ The bundled `basic/energy-today` widget and the Widgets Repository game `reposit
 
 ### Fluid width in chat previews
 
-For a free-size widget that should occupy the available width in the AI chat preview, declare `settings = { defaultSize: '', sizeOptions: [], fillWidth: true };` in its controller. The optional `fillWidth` flag makes the outer preview widget grow AND shrink with the chat; `width: 100%` inside Shadow DOM alone cannot expand a content-sized outer host.
+For a free-size widget that should occupy the available width in the AI chat preview, declare `settings = { defaultSize: 'free', sizeOptions: [], fillWidth: true };` in its controller. The optional `fillWidth` flag makes the outer preview widget grow AND shrink with the chat; `width: 100%` inside Shadow DOM alone cannot expand a content-sized outer host.
 
-The flag takes effect only when the current widget has no small/medium/big size. Omit it (or set false) for widgets that should retain their intrinsic width. Inner content may still use its own max-width and centering; the flag fills the outer host, not every inner element. Keep chart wrappers responsive and give them a defined height. This option currently applies ONLY to chat previews, including ordinary previews and presentation mode; it does not change dashboard sizing or add dashboard resizing behavior.
+The flag takes effect only when the current widget has no small/medium/large size. Omit it (or set false) for widgets that should retain their intrinsic width. Inner content may still use its own max-width and centering; the flag fills the outer host, not every inner element. Keep chart wrappers responsive and give them a defined height. This option currently applies ONLY to chat previews, including ordinary previews and presentation mode; it does not change dashboard sizing or add dashboard resizing behavior.
 
 ### Practical widget conventions
 
@@ -269,7 +273,7 @@ The flag takes effect only when the current widget has no small/medium/big size.
 *   **API SCOPE:** Do not confuse `this.apiCall` (Frontend UI) with `Api.Call` (Backend Program).
 
 ### 2.9 SHADOW DOM LAYOUT
-* The CustomWidget host controls preset sizes. Do not impose a fixed 400px minimum height on a widget using `small`, `medium`, or `big`.
+* The CustomWidget host controls preset sizes. Do not impose a fixed 400px minimum height on a widget using `small`, `medium`, or `large`.
 * For a preset-sized widget with an absolutely positioned root container, anchor that container to a positioned host:
     ```css
     :host {
@@ -287,7 +291,7 @@ The flag takes effect only when the current widget has no small/medium/big size.
     }
     ```
 * Keep the background transparent to inherit the application's theme. If the requested design needs a background, use theme variables or an explicitly requested color.
-* For `defaultSize: ''`, provide a content-driven layout or a suitable explicit/minimum host height. Percentage heights require a parent with a defined height; `min-height` alone does not make descendant percentage heights reliable. Use normal-flow content or an anchored container with a properly sized host.
+* For `defaultSize: 'free'`, provide a content-driven layout or a suitable explicit/minimum host height. Percentage heights require a parent with a defined height; `min-height` alone does not make descendant percentage heights reliable. Use normal-flow content or an anchored container with a properly sized host.
 * Standalone dashboard games fill the entire host box edge to edge, including in previews. Use 100% width and height, no page scrolling, outer card frame, viewport deductions or height caps. Inset only the controls. Keep bottom gameplay buttons and their hit areas at least 56 CSS px from the bottom and both sides, or farther for larger system safe areas. Preserve these margins in portrait and short landscape. Reflow controls on narrow screens. Keep fixed-aspect boards inside the full-size scene.
 * Canvas, charts, and games must measure their actual view size and update their dimensions on resize. Dispose any ResizeObserver or custom resize listeners in `onDispose()`.
 
@@ -477,7 +481,7 @@ utils.speech.say('The living room temperature is 22 degrees.')
 
 ### Hybrid widgets
 
-For a card that can also occupy a dashboard, declare a literal controller field such as `settings = {defaultSize: 'big', sizeOptions: ['small', 'medium', 'big'], dashboard: true};`. Keep the card sizes separate from the dashboard capability. The empty string enables free sizing. Use the same bindings and event subscriptions in both modes. Keep the menu safe zone on cards. When `this.context.options().dashboardPage` is true, use the whole surface and size a single-screen view to `var(--dashboard-page-height, 100%)`. Test portrait and landscape layouts.
+For a card that can also occupy a dashboard, declare a literal controller field such as `settings = {defaultSize: 'large', sizeOptions: ['small', 'medium', 'large'], dashboard: true};`. Keep the card sizes separate from the dashboard capability. The empty string enables free sizing. Use the same bindings and event subscriptions in both modes. Keep the menu safe zone on cards. When `this.context.options().dashboardPage` is true, use the whole surface and size a single-screen view to `var(--dashboard-page-height, 100%)`. Test portrait and landscape layouts.
 
 ### Dashboard container widgets
 

@@ -1,7 +1,7 @@
 class RotaryDimmer extends ControllerInstance {
   settings = {
     defaultSize: 'small',
-    sizeOptions: ['small', 'medium', 'big'],
+    sizeOptions: ['small', 'medium', 'large'],
     boundModules: {
       dimmer: {
         label: 'Dimmer',

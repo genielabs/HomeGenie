@@ -3,7 +3,7 @@ class RollerShutterWidget extends ControllerInstance {
     moduleSelect: {
       typeFilter: 'Shutter'
     },
-    sizeOptions: ['medium', 'big'],
+    sizeOptions: ['medium', 'large'],
     defaultSize: 'medium'
   };
 

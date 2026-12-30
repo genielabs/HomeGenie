@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Deep Knowledge ကိုဖွင့်ပါ (ပရိုဂရမ်များနှင့် ဝစ်ဂျက်များကိုဖတ်ပါ)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision အတွက် GPU အရှိန်မြှင့်ခြင်းကို ဖွင့်ပါ (စမ်းသပ်ဆဲ)",
+      "ConfigureOptions.ExperimentalMtp": "တိုကင်များစွာကို တစ်ပြိုင်နက် ခန့်မှန်းခြင်း ဖွင့်ရန် (စမ်းသပ်ဆဲ) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "တောင်းဆိုချက်များ၊ အဖြေများနှင့် ကိရိယာရလဒ်များကို ဒစ်တွင် မှတ်တမ်းတင်ပါ (ကိုယ်ရေးအချက်အလက်များ ပါဝင်နိုင်သည်)",
       "ConfigureOptions.GoalDiagnostics": "ပန်းတိုင်များ၏ ပြဿနာစစ်ဆေးမှု အချက်အလက်ကို ချတ်တွင် ပြပါ",
       "Title": "ဒေသတွင်း AI",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "ပန်းတိုင်များ၏ ပြဿနာစစ်ဆေးမှု အချက်အလက်ကို ချတ်တွင် ပြပါ",
       "ConfigureOptions.DisablePromptCacheWrites": "ပရွမ်းပ့် ကက်ရှ်ထဲသို့ ရေးသားခြင်းကို ပိတ်ရန်",
       "Title": "Gemini Genie",
-      "Description": "HomeGenie တွင် စက်ပစ္စည်းများကို ထိန်းချုပ်ရန်၊ အလိုအလျောက်လုပ်ဆောင်ချက် ပရိုဂရမ်များ ဖန်တီးရန်နှင့် ဝစ်ဂျက်များ ပြုလုပ်ရန် Google Gemini AI ကို အသုံးပြုပါ။ မျှဝေလိုသော လုပ်ဆောင်နိုင်စွမ်းများနှင့် စနစ်အကြောင်းအရာများကို ချတ်မီနူးမှ ရွေးချယ်ပါ။\nဤလုပ်ဆောင်ချက်ကို အသုံးပြုနိုင်ရန် မှန်ကန်သော API key ကို ထည့်သွင်းပါ။ https://aistudio.google.com/app/apikey တွင် API key ရယူပါ။",
+      "Description": "Google Gemini API ကို အသုံးပြုသည့် ကလောက်ဒ်ပေါ်ရှိ AI Genie။",
       "ConfigureOptions.ApiKey": "Google Gemini AI API key",
       "ConfigureOptions.ModelId": "မော်ဒယ် ID",
       "ConfigureOptions.SystemInstructions": "စနစ်ဆိုင်ရာ ညွှန်ကြားချက်များ"

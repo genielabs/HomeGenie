@@ -1,7 +1,7 @@
 class NeonLighting extends ControllerInstance {
   settings = {
     defaultSize: 'medium',
-    sizeOptions: ['medium', 'big'],
+    sizeOptions: ['medium', 'large'],
     boundModules: {
       light1: {label: 'Light 1', labelKey: 'bind_light1', typeFilter: 'Light,Dimmer,Color'},
       light2: {label: 'Light 2', labelKey: 'bind_light2', typeFilter: 'Light,Dimmer,Color'},

@@ -50,7 +50,8 @@
   height: 296px;
   margin: 10px;
 }
-.widget-big {
+.widget-big,
+.widget-large {
   padding: 6px !important;
   width: 460px;
   height: 296px;

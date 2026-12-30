@@ -1,7 +1,7 @@
 class Light3DWidget extends ControllerInstance {
   settings = {
     defaultSize: 'medium',
-    sizeOptions: ['small', 'medium', 'big'],
+    sizeOptions: ['small', 'medium', 'large'],
     boundModules: {
       light: {
         label: 'Color light',

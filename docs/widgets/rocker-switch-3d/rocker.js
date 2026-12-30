@@ -1,7 +1,7 @@
 class RockerSwitch3DController extends ControllerInstance {
   settings = {
     defaultSize: 'medium',
-    sizeOptions: ['small', 'medium', 'big'],
+    sizeOptions: ['small', 'medium', 'large'],
     boundModules: {
       light: {
         label: 'Light', labelKey: 'light',

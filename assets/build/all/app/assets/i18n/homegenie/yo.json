@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Mu Imọ Jinlẹ Ṣiṣẹ (Ka awọn eto ati awọn ẹrọ ailorukọ)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Mú ìmúyára GPU ṣiṣẹ́ fún Vision (ìdánwò)",
+      "ConfigureOptions.ExperimentalMtp": "Mú àsọtẹ́lẹ̀ ọ̀pọ̀ tókẹ́ẹ̀nì ṣiṣẹ́ lẹ́ẹ̀kan náà (àdánwò) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Fi àwọn ìbéèrè, ìdáhùn àti èsì àwọn irinṣẹ́ pamọ́ sórí disiki (wọ́n lè ní àlàyé ti ara ẹni)",
       "ConfigureOptions.GoalDiagnostics": "Fi àlàyé àyẹ̀wò ìṣòro àwọn ibi àfojúsùn hàn nínú ìfọ̀rọ̀wérọ̀",
       "Title": "AI agbegbe",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Fi àlàyé àyẹ̀wò ìṣòro àwọn ibi àfojúsùn hàn nínú ìfọ̀rọ̀wérọ̀",
       "ConfigureOptions.DisablePromptCacheWrites": "Dá kíkọ àwọn àṣẹ AI sínú ibi ìpamọ́ ìgbà díẹ̀ dúró",
       "Title": "Gemini Genie",
-      "Description": "Lo Google Gemini AI láti darí àwọn ẹ̀rọ, ṣẹ̀dá àwọn ètò adaṣe, kí o sì kọ́ àwọn widget ní HomeGenie. Yan àwọn agbára àti àyíká ètò láti pín láti inú àtòjọ ìfọ̀rọ̀wérọ̀.\nTẹ kọ́kọ́rọ́ API tó wúlò láti mú ẹ̀yà yìí ṣiṣẹ́. Gba kọ́kọ́rọ́ API ní https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie lórí àwọsánmà nípasẹ̀ API Google Gemini.",
       "ConfigureOptions.ApiKey": "Kọ́kọ́rọ́ API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID Àwòṣe",
       "ConfigureOptions.SystemInstructions": "Àwọn ìtọ́ni ètò"

@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "ເປີດໃຊ້ຄວາມຮູ້ເລິກເຊິ່ງ (ອ່ານໂປຣແກຣມ ແລະ ວິດເຈັດ)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "ເປີດໃຊ້ການເລັ່ງດ້ວຍ GPU ສຳລັບ Vision (ທົດລອງ)",
+      "ConfigureOptions.ExperimentalMtp": "ເປີດໃຊ້ການຄາດຄະເນຫຼາຍໂທເຄັນພ້ອມກັນ (ທົດລອງ) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "ບັນທຶກຄຳຂໍ, ຄຳຕອບ ແລະ ຜົນຈາກເຄື່ອງມືລົງດິສກ໌ (ອາດມີຂໍ້ມູນສ່ວນຕົວ)",
       "ConfigureOptions.GoalDiagnostics": "ສະແດງຂໍ້ມູນການວິນິດໄສບັນຫາຂອງເປົ້າໝາຍໃນແຊັດ",
       "Title": "AI ທ້ອງຖິ່ນ",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "ສະແດງຂໍ້ມູນການວິນິດໄສບັນຫາຂອງເປົ້າໝາຍໃນແຊັດ",
       "ConfigureOptions.DisablePromptCacheWrites": "ປິດການຂຽນລົງໃນແຄສຄຳສັ່ງ",
       "Title": "Gemini Genie",
-      "Description": "ໃຊ້ Google Gemini AI ເພື່ອຄວບຄຸມອຸປະກອນ, ສ້າງໂປຣແກຣມອັດຕະໂນມັດ, ແລະ ສ້າງວິດເຈັດໃນ HomeGenie. ເລືອກຄວາມສາມາດ ແລະ ບໍລິບົດລະບົບທີ່ຈະແບ່ງປັນຈາກເມນູສົນທະນາ.\nປ້ອນລະຫັດ API ທີ່ຖືກຕ້ອງເພື່ອເປີດໃຊ້ຄຸນສົມບັດນີ້. ຮັບລະຫັດ API ໄດ້ທີ່ https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie ໃນຄລາວໂດຍໃຊ້ Google Gemini API.",
       "ConfigureOptions.ApiKey": "ລະຫັດ API ຂອງ Google Gemini AI",
       "ConfigureOptions.ModelId": "ID ໂມເດວ",
       "ConfigureOptions.SystemInstructions": "ຄຳແນະນຳລະບົບ"

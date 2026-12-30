@@ -684,7 +684,7 @@
       "ConfigureOptions.GoalDiagnostics": "Show objective diagnostics in chat",
       "ConfigureOptions.DisablePromptCacheWrites": "Disable prompt cache writes",
       "Title": "Gemini Genie",
-      "Description": "Use Google Gemini AI to control devices, create automation programs, and build widgets in HomeGenie. Choose the capabilities and system context to share from the chat menu.\nEnter a valid API key to enable this feature. Get an API key at https://aistudio.google.com/app/apikey.",
+      "Description": "Cloud AI Genie using the Google Gemini API.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API key",
       "ConfigureOptions.ModelId": "Model ID",
       "ConfigureOptions.SystemInstructions": "System instructions"
@@ -707,6 +707,8 @@
     },
 
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Enable GPU acceleration for Vision (experimental)",
+      "ConfigureOptions.ExperimentalMtp": "Enable Multi-Token Prediction (experimental) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Log prompts, responses and tool results to disk (may contain personal data)",
       "ConfigureOptions.GoalDiagnostics": "Show objective diagnostics in chat",
       "Title":

@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Включите функцию «Глубокое знание» (программы и виджеты для чтения)."
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Включить ускорение на GPU для Vision (экспериментально)",
+      "ConfigureOptions.ExperimentalMtp": "Включить предсказание нескольких токенов (экспериментальная функция) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Записывать запросы, ответы и результаты работы инструментов на диск (могут содержать персональные данные)",
       "ConfigureOptions.GoalDiagnostics": "Показывать диагностику целей в чате",
       "Title": "Локальный ИИ",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Показывать диагностику целей в чате",
       "ConfigureOptions.DisablePromptCacheWrites": "Отключить запись в кэш промптов",
       "Title": "Gemini Genie",
-      "Description": "Используйте Google Gemini AI для управления устройствами, создания сценариев автоматизации и виджетов в HomeGenie. Выберите возможности и системный контекст для передачи в меню чата.\nВведите действующий ключ API для включения этой функции. Получите ключ API на https://aistudio.google.com/app/apikey.",
+      "Description": "Облачный AI Genie с использованием API Google Gemini.",
       "ConfigureOptions.ApiKey": "Ключ API Google Gemini AI",
       "ConfigureOptions.ModelId": "Идентификатор модели",
       "ConfigureOptions.SystemInstructions": "Системные инструкции"

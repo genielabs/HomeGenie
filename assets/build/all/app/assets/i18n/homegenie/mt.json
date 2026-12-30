@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Ippermetti Għarfien Profond (Aqra programmi u widgets)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Attiva l-aċċellerazzjoni bil-GPU għal Vision (sperimentali)",
+      "ConfigureOptions.ExperimentalMtp": "Ippermetti t-tbassir ta' diversi tokens (sperimentali) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Irreġistra t-talbiet, it-tweġibiet u r-riżultati tal-għodod fuq id-diska (jistgħu jinkludu data personali)",
       "ConfigureOptions.GoalDiagnostics": "Uri d-dijanjostika tal-għanijiet fiċ-chat",
       "Title": "AI Lokali",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Uri d-dijanjostika tal-għanijiet fiċ-chat",
       "ConfigureOptions.DisablePromptCacheWrites": "Iddiżattiva l-kitba fil-cache tal-istruzzjonijiet",
       "Title": "Gemini Genie",
-      "Description": "Uża Google Gemini AI biex tikkontrolla apparati, toħloq programmi ta' awtomazzjoni, u tibni widgets f'HomeGenie. Agħżel il-kapaċitajiet u l-kuntest tas-sistema x'taqsam mill-menu taċ-chat.\nDaħħal ċavetta API valida biex tattiva din il-karatteristika. Ikseb ċavetta API fuq https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie fil-cloud bl-API ta’ Google Gemini.",
       "ConfigureOptions.ApiKey": "Ċavetta API ta' Google Gemini AI",
       "ConfigureOptions.ModelId": "ID tal-Mudell",
       "ConfigureOptions.SystemInstructions": "Struzzjonijiet tas-sistema"

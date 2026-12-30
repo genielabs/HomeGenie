@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Дониши амиқро фаъол созед (Барномаҳо ва виджетҳоро хонед)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Суръатбахшии GPU-ро барои Vision фаъол кунед (озмоишӣ)",
+      "ConfigureOptions.ExperimentalMtp": "Пешгӯии якчанд токенро фаъол кунед (озмоишӣ) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Дархостҳо, ҷавобҳо ва натиҷаҳои абзорҳоро дар диск сабт кунед (метавонанд маълумоти шахсӣ дошта бошанд)",
       "ConfigureOptions.GoalDiagnostics": "Маълумоти ташхисии ҳадафҳоро дар чат нишон диҳед",
       "Title": "зеҳни сунъии маҳаллӣ",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Маълумоти ташхисии ҳадафҳоро дар чат нишон диҳед",
       "ConfigureOptions.DisablePromptCacheWrites": "Сабти дархостҳоро дар кеш ғайрифаъол кунед",
       "Title": "Gemini Genie",
-      "Description": "Google Gemini AI-ро барои идоракунии дастгоҳҳо, сохтани барномаҳои автоматикунонӣ ва виҷетҳо дар HomeGenie истифода баред. Имкониятҳо ва контексти системаро барои мубодила аз менюи чат интихоб кунед.\nБарои фаъол кардани ин хусусият калиди дурусти API-ро ворид кунед. Калиди API-ро дар https://aistudio.google.com/app/apikey дастрас кунед.",
+      "Description": "AI Genie дар абр бо истифода аз API-и Google Gemini.",
       "ConfigureOptions.ApiKey": "Калиди API-и Google Gemini AI",
       "ConfigureOptions.ModelId": "ID-и модел",
       "ConfigureOptions.SystemInstructions": "Дастурҳои системавӣ"

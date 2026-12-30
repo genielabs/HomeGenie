@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "启用深度知识（读取程序和小部件）"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "为 Vision 启用 GPU 加速（实验性）",
+      "ConfigureOptions.ExperimentalMtp": "启用多令牌预测（实验性功能） · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "将提示词、回复和工具结果记录到磁盘（可能包含个人信息）",
       "ConfigureOptions.GoalDiagnostics": "在聊天中显示目标诊断信息",
       "Title": "本地人工智能",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "在聊天中显示目标诊断信息",
       "ConfigureOptions.DisablePromptCacheWrites": "禁用提示词缓存写入",
       "Title": "Gemini Genie",
-      "Description": "使用 Google Gemini AI 在 HomeGenie 中控制设备、创建自动化程序并构建小组件。从聊天菜单中选择要共享的功能和系统上下文。\n输入有效的 API 密钥以启用此功能。前往 https://aistudio.google.com/app/apikey 获取 API 密钥。",
+      "Description": "使用 Google Gemini API 的云端 AI Genie。",
       "ConfigureOptions.ApiKey": "Google Gemini AI API 密钥",
       "ConfigureOptions.ModelId": "模型 ID",
       "ConfigureOptions.SystemInstructions": "系统说明"

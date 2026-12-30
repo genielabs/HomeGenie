@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Activar coñecemento profundo (ler programas e widgets)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Activar a aceleración por GPU para Vision (experimental)",
+      "ConfigureOptions.ExperimentalMtp": "Activar a predición de varios tokens (experimental) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Gardar no disco as solicitudes, as respostas e os resultados das ferramentas (poden conter datos persoais)",
       "ConfigureOptions.GoalDiagnostics": "Amosar o diagnóstico dos obxectivos no chat",
       "Title": "IA local",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Amosar o diagnóstico dos obxectivos no chat",
       "ConfigureOptions.DisablePromptCacheWrites": "Desactivar a escritura na caché de indicacións",
       "Title": "Gemini Genie",
-      "Description": "Empregue Google Gemini AI para controlar dispositivos, crear programas de automatización e construír trebellos en HomeGenie. Escolla as funcións e o contexto do sistema que quere compartir desde o menú de conversa.\nIntroduza unha chave de API válida para activar esta función. Obteña unha chave de API en https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie na nube coa API de Google Gemini.",
       "ConfigureOptions.ApiKey": "Chave de API de Google Gemini AI",
       "ConfigureOptions.ModelId": "ID do modelo",
       "ConfigureOptions.SystemInstructions": "Instrucións do sistema"

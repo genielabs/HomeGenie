@@ -147,7 +147,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.7</PackageVersion>
+      <PackageVersion>1.0.8</PackageVersion>
       <Id>philips-hue-bridge</Id>
       <Version>1.0.4</Version>
       <Required>false</Required>
@@ -183,53 +183,43 @@ var operatingLights = energyMonitor.Parameter("EnergyMonitor.OperatingLights");
 var operatingSwitches = energyMonitor.Parameter("EnergyMonitor.OperatingSwitches");
 
 var dataFilePath = Path.Combine(Data.GetFolder(), $"energy_monitor{energyMonitor.Instance.Address}_history.bin");
-try
-{
-  using (BinaryReader reader = new BinaryReader(File.Open(dataFilePath, FileMode.Open))) {
-    var savedCounter = reader.ReadDouble();
-    var savedCounterToday = reader.ReadDouble();
-    int count = reader.ReadInt32();
-    if (count &lt; 0 || reader.BaseStream.Length - reader.BaseStream.Position != (long)count * 16) {
-      throw new InvalidDataException("Invalid energy monitor history length.");
-    }
-    var history = new List&lt;ValueStatistics.StatValue&gt;();
-    for (int i = 0; i &lt; count; i++) {
-      history.Add(new ValueStatistics.StatValue(reader.ReadDouble(), DateTime.FromBinary(reader.ReadInt64())));
-    }
-    wattCounter.SetData(savedCounter);
-    wattCounterToday.SetData(File.GetLastWriteTime(dataFilePath).Date == DateTime.Today ? savedCounterToday : 0);
-    foreach (var item in history) {
-      wattLoad.Statistics.History.Add(item);
+if (File.Exists(dataFilePath)) {
+  try {
+    using (var reader = new BinaryReader(File.OpenRead(dataFilePath))) {
+      ReadSnapshot(reader, wattLoad.Statistics, DateTime.UtcNow, out var savedCounter, out var savedToday);
+      if (string.IsNullOrEmpty(wattCounter.Value) || (wattCounter.DecimalValue != savedCounter &amp;&amp;
+          wattCounter.UpdateTime &lt;= File.GetLastWriteTimeUtc(dataFilePath)))
+        wattCounter.SetData(savedCounter);
+      double today = File.GetLastWriteTime(dataFilePath).Date == DateTime.Today ? savedToday : 0;
+      if (wattCounterToday.UpdateTime.ToLocalTime().Date != DateTime.Today || wattCounterToday.DecimalValue &lt; today ||
+          string.IsNullOrEmpty(wattCounterToday.Value))
+        wattCounterToday.SetData(today);
     }
   }
+  catch (Exception e) {
+    Program.Log.Warn(e);
+  }
 }
-catch (Exception e)
-{
-  Program.Log.Warn(e);
-}
-
-// initialize numeric counters even when no valid history is available
-wattCounter.SetData(wattCounter.DecimalValue);
-wattCounterToday.SetData(wattCounterToday.DecimalValue);
+if (string.IsNullOrEmpty(wattCounter.Value)) wattCounter.SetData(0);
+if (string.IsNullOrEmpty(wattCounterToday.Value) || wattCounterToday.UpdateTime.ToLocalTime().Date != DateTime.Today) wattCounterToday.SetData(0);
 
 // initialize
 if (energyMonitor.Instance.Name == "") {
   energyMonitor.Instance.Name = "Energy Monitor";
 }
-wattLoad.Value = "0";
+// Do not fabricate a zero-watt sample on startup.
 operatingDevices.Value = "0";
 operatingLights.Value = "0";
 operatingSwitches.Value = "0";
 
 // select all modules supporting metering
 var monitorModules = Modules.WithFeature("EnergyManagement.MonitorStatus,EnergyManagement.MonitorWatts");
-int updateRequired = 0;
+int updateRequired = 1;
 var counterUpdateTimestamp = DateTime.UtcNow;
+var nextSample = DateTime.MinValue;
 
-var emit = new Func&lt;ModuleParameter,bool&gt;((p) =&gt; {
-  energyMonitor.Emit(p.Name, p.Value);
-  return true;
-});
+// MIG writes the parameter and its history once when routing the event.
+Action&lt;string,string&gt; publish = (name, value) =&gt; energyMonitor.Emit(name, value);
 
 When.ModuleParameterChanged((module, property) =&gt; {
   if (module.HasFeature("EnergyManagement.MonitorStatus") || module.HasFeature("EnergyManagement.MonitorWatts")) {
@@ -253,12 +243,15 @@ var UpdateEnergyLoad = new Action&lt;bool&gt;(resetCounter =&gt; {
     bool newDay = midnight &gt; counterUpdateTimestamp;
     bool updateCounter = resetCounter || newDay || (now - counterUpdateTimestamp).TotalSeconds &gt;= counterUpdateInterval;
     double totalLoad = 0, energy = 0, energyToday = 0;
+    bool measured = false;
     int devcount = 0, lightcount = 0, switchcount = 0;
     monitorModules.Each(mod =&gt; {
       var wattsParam = mod.Parameter("Meter.Watts");
       double watts = wattsParam.DecimalValue;
       bool operating = watts &gt; 0 || mod.Parameter("Status.Level").DecimalValue &gt; 0;
       if (mod.HasFeature("EnergyManagement.MonitorWatts")) {
+        bool fresh = TryMeterWatts(wattsParam.Value, wattsParam.UpdateTime, now, out double current);
+        measured |= fresh;
         var readings = wattsParam.Statistics.History;
         if (updateCounter) {
           var oldest = counterUpdateTimestamp.AddSeconds(-METER_FRESH_SECONDS);
@@ -273,14 +266,14 @@ var UpdateEnergyLoad = new Action&lt;bool&gt;(resetCounter =&gt; {
           energy += EnergyWh(recent, counterUpdateTimestamp, now);
           if (newDay) energyToday += EnergyWh(recent, midnight, now);
           // Keep the existing ten-second smoothing of the displayed load.
-          if (operating &amp;&amp; wattsParam.IdleTime &lt; METER_FRESH_SECONDS) {
+          if (fresh &amp;&amp; current &gt; 0) {
             var since = now.AddSeconds(-counterUpdateInterval);
             totalLoad += recent.Where(r =&gt; r.Timestamp &gt; since &amp;&amp; r.Timestamp &lt;= now &amp;&amp;
                 r.Value &gt;= 0 &amp;&amp; r.Value &lt;= WATT_VALUE_ERROR_MAX)
-              .Select(r =&gt; r.Value).DefaultIfEmpty(watts &gt;= 0 &amp;&amp; watts &lt;= WATT_VALUE_ERROR_MAX ? watts : 0).Average();
+              .Select(r =&gt; r.Value).DefaultIfEmpty(current).Average();
           }
-        } else if (wattsParam.IdleTime &lt; METER_FRESH_SECONDS &amp;&amp; watts &gt; 0 &amp;&amp; watts &lt;= WATT_VALUE_ERROR_MAX) {
-          totalLoad += watts;
+        } else if (fresh) {
+          totalLoad += current;
         }
       }
       if (operating &amp;&amp; mod.HasFeature("EnergyManagement.MonitorStatus")) {
@@ -292,37 +285,15 @@ var UpdateEnergyLoad = new Action&lt;bool&gt;(resetCounter =&gt; {
     });
     if (updateCounter) {
       counterUpdateTimestamp = now;
-      if (energy &gt; 0 || resetCounter) {
-        wattCounter.SetData(resetCounter ? 0 : wattCounter.DecimalValue + energy);
-        emit(wattCounter);
-        historyDirty = true;
-      }
-      if (newDay || energy &gt; 0) {
-        wattCounterToday.SetData(newDay ? energyToday : wattCounterToday.DecimalValue + energy);
-        emit(wattCounterToday);
-        historyDirty = true;
-      }
+      historyDirty |= PublishCounters(wattCounter, wattCounterToday, energy, energyToday, resetCounter, newDay, publish);
     }
-    var load = totalLoad.ToString("0.000", CultureInfo.InvariantCulture);
-    if (wattLoad.Value != load) {
-      wattLoad.Value = load;
-      emit(wattLoad);
+    if (PublishLoad(now, measured, totalLoad, wattLoad, ref nextSample, publish))
       historyDirty = true;
-    }
     if (historyDirty &amp;&amp; (resetCounter || newDay || (now - lastSave).TotalSeconds &gt;= 60)) {
       var temporaryFilePath = dataFilePath + ".tmp";
       try {
-        var samples = wattLoad.Statistics.History;
-        ValueStatistics.StatValue[] history;
-        lock (samples.LockObject) history = samples.ToArray();
-        using (BinaryWriter writer = new BinaryWriter(File.Open(temporaryFilePath, FileMode.Create))) {
-          writer.Write(wattCounter.DecimalValue);
-          writer.Write(wattCounterToday.DecimalValue);
-          writer.Write(history.Length);
-          foreach (var item in history) {
-            writer.Write(item.Value);
-            writer.Write(item.Timestamp.ToBinary());
-          }
+        using (var writer = new BinaryWriter(File.Open(temporaryFilePath, FileMode.Create))) {
+          WriteSnapshot(writer, wattCounter.DecimalValue, wattCounterToday.DecimalValue, wattLoad.Statistics);
         }
         File.Move(temporaryFilePath, dataFilePath, true);
         historyDirty = false;
@@ -341,16 +312,13 @@ var UpdateEnergyLoad = new Action&lt;bool&gt;(resetCounter =&gt; {
       }
     }
     if (operatingDevices.DecimalValue != devcount) {
-      operatingDevices.Value = devcount.ToString("0");
-      emit(operatingDevices);
+      publish(operatingDevices.Name, devcount.ToString("0"));
     }
     if (operatingLights.DecimalValue != lightcount) {
-      operatingLights.Value = lightcount.ToString("0");
-      emit(operatingLights);
+      publish(operatingLights.Name, lightcount.ToString("0"));
     }
     if (operatingSwitches.DecimalValue != switchcount) {
-      operatingSwitches.Value = switchcount.ToString("0");
-      emit(operatingSwitches);
+      publish(operatingSwitches.Name, switchcount.ToString("0"));
     }
   }
 });
@@ -372,12 +340,21 @@ Api.Handle("HomeAutomation.EnergyMonitor", (args)=&gt;{
   return "[" + Newtonsoft.Json.JsonConvert.SerializeObject(response) + "]";
 });
 
-var lastRefresh = DateTime.UtcNow;
+// A busy input stream must not postpone the periodic sample. Retry idle
+// meters once a minute, or immediately on their next report.
+var lastCheck = DateTime.MinValue;
 while (Program.IsRunning)
 {
-  if (System.Threading.Interlocked.Exchange(ref updateRequired, 0) != 0 || (DateTime.UtcNow - lastRefresh).TotalSeconds &gt;= 60) {
+  var checkTime = DateTime.UtcNow;
+  bool due;
+  lock (counterLock) {
+    due = nextSample == DateTime.MinValue
+      ? (checkTime - lastCheck).TotalSeconds &gt;= LOAD_INTERVAL_SECONDS
+      : checkTime &gt;= nextSample;
+  }
+  if (System.Threading.Interlocked.Exchange(ref updateRequired, 0) != 0 || due) {
     UpdateEnergyLoad(false);
-    lastRefresh = DateTime.UtcNow;
+    lastCheck = checkTime;
   }
   Pause(5);
 }
@@ -403,17 +380,102 @@ public static double EnergyWh(IEnumerable&lt;ValueStatistics.StatValue&gt; readi
   }
   return wattHours;
 }
+
+const int LOAD_INTERVAL_SECONDS = 60;
+
+// Empty, invalid or expired readings are not measurements of zero watts.
+public static bool TryMeterWatts(string value, DateTime timestamp, DateTime now, out double watts)
+{
+  return double.TryParse((value ?? "").Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out watts)
+    &amp;&amp; watts &gt;= 0 &amp;&amp; watts &lt;= WATT_VALUE_ERROR_MAX
+    &amp;&amp; timestamp &lt;= now &amp;&amp; (now - timestamp).TotalSeconds &lt; METER_FRESH_SECONDS;
+}
+
+public static bool PublishLoad(DateTime now, bool measured, double total, ModuleParameter field,
+    ref DateTime nextSample, Action&lt;string,string&gt; publish)
+{
+  if (!measured) {
+    // Resume immediately even when the first reading after a gap is unchanged.
+    nextSample = DateTime.MinValue;
+    return false;
+  }
+  string text = total.ToString("0.000", CultureInfo.InvariantCulture);
+  if (now &lt; nextSample &amp;&amp; field.Value == text) return false;
+  publish(field.Name, text);
+  nextSample = now.AddSeconds(LOAD_INTERVAL_SECONDS);
+  return true;
+}
+
+public static void WriteSnapshot(BinaryWriter writer, double total, double today, ValueStatistics stats)
+{
+  var samples = stats.History;
+  ValueStatistics.StatValue[] history;
+  lock (samples.LockObject) history = samples.ToArray();
+  writer.Write(total);
+  writer.Write(today);
+  writer.Write(history.Length);
+  foreach (var item in history) {
+    writer.Write(item.Value);
+    writer.Write(item.Timestamp.ToBinary());
+  }
+}
+
+public static void ReadSnapshot(BinaryReader reader, ValueStatistics stats, DateTime now,
+    out double total, out double today)
+{
+  total = reader.ReadDouble();
+  today = reader.ReadDouble();
+  int count = reader.ReadInt32();
+  if (count &lt; 0 || reader.BaseStream.Length - reader.BaseStream.Position != (long)count * 16 ||
+      !double.IsFinite(total) || !double.IsFinite(today) || total &lt; 0 || today &lt; 0)
+    throw new InvalidDataException("Invalid energy monitor history.");
+  var history = new List&lt;ValueStatistics.StatValue&gt;();
+  var oldest = now.AddMinutes(-stats.HistoryLimit);
+  for (int i = 0; i &lt; count; i++) {
+    double value = reader.ReadDouble();
+    var timestamp = DateTime.FromBinary(reader.ReadInt64()).ToUniversalTime();
+    if (timestamp &gt;= oldest &amp;&amp; timestamp &lt;= now &amp;&amp; double.IsFinite(value) &amp;&amp; value &gt;= 0)
+      history.Add(new ValueStatistics.StatValue(value, timestamp));
+  }
+  var samples = stats.History;
+  lock (samples.LockObject) {
+    // A program restart may retain samples newer than the file. A single
+    // deserialized field value, however, has a synthetic startup timestamp.
+    if (samples.Count &gt; 1)
+      history.AddRange(samples.Where(s =&gt; s.Timestamp &gt;= oldest &amp;&amp; s.Timestamp &lt;= now));
+    samples.Clear();
+    ValueStatistics.StatValue previous = null;
+    foreach (var item in history.OrderByDescending(s =&gt; s.Timestamp)) {
+      // Legacy direct assignment + MIG emission produced near-identical pairs.
+      if (previous != null &amp;&amp; previous.Value == item.Value &amp;&amp;
+          (previous.Timestamp - item.Timestamp).TotalMilliseconds &lt; 1) continue;
+      if (samples.Count &gt;= stats.HistoryLimitSize) break;
+      samples.Add(item);
+      previous = item;
+    }
+  }
+}
+
+public static bool PublishCounters(ModuleParameter total, ModuleParameter today,
+    double energy, double energyToday, bool reset, bool newDay, Action&lt;string,string&gt; publish)
+{
+  if (energy &gt; 0 || reset)
+    publish(total.Name, (reset ? 0 : total.DecimalValue + energy).ToString("R", CultureInfo.InvariantCulture));
+  if (newDay || energy &gt; 0)
+    publish(today.Name, (newDay ? energyToday : today.DecimalValue + energy).ToString("R", CultureInfo.InvariantCulture));
+  return energy &gt; 0 || reset || newDay;
+}
 </ScriptContext>
     <ScriptErrors />
     <Data />
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.7</PackageVersion>
+      <PackageVersion>1.0.8</PackageVersion>
       <Id>energy-monitor</Id>
-      <Version>1.0.7</Version>
+      <Version>1.0.8</Version>
       <Required>true</Required>
-      <Checksum>B8D28074B95C5267C4D5112B71F2E843</Checksum>
+      <Checksum>D430B50A9D3CE4BF975FDC78E41CAE09</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>81</Address>
@@ -477,7 +539,7 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.7</PackageVersion>
+      <PackageVersion>1.0.8</PackageVersion>
       <Id>energy-saving-mode</Id>
       <Version>1.0.3</Version>
       <Required>false</Required>
@@ -527,7 +589,7 @@ Modules
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.7</PackageVersion>
+      <PackageVersion>1.0.8</PackageVersion>
       <Id>group-lights-off</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -560,7 +622,7 @@ Modules
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.7</PackageVersion>
+      <PackageVersion>1.0.8</PackageVersion>
       <Id>group-lights-on</Id>
       <Version>1.0.1</Version>
       <Required>true</Required>
@@ -715,7 +777,7 @@ const string ADDRESS_PROPERTY = "KNX.Address";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.7</PackageVersion>
+      <PackageVersion>1.0.8</PackageVersion>
       <Id>knx-client</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -1054,7 +1116,7 @@ public List&lt;MigEvent&gt; GetLast48HoursEvents(string dataFilePath)
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.7</PackageVersion>
+      <PackageVersion>1.0.8</PackageVersion>
       <Id>security-alarm-system</Id>
       <Version>1.0.8</Version>
       <Required>true</Required>
@@ -1194,7 +1256,7 @@ const string SMART_DEVICE_LAST_EVENT = "HomeGenie.SmartLights.LastEvent";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.7</PackageVersion>
+      <PackageVersion>1.0.8</PackageVersion>
       <Id>smart-device</Id>
       <Version>1.0.3</Version>
       <Required>true</Required>
@@ -1479,7 +1541,7 @@ const string OPTION_ENSURE_COMMAND_DELIVERY = "EnsureCommandDelivery";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.7</PackageVersion>
+      <PackageVersion>1.0.8</PackageVersion>
       <Id>smart-thermostat</Id>
       <Version>1.0.4</Version>
       <Required>true</Required>
@@ -1554,7 +1616,7 @@ Pause(10);</ScriptSource>
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.7</PackageVersion>
+      <PackageVersion>1.0.8</PackageVersion>
       <Id>sunrise-colors-scenario</Id>
       <Version>1.0.1</Version>
       <Required>false</Required>
@@ -1716,7 +1778,7 @@ const string WEMO_DOMAIN = "HomeAutomation.WeMo";
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-home</PackageId>
-      <PackageVersion>1.0.7</PackageVersion>
+      <PackageVersion>1.0.8</PackageVersion>
       <Id>wemo</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>

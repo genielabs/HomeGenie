@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "הפעלת ידע מעמיק (קריאת תוכניות ווידג'טים)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "הפעלת האצת GPU עבור Vision (ניסיוני)",
+      "ConfigureOptions.ExperimentalMtp": "הפעלת חיזוי של כמה טוקנים בו־זמנית (ניסיוני) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "שמירת בקשות, תשובות ותוצאות כלים בדיסק (עשויות לכלול מידע אישי)",
       "ConfigureOptions.GoalDiagnostics": "הצגת נתוני אבחון של יעדים בצ׳אט",
       "Title": "בינה מלאכותית מקומית",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "הצגת נתוני אבחון של יעדים בצ׳אט",
       "ConfigureOptions.DisablePromptCacheWrites": "השבתת הכתיבה למטמון ההנחיות",
       "Title": "Gemini Genie",
-      "Description": "השתמש ב-Google Gemini AI כדי לשלוט במכשירים, ליצור תוכניות אוטומציה ולבנות ווידג'טים ב-HomeGenie. בחר את היכולות ואת הקשר המערכת לשיתוף מתוך תפריט הצ'אט.\nהזן מפתח API חוקי כדי להפעיל תכונה זו. קבל מפתח API בכתובת https://aistudio.google.com/app/apikey.",
+      "Description": "‏AI Genie בענן באמצעות ה-API של Google Gemini.",
       "ConfigureOptions.ApiKey": "מפתח API של Google Gemini AI",
       "ConfigureOptions.ModelId": "מזהה מודל",
       "ConfigureOptions.SystemInstructions": "הוראות מערכת"

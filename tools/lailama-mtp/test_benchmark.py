@@ -4,11 +4,71 @@ from benchmark import command, counters, verify
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_quant_requires_both_matching_splits(self):
+        from benchmark import MODELS, resolve_model
+        from pathlib import Path
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            for quant in ("q3", "q8"):
+                first = directory / MODELS[quant]
+                second = directory / first.name.replace("00001-", "00002-")
+                first.write_bytes(b"GGUF")
+                with self.assertRaises(ValueError):
+                    resolve_model(None, quant, directory)
+                second.write_bytes(b"GGUF")
+                self.assertEqual(resolve_model(None, quant, directory), first.resolve())
+                self.assertEqual(resolve_model(first, "q3", directory), first.resolve())
+                with self.assertRaises(ValueError):
+                    resolve_model(second, quant, directory)
+
+    def test_vulkan_allocation_evidence(self):
+        from benchmark import vulkan_model_mib
+        info = "verbosity = 3\nVulkan0: Intel Iris Xe\nmodel loaded\nlistening on http://127.0.0.1"
+        self.assertIsNone(vulkan_model_mib(info))
+        self.assertIsNone(vulkan_model_mib("CPU model buffer size = 800 MiB\nVulkan0 KV buffer size = 512 MiB"))
+        self.assertIsNone(vulkan_model_mib("Vulkan1 model buffer size = 120 MiB"))
+        self.assertEqual(vulkan_model_mib("Vulkan0 model buffer size = 0.00 MiB"), 0)
+        self.assertEqual(vulkan_model_mib("load_tensors:    Vulkan0 model buffer size =  321.50 MiB"), 321.5)
+
+    def test_wait_for_gpu_release(self):
+        from unittest.mock import patch
+        from benchmark import wait_for_memory
+        def stats(gib):
+            return dict(MemAvailableKiB=gib*1024**2, SwapFreeKiB=1024**2)
+        with patch("benchmark.memory", side_effect=[stats(16), stats(24), stats(15)]), patch("benchmark.time.sleep") as sleep:
+            wait_for_memory(3)
+            sleep.assert_called_once()
+            with self.assertRaisesRegex(RuntimeError, "15.00 GiB"):
+                wait_for_memory(7, timeout=0)
+
+    def test_resume_only_matching_complete_depths(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from benchmark import resume_completed
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp)
+            dst = src / "new"
+            dst.mkdir()
+            setup = dict(version="v", promptSha256="abc", draftSha256=None,
+                         args=dict(tokens=64, repeats=1), commands=[["old", "-m", "Q8"]])
+            (src/"setup.json").write_text(json.dumps(setup))
+            row = dict(depth=0, run=1, seed=5735, method="none", tokens=64, tps=7, drafted=0, accepted=0)
+            (src/"samples.jsonl").write_text(json.dumps(row))
+            setup["commands"][0][0] = "new"
+            self.assertEqual(resume_completed(src, dst, setup, [0, 3]), {0})
+            self.assertEqual(json.loads((dst/"samples.jsonl").read_text()), row)
+            setup["commands"][0][-1] = "Q3"
+            with self.assertRaises(ValueError):
+                resume_completed(src, dst, setup, [0, 3])
+
     def test_depths(self):
         for d in range(4):
             args = command("server", "model", 9000, d)
             self.assertEqual(args[args.index("--spec-type")+1], "draft-mtp" if d else "none")
             self.assertIn("Vulkan0", args)
+            self.assertEqual(args[args.index("-lv")+1], "4")
             if d:
                 self.assertEqual(args[-2:], ["--spec-draft-n-max", str(d)])
             else:

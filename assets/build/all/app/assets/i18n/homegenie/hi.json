@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "गहन ज्ञान को सक्षम करें (प्रोग्राम और विजेट पढ़ें)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision के लिए GPU त्वरण चालू करें (प्रयोगात्मक)",
+      "ConfigureOptions.ExperimentalMtp": "एक साथ कई टोकन का पूर्वानुमान चालू करें (प्रायोगिक) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "अनुरोध, जवाब और टूल के नतीजे डिस्क पर सहेजें (इनमें निजी जानकारी हो सकती है)",
       "ConfigureOptions.GoalDiagnostics": "चैट में लक्ष्यों की निदान जानकारी दिखाएँ",
       "Title": "स्थानीय एआई",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "चैट में लक्ष्यों की निदान जानकारी दिखाएँ",
       "ConfigureOptions.DisablePromptCacheWrites": "प्रॉम्प्ट कैश में लिखना बंद करें",
       "Title": "Gemini Genie",
-      "Description": "HomeGenie में डिवाइस नियंत्रित करने, ऑटोमेशन प्रोग्राम बनाने और विजेट बनाने के लिए Google Gemini AI का उपयोग करें। चैट मेनू से साझा करने के लिए क्षमताएं और सिस्टम संदर्भ चुनें।\nइस सुविधा को सक्षम करने के लिए एक मान्य API कुंजी दर्ज करें। https://aistudio.google.com/app/apikey पर API कुंजी प्राप्त करें।",
+      "Description": "Google Gemini API का उपयोग करके क्लाउड में AI Genie।",
       "ConfigureOptions.ApiKey": "Google Gemini AI API कुंजी",
       "ConfigureOptions.ModelId": "मॉडल ID",
       "ConfigureOptions.SystemInstructions": "सिस्टम निर्देश"

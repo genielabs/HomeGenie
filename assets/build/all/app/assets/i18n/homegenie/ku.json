@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Zanîna Kûr Çalak Bike (Bername û widgetan Bixwîne)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Lezkirina GPU ji bo Vision çalak bike (ceribandin)",
+      "ConfigureOptions.ExperimentalMtp": "Pêşbîniya çend tokenan çalak bike (ceribandinî) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Daxwaz, bersiv û encamên amûran li ser dîskê tomar bike (dibe ku daneyên kesane dihewînin)",
       "ConfigureOptions.GoalDiagnostics": "Agahiyên teşxîsa armancan di sohbetê de nîşan bide",
       "Title": "AI-ya herêmî",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Agahiyên teşxîsa armancan di sohbetê de nîşan bide",
       "ConfigureOptions.DisablePromptCacheWrites": "Nivîsandina di bîra demkî ya daxwazan de neçalak bike",
       "Title": "Gemini Genie",
-      "Description": "Ji bo kontrolkirina cîhazan, çêkirina bernameyên otomasyonê û avakirina widgetan di HomeGenie de Google Gemini AI bikar bînin. Ji pêşeka sohbetê şiyan û naveroka pergalê ya ku were parvekirin hilbijêrin.\nJi bo çalakkirina vê taybetmendiyê mifteyeke API-yê ya derbasdar binivîsin. Mifteyek API-yê ji https://aistudio.google.com/app/apikey bistînin.",
+      "Description": "AI Genie di ewrê de bi karanîna Google Gemini API.",
       "ConfigureOptions.ApiKey": "Mifteya API-yê ya Google Gemini AI",
       "ConfigureOptions.ModelId": "Nasnameya Modelê",
       "ConfigureOptions.SystemInstructions": "Talîmatên pergalê"

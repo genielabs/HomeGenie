@@ -1,7 +1,7 @@
 class AmbientDimmer extends ControllerInstance {
   settings = {
     defaultSize: 'medium',
-    sizeOptions: ['small', 'medium', 'big'],
+    sizeOptions: ['small', 'medium', 'large'],
     transparentCard: true,
     boundModules: {
       dimmer: { label: 'Light', labelKey: 'light', typeFilter: 'Dimmer,Color', fieldFilter: 'Status.Level' }

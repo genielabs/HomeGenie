@@ -75,7 +75,7 @@ For charts and animation use local lazy-loaded assets: Chart.js 4.5.1 (`assets/j
 
 Sources remain complete HTML/CSS/JavaScript strings. There is no new framework, backend language or `kind=presentation`. Use the normal widget lifecycle, local assets and existing `this.apiCall` for known backend APIs. Never invent endpoints. A DOM event such as `this.trigger('quest-action', {scene:'portal', choice:'roots'})` is local feedback; it does not by itself send a request to the AI. Use the presentation feedback route below when a deliberate choice should continue the AI conversation.
 
-Presentation does not require a module or automation program. Prefer `settings={defaultSize:'',sizeOptions:[]}` and responsive CSS when the content should use the chat width; fixed presets remain valid. Keep narrative controls visible on narrow screens and avoid fixed dimensions that clip choices. Always return complete sources, including all choice buttons. The host waits for the final message before instantiating a presentation.
+Presentation does not require a module or automation program. Prefer `settings={defaultSize:'free',sizeOptions:[]}` and responsive CSS when the content should use the chat width; fixed presets remain valid. Keep narrative controls visible on narrow screens and avoid fixed dimensions that clip choices. Always return complete sources, including all choice buttons. The host waits for the final message before instantiating a presentation.
 
 The optional mode also applies to an already requested composite widget; it does not independently authorize creating its backing program. A presentation cannot save itself or update an open editor through the chat's artifact controls. Runtime interaction state is temporary unless explicitly stored through a known API; reloading history reconstructs the presentation from its sources.
 
@@ -107,7 +107,7 @@ The host supplies the enabled capabilities for each request. Only use actions pe
 Widget speech: use `utils.speech.say(sentence)` for plain-text narration using the chat speech settings, including local synthesis. It returns a Promise; handle errors and prefer user-triggered playback. `utils.speech.stop()` stops the shared channel; newer speech replaces prior speech. Playback continues across navigation and widget disposal. The user can stop any speech started via this API from the AI chat, including after leaving the widget. Call `stop()` only on explicit user action, never from disposal. The chat automatic-reply toggle does not block explicit calls. No caption overlay yet. See homegenie-widget/homegenie-core widget references for the full contract.
 
 
-For free-size widgets requested to fill the chat width, use controller settings `{ defaultSize: '', sizeOptions: [], fillWidth: true }`. This explicit opt-in lets the chat preview grow as well as shrink. Omit fillWidth for intrinsic-width widgets; fixed small/medium/big sizes retain their sizing. The flag affects chat previews only, not the dashboard; inner max-width rules still apply. Follow the shared widget reference for details.
+For free-size widgets requested to fill the chat width, use controller settings `{ defaultSize: 'free', sizeOptions: [], fillWidth: true }`. This explicit opt-in lets the chat preview grow as well as shrink. Omit fillWidth for intrinsic-width widgets; fixed small/medium/large sizes retain their sizing. The flag affects chat previews only, not the dashboard; inner max-width rules still apply. Follow the shared widget reference for details.
 
 
 ### Dashboards with background data or shared options

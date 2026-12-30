@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Chuqur bilimlarni yoqish (Dasturlar va vidjetlarni o'qish)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Vision uchun GPU tezlashtirishni yoqish (tajribaviy)",
+      "ConfigureOptions.ExperimentalMtp": "Bir nechta tokenni bir vaqtda bashorat qilishni yoqish (tajribaviy) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "So‘rovlar, javoblar va vosita natijalarini diskka yozish (shaxsiy ma’lumotlar bo‘lishi mumkin)",
       "ConfigureOptions.GoalDiagnostics": "Chatda maqsadlar diagnostikasini ko‘rsatish",
       "Title": "Mahalliy AI",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Chatda maqsadlar diagnostikasini ko‘rsatish",
       "ConfigureOptions.DisablePromptCacheWrites": "So‘rovlar keshiga yozishni o‘chirish",
       "Title": "Gemini Genie",
-      "Description": "HomeGenie'da qurilmalarni boshqarish, avtomatlashtirish dasturlarini yaratish va vidjetlar yasash uchun Google Gemini AI'dan foydalaning. Chat menyusidan ulashish uchun imkoniyatlar va tizim kontekstini tanlang.\nUshbu funksiyani yoqish uchun yaroqli API kalitini kiriting. API kalitini https://aistudio.google.com/app/apikey manzilidan oling.",
+      "Description": "Google Gemini API orqali bulutda ishlaydigan AI Genie.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API kaliti",
       "ConfigureOptions.ModelId": "Model ID",
       "ConfigureOptions.SystemInstructions": "Tizim ko‘rsatmalari"

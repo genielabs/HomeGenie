@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Iespējot padziļinātas zināšanas (lasīt programmas un logrīkus)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Iespējot GPU paātrinājumu funkcijai Vision (eksperimentāli)",
+      "ConfigureOptions.ExperimentalMtp": "Iespējot vairāku marķieru prognozēšanu (eksperimentāla funkcija) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Saglabāt pieprasījumus, atbildes un rīku rezultātus diskā (var saturēt personas datus)",
       "ConfigureOptions.GoalDiagnostics": "Rādīt mērķu diagnostiku tērzēšanā",
       "Title": "Vietējais mākslīgais intelekts",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Rādīt mērķu diagnostiku tērzēšanā",
       "ConfigureOptions.DisablePromptCacheWrites": "Atspējot uzvedņu ierakstīšanu kešatmiņā",
       "Title": "Gemini Genie",
-      "Description": "Izmantojiet Google Gemini AI, lai vadītu ierīces, izveidotu automatizācijas programmas un veidotu logrīkus programmā HomeGenie. Tērzēšanas izvēlnē izvēlieties iespējas un sistēmas kontekstu, ko kopīgot.\nIevadiet derīgu API atslēgu, lai iespējotu šo funkciju. Iegūstiet API atslēgu vietnē https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie mākonī, izmantojot Google Gemini API.",
       "ConfigureOptions.ApiKey": "Google Gemini AI API atslēga",
       "ConfigureOptions.ModelId": "Modeļa ID",
       "ConfigureOptions.SystemInstructions": "Sistēmas norādījumi"

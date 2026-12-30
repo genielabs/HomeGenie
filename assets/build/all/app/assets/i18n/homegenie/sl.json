@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Omogoči poglobljeno znanje (branje programov in pripomočkov)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Omogoči pospeševanje z GPU za Vision (poskusno)",
+      "ConfigureOptions.ExperimentalMtp": "Omogoči napovedovanje več žetonov (poskusno) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Shrani zahteve, odgovore in rezultate orodij na disk (lahko vsebujejo osebne podatke)",
       "ConfigureOptions.GoalDiagnostics": "Prikaži diagnostiko ciljev v klepetu",
       "Title": "Lokalna umetna inteligenca",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Prikaži diagnostiko ciljev v klepetu",
       "ConfigureOptions.DisablePromptCacheWrites": "Onemogoči zapisovanje pozivov v predpomnilnik",
       "Title": "Gemini Genie",
-      "Description": "Uporabite Google Gemini AI za upravljanje naprav, ustvarjanje programov za avtomatizacijo in gradnjo gradnikov v HomeGenie. V meniju klepeta izberite zmožnosti in sistemski kontekst za skupno rabo.\nZa omogočanje te funkcije vnesite veljaven ključ API. Pridobite ključ API na https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie v oblaku z uporabo API-ja Google Gemini.",
       "ConfigureOptions.ApiKey": "Ključ API za Google Gemini AI",
       "ConfigureOptions.ModelId": "ID modela",
       "ConfigureOptions.SystemInstructions": "Sistemska navodila"

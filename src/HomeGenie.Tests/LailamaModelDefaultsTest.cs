@@ -78,8 +78,14 @@ public class LailamaModelDefaultsTest {
         var type=typeof(Dictionary<,>).MakeGenericType(typeof(string),profile);
         var models=(IDictionary)new DeserializerBuilder().Build().Deserialize(yaml,type);
         const string advanced="unsloth/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf";
-        Assert.That(models.Count,Is.EqualTo(3));
-        Assert.That(models.Keys.Cast<string>().Where(k=>k.Contains("Qwen4")),Is.EqualTo(new[]{advanced}));
+        const string q8="unsloth/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf";
+        Assert.That(models.Count,Is.EqualTo(4));
+        Assert.That(models.Keys.Cast<string>().Where(k=>k.Contains("Qwen4")),Is.EqualTo(new[]{advanced,q8}));
+        Assert.That(profile.GetField("Requirements").GetValue(models[q8]),Does.Contain("64 GB"));
+        Assert.That(profile.GetField("DefaultContextSize").GetValue(models[q8]),Is.EqualTo(32768u));
+        Assert.That(profile.GetField("Url").GetValue(models[q8]),Does.EndWith("/Q8_0/"+Path.GetFileName(q8)+"?download=true"));
+        foreach(var field in new[]{"Template","ChatFormat","DefaultTemperature","VisionProjectorUrl","VisionProjectorSha256"})
+            Assert.That(profile.GetField(field).GetValue(models[q8]),Is.EqualTo(profile.GetField(field).GetValue(models[advanced])),field);
         const string gemma="google/gemma-4-12b-it-qat-q4_0.gguf";
         Assert.That(profile.GetField("Template").GetValue(models[gemma]),Is.EqualTo("gemma4"));
         Assert.That(profile.GetField("FlashAttention").GetValue(models[gemma]),Is.EqualTo(false));
@@ -87,6 +93,7 @@ public class LailamaModelDefaultsTest {
         Assert.That(profile.GetField("Template").GetValue(models["Qwen/Qwen3-4B-Q5_K_M.gguf"]),Is.EqualTo("chatml"));
         foreach (var (file, label) in new[] {
             (advanced, "[Advanced + Vision] Qwen4 35B · 32 GB RAM"),
+            (q8, "[Advanced + Vision] Qwen4 35B · Q8_0 · 64 GB RAM"),
             (gemma, "[General Purpose] Gemma 4 12B · 16 GB RAM"),
             ("Qwen/Qwen3-4B-Q5_K_M.gguf", "[Lightweight] Qwen3 4B · 8 GB RAM")
         }) {

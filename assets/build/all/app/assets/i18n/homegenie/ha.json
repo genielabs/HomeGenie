@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Kunna Zurfin Ilimi (Karanta shirye-shirye da widgets)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Kunna hanzartawar GPU don Vision (na gwaji)",
+      "ConfigureOptions.ExperimentalMtp": "Kunna hasashen token da yawa lokaci guda (na gwaji) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Ajiye buƙatu, amsoshi da sakamakon kayan aiki a faifai (za su iya ƙunsar bayanan sirri)",
       "ConfigureOptions.GoalDiagnostics": "Nuna bayanan binciken matsalolin manufofi a hira",
       "Title": "AI na gida",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Nuna bayanan binciken matsalolin manufofi a hira",
       "ConfigureOptions.DisablePromptCacheWrites": "Kashe rubuta umarnin AI a ma’ajiyar wucin gadi",
       "Title": "Gemini Genie",
-      "Description": "Yi amfani da Google Gemini AI don sarrafa na'urori, ƙirƙirar shirye-shiryen atomatik, da gina widget a HomeGenie. Zaɓi damammaki da mahallin tsarin da za a raba daga menu na hira.\nShigar da ingantaccen maɓallin API don kunna wannan fasalin. Samu maɓallin API a https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie a cikin gajimare ta amfani da Google Gemini API.",
       "ConfigureOptions.ApiKey": "Maɓallin API na Google Gemini AI",
       "ConfigureOptions.ModelId": "ID na Samfuri",
       "ConfigureOptions.SystemInstructions": "Umarnin tsarin"

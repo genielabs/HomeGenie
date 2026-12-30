@@ -1,5 +1,5 @@
 class CircularDimmer extends ControllerInstance {
-  settings = { moduleSelect: { fieldFilter: 'Status.Level', typeFilter: 'Dimmer,Color' }, sizeOptions: ['small', 'medium', 'big'], defaultSize: 'small' };
+  settings = { moduleSelect: { fieldFilter: 'Status.Level', typeFilter: 'Dimmer,Color' }, sizeOptions: ['small', 'medium', 'large'], defaultSize: 'small' };
   state = { level: 0, isOn: false, isDragging: false };
   throttleTimer = null;
   resizeObserver = null;

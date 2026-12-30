@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Aktivera djupgående kunskap (Läs program och widgetar)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Aktivera GPU-acceleration för Vision (experimentell)",
+      "ConfigureOptions.ExperimentalMtp": "Aktivera förutsägelse av flera token (experimentellt) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Spara förfrågningar, svar och verktygsresultat på disk (kan innehålla personuppgifter)",
       "ConfigureOptions.GoalDiagnostics": "Visa diagnostik för mål i chatten",
       "Title": "Lokal AI",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Visa diagnostik för mål i chatten",
       "ConfigureOptions.DisablePromptCacheWrites": "Inaktivera skrivning till promptcachen",
       "Title": "Gemini Genie",
-      "Description": "Använd Google Gemini AI för att styra enheter, skapa automationsprogram och bygga widgetar i HomeGenie. Välj vilka funktioner och systemsammanhang som ska delas från chattmenyn.\nAnge en giltig API-nyckel för att aktivera denna funktion. Hämta en API-nyckel på https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie i molnet med Google Gemini API.",
       "ConfigureOptions.ApiKey": "API-nyckel för Google Gemini AI",
       "ConfigureOptions.ModelId": "Modell-ID",
       "ConfigureOptions.SystemInstructions": "Systeminstruktioner"

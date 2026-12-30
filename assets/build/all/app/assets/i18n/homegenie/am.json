@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "ጥልቅ እውቀትን አንቃ (ፕሮግራሞችን እና መግብሮችን ያንብቡ)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "ለVision የGPU ማፋጠኛን አንቃ (ሙከራ)",
+      "ConfigureOptions.ExperimentalMtp": "የበርካታ ቶከኖችን ትንበያ አንቃ (ሙከራ) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "ጥያቄዎችን፣ ምላሾችን እና የመሣሪያ ውጤቶችን በዲስክ ላይ መዝግብ (የግል ውሂብ ሊይዙ ይችላሉ)",
       "ConfigureOptions.GoalDiagnostics": "የግብ ምርመራ መረጃን በውይይት ውስጥ አሳይ",
       "Title": "አካባቢያዊ የአዕምሮ ህክምና ባለሙያ (AI)",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "የግብ ምርመራ መረጃን በውይይት ውስጥ አሳይ",
       "ConfigureOptions.DisablePromptCacheWrites": "ወደ ፕሮምፕት መሸጎጫ መጻፍን አሰናክል",
       "Title": "Gemini Genie",
-      "Description": "በHomeGenie ውስጥ መሣሪያዎችን ለመቆጣጠር፣ የአውቶሜሽን ፕሮግራሞችን ለመፍጠር እና መግብሮችን ለመገንባት Google Gemini AIን ይጠቀሙ። ከውይይት ምናሌው ውስጥ የሚያጋሯቸውን ችሎታዎች እና የስርዓት አውድ ይምረጡ።\nይህን ባህሪ ለማንቃት ትክክለኛ የኤፒአይ ቁልፍ ያስገቡ። የኤፒአይ ቁልፍ በ https://aistudio.google.com/app/apikey ያግኙ።",
+      "Description": "Google Gemini API የሚጠቀም የደመና AI Genie።",
       "ConfigureOptions.ApiKey": "የGoogle Gemini AI ኤፒአይ ቁልፍ",
       "ConfigureOptions.ModelId": "የሞዴል መታወቂያ",
       "ConfigureOptions.SystemInstructions": "የስርዓት መመሪያዎች"

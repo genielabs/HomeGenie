@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Habilita el coneixement profund (Llegeix programes i widgets)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Activa l’acceleració per GPU per a Vision (experimental)",
+      "ConfigureOptions.ExperimentalMtp": "Activa la predicció de diversos tokens (experimental) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Desa les peticions, les respostes i els resultats de les eines al disc (poden contenir dades personals)",
       "ConfigureOptions.GoalDiagnostics": "Mostra el diagnòstic dels objectius al xat",
       "Title": "IA local",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Mostra el diagnòstic dels objectius al xat",
       "ConfigureOptions.DisablePromptCacheWrites": "Desactiva l’escriptura a la memòria cau de les indicacions",
       "Title": "Gemini Genie",
-      "Description": "Utilitzeu Google Gemini AI per controlar dispositius, crear programes d'automatització i crear ginys a HomeGenie. Trieu les funcionalitats i el context del sistema per compartir des del menú de xat.\nIntroduïu una clau d'API vàlida per habilitar aquesta funció. Obtingueu una clau d'API a https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie al núvol amb l’API de Google Gemini.",
       "ConfigureOptions.ApiKey": "Clau d'API de Google Gemini AI",
       "ConfigureOptions.ModelId": "ID del model",
       "ConfigureOptions.SystemInstructions": "Instruccions del sistema"

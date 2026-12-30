@@ -15,7 +15,7 @@ namespace HomeGenie.Tests;
 [TestFixture]
 public class AiGenieKnowledgeTest
 {
-    const string KnowledgeVersion = "0.2.19";
+    const string KnowledgeVersion = "0.2.29";
     const string KnowledgeArchive = "ai-genie-" + KnowledgeVersion + ".zip";
     string data;
     Type catalog;
@@ -58,6 +58,13 @@ public class AiGenieKnowledgeTest
             Assert.That((string)result["outcome"],Is.EqualTo("completed"));
             return prompt;
         }
+        var home=Run("Create a dashboard with an amber chart showing the last hour of power usage, temperature, humidity and controls for two lights.","widgets.dashboards");
+        Assert.That(home,Does.Contain("Control.On").And.Contain("Statistics.Field.GetData").And.Contain("this.declare").And.Contain("including render").And.Not.Contain("syncLoop()"));
+        Assert.That(home.Split("# Recorded power history").Length,Is.EqualTo(2));
+        var weather=Run("Create a weather station widget with temperature and humidity");
+        Assert.That(weather,Does.Contain("# Sensor units and formatting").And.Not.Contain("# Light and dimmer controls").And.Not.Contain("# Recorded power history"));
+        Assert.That(Run("Create a dimmer widget"),Does.Contain("# Light and dimmer controls").And.Not.Contain("# Recorded power history"));
+        Assert.That(Run("Create a simple timer"),Does.Not.Contain("# Sensor units and formatting").And.Not.Contain("# Light and dimmer controls"));
         var game=Run("Create a playable retro arcade racing game","widgets.layout","widgets.graphics","widgets.bindings");
         Assert.That(game,Does.Contain("syncLoop()").And.Contain("pointercancel").And.Not.Contain("## settings.boundModules").And.Not.Contain("Sensor.Temperature"));
         Assert.That(game.Split("# Interactive games").Length,Is.EqualTo(2));
@@ -1481,11 +1488,14 @@ public class AiGenieKnowledgeTest
         Assert.That(effects,Is.EqualTo(invalid ? 1 : 2));
     }
 
-    [TestCase(false)]
-    [TestCase(true)]
-    public void ToolLimitKeepsResultsAndRejectsFurtherDeviceCalls(bool extraCall)
+    [TestCase(false,false)]
+    [TestCase(true,false)]
+    [TestCase(false,true)]
+    public void ToolLimitKeepsResultsAndRejectsFurtherDeviceCalls(bool extraCall,bool authoring)
     {
         var scope=JObject.Parse("{context:{devices:true,automationPrograms:false},capabilities:{deviceControl:true}}");
+        scope["capabilities"]["widgets"]=false;
+        scope["capabilities"]["automation"]=authoring;
         var modules=JArray.Parse(@"[{Domain:'Hue',Address:'1',DeviceType:'Color',Name:'Desk'},
             {Domain:'Hue',Address:'2',DeviceType:'Dimmer',Name:'Ambient'},
             {Domain:'Hue',Address:'3',DeviceType:'Light',Name:'Other'}]").ToObject<HomeGenie.Data.Module[]>();
@@ -1505,13 +1515,17 @@ public class AiGenieKnowledgeTest
                     var rows=JObject.Parse((string)messages.Last["content"])["modules"];
                     Assert.That(rows.Values<string>("id"),Is.EquivalentTo(round==2?Array.Empty<string>():new[]{"Hue/1","Hue/2"}));
                 }
-                if(round==10) {
+                if(authoring && round==22) {
+                    Assert.That(functions.Select(f=>(string)f["function"]["name"]),Is.EqualTo(new[]{"author_artifact"}));
+                    return new JObject{["answer"]="fine",["calls"]=new JArray()};
+                }
+                if(round==24) {
                     Assert.That(functions,Is.Empty);
                     Assert.That((string)messages[0]["content"],Does.Contain("Tool limit reached"));
-                    Assert.That(messages.Values<string>("role").Count(r=>r=="tool"),Is.EqualTo(10));
+                    Assert.That(messages.Values<string>("role").Count(r=>r=="tool"),Is.EqualTo(24));
                     if(!extraCall)return new JObject{["answer"]="fine",["calls"]=new JArray()};
                 } else Assert.That(functions,Is.Not.Empty);
-                var call=round==0 || round==10?command:new JObject{
+                var call=round==0 || round==24?command:new JObject{
                     ["id"]="group-"+round,["name"]="search_modules_by_type",
                     ["arguments"]=new JObject{["type"]="light",["group"]=round==1?"Absent":"studio"}
                 };
@@ -1535,14 +1549,14 @@ public class AiGenieKnowledgeTest
         object Run()=>loop.Invoke(null,new object[]{turn,api,byType,null,null});
         if(extraCall) {
             var error=Assert.Throws<TargetInvocationException>(()=>Run());
-            Assert.That(error.InnerException,Is.TypeOf<InvalidOperationException>().With.Message.EqualTo("Tool call limit reached."));
+            Assert.That(error.InnerException,Is.TypeOf<InvalidOperationException>().With.Message.EqualTo("Tool call limit reached. 24 rounds used. Last operation: search_modules_by_type."));
             Assert.That(displayed,Is.Empty);
         } else {
             Assert.That(Run(),Is.EqualTo("fine"));
-            Assert.That(displayed,Is.EqualTo(new[]{"fine"}));
+            Assert.That(displayed,Is.EqualTo(authoring?Array.Empty<string>():new[]{"fine"}));
         }
         Assert.That(effects,Is.EqualTo(1));
-        Assert.That(lookups,Is.EqualTo(9));
+        Assert.That(lookups,Is.EqualTo(authoring?21:23));
     }
 
     [TestCase(true)]
@@ -1732,6 +1746,40 @@ public class AiGenieKnowledgeTest
     }
 
 
+    [Test] public void LocalObjectivePreservesToolFramesAcrossGenerationsWithoutReplay() {
+        var type=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation");
+        var history=JArray.Parse("[{role:'user',parts:[{text:'create dashboard'}]}]");
+        var frames=new Dictionary<int,JArray>();
+        var request=new Dictionary<string,object>{
+            ["localObjective"]=true,["objectiveFrames"]=frames,["requestId"]="save",["messages"]=history,
+            ["cancellationToken"]=System.Threading.CancellationToken.None
+        };
+        void Step(Func<IDictionary<string,object>,string> run) {
+            var result=(IDictionary<string,object>)type.GetMethod("RunObjective").Invoke(null,new object[]{request,null,run});
+            Assert.That(result["state"],Is.EqualTo("completed"),result.TryGetValue("error",out var e)?e.ToString():"");
+        }
+        Step(turn=>{
+            var messages=(JArray)turn["messages"];
+            messages.Insert(0,JObject.Parse("{role:'system',content:'instructions'}"));
+            messages.Add(JObject.Parse("{role:'assistant',content:'lookup'}"));
+            messages.Add(JObject.Parse("{role:'tool',content:'page',tool_call_id:'abc'}"));
+            return "save";
+        });
+        Assert.That(history.Count,Is.EqualTo(1));
+        history.Add(JObject.Parse("{role:'model',parts:[{text:'save'}]}"));
+        history.Add(JObject.Parse("{role:'user',parts:[{text:'receipt'}]}"));
+        request["requestId"]="apply";
+        Step(turn=>{
+            var messages=(JArray)turn["messages"];
+            Assert.That(messages.Values<string>("content"),Is.EqualTo(new[]{"create dashboard","lookup","page","save","receipt"}));
+            Assert.That((string)messages[2]["tool_call_id"],Is.EqualTo("abc"));
+            messages.Insert(0,new JObject());
+            return "apply";
+        });
+        Assert.That(frames.Count,Is.EqualTo(1));
+        Assert.That(history.Count,Is.EqualTo(3));
+    }
+
     Assembly Compile(string package, string address)
     {
         var program = XDocument.Load(Path.Combine(data, "packages/homegenie", package, "programs.xml"))
@@ -1900,6 +1948,7 @@ public class AiGenieKnowledgeTest
         Assert.That(shape["automation"]!=null,Is.EqualTo(kind!="widget"));
         Assert.That(shape["binding"]!=null,Is.EqualTo(kind=="composite"));
         Assert.That(contract.Invoke(null,new object[]{shape}),Is.Not.Null);
+        Assert.That(prompt.Contains("# Events and scheduler"),Is.EqualTo(kind=="program"));
         Assert.That(prompt.Contains("## HomeGenie layout"),Is.EqualTo(topic=="widgets.graphics"));
         if(kind!="program")Assert.That(prompt,Does.Contain("model() is a method").And.Contain("No Mustache interpolation"));
         Assert.That(prompt.Split("# Widget fundamentals").Length,Is.EqualTo(kind=="program"?1:2));
@@ -2045,10 +2094,11 @@ public class AiGenieKnowledgeTest
         string roles=Load("widgets.bindings");
         Assert.That(roles,Does.Contain("Required when the user selects a module").And.Contain("## settings.boundModules").And.Contain("typeFilter:'Dimmer,Color'")
             .And.Contain("Sensor.Temperature").And.Contain("defaultModule:").And.Contain("defaultField"));
-        Assert.That(roles,Does.Contain("this.subscribe(level, render)").And.Contain("lamp?.field('Status.Level')")
+        Assert.That(Load("widgets.controls"),Does.Contain("this.subscribe(level, render)").And.Contain("lamp?.field('Status.Level')")
             .And.Contain("Control.On").And.Contain("Control.Off").And.Contain("Control.Level', Number(e.target.value)")
             .And.Contain("f.decimalValue * 100").And.Contain("dim(event)").And.Not.Contain("$event"));
-        Assert.That(Load("widgets.layout"),Does.Contain("material-symbols-outlined").And.Contain("# Layout and graphics")
+        Assert.That(Load("widgets.layout"),Does.Contain(".body { flex:1 1 0; min-height:0;")
+            .And.Contain("Keep vertical gaps equal.").And.Contain("material-symbols-outlined").And.Contain("# Layout and graphics")
             .And.Contain("@import 'assets/styles/widget-ui.css';"));
         Assert.That(Load("widgets.dashboards"),Does.Not.Contain("## settings.boundModules"));
         Assert.That(Load("widgets.games"),Does.Contain("# Interactive games").And.Not.Contain("material-symbols-outlined"));
@@ -2200,6 +2250,10 @@ public class AiGenieKnowledgeTest
         const string name = "{name:'Porch light'}";
         var preview = Call("list_schedule_occurrences", "{cron:'*/5 * * * *',start:'2026-01-12 12:00',hours:1}");
         Assert.That((int?)preview["count"], Is.EqualTo(12), preview.ToString());
+        var xmlPreview=Call("list_schedule_occurrences","{cron:'0 6 * * *',start:'2026-01-12 00:00',hours:'24'}");
+        Assert.That((int?)xmlPreview["hours"],Is.EqualTo(24),xmlPreview.ToString());
+        foreach(var bad in new[]{"0","745","24.0","1e2","yes"})
+            Assert.That(Call("list_schedule_occurrences","{cron:'0 6 * * *',hours:'"+bad+"'}")["error"],Is.Not.Null);
         Assert.That((string)preview["first_occurrences"][0], Is.EqualTo("2026-01-12 12:00"));
         Assert.That(Call("save_schedule", "{mode:'create',name:'bad',cron:'* * * * *',script:'if ('}")["error"], Is.Not.Null);
         Assert.That(Call("save_schedule", "{mode:'create',name:'bad',cron:'0 0 1 1 *',start:'2026-06-01 00:00'}")["error"], Is.Not.Null);
@@ -2340,6 +2394,37 @@ public class AiGenieKnowledgeTest
     }
 
     [Test]
+    public void RepeatedKnowledgeSearchKeepsToolIdsWithoutRepeatingLookup()
+    {
+        var scope=JObject.Parse("{context:{devices:false,automationPrograms:false},capabilities:{deviceControl:false}}");
+        int searches=0;
+        var turn=new Dictionary<string,object> {
+            ["requestId"]="kb-repeat",["receivedAtUtc"]=DateTime.UtcNow,["scope"]=scope,
+            ["token"]=System.Threading.CancellationToken.None,
+            ["messages"]=JArray.Parse("[{role:'user',content:'Explain widgets'}]"),
+            ["prompt"]=JObject.Parse(File.ReadAllText(Path.Combine(data,"programs","940","chat_prompt.json"))),
+            ["liveScope"]=(Func<bool,JObject>)(_=>scope),["actionResults"]=(Action<JArray>)(_=>{}),
+            ["generate"]=(Func<int,JArray,JArray,JObject>)((round,messages,functions)=>{
+                if(round==2) {
+                    Assert.That((string)messages.Last["tool_call_id"],Is.EqualTo("lookup-1"));
+                    Assert.That((string)messages.Last["content"],Does.Contain("already_supplied"));
+                    return new JObject{["answer"]="done",["calls"]=new JArray()};
+                }
+                var args=new JObject{["query"]=round==0?"widget layout":" Widget  Layout "};
+                var call=new JObject{["id"]="lookup-"+round,["name"]="search_knowledge",["arguments"]=args};
+                return new JObject{["assistant"]=JObject.Parse("{role:'assistant',content:'lookup'}"),["calls"]=new JArray(call)};
+            })
+        };
+        Func<string,object,object> api=(route,body)=>{
+            searches++;
+            return JObject.Parse("{version:1,status:'found',matches:[{topic:'widgets.layout',text:'layout'}]}");
+        };
+        var loop=service.GetTypes().Single(t=>t.Name=="AiGenieToolConversation").GetMethod("Run");
+        loop.Invoke(null,new object[]{turn,api,null,null,null});
+        Assert.That(searches,Is.EqualTo(1));
+    }
+
+    [Test]
     public void LocalKnowledgeToolBrowsesSearchesAndReadsTheInstalledServerBundle()
     {
         var tool = service.GetTypes().Single(t => t.Name == "AiGenieToolKnowledge");
@@ -2360,6 +2445,15 @@ public class AiGenieKnowledgeTest
         Assert.That(filtered.ToString(),Does.Not.Contain("save_widget").And.Not.Contain("goals.widget"));
         Assert.That(filtered["matches"].Any(),Is.True);
         Assert.That((string)Chat(JObject.Parse("{status:'found',matches:[{topic:'goals.program'}]}"))["status"],Is.EqualTo("no_match"));
+        foreach(var topicName in new[]{"widgets.layout","widgets.zuix","widgets.graphics","widgets.bindings"})
+            Assert.That((string)Query(topicName+" sizing positioning")["topic"],Is.EqualTo(topicName));
+        Assert.That((string)Query("widgets.layout#1 sizing")["text"],Does.StartWith(((string)Query("widgets.layout")["text"]).Substring(1,20)));
+        Assert.That((string)Query("widgets.icons lightbulb")["text"],Does.Contain("lightbulb"));
+        Assert.That((string)Query("widgets.icons <concept>")["text"],Does.Contain("widgets.icons lightbulb"));
+        string Key(string q)=>(string)tool.GetMethod("LookupKey").Invoke(null,new object[]{q});
+        Assert.That(Key(" Widgets.Layout  sizing "),Is.EqualTo(Key("widgets.layout sizing")));
+        Assert.That(Key("widgets.layout#3200"),Is.Not.EqualTo(Key("widgets.layout")));
+        Assert.That(Key("widgets.icons sun"),Is.Not.EqualTo(Key("widgets.icons lightbulb")));
         var topics = (JArray)Query(null)["topics"];
         Assert.That(topics.Values<string>("id"),Does.Contain("server.scripting").And.Not.Contain("panel.runtime"));
         Assert.That(topics.All(t => !string.IsNullOrWhiteSpace((string)t["title"])),Is.True);
@@ -2368,6 +2462,17 @@ public class AiGenieKnowledgeTest
         Assert.That((string)Query("widgets.fundamentals")["text"],Does.Contain("zuix.js").And.Contain("ControllerInstance").And.Contain("this.resource("));
         Assert.That((string)Query("goals.widget")["text"],Does.Contain("class Counter extends ControllerInstance"));
         Assert.That((string)Query("goals.program")["text"],Does.Contain("Program.Run(false)"));
+        foreach(var item in new[] {
+            ("widgets.bindings","Control.On","this.getBoundModule"),
+            ("widgets.controls","Control.Level","this.subscribe(level, render)"),
+            ("widgets.history","Statistics.Field.GetData","unsubscribe"),
+            ("widgets.units","utils.format.fieldValue","utils.preferences.units.temperature"),
+            ("widgets.zuix","this.declare","@hide-if"),
+            ("widgets.games","Initialize arrays","syncLoop()")}) {
+            var first=Query(item.Item1);
+            Assert.That((string)first["text"],Does.Contain(item.Item2).And.Contain(item.Item3),item.Item1);
+            Assert.That(first["next_query"],Is.Null,item.Item1);
+        }
         Assert.That((string)Query("goals.dashboard")["text"],Does.Contain("defaultSize:'dashboard'"));
         foreach(var terms in new[]{"auto off","set module auto off timeout seconds parameter configure automatic turn off light API command"}) {
             var match=Query(terms)["matches"].First;
@@ -2388,7 +2493,8 @@ public class AiGenieKnowledgeTest
         while(true) {
             var page=Query(query);
             string chunk=(string)page["text"];
-            Assert.That(chunk.Length,Is.InRange(1,1600));
+            Assert.That(chunk.Length,Is.InRange(1,3200));
+            if(page["next_query"]!=null)Assert.That(chunk.Length,Is.EqualTo(3200));
             text+=chunk;
             query=(string)page["next_query"];
             if(query==null)break;
@@ -2397,6 +2503,17 @@ public class AiGenieKnowledgeTest
         using var archive=System.IO.Compression.ZipFile.OpenRead(Path.Combine(data,"ai",KnowledgeArchive));
         using var reader=new StreamReader(archive.GetEntry("knowledge/api/automation.md").Open());
         Assert.That(text,Is.EqualTo(reader.ReadToEnd().Replace("\r\n","\n").TrimEnd('\n')+"\n"));
+    }
+
+    [TestCase("Modules.StatisticsGet", "TimeRange")]
+    [TestCase("Meter.KilowattHour", "cumulative")]
+    public void ServerLookupReturnsMeterHistoryGuidance(string terms, string expected)
+    {
+        var instance = Activator.CreateInstance(catalog, data, null);
+        var result = (JObject)catalog.GetMethod("Lookup").Invoke(instance, new object[] { terms });
+        var match = result["matches"][0];
+        Assert.That((string)match["topic"], Is.EqualTo("server.scripting"));
+        Assert.That((string)match["text"], Does.Contain(expected));
     }
 
     [TestCase("parameter update without event")]

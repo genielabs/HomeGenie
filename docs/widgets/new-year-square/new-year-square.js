@@ -1,5 +1,5 @@
 class NewYearSquare extends ControllerInstance {
-  settings = {defaultSize:'medium', sizeOptions:['medium','big'], boundModules:{
+  settings = {defaultSize:'medium', sizeOptions:['medium','large'], boundModules:{
     bellLight:{label:'Light for the chimes',labelKey:'bellLight',typeFilter:'Light,Dimmer,Color,Switch',fieldFilter:'Status.Level'}
   }};
   labels = {title:'Midnight in the square',tryIt:'Try midnight',end:'End preview',clock:'Show countdown',back:'Return to the square',sound:'Square audio',happy:'Happy New Year!',days:'d'};

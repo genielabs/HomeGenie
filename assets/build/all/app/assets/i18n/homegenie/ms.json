@@ -388,6 +388,8 @@
       "ConfigureOptions.EnableDeepKnowledge": "Dayakan Pengetahuan Mendalam (Baca program & widget)"
     },
     "940": {
+      "ConfigureOptions.ExperimentalVisionGpu": "Dayakan pecutan GPU untuk Vision (percubaan)",
+      "ConfigureOptions.ExperimentalMtp": "Dayakan ramalan berbilang token (percubaan) · Linux x64 / Vulkan",
       "ConfigureOptions.InferenceLogging": "Simpan permintaan, respons dan hasil alat pada cakera (mungkin mengandungi data peribadi)",
       "ConfigureOptions.GoalDiagnostics": "Papar diagnostik objektif dalam sembang",
       "Title": "AI Tempatan",
@@ -485,7 +487,7 @@
       "ConfigureOptions.GoalDiagnostics": "Papar diagnostik objektif dalam sembang",
       "ConfigureOptions.DisablePromptCacheWrites": "Nyahaktifkan penulisan ke cache prom",
       "Title": "Gemini Genie",
-      "Description": "Gunakan Google Gemini AI untuk mengawal peranti, mencipta program automasi dan membina widget dalam HomeGenie. Pilih keupayaan dan konteks sistem untuk dikongsi daripada menu sembang.\nMasukkan kunci API yang sah untuk mendayakan ciri ini. Dapatkan kunci API di https://aistudio.google.com/app/apikey.",
+      "Description": "AI Genie dalam awan menggunakan API Google Gemini.",
       "ConfigureOptions.ApiKey": "Kunci API Google Gemini AI",
       "ConfigureOptions.ModelId": "ID Model",
       "ConfigureOptions.SystemInstructions": "Arahan sistem"

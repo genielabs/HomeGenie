@@ -1,5 +1,5 @@
 class LaundryConsole extends ControllerInstance {
-  settings = {defaultSize:'big', sizeOptions:['small','medium','big'], boundModules:{
+  settings = {defaultSize:'large', sizeOptions:['small','medium','large'], boundModules:{
     washer:{label:'Washing machine power meter', labelKey:'washer', typeFilter:'Sensor,Switch', fieldFilter:'Meter.Watts'}
   }};
   labels = {title:'Washing machine', washer:'Washing machine power meter', demo:'Demo', next:'Advance demo',

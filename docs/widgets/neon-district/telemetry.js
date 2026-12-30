@@ -1,7 +1,7 @@
 class NeonTelemetry extends ControllerInstance {
   settings = {
     defaultSize: 'medium',
-    sizeOptions: ['medium', 'big'],
+    sizeOptions: ['medium', 'large'],
     boundModules: {
       climate: {label: 'Climate sensor', labelKey: 'bind_climate', fieldFilter: 'Sensor.Temperature,Sensor.Humidity'},
       energy: {
