@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- GPIO Pin v.2 (program 700, version 1.0.3) now monitors edges only on inputs. It reports the initial pin level, leaves existing outputs at their boot level where supported and reads the pin before toggling.
+
 ## 2.0.58
 
 ### Local AI and AI Genie

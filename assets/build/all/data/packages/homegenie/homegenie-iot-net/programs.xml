@@ -152,7 +152,7 @@ DhtBase AllocateSensor(int sensorType, int pin) {
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-iot-net</PackageId>
-      <PackageVersion>1.0.0</PackageVersion>
+      <PackageVersion>1.0.1</PackageVersion>
       <Id>dht-xx-sensor</Id>
       <Version>1.0.2</Version>
       <Required>false</Required>
@@ -238,24 +238,49 @@ var mod = Modules
     .InDomain(moduleDomain)
     .WithAddress(moduleAddress).Get();
 
-using GpioController controller = new();
-
-// Pin-change event handler
-PinChangeEventHandler pinValueChangeHandler = (sender, pinChange) =&gt; {
-    var level = pinChange.ChangeType == PinEventTypes.Falling ? 0 : 1;
-    mod.Emit("Status.Level", level);
-};
-
+GpioController controller;
+var stage = "create controller";
 try
 {
-    controller.OpenPin(pin, pinMode);
-    controller.RegisterCallbackForPinValueChangedEvent(
-        pin,
-        PinEventTypes.Falling | PinEventTypes.Rising,
-        pinValueChangeHandler
-    );        
-} catch(Exception e) {
-    Program.Notify("Error opening GPIO " + pin + ": " + e.Message + notificationButtons);
+    controller = new GpioController();
+}
+catch (Exception e)
+{
+    Program.Notify($"GPIO {pin} ({pinMode}), {stage}: {e.Message}" + notificationButtons);
+    Pause(10);
+    return;
+}
+
+using var gpio = controller;
+var gate = new object();
+try
+{
+    stage = "open pin";
+    gpio.OpenPin(pin);
+    stage = "set mode";
+    // Leave an existing output at its boot level. Pull settings must be applied explicitly.
+    if (pinMode != PinMode.Output || gpio.GetPinMode(pin) != PinMode.Output)
+        gpio.SetPinMode(pin, pinMode);
+
+    lock (gate)
+    {
+        if (pinMode != PinMode.Output)
+        {
+            // Requesting edge detection can reconfigure an output as an input on Linux.
+            stage = "register input events";
+            gpio.RegisterCallbackForPinValueChangedEvent(pin, PinEventTypes.Falling | PinEventTypes.Rising,
+                (sender, change) =&gt; {
+                    lock (gate)
+                        mod.Emit("Status.Level", change.ChangeType == PinEventTypes.Rising ? 1 : 0);
+                });
+        }
+        stage = "read initial level";
+        mod.Emit("Status.Level", gpio.Read(pin) == PinValue.High ? 1 : 0);
+    }
+}
+catch (Exception e)
+{
+    Program.Notify($"GPIO {pin} ({pinMode}), {stage}: {e.Message}" + notificationButtons);
     Pause(10);
     return;
 }
@@ -264,34 +289,27 @@ if (pinMode == PinMode.Output)
 {
     mod.Instance.DeviceType = ModuleTypes.Switch;
     mod.Emit("Widget.DisplayModule", "homegenie/generic/switch");
-
-    var controlOn = new Action&lt;ModuleHelper&gt;((m) =&gt; {
-        controller.Write(pin, PinValue.High);
-    });
-    var controlOff = new Action&lt;ModuleHelper&gt;((m) =&gt; {
-        controller.Write(pin, PinValue.Low);
-    });
-
-    // Handle web service API
     Api.Handle(moduleDomain + "/" + moduleAddress, (args) =&gt; {
-        var request = Api.Parse(args);
-        if (request.Command == "Control.Toggle") {
-            if (mod.Level == 0) {
-                controlOn(mod);
-            } else {
-                controlOff(mod);
+        var command = Api.Parse(args).Command;
+        if (command != "Control.On" &amp;&amp; command != "Control.Off" &amp;&amp; command != "Control.Toggle")
+            return null;
+
+        lock (gate)
+        {
+            try
+            {
+                bool high = command == "Control.On" ||
+                    (command == "Control.Toggle" &amp;&amp; gpio.Read(pin) == PinValue.Low);
+                gpio.Write(pin, high ? PinValue.High : PinValue.Low);
+                mod.Emit("Status.Level", high ? 1 : 0);
+                return new ResponseStatus(Status.Ok);
             }
-            return new ResponseStatus(Status.Ok);
+            catch (Exception e)
+            {
+                Program.Notify($"GPIO {pin} ({pinMode}), {command}: {e.Message}" + notificationButtons);
+                return new ResponseStatus(Status.Error);
+            }
         }
-        if (request.Command == "Control.On") {
-            controlOn(mod);
-            return new ResponseStatus(Status.Ok);
-        }
-        if (request.Command == "Control.Off") {
-            controlOff(mod);
-            return new ResponseStatus(Status.Ok);
-        }
-        return null;
     });
 }
 else
@@ -308,11 +326,11 @@ Program.GoBackground();
     <PackageInfo>
       <Repository>homegenie</Repository>
       <PackageId>homegenie-iot-net</PackageId>
-      <PackageVersion>1.0.0</PackageVersion>
+      <PackageVersion>1.0.1</PackageVersion>
       <Id>gpio-pin</Id>
-      <Version>1.0.2</Version>
+      <Version>1.0.3</Version>
       <Required>false</Required>
-      <Checksum>CE7FE0EF45504546FE390746848AEE9F</Checksum>
+      <Checksum>1124F5515FA10595CDFE1FB2680D7411</Checksum>
     </PackageInfo>
     <Domain>HomeAutomation.HomeGenie.Automation</Domain>
     <Address>700</Address>
